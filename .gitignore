@@ -1,0 +1,19 @@
+data/cache/
+data/build/*/shapes/
+__pycache__/
+*.pyc
+viewer/scene/
+renders/*.png
+.venv/
+data/*.log
+data/build/*/scene/shapes_atom.bin
+renders/jobs/
+viewer/scene_*/
+data/requests.jsonl
+.tracker-redact
+
+# Authored packs are tracked under viewer/. Keep only input manifests here.
+data/build/neuron/scene/
+data/build/plant/scene/
+data/build/ecoli/scene/
+data/build/lung/scene/

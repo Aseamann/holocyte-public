@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Holocyte</title>
+<meta name="claude:search" content="Holocyte is an interactive 3D whole-cell molecular viewer that renders every protein, ribosome and DNA segment of a packed bacterial cell as ray-cast sphere impostors in WebGL2. It uses ambient occlusion, molecule outlines and depth fog for an illustration-style look. A cutaway plane and thin-slab mode show Goodsell-style cross-sections, and clicking a molecule shows its gene, UniProt entry and structure provenance.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPCEtLSBDZWxsIHZpZXdlciBpY29uOiBhIEdvb2RzZWxsLXN0eWxlIGNyb3NzLXNlY3Rpb24gb2YgdGhlIGNhcHN1bGUgY2VsbCAtLT4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzBiMTIyNiIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMyIDMyKSByb3RhdGUoLTMwKSBzY2FsZSgxLjE3KSB0cmFuc2xhdGUoLTMyIC0zMikiPgogICAgPCEtLSBjeXRvcGxhc20gLS0+CiAgICA8cmVjdCB4PSI5IiB5PSIxOSIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjI2IiByeD0iMTMiIGZpbGw9IiMzYTRmOWUiLz4KICAgIDwhLS0gY3Jvd2RlZCBwcm90ZWlucyAtLT4KICAgIDxnIGZpbGw9IiM3ZjkzZTAiPgogICAgICA8Y2lyY2xlIGN4PSIxNyIgY3k9IjI3IiByPSIzLjIiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjM4IiByPSIzIi8+PGNpcmNsZSBjeD0iMzUiIGN5PSIyNSIgcj0iMi44Ii8+CiAgICAgIDxjaXJjbGUgY3g9IjQ1IiBjeT0iMzciIHI9IjMuMiIvPjxjaXJjbGUgY3g9IjQ4IiBjeT0iMjciIHI9IjIuNiIvPjxjaXJjbGUgY3g9IjI5IiBjeT0iNDAiIHI9IjIuMiIvPgogICAgPC9nPgogICAgPGcgZmlsbD0iI2E5OGNlNiI+CiAgICAgIDxjaXJjbGUgY3g9IjIxIiBjeT0iMjQiIHI9IjIuMiIvPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDAiIHI9IjIuNCIvPjxjaXJjbGUgY3g9IjE0IiBjeT0iMzQiIHI9IjIiLz4KICAgIDwvZz4KICAgIDwhLS0gRE5BIG51Y2xlb2lkIC0tPgogICAgPHBhdGggZD0iTTE1IDMxIEMyMCAyMywgMjQgNDEsIDMwIDMxIFM0MCAyMywgNDQgMzIgUzUwIDM4LCA1MSAzMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjJjOTRjIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8IS0tIHJpYm9zb21lIC0tPgogICAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzNSIgcj0iNC40IiBmaWxsPSIjZTU3Mzk5Ii8+CiAgICA8Y2lyY2xlIGN4PSIzNC41IiBjeT0iMzMiIHI9IjIuNiIgZmlsbD0iI2YyOWJiOCIvPgogICAgPCEtLSBiaWxheWVyOiBvdXRlciBhbmQgaW5uZXIgbGVhZmxldHMgLS0+CiAgICA8cmVjdCB4PSI5IiB5PSIxOSIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjI2IiByeD0iMTMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VmZTNjNCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8cmVjdCB4PSIxMi4yIiB5PSIyMi4yIiB3aWR0aD0iMzkuNiIgaGVpZ2h0PSIxOS42IiByeD0iOS44IiBmaWxsPSJub25lIiBzdHJva2U9IiNlZmUzYzQiIHN0cm9rZS13aWR0aD0iMS4xIiBvcGFjaXR5PSIuNzUiLz4KICAgIDwhLS0gc3VyZmFjZSBsaXBvcHJvdGVpbnMgLS0+CiAgICA8ZyBmaWxsPSIjOWNjZjdkIj4KICAgICAgPGNpcmNsZSBjeD0iMjIiIGN5PSIxNi42IiByPSIyLjMiLz48Y2lyY2xlIGN4PSI0MSIgY3k9IjE2LjgiIHI9IjIiLz48Y2lyY2xlIGN4PSI1Ni42IiBjeT0iMzAiIHI9IjIiLz4KICAgICAgPGNpcmNsZSBjeD0iMzAiIGN5PSI0Ny40IiByPSIyLjMiLz48Y2lyY2xlIGN4PSI3LjYiIGN5PSIzNSIgcj0iMS45Ii8+PGNpcmNsZSBjeD0iNDciIGN5PSI0NyIgcj0iMS44Ii8+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4K">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPCEtLSBDZWxsIHZpZXdlciBpY29uOiBhIEdvb2RzZWxsLXN0eWxlIGNyb3NzLXNlY3Rpb24gb2YgdGhlIGNhcHN1bGUgY2VsbCAtLT4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzBiMTIyNiIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMyIDMyKSByb3RhdGUoLTMwKSBzY2FsZSgxLjE3KSB0cmFuc2xhdGUoLTMyIC0zMikiPgogICAgPCEtLSBjeXRvcGxhc20gLS0+CiAgICA8cmVjdCB4PSI5IiB5PSIxOSIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjI2IiByeD0iMTMiIGZpbGw9IiMzYTRmOWUiLz4KICAgIDwhLS0gY3Jvd2RlZCBwcm90ZWlucyAtLT4KICAgIDxnIGZpbGw9IiM3ZjkzZTAiPgogICAgICA8Y2lyY2xlIGN4PSIxNyIgY3k9IjI3IiByPSIzLjIiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjM4IiByPSIzIi8+PGNpcmNsZSBjeD0iMzUiIGN5PSIyNSIgcj0iMi44Ii8+CiAgICAgIDxjaXJjbGUgY3g9IjQ1IiBjeT0iMzciIHI9IjMuMiIvPjxjaXJjbGUgY3g9IjQ4IiBjeT0iMjciIHI9IjIuNiIvPjxjaXJjbGUgY3g9IjI5IiBjeT0iNDAiIHI9IjIuMiIvPgogICAgPC9nPgogICAgPGcgZmlsbD0iI2E5OGNlNiI+CiAgICAgIDxjaXJjbGUgY3g9IjIxIiBjeT0iMjQiIHI9IjIuMiIvPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDAiIHI9IjIuNCIvPjxjaXJjbGUgY3g9IjE0IiBjeT0iMzQiIHI9IjIiLz4KICAgIDwvZz4KICAgIDwhLS0gRE5BIG51Y2xlb2lkIC0tPgogICAgPHBhdGggZD0iTTE1IDMxIEMyMCAyMywgMjQgNDEsIDMwIDMxIFM0MCAyMywgNDQgMzIgUzUwIDM4LCA1MSAzMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjJjOTRjIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8IS0tIHJpYm9zb21lIC0tPgogICAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzNSIgcj0iNC40IiBmaWxsPSIjZTU3Mzk5Ii8+CiAgICA8Y2lyY2xlIGN4PSIzNC41IiBjeT0iMzMiIHI9IjIuNiIgZmlsbD0iI2YyOWJiOCIvPgogICAgPCEtLSBiaWxheWVyOiBvdXRlciBhbmQgaW5uZXIgbGVhZmxldHMgLS0+CiAgICA8cmVjdCB4PSI5IiB5PSIxOSIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjI2IiByeD0iMTMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VmZTNjNCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8cmVjdCB4PSIxMi4yIiB5PSIyMi4yIiB3aWR0aD0iMzkuNiIgaGVpZ2h0PSIxOS42IiByeD0iOS44IiBmaWxsPSJub25lIiBzdHJva2U9IiNlZmUzYzQiIHN0cm9rZS13aWR0aD0iMS4xIiBvcGFjaXR5PSIuNzUiLz4KICAgIDwhLS0gc3VyZmFjZSBsaXBvcHJvdGVpbnMgLS0+CiAgICA8ZyBmaWxsPSIjOWNjZjdkIj4KICAgICAgPGNpcmNsZSBjeD0iMjIiIGN5PSIxNi42IiByPSIyLjMiLz48Y2lyY2xlIGN4PSI0MSIgY3k9IjE2LjgiIHI9IjIiLz48Y2lyY2xlIGN4PSI1Ni42IiBjeT0iMzAiIHI9IjIiLz4KICAgICAgPGNpcmNsZSBjeD0iMzAiIGN5PSI0Ny40IiByPSIyLjMiLz48Y2lyY2xlIGN4PSI3LjYiIGN5PSIzNSIgcj0iMS45Ii8+PGNpcmNsZSBjeD0iNDciIGN5PSI0NyIgcj0iMS44Ii8+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4K">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" tabindex="0" aria-label="3D cell view"></canvas>
+
+<div id="hud">
+  <h1>Holocyte</h1>
+  <div id="organism"></div>
+  <div id="stats" hidden></div>
+</div>
+
+<div id="qbar" role="toolbar" aria-label="Quick controls">
+  <select id="qScene" aria-label="Scene" hidden></select>
+  <button id="qInfo" aria-haspopup="dialog">Info</button>
+  <button id="qTour" title="Guided tour of this cell">Cell tour</button>
+  <button id="qLabels" class="on" aria-pressed="true" title="Labels on/off (N)">Labels</button>
+  <button id="qLegend" class="on" aria-pressed="true" title="Color legend on/off">Legend</button>
+</div>
+<div id="flegend" aria-label="Color legend"></div>
+<div id="streamBar" role="progressbar" aria-label="Preparing view" aria-hidden="true"><i></i></div>
+<button id="panelToggle" class="iconbtn" aria-expanded="true" aria-controls="panel" title="Show or hide the panel">Panel</button>
+
+<button id="endRecording">Stop recording</button>
+<aside id="panel" aria-label="Viewer controls">
+  <nav id="panelNav" aria-label="Control groups">
+    <button aria-controls="paneViews" aria-pressed="true">Views</button>
+    <button aria-controls="paneInspect" aria-pressed="false">Inspect</button>
+    <button aria-controls="paneStyle" aria-pressed="false">Style</button>
+    <button aria-controls="paneAnimate" aria-pressed="false">Animate</button>
+  </nav>
+  <div id="paneViews">
+  <section>
+    <h3>View</h3>
+    <div class="row wrap viewGroup" id="overviewRow">
+      <button data-preset="whole">Whole cell</button>
+      <button data-preset="split">Split Cell</button>
+      <button data-preset="section">Cross-section</button>
+      <button data-preset="region" id="btnRegion" hidden title="Frame the molecular region">Molecular region</button>
+      <button data-preset="membrane">Membrane</button>
+    </div>
+    <details id="coverage">
+      <summary>Refinement notes <span id="coverageCount"></span></summary>
+      <div id="coverageList"></div>
+    </details>
+    <div class="row wrap viewGroup" id="goRow" aria-label="Cellular compartments" hidden></div>
+    <div class="row wrap viewGroup" id="landmarks" aria-label="Featured views"></div>
+    <p class="hint" id="landmarkNote" hidden></p>
+    <label class="lbl" for="surroundings">3D surroundings</label>
+    <select id="surroundings"><option value="none">Cell alone</option></select>
+    <div class="row wrap" id="vesselTools" hidden>
+      <button id="fitVessel">Fit vessel</button>
+      <button id="returnCell">Return to cell</button>
+    </div>
+    <p class="hint" id="contextNote" hidden></p>
+    <div id="bookmarks" hidden>
+      <div class="row">
+        <button id="infectionLabels" hidden aria-pressed="false">Infection labels</button>
+        <button id="saveView" title="Store camera, cut, labels, style and surroundings in this browser">Save view</button>
+      </div>
+      <div class="row" id="viewList" hidden>
+        <select class="narrow" id="savedViews" aria-label="Restore saved view"></select>
+        <button id="loadView" disabled>Load</button>
+        <button id="removeView" title="Delete selected saved view" disabled>Delete</button>
+      </div>
+    </div>
+
+    <div class="row wrap">
+      <button id="btnFocusBox" title="Drag to focus on a region at the best available detail (B)">Focus box</button>
+      <button id="btnFocusVirus" hidden>Focus virus</button>
+      <button id="btnFocusClear" title="Remove the focus box (Esc)">Clear box</button>
+    </div>
+  </section>
+  <section>
+    <h3>Cutaway</h3>
+    <div class="row wrap">
+      <label class="chk"><input type="checkbox" id="clipOn"> Clip</label>
+      <label class="chk"><input type="checkbox" id="slabOn"> Thin slab</label>
+      <label class="chk" title="Keep molecules at the cut whole (pop-out section); off slices them flat"><input type="checkbox" id="wholeOn" checked> Whole molecules</label>
+      <select id="clipAxis" aria-label="Clip plane normal" class="narrow">
+        <option value="z">Z plane</option><option value="y">Y plane</option><option value="x">X plane</option>
+      </select>
+    </div>
+    <label class="lbl" for="clipPos">Position <span id="clipPosVal"></span></label>
+    <input type="range" id="clipPos" min="-1" max="1" step="0.001" value="0">
+    <label class="lbl" for="slabTh">Slab thickness <span id="slabThVal"></span></label>
+    <input type="range" id="slabTh" min="4" max="120" step="1" value="30">
+  </section>
+  <section>
+    <h3>Scene</h3>
+    <select id="sceneSel" aria-label="Scene" hidden></select>
+    <div id="roadSec" hidden>
+      <p class="hint">Being built next. Tell us which you want and it moves up the queue.</p>
+      <div id="roadList" class="roadlist"></div>
+    </div>
+    <div class="row wrap">
+      <label class="filebtn">Open files<input type="file" id="fileInput" multiple accept=".json,.bin"></label>
+      <label class="filebtn">Open folder<input type="file" id="dirInput" webkitdirectory multiple></label>
+      <button id="btnTour" title="Show the getting-started tour">Tour</button>
+      <button id="btnHelp" title="Controls (? key)">Help</button>
+      <button id="btnSuggest" hidden title="Suggest an organism, cell type, tissue or structure to add">Suggest a cell</button>
+      <button id="btnHideUI" title="Hide all UI for recording (H key, or tap the screen corner)">Hide UI</button>
+    </div>
+    <p class="hint">Or drop a scene folder (scene.json, shapes.bin, instances.bin) onto the page.
+      Drag to orbit, right-drag or Shift-drag to pan, wheel or pinch to zoom, click a molecule for details.</p>
+    <p class="hint credit">Illustration style inspired by David S. Goodsell's molecular paintings, as seen in the
+      <a href="https://pdb101.rcsb.org/motm/motm-by-date" target="_blank" rel="noopener">PDB-101 Molecule of the Month</a>.
+      Structures from AlphaFold DB and the PDB; abundances from PaxDb; localization from UniProt.</p>
+  </section>
+  </div>
+  <div id="paneInspect" hidden>
+  <section>
+    <label class="lbl" for="search">Find a molecule</label>
+    <input id="search" type="search" placeholder="Name, gene or UniProt" autocomplete="off" spellcheck="false">
+    <div id="results" role="listbox"></div>
+  </section>
+  <section id="info" hidden>
+    <div class="row between"><h2 id="infoName"></h2><button id="infoClose" class="iconbtn small" title="Clear selection">Clear</button></div>
+    <dl id="infoList"></dl>
+    <div class="row">
+      <button id="btnFocus">Focus</button>
+      <button id="btnIsolate">Highlight type</button>
+    </div>
+  </section>
+  <section id="compSec" hidden>
+    <h3>Compartments</h3>
+    <p class="hint">Show or hide each part of the cell, solo one, or fly to it.</p>
+    <div id="compList" class="complist"></div>
+    <div class="row wrap"><button id="compAll" class="small">Show all</button></div>
+  </section>
+  <section>
+    <h3>Structures</h3>
+    <label class="chk" id="compareRow" hidden><input id="compare" type="checkbox"> Overlay aligned 6JXR on 7PHR</label>
+    <p class="hint" id="alignment" hidden></p>
+    <label class="chk" id="spikeRow" hidden><input id="spikes" type="checkbox" checked> Spikes, stalks and attached glycans</label>
+    <p class="hint" id="packingNote" hidden></p>
+    <select id="complexFilter" aria-label="Complex models" hidden></select>
+    <button id="complexBtn" hidden>Highlight complexes</button>
+    <p class="hint" id="complexNote"></p>
+    <label for="guestFile" class="lbl">Place your protein · local PDB</label>
+    <input type="file" id="guestFile" accept=".pdb,.ent">
+    <p class="hint" id="guestNote">First model, all chains. Placed at the orbit center in this tab only. No upload or collision fitting.</p>
+    <div id="guestTools" hidden>
+      <div class="row wrap"><button id="guestMove">Move to center</button><button id="guestFind">Locate</button><button id="guestClear">Remove</button></div>
+      <div class="row"><label for="guestColor">Protein color</label><input type="color" id="guestColor" value="#fa942e"><button id="guestReset">Reset pose</button></div>
+      <div class="lbl">Offset from placement in nm</div>
+      <div class="guestAxes">
+        <label>X <input type="number" id="guestX" step="0.5" min="-10000" max="10000" value="0"></label>
+        <label>Y <input type="number" id="guestY" step="0.5" min="-10000" max="10000" value="0"></label>
+        <label>Z <input type="number" id="guestZ" step="0.5" min="-10000" max="10000" value="0"></label>
+      </div>
+      <label class="row">Pitch <input type="range" id="guestPitch" min="-180" max="180" value="0"></label>
+      <label class="row">Yaw <input type="range" id="guestYaw" min="-180" max="180" value="0"></label>
+      <label class="row">Roll <input type="range" id="guestRoll" min="-180" max="180" value="0"></label>
+    </div>
+  </section>
+  <section id="pwSec" hidden>
+    <h3>Pathways <span class="opt">Reactome</span></h3>
+    <div class="row"><select id="pwTop" aria-label="Pathway area" class="narrow"></select></div>
+    <input id="pwSearch" type="search" placeholder="Search pathways (glycolysis, TCR, translation)" autocomplete="off" spellcheck="false">
+    <div id="pwList" class="pwlist"></div>
+    <div id="pwInfo" hidden></div>
+  </section>
+  </div>
+  <div id="paneStyle" hidden>
+  <section>
+    <h3>Color</h3>
+    <select id="colorMode" aria-label="Color mode">
+      <option value="type">By type</option>
+      <option value="compartment">By compartment</option>
+      <option value="confidence">By structure confidence</option>
+      <option value="category">By functional class</option>
+    </select>
+    <div id="legend"></div>
+    <label class="lbl" for="styleSel">Style</label>
+    <select id="styleSel" aria-label="Art style">
+      <option value="goodsell" selected>Goodsell-inspired</option>
+      <option value="watercolor">Watercolor</option>
+      <option value="cel">Cel (ink and bands)</option>
+      <option value="realistic">Realistic</option>
+      <option value="cryoet">Cryo-ET slice</option>
+      <option value="blueprint">Blueprint</option>
+      <option value="porcelain">Porcelain</option>
+      <option value="staining">Staining</option>
+      <option value="fluorescence">Fluorescence</option>
+      <option value="xray">X-ray (selected type solid)</option>
+    </select>
+    <div id="studio" hidden>
+      <label class="lbl" for="keyAngle">Key light direction</label>
+      <input type="range" id="keyAngle" min="-180" max="180" value="130">
+      <label class="lbl" for="studioEV">Exposure (EV)</label>
+      <input type="range" id="studioEV" min="-2" max="2" step=".1" value="0">
+      <label class="lbl" for="scatter">Subsurface scattering · screen space</label>
+      <input type="range" id="scatter" min="0" max="100" value="45">
+      <label class="lbl" for="bounce">Bounce light</label>
+      <input type="range" id="bounce" min="0" max="100" value="55">
+    </div>
+    <div id="stainPanel" hidden>
+      <p class="hint">Simulated channels · select one or combine. Brightness is illustrative.</p>
+      <div id="channels"></div>
+      <label class="lbl" for="exposure">Exposure</label>
+      <input type="range" id="exposure" min="25" max="250" value="105">
+    </div>
+    <label class="lbl" for="labelMode">Labels</label>
+    <select id="labelMode" aria-label="Label mode">
+      <option value="infection" hidden>SARS-CoV-2 infection</option>
+      <option value="auto" selected>Auto (compartments far, molecules near)</option>
+      <option value="molecules">Molecules</option>
+      <option value="compartments">Compartments</option>
+      <option value="function">Function</option>
+      <option value="structure">Structure source and confidence</option>
+      <option value="abundance">Abundance</option>
+      <option value="off">Off</option>
+    </select>
+  </section>
+  <section>
+    <h3>Membrane and quality</h3>
+    <div class="row wrap">
+      <label class="chk"><input type="checkbox" id="lipidsOn" checked> Lipid bilayer</label>
+      <label class="chk" title="Glycan shells on glycoproteins (G)"><input type="checkbox" id="glycansOn" checked> Glycans</label>
+      <select id="lipidDensity" aria-label="Lipid density" class="narrow">
+        <option value="auto">Lipids: auto</option>
+        <option value="0.05">5% density</option>
+        <option value="0.15">15%</option>
+        <option value="0.35">35%</option>
+        <option value="1">Full</option>
+      </select>
+    </div>
+    <select id="quality" aria-label="Quality">
+      <option value="low">Quality: low (mobile)</option>
+      <option value="medium">Quality: medium</option>
+      <option value="high">Quality: high</option>
+      <option value="ultra">Quality: ultra</option>
+      <option value="cinema">Cinema · dedicated GPU ⚠</option>
+    </select>
+    <label class="chk"><input type="checkbox" id="statsOn"> Performance</label>
+  </section>
+  </div>
+  <div id="paneAnimate" hidden>
+  <section id="animSec">
+    <h3>Animation</h3>
+    <select id="moviePreset" aria-label="Camera animation"></select>
+    <p id="movieNote" class="hint"></p>
+    <div class="row" id="playControls">
+      <button id="btnPlay" title="Play the keys (P)">Play</button>
+      <button id="btnRecord" title="Play and record the canvas to a video">Record</button>
+    </div>
+    <input id="movieSeek" type="range" min="0" max="1000" value="0" aria-label="Animation position">
+    <div id="keyList" class="row wrap"></div>
+    <div class="row wrap">
+      <label class="lbl" for="keyDur">Seconds per leg</label>
+      <input id="keyDur" type="number" min="0.5" max="30" step="0.5" value="10" class="narrow">
+      <label class="chk"><input type="checkbox" id="keyLoop"> Loop</label>
+    </div>
+    <p class="hint" id="keyCount"></p>
+    <label id="movieHDRow" class="chk" hidden><input type="checkbox" id="movieHD"> Record at 2× resolution</label>
+    <p id="movieHDNote" class="hint" hidden>Uses this browser’s GPU, up to 4K. Frame rate may drop.</p>
+    <div id="moviePC" hidden>
+      <button id="movieRender">Render MP4 on PC</button>
+      <p class="hint" id="movieStatus" role="status"></p>
+    </div>
+    <button id="btnKey" title="Add the current view to your own sequence (K)">Add custom key</button>
+    <details><summary>Save or load keys</summary>
+      <textarea id="keyJson" rows="3" spellcheck="false" aria-label="Keyframes as JSON"></textarea>
+      <div class="row wrap"><button id="btnKeysCopy">Copy</button><button id="btnKeysLoad">Load</button><button id="btnKeysClear">Clear keys</button></div>
+    </details>
+  </section>
+  <section>
+    <h3>Motion</h3>
+    <div class="row wrap">
+      <label class="chk"><input type="checkbox" id="turntable"> Turntable</label>
+      <label class="chk" title="Oscillate around this angle"><input type="checkbox" id="rock"> Rock</label>
+      <label class="chk" title="Free molecules drift. Linked parts move together and structural anchors stay fixed."><input type="checkbox" id="motion" checked> Brownian motion</label>
+    </div>
+  </section>
+  <section id="renderSec" hidden>
+    <h3>Render on PC</h3>
+    <div class="row wrap">
+      <select id="rRes" aria-label="Render size" class="narrow">
+        <option value="view">This view x2</option><option value="1920">1920 wide</option><option value="3840">3840 wide (4K)</option>
+      </select>
+      <select id="rSamples" aria-label="Samples" class="narrow">
+        <option value="32">Draft (32)</option><option value="96" selected>Good (96)</option><option value="256">Final (256)</option>
+      </select>
+      <select id="rStyle" aria-label="Render style" class="narrow">
+        <option value="realistic">Realistic</option><option value="goodsell">Illustration</option>
+      </select>
+    </div>
+    <label class="chk"><input id="autoDetail" type="checkbox" checked> Auto detail for close sections</label>
+    <p class="hint" id="renderHint">Up to 480 nm across in the packed region. A drawn box takes priority. Browser overlays and streamed surroundings are excluded.</p>
+    <div class="row wrap"><button id="btnRender">Render this view</button><button id="btnRenders">Show renders</button></div>
+    <p class="hint" id="rStatus">Cycles on this PC's GPU. Focus uses atom detail where available, then residue or base geometry.</p>
+  </section>
+  <section id="dynSec">
+    <h3>Membrane dynamics</h3>
+    <label class="chk" title="Simulate a patch of the flat membrane around the view center"><input type="checkbox" id="dynOn"> Simulate a membrane patch</label>
+    <label class="chk"><input type="checkbox" id="dynRafts" checked> Lipid rafts</label>
+    <label class="lbl" for="dynRate">Time scale <span id="dynRateVal"></span></label>
+    <input type="range" id="dynRate" min="-1" max="3" step="0.05" value="0.7">
+    <label class="lbl" for="dynLsd">Saffman-Delbr&uuml;ck length (membrane viscosity) <span id="dynLsdVal"></span></label>
+    <input type="range" id="dynLsd" min="1.7" max="3.7" step="0.05" value="2.5">
+    <label class="lbl" for="dynSpeed">Driven protein speed <span id="dynSpeedVal"></span></label>
+    <input type="range" id="dynSpeed" min="0" max="60" step="1" value="12">
+    <p class="hint"><span id="dynTime">Off.</span> Select a membrane protein first to drive it; otherwise the largest one in the patch moves and drags the lipids.</p>
+  </section>
+  </div>
+</aside>
+
+<div id="loading" role="status">
+  <div class="loadbox">
+    <div id="loadMsg">Loading scene</div>
+    <div class="bar"><div id="loadBar"></div></div>
+    <div id="loadBytes"></div>
+  </div>
+</div>
+<div id="dropHint" hidden>Drop scene.json + shapes.bin + instances.bin</div>
+<dialog id="about" aria-labelledby="aboutTitle">
+  <form method="dialog"><button aria-label="Close information">Close</button></form>
+  <small>HOLOCYTE / FIELD GUIDE</small>
+  <h2 id="aboutTitle">From a molecule to a cell</h2>
+  <p>A microscope shows the shape of a cell. How do we fill it with millions of molecules? Holocyte brings together measurements from many experiments. The result is one possible arrangement.</p>
+  <div class="sources">
+    <article><a href="https://www.rcsb.org/">Protein Data Bank ↗</a><p>Experiments reveal how atoms fit together. Look for a four-character entry such as 7PHR. Missing loops and flexible tails can leave gaps.</p></article>
+    <article><a href="https://www.uniprot.org/">UniProt ↗</a><p>Protein names, sequences and annotations help us decide which side of a membrane a domain faces and where sugars attach.</p></article>
+    <article><a href="https://alphafold.ebi.ac.uk/">AlphaFold DB ↗</a><p>Predictions fill in missing shapes. An assembly can contain several copies of a protein. The ipTM score estimates confidence in their interface.</p></article>
+    <article><a href="https://pax-db.org/">PaxDb ↗</a> · <a href="https://www.proteinatlas.org/">Human Protein Atlas ↗</a><p>Abundance and location data guide the mix of proteins. A copy count can describe a small region of one cell.</p></article>
+    <article><a href="https://opm.phar.umich.edu/">OPM ↗</a> · <a href="https://reactome.org/">Reactome ↗</a><p>OPM estimates where a membrane surrounds a protein. Reactome connects individual proteins into pathways.</p></article>
+    <article><strong>Holocyte packing</strong><p>Python and <a href="https://numpy.org/">NumPy</a> reduce structures to spheres, place copies and check for overlaps. WebGL draws them in your browser. Local stills use <a href="https://www.blender.org/">Blender Cycles</a>.</p></article>
+  </div>
+  <h3>What am I seeing?</h3>
+  <p id="evidence"></p>
+  <p>Click a molecule to see its source. Try the confidence colors to compare models. Color is a visual key. It does not indicate what you would see through a microscope.</p>
+  <p>Outside the packed region, nearby molecules can come from repeated sample tiles. The airway, bacterial expression, synapse and plant wall illustrations use schematic geometry. Distances, density and timing may be compressed.</p>
+  <h3>How many proteins belong here?</h3>
+  <p>For E. coli, neurons and the plant cell, we use PaxDb measurements to set the relative numbers of soluble proteins. The neuron uses mixed human cortex tissue. The plant uses Arabidopsis leaves. We assume 200 grams of protein per liter in a small cube of cytosol, then reuse that cube around the camera. A four-chain assembly spends four copies of its protein. Abundance alone cannot tell us how many molecules are bound together.</p>
+  <h3>How does a microscope guide the synapse?</h3>
+  <p><a href="https://atbweb.stanford.edu/atb_publications/held_liang_PNAS_2024.pdf">Cryo-electron tomography, Figure 2</a> gives us a scale for the gap and the vesicles. We used the study averages of 24.4 nm across the cleft and 94 vesicles per imaged terminal as guides. The total varies, and the microscope may capture only part of a terminal.</p>
+  <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5002394/">Super-resolution fluorescence imaging</a> shows that release sites line up with groups of receptors. The illustrated clusters follow that pattern. Each coral receptor uses <a href="https://www.rcsb.org/structure/3KG2">3KG2</a>, an AMPA receptor in an antagonist-bound state. The positions are illustrative.</p>
+  <h3>What is missing?</h3>
+  <p>The nucleated human scenes include a nucleus, nucleoli, mitochondria, endoplasmic reticulum and Golgi. Endosomes, conventional lysosomes, peroxisomes and centrosomes still need separate models. T-cell granules are specialized secretory lysosomes. Mature human red cells lack a nucleus and mitochondria.</p>
+  <p><a href="https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/">AlphaFold Kinome</a> ranks possible kinase and substrate relationships. Follow the link on a selected human protein to check its database annotations. A predicted phosphorylation relationship alone cannot establish the shape of a stable complex.</p>
+  <h3>How large is the immune synapse?</h3>
+  <p>The <a href="https://www.sciencedirect.com/science/article/pii/S0014579310008100">classical contact pattern</a> spans about 5–6 µm. The two-cell view uses a roughly 5 µm contact. Cytotoxic contacts vary. The target shares a sample of the CD8 protein pack. Its identity and infection markers are illustrative. Zoom in to compare the <a href="https://pubmed.ncbi.nlm.nih.gov/12110130/">short receptor and longer adhesion gaps</a>. Five examples use <a href="https://www.rcsb.org/structure/7PHR">7PHR</a>. The adhesion site preserves the <a href="https://www.rcsb.org/structure/1MQ8">1MQ8 binding interface</a>. The MHC I anchor extensions, stalks and relative positions of <a href="https://www.rcsb.org/structure/1YJD">CD28</a> and <a href="https://www.rcsb.org/structure/1I8L">CD80</a> are illustrative.</p>
+  <h3>Further reading</h3>
+  <p><a href="https://www.rcsb.org/structure/7PHR">T cell recognition</a> · <a href="https://www.genome.gov/genetics-glossary/Plasmid">Plasmids</a> · <a href="https://openstax.org/books/introduction-behavioral-neuroscience/pages/5-3-synapse-formation-and-maturation">Synapses</a> · <a href="https://pdb101.rcsb.org/motm/254">Cellulose synthase</a> · <a href="https://afdc.energy.gov/fuels/ethanol-production">Cellulosic ethanol</a></p>
+  <p>Art and lighting references include David Goodsell, Thomas Ricouard’s <a href="https://afterlight-piscine-des-ormes.openai.chatgpt.site/">Afterlight</a> and <a href="https://maomlab.github.io/blender_gala/">Blender Gala</a> with <a href="https://www.molecularnodes.com/">Molecular Nodes</a>.</p>
+</dialog>
+<div id="help" hidden role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="helpbox">
+    <div class="row between"><h2 id="helpTitle">Controls</h2><button id="helpClose" class="iconbtn small">Close</button></div>
+    <table>
+      <tr><th>Orbit</th><td>Drag, or arrow keys</td><td>One finger</td></tr>
+      <tr><th>Pan</th><td>Right-drag, Shift-drag, Shift + arrows</td><td>Two fingers</td></tr>
+      <tr><th>Zoom</th><td>Wheel, + / -, W / S</td><td>Pinch</td></tr>
+      <tr><th>Inspect</th><td>Click a molecule</td><td>Tap</td></tr>
+      <tr><th>Zoom in there</th><td>Double-click anywhere</td><td>Double-tap</td></tr>
+      <tr><th>Focus on selection</th><td>F</td><td>Focus button</td></tr>
+      <tr><th>Clear selection</th><td>Esc</td><td>Clear button</td></tr>
+      <tr><th>Search</th><td>/</td><td>Search box</td></tr>
+      <tr><th>Views</th><td>1 whole cell, 2 cross-section, 3 membrane, 4 split cell</td><td>View buttons</td></tr>
+      <tr><th>Cutaway on/off</th><td>C</td><td>Clip checkbox</td></tr>
+      <tr><th>Turntable</th><td>T</td><td>Checkbox</td></tr>
+      <tr><th>Brownian motion</th><td>M</td><td>Free molecules drift, linked parts move together and anchors stay fixed.</td></tr>
+      <tr><th>Hide interface</th><td>H</td><td>Hide UI, then tap the top-left corner</td></tr>
+      <tr><th>Focus box</th><td>B, then drag a rectangle; Esc clears</td><td>Focus box button, then drag</td></tr>
+      <tr><th>Labels</th><td>N on/off, L cycles label modes</td><td>Labels menu</td></tr>
+      <tr><th>Animation</th><td>P plays a journey, K adds a custom key</td><td>Animate → Record</td></tr>
+      <tr><th>Glycans on/off</th><td>G</td><td>Glycans checkbox</td></tr>
+      <tr><th>This help</th><td>?</td><td>Help button</td></tr>
+    </table>
+  </div>
+</div>
+<svg id="fbSvg" aria-hidden="true"></svg>
+<div id="fbRect" hidden></div>
+<div id="renderView" hidden>
+  <div class="rvbar"><span id="rvInfo"></span><a id="rvOpen" target="_blank" rel="noopener">Open full size</a><button id="rvClose" class="iconbtn small">Close</button></div>
+  <img id="rvImg" alt="Rendered view">
+</div>
+<div id="labels" aria-live="off"></div>
+<svg id="lblSvg" aria-hidden="true"></svg>
+<div id="videoView" hidden>
+  <div class="rvbar"><span id="vidInfo"></span><a id="vidLink">Download video</a><button id="vidClose" class="iconbtn small">Close</button></div>
+  <video id="vidOut" controls playsinline></video>
+</div>
+<div id="tour" hidden role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+  <div class="tourcard">
+    <div class="tourart" id="tourArt" aria-hidden="true"></div>
+    <div class="tourbody">
+      <p class="tourstep" id="tourStep"></p>
+      <h2 id="tourTitle"></h2>
+      <p id="tourText"></p>
+      <div class="tourdots" id="tourDots"></div>
+      <div class="tourbtns">
+        <button id="tourSkip" class="ghost">Skip</button>
+        <span class="grow"></span>
+        <button id="tourTry" class="ghost" hidden>Try it</button>
+        <button id="tourBack" class="ghost">Back</button>
+        <button id="tourNext" class="primary">Next</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="rtray" hidden aria-label="Render jobs">
+  <div class="rtrayhead"><b>Renders on PC</b><span class="rtraybtns"><button id="rtrayClear" class="small" title="Delete finished renders from the PC">Clear</button><button id="rtrayToggle" class="iconbtn small" title="Collapse">–</button><button id="rtrayHide" class="iconbtn small" title="Hide the tray (reopen from Render on PC)">×</button></span></div>
+  <div id="rtrayList"></div>
+</div>
+<div id="suggest" hidden role="dialog" aria-modal="true" aria-labelledby="sgTitle">
+  <form id="sgForm" class="sgcard" autocomplete="off">
+    <h2 id="sgTitle">Suggest something to build</h2>
+    <p class="hint">Holocyte assembles cells from public structures and proteomics. Tell us what would help your work and we will add it to the build queue.</p>
+    <label class="lbl" for="sgKind">What kind</label>
+    <select id="sgKind"><option value="cell type">Cell type</option><option value="organism">Organism</option><option value="tissue">Tissue</option><option value="structure">Structure or complex</option><option value="feature">Viewer feature</option><option value="other">Other</option></select>
+    <label class="lbl" for="sgName">Name</label>
+    <input id="sgName" required maxlength="120" placeholder="e.g. human cardiomyocyte, E. coli K-12, cilium">
+    <label class="lbl" for="sgUse">What would you use it for? <span class="opt">(optional)</span></label>
+    <input id="sgUse" maxlength="600" placeholder="teaching, a figure, a grant, a research question">
+    <label class="lbl" for="sgDetails">Details or data sources <span class="opt">(optional)</span></label>
+    <textarea id="sgDetails" rows="3" maxlength="2000" placeholder="key proteins, a proteomics dataset, PDB IDs, a paper"></textarea>
+    <label class="lbl" for="sgContact">Contact, if you would like a reply <span class="opt">(optional)</span></label>
+    <input id="sgContact" maxlength="200" placeholder="name or email">
+    <input id="sgWebsite" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <p id="sgMsg" class="hint" role="status"></p>
+    <div class="row"><button type="submit" id="sgSend">Send suggestion</button><button type="button" id="sgClose" class="ghost">Close</button></div>
+  </form>
+</div>
+<div id="ctour" hidden role="dialog" aria-label="Guided cell tour">
+  <div class="ctstep" id="ctStep"></div>
+  <h2 id="ctTitle"></h2>
+  <p id="ctText"></p>
+  <div class="ctbar"><i id="ctProg"></i></div>
+  <div class="ctbtns"><button id="ctPrev" aria-label="Previous stop">Back</button><button id="ctPlay">Pause</button><button id="ctNext">Next</button><button id="ctExit" class="ghost">End tour</button></div>
+</div>
+<div id="scaleBar" hidden title="Scale at the orbit center"></div>
+<div id="ver" title="Viewer version and scene build date"></div>
+<pre id="errlog" hidden></pre>
+<script src="viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Cell viewer icon: a Goodsell-style cross-section of the capsule cell -->
+  <rect width="64" height="64" rx="14" fill="#0b1226"/>
+  <g transform="translate(32 32) rotate(-30) scale(1.17) translate(-32 -32)">
+    <!-- cytoplasm -->
+    <rect x="9" y="19" width="46" height="26" rx="13" fill="#3a4f9e"/>
+    <!-- crowded proteins -->
+    <g fill="#7f93e0">
+      <circle cx="17" cy="27" r="3.2"/><circle cx="24" cy="38" r="3"/><circle cx="35" cy="25" r="2.8"/>
+      <circle cx="45" cy="37" r="3.2"/><circle cx="48" cy="27" r="2.6"/><circle cx="29" cy="40" r="2.2"/>
+    </g>
+    <g fill="#a98ce6">
+      <circle cx="21" cy="24" r="2.2"/><circle cx="40" cy="40" r="2.4"/><circle cx="14" cy="34" r="2"/>
+    </g>
+    <!-- DNA nucleoid -->
+    <path d="M15 31 C20 23, 24 41, 30 31 S40 23, 44 32 S50 38, 51 31" fill="none" stroke="#f2c94c" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- ribosome -->
+    <circle cx="32" cy="35" r="4.4" fill="#e57399"/>
+    <circle cx="34.5" cy="33" r="2.6" fill="#f29bb8"/>
+    <!-- bilayer: outer and inner leaflets -->
+    <rect x="9" y="19" width="46" height="26" rx="13" fill="none" stroke="#efe3c4" stroke-width="3"/>
+    <rect x="12.2" y="22.2" width="39.6" height="19.6" rx="9.8" fill="none" stroke="#efe3c4" stroke-width="1.1" opacity=".75"/>
+    <!-- surface lipoproteins -->
+    <g fill="#9ccf7d">
+      <circle cx="22" cy="16.6" r="2.3"/><circle cx="41" cy="16.8" r="2"/><circle cx="56.6" cy="30" r="2"/>
+      <circle cx="30" cy="47.4" r="2.3"/><circle cx="7.6" cy="35" r="1.9"/><circle cx="47" cy="47" r="1.8"/>
+    </g>
+  </g>
+</svg>

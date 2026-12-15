@@ -1,0 +1,58 @@
+# Mycoplasma pneumoniae M129: first organism (small genome, ~690 proteins, whole-cell
+# proteomics in PaxDb, in-cell cryo-ET ribosome structures in the PDB).
+
+[organism]
+name = "Mycoplasma pneumoniae M129"
+slug = "mpneumoniae"
+taxid = 272634
+proteome = "UP000000808"
+
+[paths]
+cache = "data/cache"
+build = "data/build"
+
+[cell]
+# Capsule approximation of the flask-shaped cell: cylinder plus two hemispherical caps (nm).
+# The attachment organelle sits at the +X tip.
+shape = "capsule"
+radius = 150.0
+length = 400.0
+membrane_thickness = 4.0
+axis = [1.0, 0.0, 0.0]
+
+[abundance]
+paxdb_dataset = "272634-PXD007560_WT.txt"
+# Total molecules per cell = volume x protein concentration / mean mass, unless set directly.
+protein_g_per_l = 200.0
+mean_protein_mass_da = 40000.0
+total_proteins_per_cell = 0
+missing_copies = 2          # proteins not detected by proteomics
+
+[structures]
+prefer_experimental = true
+min_pdb_coverage = 0.7      # experimental entry must cover this fraction of the sequence
+low_confidence = 0.6        # below this, flag the entry for attention
+plddt_disorder_cut = 50.0
+
+[glycans]
+query_glygen = true         # probed once; Mycoplasma is not in GlyGen
+
+[[complexes]]
+id = "ribosome70S"
+name = "70S ribosome (in-cell cryo-ET, M. pneumoniae)"
+pdb = "7P6Z"
+compartment = "cytoplasm"
+member_compartment = "ribosome"
+note = "Ribosomal proteins are not packed individually; they are represented by this complex."
+
+[packing]
+seed = 1
+max_instances = 0           # 0 = no cap; otherwise scale copy numbers down uniformly
+dna_bp = 816394             # M129 genome length
+dna_segment_bp = 30         # one coarse bead per 30 bp
+
+[membrane]
+# Target area occupancy of the bilayer. Measured membranes are ~20-30% protein by area
+# (Dupuy & Engelman 2008); Mycoplasma membranes are protein-rich (~2:1 protein:lipid by mass).
+target_embedded_area_fraction = 0.28
+target_surface_area_fraction = 0.35   # lipoprotein layer on the outer face

@@ -1,0 +1,54 @@
+{
+  "scenes": [
+    {
+      "id": "mpneumoniae",
+      "name": "Mycoplasma pneumoniae (whole cell)",
+      "path": "scene/"
+    },
+    {
+      "id": "tcell",
+      "name": "Human CD8 T cell",
+      "path": "scene_tcell/"
+    },
+    {
+      "id": "fibroblast",
+      "name": "Human fibroblast in extracellular matrix",
+      "path": "scene_fibroblast/"
+    },
+    {
+      "id": "rbc",
+      "name": "Human red blood cell (cell edge)",
+      "path": "scene_rbc/"
+    },
+    {
+      "id": "lung",
+      "name": "Lung epithelium · SARS-CoV-2 (illustration)",
+      "path": "lung/"
+    },
+    {
+      "id": "ecoli",
+      "name": "E. coli · plasmid and protein (illustration)",
+      "path": "ecoli/"
+    },
+    {
+      "id": "neuron",
+      "name": "Neuron · chemical synapse (illustration)",
+      "path": "neuron/"
+    },
+    {
+      "id": "plant",
+      "name": "Plant cell · cellulose wall (illustration)",
+      "path": "plant/"
+    }
+  ],
+  "roadmap": [
+    {
+      "name": "Heart muscle cell (cardiomyocyte)",
+      "why": "Sarcomeres as a repeating lattice, and a third of the volume mitochondria."
+    },
+    {
+      "name": "Insulin-making beta cell",
+      "why": "Dense insulin granules with heavy rough ER and Golgi behind them."
+    }
+  ]
+}

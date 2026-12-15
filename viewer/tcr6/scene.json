@@ -1,0 +1,347 @@
+{
+  "format": "holocyte-scene",
+  "version": 2,
+  "scene_version": "1.1",
+  "receptor_id": "6JXR",
+  "membrane_half_core_nm": 1.59,
+  "built": "2026-12-12",
+  "organism": {
+    "name": "TCR\u2013CD3 \u00b7 6JXR"
+  },
+  "receptor": true,
+  "caption": "6JXR \u00b7 Orange TCR \u03b1\u03b2, blue CD3 \u03b3\u03b5 and \u03b4\u03b5, violet \u03b6\u03b6. CD8\u03b1 and CD81 are illustrative neighbors. Unresolved tails omitted. OPM predicts a 3.18 nm hydrophobic core.",
+  "bounds": [
+    [
+      -13,
+      -6,
+      -10
+    ],
+    [
+      13,
+      16,
+      10
+    ]
+  ],
+  "region": {
+    "box": [
+      [
+        -13,
+        -6,
+        -10
+      ],
+      [
+        13,
+        16,
+        10
+      ]
+    ]
+  },
+  "types": [
+    {
+      "id": 0,
+      "name": "TCR \u03b1",
+      "color": [
+        1,
+        0.45,
+        0.2
+      ],
+      "structure": {
+        "source": "PDB",
+        "id": "6JXR",
+        "chain": "m"
+      },
+      "placed": 1,
+      "kind": "protein",
+      "compartment": "TCR",
+      "membrane": "pm",
+      "sphere_offset": 0,
+      "sphere_count": 248,
+      "provenance": {
+        "Membrane placement": "OPM prediction, 22 C\u03b1 positions within \u00b11.59 nm"
+      }
+    },
+    {
+      "id": 1,
+      "name": "TCR \u03b2",
+      "color": [
+        1,
+        0.7,
+        0.26
+      ],
+      "structure": {
+        "source": "PDB",
+        "id": "6JXR",
+        "chain": "n"
+      },
+      "placed": 1,
+      "kind": "protein",
+      "compartment": "TCR",
+      "membrane": "pm",
+      "sphere_offset": 248,
+      "sphere_count": 287,
+      "provenance": {
+        "Membrane placement": "OPM prediction, 25 C\u03b1 positions within \u00b11.59 nm"
+      }
+    },
+    {
+      "id": 2,
+      "name": "CD3 \u03b3",
+      "color": [
+        0.29,
+        0.66,
+        0.94
+      ],
+      "structure": {
+        "source": "PDB",
+        "id": "6JXR",
+        "chain": "g"
+      },
+      "placed": 1,
+      "kind": "protein",
+      "compartment": "CD3",
+      "membrane": "pm",
+      "sphere_offset": 535,
+      "sphere_count": 115,
+      "provenance": {
+        "Membrane placement": "OPM prediction, 23 C\u03b1 positions within \u00b11.59 nm"
+      }
+    },
+    {
+      "id": 3,
+      "name": "CD3 \u03b4",
+      "color": [
+        0.42,
+        0.49,
+        0.97
+      ],
+      "structure": {
+        "source": "PDB",
+        "id": "6JXR",
+        "chain": "d"
+      },
+      "placed": 1,
+      "kind": "protein",
+      "compartment": "CD3",
+      "membrane": "pm",
+      "sphere_offset": 650,
+      "sphere_count": 108,
+      "provenance": {
+        "Membrane placement": "OPM prediction, 21 C\u03b1 positions within \u00b11.59 nm"
+      }
+    },
+    {
+      "id": 4,
+      "name": "CD3 \u03b5",
+      "color": [
+        0.49,
+        0.84,
+        0.98
+      ],
+      "structure": {
+        "source": "PDB",
+        "id": "6JXR",
+        "chain": "f"
+      },
+      "placed": 1,
+      "kind": "protein",
+      "compartment": "CD3",
+      "membrane": "pm",
+      "sphere_offset": 758,
+      "sphere_count": 124,
+      "provenance": {
+        "Membrane placement": "OPM prediction, 22 C\u03b1 positions within \u00b11.59 nm"
+      }
+    },
+    {
+      "id": 5,
+      "name": "CD3 \u03b5\u2032",
+      "color": [
+        0.49,
+        0.84,
+        0.98
+      ],
+      "structure": {
+        "source": "PDB",
+        "id": "6JXR",
+        "chain": "e"
+      },
+      "placed": 1,
+      "kind": "protein",
+      "compartment": "CD3",
+      "membrane": "pm",
+      "sphere_offset": 882,
+      "sphere_count": 123,
+      "provenance": {
+        "Membrane placement": "OPM prediction, 24 C\u03b1 positions within \u00b11.59 nm"
+      }
+    },
+    {
+      "id": 6,
+      "name": "CD3 \u03b6",
+      "color": [
+        0.71,
+        0.48,
+        0.95
+      ],
+      "structure": {
+        "source": "PDB",
+        "id": "6JXR",
+        "chain": "a"
+      },
+      "placed": 1,
+      "kind": "protein",
+      "compartment": "CD3",
+      "membrane": "pm",
+      "sphere_offset": 1005,
+      "sphere_count": 36,
+      "provenance": {
+        "Membrane placement": "OPM prediction, 21 C\u03b1 positions within \u00b11.59 nm"
+      }
+    },
+    {
+      "id": 7,
+      "name": "CD3 \u03b6\u2032",
+      "color": [
+        0.84,
+        0.55,
+        0.91
+      ],
+      "structure": {
+        "source": "PDB",
+        "id": "6JXR",
+        "chain": "b"
+      },
+      "placed": 1,
+      "kind": "protein",
+      "compartment": "CD3",
+      "membrane": "pm",
+      "sphere_offset": 1041,
+      "sphere_count": 32,
+      "provenance": {
+        "Membrane placement": "OPM prediction, 21 C\u03b1 positions within \u00b11.59 nm"
+      }
+    },
+    {
+      "id": 8,
+      "name": "CD8\u03b1",
+      "color": [
+        0.15,
+        0.85,
+        0.87
+      ],
+      "structure": {
+        "source": "AlphaFold DB",
+        "id": "AF-P01732-F1",
+        "chain": "A",
+        "version": "v6",
+        "mean_plddt": 78.19,
+        "coverage": 1.0
+      },
+      "placed": 1,
+      "kind": "protein",
+      "compartment": "Neighbors",
+      "membrane": "pm",
+      "sphere_offset": 1073,
+      "sphere_count": 235
+    },
+    {
+      "id": 9,
+      "name": "CD81",
+      "color": [
+        0.81,
+        0.49,
+        0.54
+      ],
+      "structure": {
+        "source": "AlphaFold DB",
+        "id": "AF-P60033-F1",
+        "chain": "A",
+        "version": "v6",
+        "mean_plddt": 87.38,
+        "coverage": 1.0
+      },
+      "placed": 1,
+      "kind": "protein",
+      "compartment": "Neighbors",
+      "membrane": "pm",
+      "sphere_offset": 1308,
+      "sphere_count": 236
+    }
+  ],
+  "files": {
+    "instances": "instances.bin",
+    "shapes": "shapes.bin"
+  },
+  "lods": [],
+  "counts": {
+    "instances": 10,
+    "shape_spheres": 1544
+  },
+  "membranes": [
+    {
+      "id": "pm",
+      "shape": "plane",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "basis": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1
+        ]
+      ],
+      "size": [
+        26,
+        20
+      ],
+      "thickness": 4
+    }
+  ],
+  "views": [
+    {
+      "title": "Full complex",
+      "target": [
+        0,
+        3.5,
+        0
+      ],
+      "dist": 33,
+      "text": "6JXR \u00b7 Orange TCR \u03b1\u03b2, blue CD3 \u03b3\u03b5 and \u03b4\u03b5, violet \u03b6\u03b6. CD8\u03b1 and CD81 are illustrative neighbors. Unresolved tails omitted."
+    },
+    {
+      "title": "Variable domains",
+      "target": [
+        1.5,
+        7.6,
+        -1
+      ],
+      "dist": 18,
+      "text": "The two orange TCR domains face outward. This structure has no bound peptide\u2013MHC."
+    },
+    {
+      "title": "CD3 and membrane",
+      "target": [
+        0,
+        1,
+        0
+      ],
+      "dist": 26,
+      "cut": true,
+      "plane": 1.6,
+      "text": "All eight receptor chains cross the OPM-predicted 3.18 nm hydrophobic core. The cut removes foreground lipids."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+ "kind": "anatomy",
+ "slug": "lung",
+ "inputs": {
+  "config/lung.toml": "9b296be7271afd783ec98782e50bd8854ae824070e979f62876bf15cc02a2104",
+  "config/human_tcell.toml": "d4defaafe26ee6b99f959e2449fb31421a5312ae8c4c542d4b44e622d297f357",
+  "data/build/human_tcell/scene/scene.json": "a895584e57751ac1294597ac2274026ca819c928f82c168fb09b19adc043f5d6",
+  "config/host_abundance.json": "3ff194895a78b8dc51f6e764afeba70f1e04546bab6dfaa8794d893855495adc",
+  "data/build/human_tcell/scene/shapes.bin": "ab35b9cd001efbc56a6e6857e2f3c59e0061ff72b38f3d35edd1ffcad4eec030",
+  "data/build/human_tcell/scene/shapes_residue.bin": "792883c6f58a327c2cc4d16e6eeedaf824a639c81f3d5ed5d330c0638d7ce2f2",
+  "data/build/human_tcell/scene/instances.bin": "07e6760c2758ad2a8f941352c3e3aef59a16a537087545559b6ce633c7c47459",
+  "data/build/human_tcell/scene/template_nucleus.bin": "0f4018859925886a8650292a9f9392fe7515cd1c334ef802b5fa50dd01755b29"
+ },
+ "coordinates": {
+  "6xr8.cif": "62b403d6e5e3c471ce2b6569aa673bda84485fadf7845bca990cf81b50d0b8f5",
+  "7a94.cif": "c1c2490dda3e1210868a8d5f8716dcf7e1b92a0b4894133c858be852d414c774",
+  "6m17.cif": "a9a1f88798d8a14533559d0bbd18477da47f839a335c9a5cc43b44f69b6aeea6"
+ }
+}

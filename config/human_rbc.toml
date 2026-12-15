@@ -1,0 +1,386 @@
+# Human red blood cell (erythrocyte): a region at the cell edge.
+#
+# The red cell is the one human cell we can hope to model essentially completely: no nucleus, no
+# mitochondria, no ER or Golgi, and one protein (hemoglobin) at about 97% of the cytosolic protein mass.
+#
+# PaxDb has no erythrocyte dataset (419 human datasets, none for red cells), so abundances here are
+# published copies per cell instead, listed under [[proteins]] and in the hemoglobin complex.
+#
+# IMPORTANT, read before trusting a number: the copies below were written from the standard references
+# named in each entry's source field, not read back from those papers in this pipeline. They are
+# round, order-of-magnitude-correct values meant to be checked and corrected. The well-established
+# ones (hemoglobin, band 3, spectrin, ankyrin) carry confidence 0.8; the rest 0.5 to 0.6. Correcting a
+# number here and rebuilding is a one-line change. References:
+#   Lux SE. Anatomy of the red cell membrane skeleton. Blood 2016;127(2):187-199.
+#   Steck TL. The organization of proteins in the human red blood cell membrane. J Cell Biol 1974;62:1-19.
+#   Bryk AH, Wisniewski JR. Quantitative analysis of human red blood cell proteome. J Proteome Res 2017;16:2752.
+#   Gautier EF et al. Absolute proteome quantification of circulating reticulocytes and mature
+#   erythrocytes. Blood Advances 2018;2(20):2646-2657.
+
+[organism]
+name = "Homo sapiens red blood cell (cell-edge region)"
+slug = "human_rbc"
+taxid = 9606
+kind = "region"
+
+[paths]
+cache = "data/cache"
+build = "data/build"
+
+[abundance]
+# no paxdb_dataset: abundances come from copies per cell below
+# a red cell is about 90 fL and 136 um2 of surface, the surface area of a sphere of the same volume
+# plus the excess that makes the biconcave shape (Canham 1970; Evans & Fung 1972)
+cell_volume_fl = 90.0
+cell_area_um2 = 136.0
+density_g_per_l = { cytosol = 340.0, cortex = 200.0, extracellular = 10.0 }
+membrane_area_fraction = { plasma_membrane = 0.23 }
+
+[selection]
+# nothing is selected from proteomics here; every protein is named below
+coverage = 1.0
+max_per_compartment = { cytosol = 60, cortex = 30, plasma_membrane = 40, extracellular = 10 }
+min_ppm = 1.0
+min_fraction_default = 0.2
+min_fraction = { extracellular = 0.5, cortex = 0.25 }
+exclude_gene_prefixes = ["KRT", "IGHG", "IGKC", "IGLC"]
+exclude_genes = ["ALB", "SERPINA1", "TF", "TTR", "FGA", "FGB", "FGG", "DCD"]
+
+[structures]
+prefer_experimental = false
+afdb_homo_oligomers = true
+min_iptm = 0.75
+min_pdb_coverage = 0.8
+low_confidence = 0.6
+plddt_disorder_cut = 50.0
+
+[glycans]
+mode = "generic_per_site"
+
+# ---------------------------------------------------------------- hemoglobin
+[[complexes]]
+id = "hemoglobin"
+name = "Hemoglobin A (alpha2 beta2)"
+pdb = "1HHO"
+compartment = "cytosol"
+members_genes = ["HBA1", "HBA2", "HBB"]
+copies = 280000000
+scale = "volume"
+confidence = 0.85
+copies_source = "mean corpuscular hemoglobin about 30 pg / 64.5 kDa"
+note = "About 97% of the cytosolic protein mass; roughly 5 mM in the cell, which is why red cells look the way they do."
+
+# ---------------------------------------------------------------- membrane
+[[proteins]]
+gene = "SLC4A1"
+compartment = "plasma_membrane"
+copies = 1200000
+confidence = 0.8
+source = "Lux 2016 Blood, table of membrane protein copies"
+note = "Band 3, the anion exchanger: the most abundant membrane protein, and the anchor the skeleton hangs from."
+
+[[proteins]]
+gene = "GYPA"
+compartment = "plasma_membrane"
+copies = 800000
+confidence = 0.7
+source = "Lux 2016 Blood"
+note = "Glycophorin A: the main carrier of the cell's surface sugars, and the MN blood group."
+
+[[proteins]]
+gene = "GYPC"
+compartment = "plasma_membrane"
+copies = 200000
+confidence = 0.6
+source = "Lux 2016 Blood"
+
+[[proteins]]
+gene = "RHAG"
+compartment = "plasma_membrane"
+copies = 200000
+confidence = 0.6
+source = "Lux 2016 Blood"
+note = "Rh-associated glycoprotein, an ammonium transporter."
+
+[[proteins]]
+gene = "SLC2A1"
+compartment = "plasma_membrane"
+copies = 200000
+confidence = 0.6
+source = "Lux 2016 Blood"
+note = "GLUT1. Human red cells carry unusually many, linked to vitamin C recycling."
+
+[[proteins]]
+gene = "AQP1"
+compartment = "plasma_membrane"
+copies = 150000
+confidence = 0.6
+source = "Lux 2016 Blood"
+note = "Aquaporin-1, the water channel first found in this cell."
+
+[[proteins]]
+gene = "CD47"
+compartment = "plasma_membrane"
+copies = 25000
+confidence = 0.5
+source = "Lux 2016 Blood"
+note = "The do-not-eat-me signal that keeps macrophages from clearing the cell."
+
+[[proteins]]
+gene = "ATP2B4"
+compartment = "plasma_membrane"
+copies = 1000
+confidence = 0.5
+source = "Lux 2016 Blood"
+note = "Calcium pump; few copies but essential to keeping the cell flexible."
+
+[[proteins]]
+gene = "KEL"
+compartment = "plasma_membrane"
+copies = 5000
+confidence = 0.5
+source = "Lux 2016 Blood"
+
+[[proteins]]
+gene = "ICAM4"
+compartment = "plasma_membrane"
+copies = 3000
+confidence = 0.5
+source = "Lux 2016 Blood"
+
+# ---------------------------------------------------------------- membrane skeleton
+[[proteins]]
+gene = "SPTA1"
+compartment = "cortex"
+copies = 240000
+confidence = 0.8
+source = "Lux 2016 Blood; Steck 1974"
+note = "Alpha-spectrin. With beta-spectrin it forms the triangulated net that lets the cell fold through capillaries."
+
+[[proteins]]
+gene = "SPTB"
+compartment = "cortex"
+copies = 240000
+confidence = 0.8
+source = "Lux 2016 Blood; Steck 1974"
+
+[[proteins]]
+gene = "ANK1"
+compartment = "cortex"
+copies = 124000
+confidence = 0.8
+source = "Lux 2016 Blood"
+note = "Ankyrin: ties the spectrin net to band 3."
+
+[[proteins]]
+gene = "EPB41"
+compartment = "cortex"
+copies = 200000
+confidence = 0.7
+source = "Lux 2016 Blood"
+
+[[proteins]]
+gene = "EPB42"
+compartment = "cortex"
+copies = 200000
+confidence = 0.7
+source = "Lux 2016 Blood"
+
+[[proteins]]
+gene = "ACTB"
+compartment = "cortex"
+copies = 500000
+confidence = 0.7
+source = "Lux 2016 Blood"
+note = "Actin, as short protofilaments of about 14 subunits at the net's junctions, not long cables."
+
+[[proteins]]
+gene = "DMTN"
+compartment = "cortex"
+copies = 140000
+confidence = 0.6
+source = "Lux 2016 Blood"
+
+[[proteins]]
+gene = "ADD1"
+compartment = "cortex"
+copies = 30000
+confidence = 0.5
+source = "Lux 2016 Blood"
+
+[[proteins]]
+gene = "ADD2"
+compartment = "cortex"
+copies = 30000
+confidence = 0.5
+source = "Lux 2016 Blood"
+
+[[proteins]]
+gene = "TMOD1"
+compartment = "cortex"
+copies = 30000
+confidence = 0.5
+source = "Lux 2016 Blood"
+
+[[proteins]]
+gene = "TPM3"
+compartment = "cortex"
+copies = 70000
+confidence = 0.5
+source = "Lux 2016 Blood"
+
+[[proteins]]
+gene = "MPP1"
+compartment = "cortex"
+copies = 80000
+confidence = 0.5
+source = "Lux 2016 Blood"
+
+# ---------------------------------------------------------------- cytosol
+[[proteins]]
+gene = "CA1"
+compartment = "cytosol"
+copies = 1500000
+confidence = 0.6
+source = "Bryk & Wisniewski 2017; Gautier 2018"
+note = "Carbonic anhydrase 1: turns carbon dioxide into bicarbonate so the blood can carry it."
+
+[[proteins]]
+gene = "CA2"
+compartment = "cytosol"
+copies = 300000
+confidence = 0.6
+source = "Bryk & Wisniewski 2017"
+
+[[proteins]]
+gene = "PRDX2"
+compartment = "cytosol"
+copies = 5000000
+confidence = 0.6
+source = "Bryk & Wisniewski 2017"
+note = "Peroxiredoxin 2, often the third most abundant protein here: the cell carries oxygen and must survive it."
+
+[[proteins]]
+gene = "CAT"
+compartment = "cytosol"
+copies = 150000
+confidence = 0.5
+source = "Bryk & Wisniewski 2017"
+
+[[proteins]]
+gene = "SOD1"
+compartment = "cytosol"
+copies = 200000
+confidence = 0.5
+source = "Bryk & Wisniewski 2017"
+
+[[proteins]]
+gene = "BPGM"
+compartment = "cytosol"
+copies = 100000
+confidence = 0.6
+source = "Bryk & Wisniewski 2017"
+note = "Bisphosphoglycerate mutase, nearly unique to red cells: its product tunes how readily hemoglobin lets oxygen go."
+
+[[proteins]]
+gene = "GAPDH"
+compartment = "cytosol"
+copies = 800000
+confidence = 0.5
+source = "Bryk & Wisniewski 2017"
+
+[[proteins]]
+gene = "PKLR"
+compartment = "cytosol"
+copies = 100000
+confidence = 0.5
+source = "Bryk & Wisniewski 2017"
+
+[[proteins]]
+gene = "ALDOA"
+compartment = "cytosol"
+copies = 300000
+confidence = 0.5
+source = "Bryk & Wisniewski 2017"
+
+[[proteins]]
+gene = "ENO1"
+compartment = "cytosol"
+copies = 300000
+confidence = 0.5
+source = "Bryk & Wisniewski 2017"
+
+[[proteins]]
+gene = "TPI1"
+compartment = "cytosol"
+copies = 300000
+confidence = 0.5
+source = "Bryk & Wisniewski 2017"
+
+[[proteins]]
+gene = "PGK1"
+compartment = "cytosol"
+copies = 200000
+confidence = 0.5
+source = "Bryk & Wisniewski 2017"
+
+[[proteins]]
+gene = "G6PD"
+compartment = "cytosol"
+copies = 60000
+confidence = 0.5
+source = "Bryk & Wisniewski 2017"
+note = "Its deficiency is the most common human enzyme disorder."
+
+[[proteins]]
+gene = "UBB"
+compartment = "cytosol"
+copies = 300000
+confidence = 0.5
+source = "Bryk & Wisniewski 2017"
+
+[[proteins]]
+gene = "HSPA8"
+compartment = "cytosol"
+copies = 100000
+confidence = 0.5
+source = "Bryk & Wisniewski 2017"
+
+[region]
+box = [[-250.0, -250.0, -220.0], [250.0, 250.0, 150.0]]
+pm_z = 100.0
+glycocalyx_top = 150.0
+cortex_depth = 70.0
+mitochondrion = false
+er_tubules = false
+actin_filaments = 0
+glycolipid_fraction = 0.04
+
+[packing]
+seed = 7
+
+[context]
+# a biconcave disc: 7.8 um across, 2.4 um at the rim, about 1 um at the dimple
+shape_kind = "biconcave"
+cell_radii = [3900.0, 1200.0, 3900.0]
+dimple = 0.62
+nucleus_radii = [0.0, 0.0, 0.0]
+mitochondria = 0
+granules = 0
+golgi = false
+er_tubules = 0
+er_sheets = 0
+shape_noise = 0.03
+microvilli = 0
+cytoplasm_color = [0.72, 0.26, 0.26]   # hemoglobin, at cell scale
+
+[colors]
+# the one colour that has to be right: a red cell is red because it is full of hemoglobin
+hemoglobin = [0.76, 0.19, 0.20]
+CA1 = [0.86, 0.55, 0.32]
+PRDX2 = [0.90, 0.72, 0.36]
+SLC4A1 = [0.45, 0.72, 0.58]
+SPTA1 = [0.52, 0.62, 0.88]
+SPTB = [0.46, 0.56, 0.84]
+ANK1 = [0.72, 0.52, 0.86]
+ACTB = [0.93, 0.55, 0.38]

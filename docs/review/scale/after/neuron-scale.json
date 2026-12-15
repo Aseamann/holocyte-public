@@ -1,0 +1,280 @@
+{
+  "context": true,
+  "region": [
+    [
+      -195,
+      -110,
+      -180
+    ],
+    [
+      195,
+      125,
+      180
+    ]
+  ],
+  "blobs": 110682,
+  "onLoad": 0,
+  "counts": [
+    911,
+    530
+  ],
+  "plate": false,
+  "fixed": 584065,
+  "frames": {
+    "far": {
+      "nm": 128520,
+      "scale": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "visible": 121,
+      "layers": 10,
+      "streamed": 0
+    },
+    "mid": {
+      "nm": 3200,
+      "scale": 0.5,
+      "target": [
+        -19,
+        0,
+        0
+      ],
+      "visible": 634,
+      "layers": 14,
+      "streamed": 0
+    },
+    "near": {
+      "nm": 188,
+      "scale": 1,
+      "target": [
+        -19,
+        0,
+        0
+      ],
+      "visible": 5999,
+      "layers": 551,
+      "streamed": 4023
+    },
+    "retreat": {
+      "nm": 3200,
+      "scale": 0.5,
+      "target": [
+        -19,
+        0,
+        0
+      ],
+      "visible": 634,
+      "layers": 14,
+      "streamed": 0
+    },
+    "return": {
+      "nm": 128520,
+      "scale": 0,
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "visible": 121,
+      "layers": 10,
+      "streamed": 0
+    }
+  },
+  "fine": 224,
+  "destinations": {
+    "cytosol": {
+      "nm": 30,
+      "scale": 1,
+      "target": [
+        13.233368873596191,
+        -62.775787353515625,
+        23.069072723388672
+      ],
+      "visible": 6298,
+      "layers": 133,
+      "streamed": 1386
+    },
+    "nucleus": {
+      "nm": 10200,
+      "scale": 0,
+      "target": [
+        -14500,
+        11100,
+        0
+      ],
+      "visible": 5394,
+      "layers": 11,
+      "streamed": 0
+    },
+    "receiver": {
+      "nm": 10200,
+      "scale": 0,
+      "target": [
+        14500,
+        -11100,
+        0
+      ],
+      "visible": 5407,
+      "layers": 10,
+      "streamed": 0
+    },
+    "chromatin": {
+      "nm": 145,
+      "scale": 1,
+      "target": [
+        -14500,
+        12670,
+        0
+      ],
+      "visible": 6300,
+      "layers": 746,
+      "streamed": 3399
+    },
+    "mito_matrix": {
+      "nm": 146,
+      "scale": 1,
+      "target": [
+        -16860.190876427863,
+        10839.773061768657,
+        2793.5439349941144
+      ],
+      "visible": 6300,
+      "layers": 956,
+      "streamed": 9412
+    },
+    "cristae": {
+      "nm": 140,
+      "scale": 1,
+      "target": [
+        -16858.190876427863,
+        10495.773061768657,
+        2793.5439349941144
+      ],
+      "visible": 6300,
+      "layers": 814,
+      "streamed": 9960
+    },
+    "er_membrane": {
+      "nm": 137,
+      "scale": 1,
+      "target": [
+        -11519,
+        10855,
+        0
+      ],
+      "visible": 6300,
+      "layers": 901,
+      "streamed": 7183
+    },
+    "receiver_er_membrane": {
+      "nm": 137,
+      "scale": 1,
+      "target": [
+        11519,
+        -10855,
+        0
+      ],
+      "visible": 6300,
+      "layers": 884,
+      "streamed": 7162
+    },
+    "golgi": {
+      "nm": 137,
+      "scale": 1,
+      "target": [
+        -17512,
+        11490,
+        0
+      ],
+      "visible": 6300,
+      "layers": 748,
+      "streamed": 7488
+    },
+    "receiver_golgi": {
+      "nm": 137,
+      "scale": 1,
+      "target": [
+        17512,
+        -11490,
+        0
+      ],
+      "visible": 6300,
+      "layers": 837,
+      "streamed": 7452
+    },
+    "plasma_membrane": {
+      "nm": 112,
+      "scale": 1,
+      "target": [
+        -14500,
+        15500,
+        0
+      ],
+      "visible": 6265,
+      "layers": 394,
+      "streamed": 4080
+    },
+    "axon": {
+      "nm": 155,
+      "scale": 1,
+      "target": [
+        -98.25030517578517,
+        1204.3663330078125,
+        40.75353622436524
+      ],
+      "visible": 6042,
+      "layers": 1127,
+      "streamed": 9444
+    },
+    "dendrite": {
+      "nm": 155,
+      "scale": 1,
+      "target": [
+        98.25030517577733,
+        -1120.3663330078125,
+        -40.75353622436523
+      ],
+      "visible": 6203,
+      "layers": 1124,
+      "streamed": 9494
+    },
+    "terminal": {
+      "nm": 655,
+      "scale": 1,
+      "target": [
+        0,
+        164,
+        0
+      ],
+      "visible": 5305,
+      "layers": 22,
+      "streamed": 0
+    },
+    "cleft": {
+      "nm": 188,
+      "scale": 1,
+      "target": [
+        -19,
+        0,
+        0
+      ],
+      "visible": 5999,
+      "layers": 551,
+      "streamed": 4023
+    },
+    "receptor": {
+      "nm": 51,
+      "scale": 1,
+      "target": [
+        -19,
+        -10,
+        0
+      ],
+      "visible": 5974,
+      "layers": 46,
+      "streamed": 411
+    }
+  }
+}

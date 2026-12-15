@@ -1,0 +1,27 @@
+{
+ "kind": "anatomy",
+ "slug": "ecoli",
+ "inputs": {
+  "config/ecoli.toml": "b5b4903462a73be26f38e1e14fa9cef52eb7fee71af509d2af944141a48ca47a",
+  "config/human_tcell.toml": "d4defaafe26ee6b99f959e2449fb31421a5312ae8c4c542d4b44e622d297f357",
+  "data/build/human_tcell/scene/scene.json": "a895584e57751ac1294597ac2274026ca819c928f82c168fb09b19adc043f5d6",
+  "config/cytosol/ecoli.json": "d1795a50427c6d0341f45daf11f943e0a3650642bf42e6ab3b80a730c023759a"
+ },
+ "coordinates": {
+  "8CXM.cif.gz": "7fc8074210d497d3f96de75df722b0051b4ab97fc778ae2a9b12ce03f4adac17",
+  "4YBB.cif.gz": "680838896d5f53a1e6289aaf7ea55f44a61a45481a542b6d95f7979968824ca8",
+  "1EMA.cif.gz": "988e9eefa7206a3e23b9c11e08e0bb761339ca5a96d31b88dcf0eea63570868d",
+  "2omf.opm.pdb": "e507d21003b37957a1ed257f7184d14f8daf2fdfd19415d3d97832d0cb46bc8c",
+  "2o97.ref.pdb": "dd8dc8876cfa4ac6e27a7dcf9beab2198d1b4a5bbe35d369176319366bdfa74f",
+  "2j1n.opm.pdb": "a3b721c270bda5e8ac576c351fb3d5a1de1b4db52f2f0424b272cb8c8bbce99d",
+  "1qjp.opm.pdb": "65ecd12beb9e05cb22bf8d95b104d55322e4b52b97fee5279f928b89e5bbbe16",
+  "1qj8.opm.pdb": "bc1e7139069de7fd2b68f3bb267cde8fc0ce9927f4715892776c712f777819ed",
+  "1mal.opm.pdb": "d689c6236c229cbdad8ab04930a4b40db3fd23a05b3dac25a1473ee304dc9521",
+  "1rc2.opm.pdb": "21a86f029e4c5921b0c6f085924db34478642ba60b2828c42cfe0c98561febb5",
+  "1fx8.opm.pdb": "708643365f1777965ca5953916459d5de59b520507fb42d69ae1ea5237042a82",
+  "1pv7.opm.pdb": "1f70fce1d599f376d67716a746684e9c0836568a7950715dd21205493e7d8c9c",
+  "2dri.ref.pdb": "4bb0398e05a34fcba530e1afd2696e0f5822c190787fc78d29fdcd5b06c16b35",
+  "1dsb.ref.pdb": "4d867b5c12ef5f7cfab858dbfbda962b2b3c434cd692afe839a4c376af30b826",
+  "1omp.ref.pdb": "847028850318dae7726ef7e7c8b8100b434ed60efd0ac75063bb563bd6889f94"
+ }
+}

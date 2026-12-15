@@ -1,0 +1,23 @@
+# Holocyte public site (password-gated viewer, public edition).
+# Public traffic arrives through SWAG on the shared "swag" network (proxy-conf holocyte.subdomain.conf);
+# the port below is only for checks on the server itself and over the tailnet.
+services:
+  holocyte:
+    build: .
+    container_name: holocyte
+    restart: unless-stopped
+    env_file: .env
+    networks:
+      - swag
+    ports:
+      - "127.0.0.1:8790:8790"
+      - "${HOLOCYTE_TAILNET_IP:-127.0.0.1}:8790:8790"   # checks over the tailnet
+    read_only: true
+    volumes:
+      - requests:/data   # "suggest a cell" submissions (requests.jsonl); read with scripts/list_requests.sh
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  requests:
+networks:
+  swag:
+    external: true

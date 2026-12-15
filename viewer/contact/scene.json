@@ -1,0 +1,538 @@
+{
+  "format": "holocyte-scene",
+  "version": 2,
+  "scene_version": "1.2",
+  "types": [
+    {
+      "id": 0,
+      "name": "6JXR comparison",
+      "color": [
+        0.16,
+        0.98,
+        0.98
+      ],
+      "placed": 1,
+      "kind": "illustration",
+      "compartment": "Immune synapse",
+      "sphere_offset": 0,
+      "sphere_count": 1073,
+      "comparison": true,
+      "structure": {
+        "source": "PDB",
+        "id": "6JXR"
+      },
+      "provenance": {
+        "Superposition": "6JXR fitted to 7PHR using 532 matched CD3 C\u03b1 pairs. RMSD 0.095 nm."
+      }
+    },
+    {
+      "id": 1,
+      "name": "MHC I membrane anchor",
+      "color": [
+        0.43,
+        0.75,
+        0.5
+      ],
+      "placed": 1,
+      "kind": "illustration",
+      "compartment": "Immune synapse",
+      "sphere_offset": 1073,
+      "sphere_count": 220,
+      "membrane": "contact",
+      "provenance": {
+        "Geometry": "Illustrative connector to the membrane, unresolved here"
+      }
+    },
+    {
+      "id": 2,
+      "name": "MHC I membrane anchor",
+      "color": [
+        0.43,
+        0.75,
+        0.5
+      ],
+      "placed": 1,
+      "kind": "illustration",
+      "compartment": "Immune synapse",
+      "sphere_offset": 1293,
+      "sphere_count": 220,
+      "membrane": "contact",
+      "provenance": {
+        "Geometry": "Illustrative connector to the membrane, unresolved here"
+      }
+    },
+    {
+      "id": 3,
+      "name": "MHC I membrane anchor",
+      "color": [
+        0.43,
+        0.75,
+        0.5
+      ],
+      "placed": 1,
+      "kind": "illustration",
+      "compartment": "Immune synapse",
+      "sphere_offset": 1513,
+      "sphere_count": 220,
+      "membrane": "contact",
+      "provenance": {
+        "Geometry": "Illustrative connector to the membrane, unresolved here"
+      }
+    },
+    {
+      "id": 4,
+      "name": "MHC I membrane anchor",
+      "color": [
+        0.43,
+        0.75,
+        0.5
+      ],
+      "placed": 1,
+      "kind": "illustration",
+      "compartment": "Immune synapse",
+      "sphere_offset": 1733,
+      "sphere_count": 220,
+      "membrane": "contact",
+      "provenance": {
+        "Geometry": "Illustrative connector to the membrane, unresolved here"
+      }
+    },
+    {
+      "id": 5,
+      "name": "MHC I membrane anchor",
+      "color": [
+        0.43,
+        0.75,
+        0.5
+      ],
+      "placed": 1,
+      "kind": "illustration",
+      "compartment": "Immune synapse",
+      "sphere_offset": 1953,
+      "sphere_count": 220,
+      "membrane": "contact",
+      "provenance": {
+        "Geometry": "Illustrative connector to the membrane, unresolved here"
+      }
+    },
+    {
+      "id": 6,
+      "name": "ICAM-1",
+      "color": [
+        0.8,
+        0.72,
+        0.45
+      ],
+      "placed": 1,
+      "kind": "illustration",
+      "compartment": "Immune synapse",
+      "sphere_offset": 2173,
+      "sphere_count": 184,
+      "structure": {
+        "source": "PDB",
+        "id": "1MQ8",
+        "chain": "A"
+      },
+      "provenance": {
+        "Geometry": "1MQ8 bound domains. The membrane orientation is schematic."
+      },
+      "membrane": "contact"
+    },
+    {
+      "id": 7,
+      "name": "ICAM-1 connector",
+      "color": [
+        0.8,
+        0.72,
+        0.45
+      ],
+      "placed": 1,
+      "kind": "illustration",
+      "compartment": "Immune synapse",
+      "sphere_offset": 2357,
+      "sphere_count": 440,
+      "membrane": "contact",
+      "provenance": {
+        "Geometry": "Illustrative connector to the membrane, unresolved here"
+      }
+    },
+    {
+      "id": 8,
+      "name": "LFA-1 \u03b1L I domain",
+      "color": [
+        0.25,
+        0.72,
+        0.84
+      ],
+      "placed": 1,
+      "kind": "illustration",
+      "compartment": "Immune synapse",
+      "sphere_offset": 2797,
+      "sphere_count": 177,
+      "structure": {
+        "source": "PDB",
+        "id": "1MQ8",
+        "chain": "B"
+      },
+      "provenance": {
+        "Geometry": "1MQ8 bound domains. The membrane orientation is schematic."
+      },
+      "membrane": "contact"
+    },
+    {
+      "id": 9,
+      "name": "LFA-1 \u03b1L I domain connector",
+      "color": [
+        0.25,
+        0.72,
+        0.84
+      ],
+      "placed": 1,
+      "kind": "illustration",
+      "compartment": "Immune synapse",
+      "sphere_offset": 2974,
+      "sphere_count": 500,
+      "membrane": "contact",
+      "provenance": {
+        "Geometry": "Illustrative connector to the membrane, unresolved here"
+      }
+    },
+    {
+      "id": 10,
+      "name": "ICAM-1",
+      "color": [
+        0.8,
+        0.72,
+        0.45
+      ],
+      "placed": 1,
+      "kind": "illustration",
+      "compartment": "Immune synapse",
+      "sphere_offset": 3474,
+      "sphere_count": 184,
+      "structure": {
+        "source": "PDB",
+        "id": "1MQ8",
+        "chain": "A"
+      },
+      "provenance": {
+        "Geometry": "1MQ8 bound domains. The membrane orientation is schematic."
+      },
+      "membrane": "contact"
+    },
+    {
+      "id": 11,
+      "name": "ICAM-1 connector",
+      "color": [
+        0.8,
+        0.72,
+        0.45
+      ],
+      "placed": 1,
+      "kind": "illustration",
+      "compartment": "Immune synapse",
+      "sphere_offset": 3658,
+      "sphere_count": 440,
+      "membrane": "contact",
+      "provenance": {
+        "Geometry": "Illustrative connector to the membrane, unresolved here"
+      }
+    },
+    {
+      "id": 12,
+      "name": "LFA-1 \u03b1L I domain",
+      "color": [
+        0.25,
+        0.72,
+        0.84
+      ],
+      "placed": 1,
+      "kind": "illustration",
+      "compartment": "Immune synapse",
+      "sphere_offset": 4098,
+      "sphere_count": 177,
+      "structure": {
+        "source": "PDB",
+        "id": "1MQ8",
+        "chain": "B"
+      },
+      "provenance": {
+        "Geometry": "1MQ8 bound domains. The membrane orientation is schematic."
+      },
+      "membrane": "contact"
+    },
+    {
+      "id": 13,
+      "name": "LFA-1 \u03b1L I domain connector",
+      "color": [
+        0.25,
+        0.72,
+        0.84
+      ],
+      "placed": 1,
+      "kind": "illustration",
+      "compartment": "Immune synapse",
+      "sphere_offset": 4275,
+      "sphere_count": 500,
+      "membrane": "contact",
+      "provenance": {
+        "Geometry": "Illustrative connector to the membrane, unresolved here"
+      }
+    },
+    {
+      "id": 14,
+      "name": "CD28",
+      "color": [
+        0.98,
+        0.76,
+        0.23
+      ],
+      "placed": 1,
+      "kind": "illustration",
+      "compartment": "Immune synapse",
+      "sphere_offset": 4775,
+      "sphere_count": 118,
+      "structure": {
+        "source": "PDB",
+        "id": "1YJD",
+        "chain": "C"
+      },
+      "provenance": {
+        "Geometry": "Separate extracellular domain. The relative pose is illustrative."
+      },
+      "membrane": "contact"
+    },
+    {
+      "id": 15,
+      "name": "CD28 connector",
+      "color": [
+        0.98,
+        0.76,
+        0.23
+      ],
+      "placed": 1,
+      "kind": "illustration",
+      "compartment": "Immune synapse",
+      "sphere_offset": 4893,
+      "sphere_count": 130,
+      "membrane": "contact",
+      "provenance": {
+        "Geometry": "Illustrative connector to the membrane, unresolved here"
+      }
+    },
+    {
+      "id": 16,
+      "name": "CD80 (B7-1)",
+      "color": [
+        0.79,
+        0.51,
+        0.91
+      ],
+      "placed": 1,
+      "kind": "illustration",
+      "compartment": "Immune synapse",
+      "sphere_offset": 5023,
+      "sphere_count": 199,
+      "structure": {
+        "source": "PDB",
+        "id": "1I8L",
+        "chain": "A"
+      },
+      "provenance": {
+        "Geometry": "Separate extracellular domain. The relative pose is illustrative."
+      },
+      "membrane": "contact"
+    },
+    {
+      "id": 17,
+      "name": "CD80 (B7-1) connector",
+      "color": [
+        0.79,
+        0.51,
+        0.91
+      ],
+      "placed": 1,
+      "kind": "illustration",
+      "compartment": "Immune synapse",
+      "sphere_offset": 5222,
+      "sphere_count": 90,
+      "membrane": "contact",
+      "provenance": {
+        "Geometry": "Illustrative connector to the membrane, unresolved here"
+      }
+    },
+    {
+      "id": 18,
+      "name": "CD28",
+      "color": [
+        0.98,
+        0.76,
+        0.23
+      ],
+      "placed": 1,
+      "kind": "illustration",
+      "compartment": "Immune synapse",
+      "sphere_offset": 5312,
+      "sphere_count": 118,
+      "structure": {
+        "source": "PDB",
+        "id": "1YJD",
+        "chain": "C"
+      },
+      "provenance": {
+        "Geometry": "Separate extracellular domain. The relative pose is illustrative."
+      },
+      "membrane": "contact"
+    },
+    {
+      "id": 19,
+      "name": "CD28 connector",
+      "color": [
+        0.98,
+        0.76,
+        0.23
+      ],
+      "placed": 1,
+      "kind": "illustration",
+      "compartment": "Immune synapse",
+      "sphere_offset": 5430,
+      "sphere_count": 130,
+      "membrane": "contact",
+      "provenance": {
+        "Geometry": "Illustrative connector to the membrane, unresolved here"
+      }
+    },
+    {
+      "id": 20,
+      "name": "CD80 (B7-1)",
+      "color": [
+        0.79,
+        0.51,
+        0.91
+      ],
+      "placed": 1,
+      "kind": "illustration",
+      "compartment": "Immune synapse",
+      "sphere_offset": 5560,
+      "sphere_count": 199,
+      "structure": {
+        "source": "PDB",
+        "id": "1I8L",
+        "chain": "A"
+      },
+      "provenance": {
+        "Geometry": "Separate extracellular domain. The relative pose is illustrative."
+      },
+      "membrane": "contact"
+    },
+    {
+      "id": 21,
+      "name": "CD80 (B7-1) connector",
+      "color": [
+        0.79,
+        0.51,
+        0.91
+      ],
+      "placed": 1,
+      "kind": "illustration",
+      "compartment": "Immune synapse",
+      "sphere_offset": 5759,
+      "sphere_count": 90,
+      "membrane": "contact",
+      "provenance": {
+        "Geometry": "Illustrative connector to the membrane, unresolved here"
+      }
+    },
+    {
+      "id": 22,
+      "name": "26S proteasome and illustrative fragments",
+      "kind": "illustration",
+      "compartment": "Immune synapse",
+      "placed": 1,
+      "color": [
+        0.22,
+        0.83,
+        0.73
+      ],
+      "sphere_offset": 5849,
+      "sphere_count": 20049,
+      "structure": {
+        "source": "PDB",
+        "id": "5GJR",
+        "chain": "*",
+        "method": "ELECTRON MICROSCOPY",
+        "resolution_A": 3.5
+      },
+      "provenance": {
+        "Geometry": "Human 26S proteasome from PDB 5GJR. Substrate, peptides and placement are schematic."
+      }
+    }
+  ],
+  "alignment": "6JXR fitted to 7PHR using 532 matched CD3 C\u03b1 pairs. RMSD 0.095 nm.",
+  "receptorOffsets": [
+    [
+      -51,
+      0,
+      0
+    ],
+    [
+      51,
+      0,
+      0
+    ],
+    [
+      -24,
+      0,
+      -41
+    ],
+    [
+      24,
+      0,
+      -41
+    ]
+  ],
+  "files": {
+    "shapes": "shapes.bin",
+    "instances": "instances.bin"
+  },
+  "lods": [],
+  "counts": {
+    "shape_spheres": 25898,
+    "instances": 23
+  },
+  "views": [
+    {
+      "title": "Receptor contacts",
+      "target": [
+        0,
+        16,
+        0
+      ],
+      "dist": 186,
+      "plane": 6,
+      "text": "Zoom out to see both cells. A 15 nm cleft at TCR\u2013pMHC widens to 34 nm near adhesion domains. CD28 and CD80 are separately resolved structures in illustrative poses."
+    },
+    {
+      "title": "Infected target",
+      "target": [
+        0,
+        30,
+        0
+      ],
+      "dist": 98,
+      "plane": 5,
+      "text": "The 26S proteasome (5GJR) cuts proteins into peptides. The gold traces are illustrative. Some peptides enter the ER for loading onto MHC I before display at the surface. The 7PHR example shows a tumor antigen, not a viral sequence."
+    },
+    {
+      "title": "Adhesion interface",
+      "target": [
+        108,
+        19,
+        -3
+      ],
+      "dist": 66,
+      "plane": 1,
+      "text": "PDB 1MQ8 captures ICAM-1 bound to the \u03b1L I domain of LFA-1. The stalks connecting these domains to the two membranes are illustrative."
+    }
+  ]
+}

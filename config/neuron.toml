@@ -1,0 +1,61 @@
+# Local windows inside the connected neuron geometry.
+# Concentrations and area fractions use config/human_tcell.toml as proxies.
+# Nucleus uses templates.nucleus.protein_g_per_l, excluding chromatin.
+# Golgi uses ER as a proxy (two secretory pathway membranes).
+[abundance]
+density_g_per_l = {cytosol=200, mito_matrix=400, er_lumen=120, nucleus=90, golgi=120}
+membrane_area_fraction = {plasma_membrane=0.25, er_membrane=0.30, mito_outer_membrane=0.20, mito_inner_membrane=0.45, golgi=0.30}
+
+[organism]
+slug = "neuron"
+kind = "anatomy"
+[paths]
+build = "data/build"
+
+# Viewer coordinates in nm. The cleft, adjacent leaflets and proximal
+# vesicles share one volume. The origin lies between the active faces.
+[region]
+box = [[-195,-110,-180],[195,125,180]]
+pm_z = 13
+mitochondrion = false
+er_tubules = false
+
+[context]
+# The bouton is the local envelope, not an isolated neuron. Use the bounds
+# of nerve()'s flared terminal (Held et al., Fig 2C, a visual reference).
+# Soma nuclei and the receiving spine are separate anatomy, not bouton contents.
+shape_kind = "bouton"
+cell_radii = [348,260,273]
+cell_center = [0,273,0]
+nucleus_radii = [0,0,0]
+mitochondria = 1
+granules = 0
+golgi = false
+shape_noise = 0
+seed = 91
+near_nm = 2200
+far_nm = 4200
+# Rendering samples, not protein counts. Reserve headroom for the existing
+# terminal, vesicle, soma, shaft and organelle shells (about 600k beads).
+blob_budget = 310000
+judgment = "The sending bouton and its apposed spine share the cleft. Both remain attached to processes and somata. Branch lengths and the second cell's position are illustrative."
+
+[[context.volumes]]
+layer = "Soma cytoplasm"
+centers = [[-14500,11100,0],[14500,-11100,0]]
+axes = [5100,4400,4200]
+share = 0.65
+[[context.volumes]]
+layer = "Chromatin"
+body = "nucleus"
+share = 0.18
+[[context.volumes]]
+layer = "Bouton cytoplasm"
+center = [0,207,0]
+axes = [302,231,205]
+share = 0.11
+[[context.volumes]]
+layer = "Spine cytoplasm"
+center = [0,-176,0]
+axes = [233,164,192]
+share = 0.06

@@ -1,0 +1,2941 @@
+{
+ "dataset": "511145-WHOLE_ORGANISM-integrated.txt",
+ "label": "E. coli K-12",
+ "url": "https://pax-db.org/downloads/latest/datasets/511145/511145-WHOLE_ORGANISM-integrated.txt",
+ "retrieved": "2026-12-13T17:33:42Z",
+ "uniprotRetrieved": "2026-12-13T17:34:14Z",
+ "taxid": 83333,
+ "eligible": 624,
+ "coverage": 0.92051,
+ "density": 200.0,
+ "proteins": [
+  {
+   "gene": "uspA",
+   "uniprot": "P0AED0",
+   "mass": 16066,
+   "ppm": 30087.0,
+   "string": "511145.b3495",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0AED0-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0AED0-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "tufA",
+   "uniprot": "P0CE47",
+   "mass": 43284,
+   "ppm": 10692.0,
+   "string": "511145.b3339",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0CE47-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0CE47-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "tufB",
+   "uniprot": "P0CE48",
+   "mass": 43314,
+   "ppm": 9197.0,
+   "string": "511145.b3980",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0CE48-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0CE48-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "gapA",
+   "uniprot": "P0A9B2",
+   "mass": 35532,
+   "ppm": 8977.0,
+   "string": "511145.b1779",
+   "structure": {
+    "source": "PDB",
+    "id": "1GAD",
+    "oligomer": 4,
+    "url": "https://files.rcsb.org/download/1GAD-assembly1.cif.gz"
+   }
+  },
+  {
+   "gene": "eno",
+   "uniprot": "P0A6P9",
+   "mass": 45655,
+   "ppm": 6953.0,
+   "string": "511145.b2779",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000065882675",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000065882675-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.95,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "acpP",
+   "uniprot": "P0A6A8",
+   "mass": 8640,
+   "ppm": 6372.0,
+   "string": "511145.b1094",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A6A8-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A6A8-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "groEL",
+   "uniprot": "P0A6F5",
+   "mass": 57329,
+   "ppm": 6197.0,
+   "string": "511145.b4143",
+   "structure": {
+    "source": "PDB",
+    "id": "1OEL",
+    "oligomer": 14,
+    "url": "https://files.rcsb.org/download/1OEL-assembly1.cif.gz"
+   }
+  },
+  {
+   "gene": "pgk",
+   "uniprot": "P0A799",
+   "mass": 41118,
+   "ppm": 5981.0,
+   "string": "511145.b2926",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A799-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A799-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "ahpC",
+   "uniprot": "P0AE08",
+   "mass": 20761,
+   "ppm": 4777.0,
+   "string": "511145.b0605",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0AE08-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0AE08-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "dnaK",
+   "uniprot": "P0A6Y8",
+   "mass": 69115,
+   "ppm": 4650.0,
+   "string": "511145.b0014",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A6Y8-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A6Y8-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "gatB",
+   "uniprot": "P37188",
+   "mass": 10222,
+   "ppm": 4398.0,
+   "string": "511145.b2093",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P37188-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P37188-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "groES",
+   "uniprot": "P0A6F9",
+   "mass": 10387,
+   "ppm": 4201.0,
+   "string": "511145.b4142",
+   "structure": {
+    "source": "PDB",
+    "id": "1AON",
+    "oligomer": 7,
+    "url": "https://files.rcsb.org/download/1AON-assembly1.cif.gz",
+    "chain": "OPQRSTU"
+   }
+  },
+  {
+   "gene": "crr",
+   "uniprot": "P69783",
+   "mass": 18251,
+   "ppm": 4137.0,
+   "string": "511145.b2417",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P69783-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P69783-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "fusA",
+   "uniprot": "P0A6M8",
+   "mass": 77581,
+   "ppm": 4112.0,
+   "string": "511145.b3340",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A6M8-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A6M8-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "ridA",
+   "uniprot": "P0AF93",
+   "mass": 13612,
+   "ppm": 3810.0,
+   "string": "511145.b4243",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0AF93-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0AF93-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "pflB",
+   "uniprot": "P09373",
+   "mass": 85357,
+   "ppm": 3746.0,
+   "string": "511145.b0903",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000066070383",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000066070383-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.94,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "tsf",
+   "uniprot": "P0A6P1",
+   "mass": 30423,
+   "ppm": 3742.0,
+   "string": "511145.b0170",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A6P1-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A6P1-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "glyA",
+   "uniprot": "P0A825",
+   "mass": 45317,
+   "ppm": 3642.0,
+   "string": "511145.b2551",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000065920473",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000065920473-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.96,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "rpsA",
+   "uniprot": "P0AG67",
+   "mass": 61158,
+   "ppm": 3487.0,
+   "string": "511145.b0911",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0AG67-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0AG67-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "kbp",
+   "uniprot": "P0ADE6",
+   "mass": 16063,
+   "ppm": 3297.0,
+   "string": "511145.b2665",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0ADE6-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0ADE6-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "ppa",
+   "uniprot": "P0A7A9",
+   "mass": 19704,
+   "ppm": 2988.0,
+   "string": "511145.b4226",
+   "structure": {
+    "source": "PDB",
+    "id": "1IGP",
+    "oligomer": 6,
+    "url": "https://files.rcsb.org/download/1IGP-assembly1.cif.gz"
+   }
+  },
+  {
+   "gene": "tpx",
+   "uniprot": "P0A862",
+   "mass": 17835,
+   "ppm": 2937.0,
+   "string": "511145.b1324",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000066252475",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000066252475-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.86,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "zapB",
+   "uniprot": "P0AF36",
+   "mass": 9635,
+   "ppm": 2865.0,
+   "string": "511145.b3928",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0AF36-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0AF36-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "tmaR",
+   "uniprot": "P0A8M6",
+   "mass": 12778,
+   "ppm": 2796.0,
+   "string": "511145.b2007",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000066248571",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000066248571-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.76,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "tig",
+   "uniprot": "P0A850",
+   "mass": 48193,
+   "ppm": 2728.0,
+   "string": "511145.b0436",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A850-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A850-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "osmC",
+   "uniprot": "P0C0L2",
+   "mass": 15088,
+   "ppm": 2665.0,
+   "string": "511145.b1482",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000066056865",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000066056865-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.95,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "purA",
+   "uniprot": "P0A7D4",
+   "mass": 47345,
+   "ppm": 2414.0,
+   "string": "511145.b4177",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000066099088",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000066099088-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.93,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "ilvC",
+   "uniprot": "P05793",
+   "mass": 54069,
+   "ppm": 2371.0,
+   "string": "511145.b3774",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000065957320",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000065957320-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.88,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "tpiA",
+   "uniprot": "P0A858",
+   "mass": 26972,
+   "ppm": 2326.0,
+   "string": "511145.b3919",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000066251337",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000066251337-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.94,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "talB",
+   "uniprot": "P0A870",
+   "mass": 35219,
+   "ppm": 2324.0,
+   "string": "511145.b0008",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000066236966",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000066236966-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.94,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "ptsH",
+   "uniprot": "P0AA04",
+   "mass": 9119,
+   "ppm": 2288.0,
+   "string": "511145.b2415",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0AA04-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0AA04-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "lpdA",
+   "uniprot": "P0A9P0",
+   "mass": 50688,
+   "ppm": 2119.0,
+   "string": "511145.b0116",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000065862682",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000065862682-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.95,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "ndk",
+   "uniprot": "P0A763",
+   "mass": 15463,
+   "ppm": 2081.0,
+   "string": "511145.b2518",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000066033666",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000066033666-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.94,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "gatA",
+   "uniprot": "P69828",
+   "mass": 16907,
+   "ppm": 2071.0,
+   "string": "511145.b2094",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P69828-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P69828-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "udp",
+   "uniprot": "P12758",
+   "mass": 27159,
+   "ppm": 2060.0,
+   "string": "511145.b3831",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P12758-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P12758-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "aceB",
+   "uniprot": "P08997",
+   "mass": 60274,
+   "ppm": 1979.0,
+   "string": "511145.b4014",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P08997-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P08997-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "adk",
+   "uniprot": "P69441",
+   "mass": 23586,
+   "ppm": 1951.0,
+   "string": "511145.b0474",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P69441-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P69441-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "secB",
+   "uniprot": "P0AG86",
+   "mass": 17277,
+   "ppm": 1939.0,
+   "string": "511145.b3609",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000066203142",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000066203142-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.81,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "ihfB",
+   "uniprot": "P0A6Y1",
+   "mass": 10651,
+   "ppm": 1898.0,
+   "string": "511145.b0912",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000065956135",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000065956135-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.8,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "fabB",
+   "uniprot": "P0A953",
+   "mass": 42613,
+   "ppm": 1896.0,
+   "string": "511145.b2323",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000065889610",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000065889610-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.96,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "frr",
+   "uniprot": "P0A805",
+   "mass": 20639,
+   "ppm": 1770.0,
+   "string": "511145.b0172",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A805-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A805-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "tnaA",
+   "uniprot": "P0A853",
+   "mass": 52773,
+   "ppm": 1646.0,
+   "string": "511145.b3708",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000066249351",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000066249351-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.91,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "dapD",
+   "uniprot": "P0A9D8",
+   "mass": 29892,
+   "ppm": 1572.0,
+   "string": "511145.b0166",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A9D8-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A9D8-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "aspC",
+   "uniprot": "P00509",
+   "mass": 43573,
+   "ppm": 1492.0,
+   "string": "511145.b0928",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000065764068",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000065764068-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.94,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "metK",
+   "uniprot": "P0A817",
+   "mass": 41952,
+   "ppm": 1491.0,
+   "string": "511145.b2942",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000066002402",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000066002402-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.92,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "manX",
+   "uniprot": "P69797",
+   "mass": 35048,
+   "ppm": 1470.0,
+   "string": "511145.b1817",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P69797-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P69797-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "ptsI",
+   "uniprot": "P08839",
+   "mass": 63562,
+   "ppm": 1408.0,
+   "string": "511145.b2416",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P08839-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P08839-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "glnA",
+   "uniprot": "P0A9C5",
+   "mass": 51904,
+   "ppm": 1407.0,
+   "string": "511145.b3870",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A9C5-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A9C5-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "rraB",
+   "uniprot": "P0AF90",
+   "mass": 15603,
+   "ppm": 1407.0,
+   "string": "511145.b4255",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0AF90-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0AF90-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "grpE",
+   "uniprot": "P09372",
+   "mass": 21798,
+   "ppm": 1403.0,
+   "string": "511145.b2614",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P09372-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P09372-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "serC",
+   "uniprot": "P23721",
+   "mass": 39783,
+   "ppm": 1386.0,
+   "string": "511145.b0907",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000066205306",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000066205306-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.95,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "rho",
+   "uniprot": "P0AG30",
+   "mass": 47004,
+   "ppm": 1369.0,
+   "string": "511145.b3783",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0AG30-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0AG30-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "arcA",
+   "uniprot": "P0A9Q1",
+   "mass": 27292,
+   "ppm": 1368.0,
+   "string": "511145.b4401",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A9Q1-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A9Q1-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "ppiB",
+   "uniprot": "P23869",
+   "mass": 18153,
+   "ppm": 1344.0,
+   "string": "511145.b0525",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P23869-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P23869-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "pckA",
+   "uniprot": "P22259",
+   "mass": 59643,
+   "ppm": 1326.0,
+   "string": "511145.b3403",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P22259-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P22259-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "ftnA",
+   "uniprot": "P0A998",
+   "mass": 19424,
+   "ppm": 1282.0,
+   "string": "511145.b1905",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000065903152",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000065903152-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.93,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "slyD",
+   "uniprot": "P0A9K9",
+   "mass": 20853,
+   "ppm": 1266.0,
+   "string": "511145.b3349",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A9K9-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A9K9-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "pnp",
+   "uniprot": "P05055",
+   "mass": 77101,
+   "ppm": 1261.0,
+   "string": "511145.b3164",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P05055-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P05055-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "fabA",
+   "uniprot": "P0A6Q3",
+   "mass": 18969,
+   "ppm": 1232.0,
+   "string": "511145.b0954",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000065889468",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000065889468-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.95,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "infC",
+   "uniprot": "P0A707",
+   "mass": 20564,
+   "ppm": 1221.0,
+   "string": "511145.b1718",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A707-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A707-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "clpB",
+   "uniprot": "P63284",
+   "mass": 95585,
+   "ppm": 1203.0,
+   "string": "511145.b2592",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P63284-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P63284-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "kdsA",
+   "uniprot": "P0A715",
+   "mass": 30833,
+   "ppm": 1171.0,
+   "string": "511145.b1215",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000065970346",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000065970346-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.93,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "leuA",
+   "uniprot": "P09151",
+   "mass": 57298,
+   "ppm": 1152.0,
+   "string": "511145.b0074",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000065979708",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000065979708-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.75,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "pgi",
+   "uniprot": "P0A6T1",
+   "mass": 61530,
+   "ppm": 1152.0,
+   "string": "511145.b4025",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000065905994",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000065905994-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.96,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "eda",
+   "uniprot": "P0A955",
+   "mass": 22284,
+   "ppm": 1146.0,
+   "string": "511145.b1850",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A955-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A955-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "ackA",
+   "uniprot": "P0A6A3",
+   "mass": 43290,
+   "ppm": 1142.0,
+   "string": "511145.b2296",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000065767151",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000065767151-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.94,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "iscS",
+   "uniprot": "P0A6B7",
+   "mass": 45090,
+   "ppm": 1090.0,
+   "string": "511145.b2530",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000065961467",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000065961467-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.94,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "asnS",
+   "uniprot": "P0A8M0",
+   "mass": 52570,
+   "ppm": 1047.0,
+   "string": "511145.b0930",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000066230769",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000066230769-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.95,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "grxD",
+   "uniprot": "P0AC69",
+   "mass": 12879,
+   "ppm": 1046.0,
+   "string": "511145.b1654",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000065919565",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000065919565-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.81,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "pta",
+   "uniprot": "P0A9M8",
+   "mass": 77172,
+   "ppm": 1011.0,
+   "string": "511145.b2297",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000066094795",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000066094795-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.8,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "efp",
+   "uniprot": "P0A6N4",
+   "mass": 20591,
+   "ppm": 983.0,
+   "string": "511145.b4147",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A6N4-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A6N4-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "talA",
+   "uniprot": "P0A867",
+   "mass": 35659,
+   "ppm": 960.0,
+   "string": "511145.b2464",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000066236957",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000066236957-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.94,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "prs",
+   "uniprot": "P0A717",
+   "mass": 34218,
+   "ppm": 953.0,
+   "string": "511145.b1207",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000065973963",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000065973963-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.92,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "fbaB",
+   "uniprot": "P0A991",
+   "mass": 38109,
+   "ppm": 949.0,
+   "string": "511145.b2097",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A991-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A991-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "clpP",
+   "uniprot": "P0A6G7",
+   "mass": 23187,
+   "ppm": 932.0,
+   "string": "511145.b0437",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A6G7-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A6G7-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "leuB",
+   "uniprot": "P30125",
+   "mass": 39517,
+   "ppm": 906.0,
+   "string": "511145.b0073",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000065980099",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000065980099-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.9,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "pspA",
+   "uniprot": "P0AFM6",
+   "mass": 25493,
+   "ppm": 893.0,
+   "string": "511145.b1304",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0AFM6-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0AFM6-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "gmhA",
+   "uniprot": "P63224",
+   "mass": 20815,
+   "ppm": 879.0,
+   "string": "511145.b0222",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P63224-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P63224-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "nusA",
+   "uniprot": "P0AFF6",
+   "mass": 54871,
+   "ppm": 876.0,
+   "string": "511145.b3169",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0AFF6-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0AFF6-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "lysS",
+   "uniprot": "P0A8N3",
+   "mass": 57603,
+   "ppm": 872.0,
+   "string": "511145.b2890",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000066228836",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000066228836-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.94,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "pfkA",
+   "uniprot": "P0A796",
+   "mass": 34842,
+   "ppm": 868.0,
+   "string": "511145.b3916",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000066070159",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000066070159-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.9,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "panB",
+   "uniprot": "P31057",
+   "mass": 28237,
+   "ppm": 852.0,
+   "string": "511145.b0134",
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000066060699",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000066060699-model_v1.cif",
+    "oligomer": 2,
+    "iptm": 0.92,
+    "oligomeric_state": "dimer"
+   }
+  },
+  {
+   "gene": "ftsZ",
+   "uniprot": "P0A9A6",
+   "mass": 40324,
+   "ppm": 840.0,
+   "string": "511145.b0095",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A9A6-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A9A6-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "infB",
+   "uniprot": "P0A705",
+   "mass": 97350,
+   "ppm": 837.0,
+   "string": "511145.b3168",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A705-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A705-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "fklB",
+   "uniprot": "P0A9L3",
+   "mass": 22216,
+   "ppm": 831.0,
+   "string": "511145.b4207",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A9L3-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A9L3-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "mreB",
+   "uniprot": "P0A9X4",
+   "mass": 36952,
+   "ppm": 820.0,
+   "string": "511145.b3251",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A9X4-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A9X4-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "infA",
+   "uniprot": "P69222",
+   "mass": 8250,
+   "ppm": 820.0,
+   "string": "511145.b0884",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P69222-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P69222-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "cpxR",
+   "uniprot": "P0AE88",
+   "mass": 26312,
+   "ppm": 804.0,
+   "string": "511145.b3912",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0AE88-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0AE88-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "recA",
+   "uniprot": "P0A7G6",
+   "mass": 37973,
+   "ppm": 799.0,
+   "string": "511145.b2699",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A7G6-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A7G6-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "accA",
+   "uniprot": "P0ABD5",
+   "mass": 35242,
+   "ppm": 799.0,
+   "string": "511145.b0185",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0ABD5-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0ABD5-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "uspE",
+   "uniprot": "P0AAC0",
+   "mass": 35707,
+   "ppm": 798.0,
+   "string": "511145.b1333",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0AAC0-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0AAC0-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "gadB",
+   "uniprot": "P69910",
+   "mass": 52668,
+   "ppm": 797.0,
+   "string": "511145.b1493",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P69910-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P69910-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "hfq",
+   "uniprot": "P0A6X3",
+   "mass": 11166,
+   "ppm": 787.0,
+   "string": "511145.b4172",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A6X3-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A6X3-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "serS",
+   "uniprot": "P0A8L1",
+   "mass": 48414,
+   "ppm": 773.0,
+   "string": "511145.b0893",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A8L1-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A8L1-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "dksA",
+   "uniprot": "P0ABS1",
+   "mass": 17528,
+   "ppm": 765.0,
+   "string": "511145.b0145",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0ABS1-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0ABS1-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "glyS",
+   "uniprot": "P00961",
+   "mass": 76813,
+   "ppm": 763.0,
+   "string": "511145.b3559",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P00961-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P00961-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "yhbY",
+   "uniprot": "P0AGK4",
+   "mass": 10784,
+   "ppm": 757.0,
+   "string": "511145.b3180",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0AGK4-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0AGK4-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "proS",
+   "uniprot": "P16659",
+   "mass": 63693,
+   "ppm": 751.0,
+   "string": "511145.b0194",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P16659-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P16659-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "htpG",
+   "uniprot": "P0A6Z3",
+   "mass": 71423,
+   "ppm": 741.0,
+   "string": "511145.b0473",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A6Z3-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A6Z3-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "cspD",
+   "uniprot": "P0A968",
+   "mass": 7969,
+   "ppm": 737.0,
+   "string": "511145.b0880",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A968-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A968-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "gstA",
+   "uniprot": "P0A9D2",
+   "mass": 22868,
+   "ppm": 734.0,
+   "string": "511145.b1635",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A9D2-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A9D2-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "hchA",
+   "uniprot": "P31658",
+   "mass": 31190,
+   "ppm": 733.0,
+   "string": "511145.b1967",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P31658-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P31658-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "deoB",
+   "uniprot": "P0A6K6",
+   "mass": 44370,
+   "ppm": 723.0,
+   "string": "511145.b4383",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A6K6-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A6K6-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "fumC",
+   "uniprot": "P05042",
+   "mass": 50489,
+   "ppm": 720.0,
+   "string": "511145.b1611",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P05042-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P05042-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "fabZ",
+   "uniprot": "P0A6Q6",
+   "mass": 17033,
+   "ppm": 692.0,
+   "string": "511145.b0180",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A6Q6-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A6Q6-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "aroG",
+   "uniprot": "P0AB91",
+   "mass": 38010,
+   "ppm": 681.0,
+   "string": "511145.b0754",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0AB91-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0AB91-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "thrS",
+   "uniprot": "P0A8M3",
+   "mass": 74014,
+   "ppm": 669.0,
+   "string": "511145.b1719",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A8M3-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A8M3-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "argG",
+   "uniprot": "P0A6E4",
+   "mass": 49898,
+   "ppm": 659.0,
+   "string": "511145.b3172",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A6E4-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A6E4-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "aspS",
+   "uniprot": "P21889",
+   "mass": 65913,
+   "ppm": 656.0,
+   "string": "511145.b1866",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P21889-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P21889-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "rpoD",
+   "uniprot": "P00579",
+   "mass": 70263,
+   "ppm": 633.0,
+   "string": "511145.b3067",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P00579-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P00579-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "ettA",
+   "uniprot": "P0A9W3",
+   "mass": 62443,
+   "ppm": 628.0,
+   "string": "511145.b4391",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A9W3-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A9W3-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "alaS",
+   "uniprot": "P00957",
+   "mass": 96032,
+   "ppm": 615.0,
+   "string": "511145.b2697",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P00957-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P00957-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "pepB",
+   "uniprot": "P37095",
+   "mass": 46180,
+   "ppm": 614.0,
+   "string": "511145.b2523",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P37095-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P37095-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "deoC",
+   "uniprot": "P0A6L0",
+   "mass": 27734,
+   "ppm": 613.0,
+   "string": "511145.b4381",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A6L0-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A6L0-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "katE",
+   "uniprot": "P21179",
+   "mass": 84163,
+   "ppm": 609.0,
+   "string": "511145.b1732",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P21179-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P21179-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "pheS",
+   "uniprot": "P08312",
+   "mass": 36832,
+   "ppm": 603.0,
+   "string": "511145.b1714",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P08312-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P08312-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "fur",
+   "uniprot": "P0A9A9",
+   "mass": 16795,
+   "ppm": 603.0,
+   "string": "511145.b0683",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A9A9-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A9A9-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "fabH",
+   "uniprot": "P0A6R0",
+   "mass": 33515,
+   "ppm": 602.0,
+   "string": "511145.b1091",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A6R0-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A6R0-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "sseA",
+   "uniprot": "P31142",
+   "mass": 30812,
+   "ppm": 599.0,
+   "string": "511145.b2521",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P31142-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P31142-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "bipA",
+   "uniprot": "P0DTT0",
+   "mass": 67355,
+   "ppm": 584.0,
+   "string": "511145.b3871",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0DTT0-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0DTT0-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "leuS",
+   "uniprot": "P07813",
+   "mass": 97234,
+   "ppm": 581.0,
+   "string": "511145.b0642",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P07813-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P07813-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "trpS",
+   "uniprot": "P00954",
+   "mass": 37438,
+   "ppm": 576.0,
+   "string": "511145.b3384",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P00954-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P00954-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "galM",
+   "uniprot": "P0A9C3",
+   "mass": 38190,
+   "ppm": 573.0,
+   "string": "511145.b0756",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A9C3-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A9C3-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "trxB",
+   "uniprot": "P0A9P4",
+   "mass": 34623,
+   "ppm": 571.0,
+   "string": "511145.b0888",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A9P4-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A9P4-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "glmS",
+   "uniprot": "P17169",
+   "mass": 66894,
+   "ppm": 568.0,
+   "string": "511145.b3729",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P17169-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P17169-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "hisG",
+   "uniprot": "P60757",
+   "mass": 33367,
+   "ppm": 563.0,
+   "string": "511145.b2019",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P60757-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P60757-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "accD",
+   "uniprot": "P0A9Q5",
+   "mass": 33322,
+   "ppm": 551.0,
+   "string": "511145.b2316",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A9Q5-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A9Q5-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "pheT",
+   "uniprot": "P07395",
+   "mass": 87378,
+   "ppm": 550.0,
+   "string": "511145.b1713",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P07395-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P07395-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "metJ",
+   "uniprot": "P0A8U6",
+   "mass": 12141,
+   "ppm": 543.0,
+   "string": "511145.b3938",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A8U6-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A8U6-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "gltX",
+   "uniprot": "P04805",
+   "mass": 53816,
+   "ppm": 541.0,
+   "string": "511145.b2400",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P04805-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P04805-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "panC",
+   "uniprot": "P31663",
+   "mass": 31598,
+   "ppm": 535.0,
+   "string": "511145.b0133",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P31663-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P31663-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "ileS",
+   "uniprot": "P00956",
+   "mass": 104297,
+   "ppm": 531.0,
+   "string": "511145.b0026",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P00956-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P00956-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "ygfZ",
+   "uniprot": "P0ADE8",
+   "mass": 36094,
+   "ppm": 531.0,
+   "string": "511145.b2898",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0ADE8-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0ADE8-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "pgm",
+   "uniprot": "P36938",
+   "mass": 58361,
+   "ppm": 527.0,
+   "string": "511145.b0688",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P36938-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P36938-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "darP",
+   "uniprot": "P0A8X0",
+   "mass": 21359,
+   "ppm": 524.0,
+   "string": "511145.b4234",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A8X0-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A8X0-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "rbfA",
+   "uniprot": "P0A7G2",
+   "mass": 15154,
+   "ppm": 517.0,
+   "string": "511145.b3167",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A7G2-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A7G2-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "ompR",
+   "uniprot": "P0AA16",
+   "mass": 27354,
+   "ppm": 513.0,
+   "string": "511145.b3405",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0AA16-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0AA16-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "yeaG",
+   "uniprot": "P0ACY3",
+   "mass": 74480,
+   "ppm": 508.0,
+   "string": "511145.b1783",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0ACY3-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0ACY3-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "proQ",
+   "uniprot": "P45577",
+   "mass": 25893,
+   "ppm": 508.0,
+   "string": "511145.b1831",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P45577-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P45577-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "glpD",
+   "uniprot": "P13035",
+   "mass": 56751,
+   "ppm": 507.0,
+   "string": "511145.b3426",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P13035-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P13035-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "yebC",
+   "uniprot": "P0A8A0",
+   "mass": 26423,
+   "ppm": 502.0,
+   "string": "511145.b1864",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A8A0-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A8A0-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "cheY",
+   "uniprot": "P0AE67",
+   "mass": 14097,
+   "ppm": 499.0,
+   "string": "511145.b1882",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0AE67-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0AE67-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "iraP",
+   "uniprot": "P0AAN9",
+   "mass": 9937,
+   "ppm": 495.0,
+   "string": "511145.b0382",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0AAN9-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0AAN9-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "glnS",
+   "uniprot": "P00962",
+   "mass": 63478,
+   "ppm": 487.0,
+   "string": "511145.b0680",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P00962-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P00962-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "phoP",
+   "uniprot": "P23836",
+   "mass": 25535,
+   "ppm": 486.0,
+   "string": "511145.b1130",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P23836-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P23836-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "dapA",
+   "uniprot": "P0A6L2",
+   "mass": 31270,
+   "ppm": 484.0,
+   "string": "511145.b2478",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A6L2-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A6L2-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "hemL",
+   "uniprot": "P23893",
+   "mass": 45366,
+   "ppm": 480.0,
+   "string": "511145.b0154",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P23893-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P23893-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "dkgA",
+   "uniprot": "Q46857",
+   "mass": 31110,
+   "ppm": 478.0,
+   "string": "511145.b3012",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-Q46857-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-Q46857-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "purM",
+   "uniprot": "P08178",
+   "mass": 36854,
+   "ppm": 461.0,
+   "string": "511145.b2499",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P08178-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P08178-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "metG",
+   "uniprot": "P00959",
+   "mass": 76255,
+   "ppm": 458.0,
+   "string": "511145.b2114",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P00959-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P00959-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "glyQ",
+   "uniprot": "P00960",
+   "mass": 34774,
+   "ppm": 454.0,
+   "string": "511145.b3560",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P00960-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P00960-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "gyrA",
+   "uniprot": "P0AES4",
+   "mass": 96964,
+   "ppm": 450.0,
+   "string": "511145.b2231",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0AES4-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0AES4-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "rraA",
+   "uniprot": "P0A8R0",
+   "mass": 17360,
+   "ppm": 445.0,
+   "string": "511145.b3929",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A8R0-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A8R0-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "acuI",
+   "uniprot": "P26646",
+   "mass": 34724,
+   "ppm": 445.0,
+   "string": "511145.b3253",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P26646-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P26646-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "lon",
+   "uniprot": "P0A9M0",
+   "mass": 87438,
+   "ppm": 442.0,
+   "string": "511145.b0439",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A9M0-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A9M0-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "hisS",
+   "uniprot": "P60906",
+   "mass": 47029,
+   "ppm": 437.0,
+   "string": "511145.b2514",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P60906-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P60906-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "tyrS",
+   "uniprot": "P0AGJ9",
+   "mass": 47527,
+   "ppm": 434.0,
+   "string": "511145.b1637",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0AGJ9-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0AGJ9-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "pyrG",
+   "uniprot": "P0A7E5",
+   "mass": 60374,
+   "ppm": 432.0,
+   "string": "511145.b2780",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A7E5-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A7E5-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "glcB",
+   "uniprot": "P37330",
+   "mass": 80489,
+   "ppm": 431.0,
+   "string": "511145.b2976",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P37330-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P37330-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "prfB",
+   "uniprot": "P07012",
+   "mass": 41251,
+   "ppm": 422.0,
+   "string": "511145.b2891",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P07012-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P07012-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "hslU",
+   "uniprot": "P0A6H5",
+   "mass": 49594,
+   "ppm": 422.0,
+   "string": "511145.b3931",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A6H5-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A6H5-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "rne",
+   "uniprot": "P21513",
+   "mass": 118197,
+   "ppm": 415.0,
+   "string": "511145.b1084",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P21513-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P21513-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "valS",
+   "uniprot": "P07118",
+   "mass": 108192,
+   "ppm": 410.0,
+   "string": "511145.b4258",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P07118-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P07118-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "lpxA",
+   "uniprot": "P0A722",
+   "mass": 28080,
+   "ppm": 406.0,
+   "string": "511145.b0181",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A722-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A722-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "lysU",
+   "uniprot": "P0A8N5",
+   "mass": 57827,
+   "ppm": 404.0,
+   "string": "511145.b4129",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A8N5-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A8N5-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "ubiK",
+   "uniprot": "Q46868",
+   "mass": 11276,
+   "ppm": 401.0,
+   "string": "511145.b3042",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-Q46868-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-Q46868-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "ghrB",
+   "uniprot": "P37666",
+   "mass": 35396,
+   "ppm": 394.0,
+   "string": "511145.b3553",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P37666-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P37666-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "pheA",
+   "uniprot": "P0A9J8",
+   "mass": 43111,
+   "ppm": 388.0,
+   "string": "511145.b2599",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A9J8-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A9J8-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "apt",
+   "uniprot": "P69503",
+   "mass": 19859,
+   "ppm": 385.0,
+   "string": "511145.b0469",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P69503-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P69503-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "cheZ",
+   "uniprot": "P0A9H9",
+   "mass": 23976,
+   "ppm": 384.0,
+   "string": "511145.b1881",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A9H9-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A9H9-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "efpL",
+   "uniprot": "P0A6N8",
+   "mass": 21533,
+   "ppm": 378.0,
+   "string": "511145.b2171",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A6N8-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A6N8-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "manA",
+   "uniprot": "P00946",
+   "mass": 42850,
+   "ppm": 371.0,
+   "string": "511145.b1613",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P00946-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P00946-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "entB",
+   "uniprot": "P0ADI4",
+   "mass": 32554,
+   "ppm": 369.0,
+   "string": "511145.b0595",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0ADI4-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0ADI4-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "pepP",
+   "uniprot": "P15034",
+   "mass": 49815,
+   "ppm": 365.0,
+   "string": "511145.b2908",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P15034-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P15034-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "fbp",
+   "uniprot": "P0A993",
+   "mass": 36834,
+   "ppm": 359.0,
+   "string": "511145.b4232",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A993-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A993-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "nuoC",
+   "uniprot": "P33599",
+   "mass": 68236,
+   "ppm": 358.0,
+   "string": "511145.b2286",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P33599-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P33599-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "ppiC",
+   "uniprot": "P0A9L5",
+   "mass": 10232,
+   "ppm": 357.0,
+   "string": "511145.b3775",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A9L5-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A9L5-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "argD",
+   "uniprot": "P18335",
+   "mass": 43767,
+   "ppm": 353.0,
+   "string": "511145.b3359",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P18335-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P18335-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "rsd",
+   "uniprot": "P0AFX4",
+   "mass": 18243,
+   "ppm": 342.0,
+   "string": "511145.b3995",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0AFX4-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0AFX4-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "secA",
+   "uniprot": "P10408",
+   "mass": 102023,
+   "ppm": 338.0,
+   "string": "511145.b0098",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P10408-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P10408-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "obgE",
+   "uniprot": "P42641",
+   "mass": 43286,
+   "ppm": 337.0,
+   "string": "511145.b3183",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P42641-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P42641-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "galK",
+   "uniprot": "P0A6T3",
+   "mass": 41442,
+   "ppm": 331.0,
+   "string": "511145.b0757",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A6T3-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A6T3-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "gyrB",
+   "uniprot": "P0AES6",
+   "mass": 89950,
+   "ppm": 331.0,
+   "string": "511145.b3699",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0AES6-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0AES6-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "tyrA",
+   "uniprot": "P07023",
+   "mass": 42043,
+   "ppm": 330.0,
+   "string": "511145.b2600",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P07023-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P07023-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "nuoG",
+   "uniprot": "P33602",
+   "mass": 100299,
+   "ppm": 329.0,
+   "string": "511145.b2283",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P33602-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P33602-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "tyrB",
+   "uniprot": "P04693",
+   "mass": 43538,
+   "ppm": 322.0,
+   "string": "511145.b4054",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P04693-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P04693-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "ptsN",
+   "uniprot": "P69829",
+   "mass": 17960,
+   "ppm": 314.0,
+   "string": "511145.b3204",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P69829-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P69829-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "metC",
+   "uniprot": "P06721",
+   "mass": 43212,
+   "ppm": 313.0,
+   "string": "511145.b3008",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P06721-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P06721-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "proC",
+   "uniprot": "P0A9L8",
+   "mass": 28145,
+   "ppm": 313.0,
+   "string": "511145.b0386",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A9L8-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A9L8-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "ybeZ",
+   "uniprot": "P0A9K3",
+   "mass": 39039,
+   "ppm": 310.0,
+   "string": "511145.b0660",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A9K3-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A9K3-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "hpt",
+   "uniprot": "P0A9M2",
+   "mass": 20115,
+   "ppm": 307.0,
+   "string": "511145.b0125",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A9M2-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A9M2-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "kdgR",
+   "uniprot": "P76268",
+   "mass": 30029,
+   "ppm": 307.0,
+   "string": "511145.b1827",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P76268-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P76268-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "ubiE",
+   "uniprot": "P0A887",
+   "mass": 28073,
+   "ppm": 304.0,
+   "string": "511145.b3833",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A887-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A887-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "pssA",
+   "uniprot": "P23830",
+   "mass": 52802,
+   "ppm": 304.0,
+   "string": "511145.b2585",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P23830-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P23830-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "ftsY",
+   "uniprot": "P10121",
+   "mass": 54513,
+   "ppm": 303.0,
+   "string": "511145.b3464",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P10121-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P10121-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "dut",
+   "uniprot": "P06968",
+   "mass": 16287,
+   "ppm": 300.0,
+   "string": "511145.b3640",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P06968-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P06968-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "sthA",
+   "uniprot": "P27306",
+   "mass": 51560,
+   "ppm": 298.0,
+   "string": "511145.b3962",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P27306-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P27306-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "asnA",
+   "uniprot": "P00963",
+   "mass": 36651,
+   "ppm": 295.0,
+   "string": "511145.b3744",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P00963-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P00963-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "pyrH",
+   "uniprot": "P0A7E9",
+   "mass": 25970,
+   "ppm": 294.0,
+   "string": "511145.b0171",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A7E9-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A7E9-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "pmbA",
+   "uniprot": "P0AFK0",
+   "mass": 48370,
+   "ppm": 294.0,
+   "string": "511145.b4235",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0AFK0-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0AFK0-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "dapB",
+   "uniprot": "P04036",
+   "mass": 28757,
+   "ppm": 293.0,
+   "string": "511145.b0031",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P04036-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P04036-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "glk",
+   "uniprot": "P0A6V8",
+   "mass": 34723,
+   "ppm": 288.0,
+   "string": "511145.b2388",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A6V8-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A6V8-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "uspD",
+   "uniprot": "P0AAB8",
+   "mass": 16293,
+   "ppm": 286.0,
+   "string": "511145.b3923",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0AAB8-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0AAB8-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "trpR",
+   "uniprot": "P0A881",
+   "mass": 12355,
+   "ppm": 285.0,
+   "string": "511145.b4393",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A881-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A881-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "rimM",
+   "uniprot": "P0A7X6",
+   "mass": 20605,
+   "ppm": 282.0,
+   "string": "511145.b2608",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A7X6-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A7X6-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "lsrF",
+   "uniprot": "P76143",
+   "mass": 31893,
+   "ppm": 278.0,
+   "string": "511145.b1517",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P76143-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P76143-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "suhB",
+   "uniprot": "P0ADG4",
+   "mass": 29172,
+   "ppm": 276.0,
+   "string": "511145.b2533",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0ADG4-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0ADG4-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "rbsD",
+   "uniprot": "P04982",
+   "mass": 15292,
+   "ppm": 275.0,
+   "string": "511145.b3748",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P04982-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P04982-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "hslO",
+   "uniprot": "P0A6Y5",
+   "mass": 32534,
+   "ppm": 274.0,
+   "string": "511145.b3401",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A6Y5-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A6Y5-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "pepT",
+   "uniprot": "P29745",
+   "mass": 44923,
+   "ppm": 274.0,
+   "string": "511145.b1127",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P29745-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P29745-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "mgsA",
+   "uniprot": "P0A731",
+   "mass": 16919,
+   "ppm": 272.0,
+   "string": "511145.b0963",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A731-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A731-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "yibL",
+   "uniprot": "P0ADK8",
+   "mass": 13696,
+   "ppm": 272.0,
+   "string": "511145.b3602",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0ADK8-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0ADK8-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "xseB",
+   "uniprot": "P0A8G9",
+   "mass": 8952,
+   "ppm": 271.0,
+   "string": "511145.b0422",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A8G9-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A8G9-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "hisB",
+   "uniprot": "P06987",
+   "mass": 40278,
+   "ppm": 262.0,
+   "string": "511145.b2022",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P06987-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P06987-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "proA",
+   "uniprot": "P07004",
+   "mass": 44630,
+   "ppm": 262.0,
+   "string": "511145.b0243",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P07004-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P07004-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "cheW",
+   "uniprot": "P0A964",
+   "mass": 18084,
+   "ppm": 262.0,
+   "string": "511145.b1887",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A964-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A964-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "ffh",
+   "uniprot": "P0AGD7",
+   "mass": 49787,
+   "ppm": 260.0,
+   "string": "511145.b2610",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0AGD7-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0AGD7-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "hspQ",
+   "uniprot": "P0AB20",
+   "mass": 11779,
+   "ppm": 259.0,
+   "string": "511145.b0966",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0AB20-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0AB20-F1-model_v6.cif",
+    "version": "v6"
+   }
+  },
+  {
+   "gene": "argB",
+   "uniprot": "P0A6C8",
+   "mass": 27160,
+   "ppm": 256.0,
+   "string": "511145.b3959",
+   "structure": {
+    "source": "AlphaFold DB",
+    "id": "AF-P0A6C8-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A6C8-F1-model_v6.cif",
+    "version": "v6"
+   }
+  }
+ ],
+ "pair": {
+  "source": "PDB",
+  "id": "1AON",
+  "oligomer": 21,
+  "url": "https://files.rcsb.org/download/1AON-assembly1.cif.gz",
+  "composition": {
+   "P0A6F5": 14,
+   "P0A6F9": 7
+  }
+ }
+}

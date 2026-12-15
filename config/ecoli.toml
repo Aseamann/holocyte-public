@@ -1,0 +1,48 @@
+# The entire cell remains illustrative. This independent reference range is
+# for inspection only and does not set the number of illustrated ribosomes.
+[[proteins]]
+pdb = "4YBB"
+copies = 6700
+upper = 71000
+source = "Bremer and Dennis, BioNumbers 102015 https://bionumbers.hms.harvard.edu/bionumber.aspx?id=102015&ver=2"
+confidence = 0.5
+note = "Check against the primary data and growth condition before use. The lower and upper endpoints describe different growth rates."
+
+# Local cytosol sample only. Existing config/cytosol/ecoli.json and
+# config/human_tcell.toml both use 200 g/L. No whole-cell extrapolation.
+[abundance]
+density_g_per_l = {cytosol=200}
+membrane_area_fraction = {}
+
+[organism]
+slug = "ecoli"
+kind = "anatomy"
+[paths]
+build = "data/build"
+
+# A radial section of the two membranes, periplasm and inner cytosol.
+# The top of the cylinder passes through the authored OmpF anchor.
+[region]
+box = [[-220,265,-130],[220,415,130]]
+pm_z = 380
+mitochondrion = false
+er_tubules = false
+
+[context]
+shape_kind = "capsule"
+cell_radii = [780,380,380]
+nucleus_radii = [0,0,0]
+mitochondria = 0
+golgi = false
+granules = 0
+shape_noise = 0
+seed = 431
+near_nm = 500
+far_nm = 2200
+blob_budget = 200000
+judgment = "The capsule follows the illustrated two-membrane envelope. Its rounded poles and attached flagella share the molecular coordinate frame. The nucleoid has no nuclear envelope. Cell-scale particles are visual samples."
+
+[[context.volumes]]
+layer = "Cytoplasm"
+axes = [740,340,340]
+share = 1.0

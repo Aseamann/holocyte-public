@@ -1,0 +1,196 @@
+{
+  "context": true,
+  "region": [
+    [
+      -220,
+      265,
+      -130
+    ],
+    [
+      220,
+      415,
+      130
+    ]
+  ],
+  "blobs": 120459,
+  "onLoad": 0,
+  "counts": [
+    24458,
+    262
+  ],
+  "plate": false,
+  "fixed": 217740,
+  "frames": {
+    "far": {
+      "nm": 3951.5437500000003,
+      "scale": 0,
+      "target": [
+        -1110,
+        0,
+        0
+      ],
+      "visible": 540,
+      "layers": 9,
+      "streamed": 0
+    },
+    "mid": {
+      "nm": 1350,
+      "scale": 0.5,
+      "target": [
+        0,
+        380,
+        0
+      ],
+      "visible": 3405,
+      "layers": 13,
+      "streamed": 0
+    },
+    "near": {
+      "nm": 23,
+      "scale": 1,
+      "target": [
+        0,
+        380,
+        0
+      ],
+      "visible": 6300,
+      "layers": 35,
+      "streamed": 5953
+    },
+    "retreat": {
+      "nm": 1350,
+      "scale": 0.5,
+      "target": [
+        0,
+        380,
+        0
+      ],
+      "visible": 3405,
+      "layers": 13,
+      "streamed": 0
+    },
+    "return": {
+      "nm": 3951.5437500000003,
+      "scale": 0,
+      "target": [
+        -1110,
+        0,
+        0
+      ],
+      "visible": 540,
+      "layers": 9,
+      "streamed": 0
+    }
+  },
+  "fine": 19,
+  "destinations": {
+    "cytosol": {
+      "nm": 53,
+      "scale": 1,
+      "target": [
+        -355.7850646972656,
+        33.638153076171875,
+        -34.92896270751953
+      ],
+      "visible": 6300,
+      "layers": 311,
+      "streamed": 1400
+    },
+    "outer": {
+      "nm": 104,
+      "scale": 1,
+      "target": [
+        203,
+        380,
+        0
+      ],
+      "visible": 3467,
+      "layers": 503,
+      "streamed": 4624
+    },
+    "wall": {
+      "nm": 79,
+      "scale": 1,
+      "target": [
+        0,
+        365,
+        0
+      ],
+      "visible": 5243,
+      "layers": 435,
+      "streamed": 3172
+    },
+    "inner": {
+      "nm": 101,
+      "scale": 1,
+      "target": [
+        184,
+        350,
+        0
+      ],
+      "visible": 6220,
+      "layers": 829,
+      "streamed": 6224
+    },
+    "nucleoid": {
+      "nm": 1680,
+      "scale": 0.22345288011398334,
+      "target": [
+        0,
+        0,
+        -104
+      ],
+      "visible": 3420,
+      "layers": 33,
+      "streamed": 26769
+    },
+    "chromosome": {
+      "nm": 127,
+      "scale": 1,
+      "target": [
+        0,
+        84,
+        -55
+      ],
+      "visible": 6300,
+      "layers": 1018,
+      "streamed": 4388
+    },
+    "plasmid": {
+      "nm": 565,
+      "scale": 0.9957259820883371,
+      "target": [
+        370,
+        0,
+        0
+      ],
+      "visible": 6300,
+      "layers": 2491,
+      "streamed": 27436
+    },
+    "ribosome": {
+      "nm": 47,
+      "scale": 1,
+      "target": [
+        -315,
+        106,
+        0
+      ],
+      "visible": 6300,
+      "layers": 146,
+      "streamed": 983
+    },
+    "flagella": {
+      "nm": 54,
+      "scale": 1,
+      "target": [
+        -1406.213165560772,
+        -229.46089509243183,
+        -95.12966467550923
+      ],
+      "visible": 2474,
+      "layers": 3,
+      "streamed": 0
+    }
+  }
+}

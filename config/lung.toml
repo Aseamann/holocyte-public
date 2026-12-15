@@ -1,0 +1,15 @@
+# Host material only. The box is cropped at the inner face of the cell.
+# Concentrations and area fractions use config/human_tcell.toml as proxies.
+# Nucleus uses templates.nucleus.protein_g_per_l, excluding chromatin.
+# Golgi uses ER as a proxy (two secretory pathway membranes).
+[abundance]
+# Match the minimum length in scripts/pack_cytosol.py for soluble models.
+min_cytosol_residues = 70
+density_g_per_l = {cytosol=200, mito_matrix=400, er_lumen=120, nucleus=90, golgi=120}
+membrane_area_fraction = {plasma_membrane=0.25, er_membrane=0.30, mito_outer_membrane=0.20, mito_inner_membrane=0.45, golgi=0.30}
+
+[organism]
+slug = "lung"
+kind = "anatomy"
+[paths]
+build = "data/build"

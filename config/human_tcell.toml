@@ -1,0 +1,134 @@
+# Human CD8 T cell: a region at the cell edge (plasma membrane with glycocalyx, actin cortex,
+# cytosol, ER tubules, part of a mitochondrion). First human scene; see docs/STATUS.md.
+
+[organism]
+name = "Homo sapiens CD8 T cell (cell-edge region)"
+slug = "human_tcell"
+taxid = 9606
+kind = "region"
+
+[paths]
+cache = "data/cache"
+build = "data/build"
+
+[abundance]
+paxdb_dataset = "9606-Adult_CD8Tcells_Kim_2014_SEQUEST.txt"
+# protein mass density per compartment (g/L) sets total molecules; relative amounts come from PaxDb
+density_g_per_l = { cytosol = 200.0, cortex = 220.0, mito_matrix = 400.0, mito_ims = 120.0, er_lumen = 120.0, extracellular = 15.0 }
+# share of membrane area covered by protein footprints
+membrane_area_fraction = { plasma_membrane = 0.25, er_membrane = 0.30, mito_outer_membrane = 0.20, mito_inner_membrane = 0.45 }
+
+[selection]
+# keep the most abundant proteins per compartment until this share of its abundance is covered
+coverage = 0.92
+max_per_compartment = { cytosol = 320, cortex = 80, plasma_membrane = 160, er_membrane = 80, er_lumen = 40, mito_matrix = 120, mito_inner_membrane = 80, mito_outer_membrane = 25, mito_ims = 20, extracellular = 20, nucleus = 90, granule = 30, golgi = 40 }
+min_ppm = 1.0
+min_fraction_default = 0.2
+min_fraction = { extracellular = 0.5, cortex = 0.25, nucleus = 0.5, granule = 0.25, golgi = 0.3 }
+exclude_gene_prefixes = ["KRT", "IGHG", "IGKC", "IGLC", "HBA", "HBB", "APOA", "APOB"]
+exclude_genes = ["ALB", "SERPINA1", "TF", "TTR", "FGA", "FGB", "FGG", "DCD"]   # serum and skin contaminants
+
+[structures]
+prefer_experimental = false   # AlphaFold models for monomers; PDB for configured complexes
+afdb_homo_oligomers = true    # use AlphaFold DB predicted homo-oligomers for soluble proteins
+min_iptm = 0.75
+min_pdb_coverage = 0.8
+low_confidence = 0.6
+plddt_disorder_cut = 50.0
+
+[glycans]
+mode = "generic_per_site"     # typical N-glycan and O-glycan shells at UniProt sites
+
+[[complexes]]
+id = "nucleosome"
+name = "Nucleosome (147 bp DNA on a histone octamer)"
+pdb = "1KX5"
+compartment = "chromatin"
+members_gene_prefix = ["H2AC", "H2BC", "H3C", "H4C", "H2AZ", "H2AX", "H3-3", "H2AJ", "H2BU"]
+
+[[complexes]]
+id = "ribosome80S"
+name = "80S ribosome (human)"
+pdb = "6QZP"
+compartment = "cytosol"
+members_keyword = "Ribosomal protein"
+members_exclude_location = "Mitochondrion"
+
+[[complexes]]
+id = "proteasome26S"
+name = "26S proteasome (human)"
+pdb = "5GJR"
+compartment = "cytosol"
+members_gene_prefix = ["PSMA", "PSMB", "PSMC", "PSMD"]
+
+[[complexes]]
+id = "atp_synthase"
+name = "ATP synthase (human, monomer)"
+pdb = "8H9S"
+compartment = "mito_inner_membrane"
+members_gene_prefix = ["ATP5"]
+membrane_entity_terms = ["subunit c", "subunit a", "membrane subunit"]
+
+[[complexes]]
+id = "tcr_cd3"
+name = "T-cell receptor-CD3 complex"
+pdb = "6JXR"
+membrane_orientation = "OPM"
+compartment = "plasma_membrane"
+members_genes = ["CD3E", "CD3D", "CD3G", "CD247"]
+bulk_side = "outer"            # ectodomains face the outside
+membrane_entity_terms = ["CD3", "T-cell surface glycoprotein", "T cell receptor", "T-cell receptor", "zeta"]
+
+[region]
+# nm; the plasma membrane is the plane z = 100 with the outside at +z
+box = [[-250.0, -250.0, -220.0], [250.0, 250.0, 150.0]]
+glycocalyx_top = 150.0
+cortex_depth = 60.0
+
+[packing]
+seed = 3
+
+[context]
+# Whole-cell context drawn around the molecular region (viewer generates it; nm, viewer frame, y up).
+# A CD8 T cell is roughly a 7 um sphere with a large nucleus and cytotoxic granules.
+cell_radii = [3600.0, 3500.0, 3600.0]
+nucleus_radii = [2500.0, 2300.0, 2500.0]
+nucleus_offset = [250.0, -350.0, 0.0]
+mitochondria = 60
+granules = 28
+granule_name = "Cytotoxic granules"
+golgi = true
+shape_noise = 0.10              # gentle lobes; resting lymphocytes are roughly round but irregular
+microvilli = 260                # finger-like projections, ~0.1 um wide, 0.25-0.7 um long (EM)
+nucleus_noise = 0.05
+nucleus_indent = 0.18           # shallow indentation (kidney-like) seen in many lymphocyte sections
+
+[templates.nucleus]
+# molecular tile streamed anywhere in the nucleus (holocyte/templates.py)
+tile_nm = 160.0
+chromatin_fraction = 0.55      # share of genome-average nucleosome density in the tile; the rest is interchromatin space
+protein_g_per_l = 90.0         # non-histone nuclear protein density
+
+[templates.granule]
+# cytotoxic (lytic) granules: secretory lysosomes packed with perforin, granzymes and granulysin on a
+# serglycin proteoglycan core (Peters et al. 1991 J Exp Med; Lettau et al. 2007)
+tile_nm = 100.0
+protein_g_per_l = 250.0        # dense-core granules are among the most protein-dense compartments
+genes = ["GZMA", "GZMB", "GZMH", "GZMK", "GZMM", "PRF1", "GNLY", "SRGN", "CTSC", "CTSB", "CTSD"]
+
+[hero]
+# Galectin-1 lattice: human galectin-1 homodimer with bound lactose (PDB 1GZW) docked on N-glycan tips of
+# the T cell's surface glycoproteins (galectin-1 binds poly-LacNAc on CD45, CD43 and CD7; Rabinovich lab reviews)
+lectin_pdb = "1GZW"
+name = "Galectin-1 dimer bound to N-glycans (PDB 1GZW)"
+gene = "LGALS1"
+uniprot = "P09382"
+copies = 60
+ligand_resn = ["GAL", "BGC", "GLC", "LAT", "NAG"]
+color = [0.97, 0.45, 0.28]
+
+[templates.golgi]
+# Golgi stack proteins docked on cisternae in the viewer; type II enzymes span the membrane with their
+# catalytic domain in the lumen
+membrane_per_nm2 = 0.004       # ~4000 per um2 of cisternal membrane
+lumen_g_per_l = 120.0

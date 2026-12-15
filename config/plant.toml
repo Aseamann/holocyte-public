@@ -1,0 +1,54 @@
+# Local windows. Use config/human_tcell.toml cytosol and plasma membrane
+# as density proxies. Leaf proteomics supplies relative abundances only.
+[abundance]
+density_g_per_l = {cytosol=200}
+membrane_area_fraction = {plasma_membrane=0.25}
+
+[organism]
+slug = "plant"
+kind = "anatomy"
+[paths]
+build = "data/build"
+
+# Y-up, nm. Includes the outer wall, the synthase rosette and its cytosolic face.
+[region]
+box = [[-240,-155,-180],[240,190,180]]
+pm_z = 0
+mitochondrion = false
+er_tubules = false
+
+[context]
+# Match wall() in build_illustrations.py. The wall is an eighth-power
+# superellipsoid. The organelle sites come from its reserved bodies.
+shape_kind = "superellipsoid"
+cell_radii = [14700,8100,8200]
+nucleus_radii = [2300,2880,2700]
+nucleus_offset = [-10700,0,0]
+mitochondria = 8
+granules = 0
+golgi = true
+shape_noise = 0
+seed = 137
+near_nm = 2200
+far_nm = 4200
+# Visual sampling ceilings. Thin wall fibers and grana use the original geometry.
+blob_budget = 450000
+judgment = "A rounded wall surrounds a large sap-filled vacuole. Five chloroplasts and a peripheral nucleus share the original section and its reserved volumes. This is an illustrative leaf cell."
+coverage_note = "Plant has the lowest measured abundance coverage of the four newer scenes. Human models stand in for several organelles."
+
+[[context.volumes]]
+layer = "Cytoplasm"
+power = 8
+share = 0.51
+[[context.volumes]]
+layer = "Cell sap"
+body = "vacuole"
+share = 0.32
+[[context.volumes]]
+layer = "Chromatin"
+body = "nucleus"
+share = 0.06
+[[context.volumes]]
+layer = "Chloroplast stroma"
+body = "chloroplast"
+share = 0.11

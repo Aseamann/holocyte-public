@@ -1,0 +1,109 @@
+# Human dermal fibroblast at its edge, embedded in extracellular matrix: collagen I fibrils, hyaluronan,
+# proteoglycans (decorin, lumican...), plus the same intracellular layout as the T-cell scene.
+
+[organism]
+name = "Homo sapiens dermal fibroblast in extracellular matrix (cell-edge region)"
+slug = "human_fibroblast"
+taxid = 9606
+kind = "region"
+
+[paths]
+cache = "data/cache"
+build = "data/build"
+
+[abundance]
+paxdb_dataset = "9606-SKIN_FIBROBLAST-integrated.txt"
+ecm_dataset = "9606-PXD027093_deep_dermis.txt"   # matrix proteins come from dermis tissue proteomics
+# protein mass density per compartment (g/L) sets total molecules; relative amounts come from PaxDb
+density_g_per_l = { cytosol = 200.0, cortex = 220.0, mito_matrix = 400.0, mito_ims = 120.0, er_lumen = 120.0, extracellular = 45.0 }
+# share of membrane area covered by protein footprints
+membrane_area_fraction = { plasma_membrane = 0.25, er_membrane = 0.30, mito_outer_membrane = 0.20, mito_inner_membrane = 0.45 }
+
+[selection]
+# keep the most abundant proteins per compartment until this share of its abundance is covered
+coverage = 0.92
+max_per_compartment = { cytosol = 320, cortex = 80, plasma_membrane = 160, er_membrane = 80, er_lumen = 40, mito_matrix = 120, mito_inner_membrane = 80, mito_outer_membrane = 25, mito_ims = 20, extracellular = 60, nucleus = 90, golgi = 40 }
+min_ppm = 1.0
+min_fraction_default = 0.2
+min_fraction = { extracellular = 0.5, cortex = 0.25, nucleus = 0.5, golgi = 0.3 }
+exclude_gene_prefixes = ["KRT", "IGHG", "IGKC", "IGLC", "IGHA", "IGHM", "HBA", "HBB", "HBD", "APOA", "APOB", "DEFA", "S100A8", "S100A9", "LTF", "MPO"]
+exclude_genes = ["ALB", "SERPINA1", "TF", "TTR", "FGA", "FGB", "FGG", "DCD", "COL1A1", "COL1A2", "COL3A1", "COL5A1", "HP", "HPX", "A2M", "APOD"]   # contaminants; fibrillar collagens are built as fibrils
+
+[structures]
+prefer_experimental = false   # AlphaFold models for monomers; PDB for configured complexes
+afdb_homo_oligomers = true    # use AlphaFold DB predicted homo-oligomers for soluble proteins
+min_iptm = 0.75
+min_pdb_coverage = 0.8
+low_confidence = 0.6
+plddt_disorder_cut = 50.0
+
+[glycans]
+mode = "generic_per_site"     # typical N-glycan and O-glycan shells at UniProt sites
+
+[[complexes]]
+id = "nucleosome"
+name = "Nucleosome (147 bp DNA on a histone octamer)"
+pdb = "1KX5"
+compartment = "chromatin"
+members_gene_prefix = ["H2AC", "H2BC", "H3C", "H4C", "H2AZ", "H2AX", "H3-3", "H2AJ", "H2BU"]
+
+[[complexes]]
+id = "ribosome80S"
+name = "80S ribosome (human)"
+pdb = "6QZP"
+compartment = "cytosol"
+members_keyword = "Ribosomal protein"
+members_exclude_location = "Mitochondrion"
+
+[[complexes]]
+id = "proteasome26S"
+name = "26S proteasome (human)"
+pdb = "5GJR"
+compartment = "cytosol"
+members_gene_prefix = ["PSMA", "PSMB", "PSMC", "PSMD"]
+
+[[complexes]]
+id = "atp_synthase"
+name = "ATP synthase (human, monomer)"
+pdb = "8H9S"
+compartment = "mito_inner_membrane"
+members_gene_prefix = ["ATP5"]
+membrane_entity_terms = ["subunit c", "subunit a", "membrane subunit"]
+
+[region]
+# nm; the plasma membrane is the plane z = 100 with the outside at +z
+box = [[-250.0, -250.0, -220.0], [250.0, 250.0, 420.0]]
+collagen_fibrils = 7          # collagen I fibrils, ~50 nm wide, 67 nm D-period
+hyaluronan_chains = 40        # hyaluronan chains, ~1 nm per disaccharide
+intermediate_filament_gene = "VIM"   # vimentin monomers are assembled into ~10 nm filaments
+glycocalyx_top = 420.0
+cortex_depth = 60.0
+
+[packing]
+seed = 3
+
+[context]
+# A spread dermal fibroblast (~32 x 18 um, ~3 um thick) in collagen-rich dermis.
+cell_radii = [16000.0, 1600.0, 9000.0]
+cell_offset_x = 6500.0          # the molecular region sits off-center, away from the nucleus
+nucleus_radii = [6000.0, 1000.0, 4000.0]
+nucleus_offset = [0.0, -250.0, 0.0]
+mitochondria = 70
+granules = 0
+golgi = true
+ecm_fibrils = 140
+shape_noise = 0.22              # spread, lobed outline with broad lamellipodia
+microvilli = 40
+nucleus_noise = 0.06
+
+[templates.nucleus]
+# molecular tile streamed anywhere in the nucleus (holocyte/templates.py)
+tile_nm = 160.0
+chromatin_fraction = 0.55      # share of genome-average nucleosome density in the tile; the rest is interchromatin space
+protein_g_per_l = 90.0         # non-histone nuclear protein density
+
+[templates.golgi]
+# Golgi stack proteins docked on cisternae in the viewer; type II enzymes span the membrane with their
+# catalytic domain in the lumen
+membrane_per_nm2 = 0.004       # ~4000 per um2 of cisternal membrane
+lumen_g_per_l = 120.0

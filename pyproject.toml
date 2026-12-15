@@ -1,0 +1,9 @@
+[project]
+name = "holocyte"
+version = "0.1.0"
+description = "Whole-cell structural visualization: manifest, shape library, packing, viewer"
+requires-python = ">=3.11"
+dependencies = []   # standard library only for now (see docs/STATUS.md)
+
+[tool.setuptools]
+packages = ["holocyte", "holocyte.sources"]

@@ -1,0 +1,4215 @@
+{
+ "schema": "holocyte-manifest",
+ "schema_version": 1,
+ "kind": "region",
+ "built": "2026-12-13T00:35:30Z",
+ "organism": {
+  "name": "Homo sapiens red blood cell (cell-edge region)",
+  "slug": "human_rbc",
+  "taxid": 9606,
+  "kind": "region"
+ },
+ "region": {
+  "box": [
+   [
+    -250.0,
+    -250.0,
+    -220.0
+   ],
+   [
+    250.0,
+    250.0,
+    150.0
+   ]
+  ],
+  "pm_z": 100.0,
+  "glycocalyx_top": 150.0,
+  "cortex_depth": 70.0,
+  "mitochondrion": false,
+  "er_tubules": false,
+  "actin_filaments": 0,
+  "glycolipid_fraction": 0.04
+ },
+ "sources": {
+  "uniprot": {
+   "source": "UniProtKB reviewed, organism 9606 (TSV stream)",
+   "release": "2026_04",
+   "retrieved": "2026-12-11T15:34:06Z"
+  },
+  "hpa": {
+   "source": "Human Protein Atlas subcellular_location.tsv",
+   "retrieved": "2026-12-11T15:34:06Z"
+  },
+  "paxdb": null,
+  "alphafold": "AlphaFold DB API",
+  "pdb": "RCSB"
+ },
+ "selection": {},
+ "entries": [
+  {
+   "accession": "P00441",
+   "uniprot": "P00441",
+   "entry_name": "SODC_HUMAN",
+   "gene": "SOD1",
+   "locus": "",
+   "name": "Superoxide dismutase [Cu-Zn]",
+   "kind": "protein",
+   "length": 154,
+   "mass_da": 15936,
+   "localization": {
+    "compartment": "cytosol",
+    "region_compartment": "cytosol",
+    "fraction": 1.0,
+    "distribution": {
+     "cytosol": 1.0
+    },
+    "source": "config proteins[] (Bryk & Wisniewski 2017)",
+    "confidence": 0.5,
+    "membrane_mode": null,
+    "n_tm": 0
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 200000.0,
+    "source": "copies per cell: Bryk & Wisniewski 2017",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "",
+    "confidence": 0.5,
+    "scale": "volume"
+   },
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000066211449",
+    "chain": "*",
+    "version": "v1",
+    "tool": "ColabFold v1.6.0 / AlphaFold-Multimer",
+    "provider": "NVIDIA",
+    "oligomer": 2,
+    "oligomeric_state": "dimer",
+    "iptm": 0.94,
+    "pdockq": 0.59,
+    "mean_plddt": 97.67,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000066211449-model_v1.cif",
+    "coverage": 1.0,
+    "monomer_alternative": "AF-P00441-F1",
+    "confidence": 0.958,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [],
+    "lipidation": [
+     [
+      7,
+      7,
+      "S-palmitoyl cysteine"
+     ]
+    ],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Acetylation",
+    "Amyotrophic lateral sclerosis",
+    "Antioxidant",
+    "Copper",
+    "Cytoplasm",
+    "Direct protein sequencing",
+    "Disease variant",
+    "Disulfide bond",
+    "Lipoprotein",
+    "Metal-binding",
+    "Neurodegeneration",
+    "Nucleus",
+    "Oxidoreductase",
+    "Palmitate",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Reference proteome",
+    "Ubl conjugation",
+    "Zinc"
+   ]
+  },
+  {
+   "accession": "P00558",
+   "uniprot": "P00558",
+   "entry_name": "PGK1_HUMAN",
+   "gene": "PGK1",
+   "locus": "",
+   "name": "Phosphoglycerate kinase 1",
+   "kind": "protein",
+   "length": 417,
+   "mass_da": 44615,
+   "localization": {
+    "compartment": "cytosol",
+    "region_compartment": "cytosol",
+    "fraction": 1.0,
+    "distribution": {
+     "cytosol": 1.0
+    },
+    "source": "config proteins[] (Bryk & Wisniewski 2017)",
+    "confidence": 0.5,
+    "membrane_mode": null,
+    "n_tm": 0
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 200000.0,
+    "source": "copies per cell: Bryk & Wisniewski 2017",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "",
+    "confidence": 0.5,
+    "scale": "volume"
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-P00558-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-P00558-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 96.38,
+    "fraction_plddt_low_or_very_low": 0.002,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P00558-F1-model_v6.cif",
+    "retrieved": "2026-12-11T17:55:25Z",
+    "confidence": 0.964,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Acetylation",
+    "Alternative splicing",
+    "ATP-binding",
+    "Cytoplasm",
+    "Direct protein sequencing",
+    "Disease variant",
+    "Glycolysis",
+    "Hereditary hemolytic anemia",
+    "Hydroxylation",
+    "Kinase",
+    "Magnesium",
+    "Metal-binding",
+    "Mitochondrion",
+    "Nucleotide-binding",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Reference proteome",
+    "Transferase"
+   ]
+  },
+  {
+   "accession": "P00915",
+   "uniprot": "P00915",
+   "entry_name": "CAH1_HUMAN",
+   "gene": "CA1",
+   "locus": "",
+   "name": "Carbonic anhydrase 1",
+   "kind": "protein",
+   "length": 261,
+   "mass_da": 28870,
+   "localization": {
+    "compartment": "cytosol",
+    "region_compartment": "cytosol",
+    "fraction": 1.0,
+    "distribution": {
+     "cytosol": 1.0
+    },
+    "source": "config proteins[] (Bryk & Wisniewski 2017; Gautier 2018)",
+    "confidence": 0.6,
+    "membrane_mode": null,
+    "n_tm": 0
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 1500000.0,
+    "source": "copies per cell: Bryk & Wisniewski 2017; Gautier 2018",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "Carbonic anhydrase 1: turns carbon dioxide into bicarbonate so the blood can carry it.",
+    "confidence": 0.6,
+    "scale": "volume"
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-P00915-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-P00915-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 96.81,
+    "fraction_plddt_low_or_very_low": 0.016,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P00915-F1-model_v6.cif",
+    "retrieved": "2026-12-13T00:34:54Z",
+    "confidence": 0.968,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Acetylation",
+    "Cytoplasm",
+    "Direct protein sequencing",
+    "Lyase",
+    "Metal-binding",
+    "Proteomics identification",
+    "Reference proteome",
+    "Zinc"
+   ]
+  },
+  {
+   "accession": "P00918",
+   "uniprot": "P00918",
+   "entry_name": "CAH2_HUMAN",
+   "gene": "CA2",
+   "locus": "",
+   "name": "Carbonic anhydrase 2",
+   "kind": "protein",
+   "length": 260,
+   "mass_da": 29246,
+   "localization": {
+    "compartment": "cytosol",
+    "region_compartment": "cytosol",
+    "fraction": 1.0,
+    "distribution": {
+     "cytosol": 1.0
+    },
+    "source": "config proteins[] (Bryk & Wisniewski 2017)",
+    "confidence": 0.6,
+    "membrane_mode": null,
+    "n_tm": 0
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 300000.0,
+    "source": "copies per cell: Bryk & Wisniewski 2017",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "",
+    "confidence": 0.6,
+    "scale": "volume"
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-P00918-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-P00918-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 97.38,
+    "fraction_plddt_low_or_very_low": 0.012,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P00918-F1-model_v6.cif",
+    "retrieved": "2026-12-13T00:34:56Z",
+    "confidence": 0.974,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Acetylation",
+    "Cell membrane",
+    "Cytoplasm",
+    "Direct protein sequencing",
+    "Disease variant",
+    "Lyase",
+    "Membrane",
+    "Metal-binding",
+    "Osteopetrosis",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Reference proteome",
+    "Zinc"
+   ]
+  },
+  {
+   "accession": "P02549",
+   "uniprot": "P02549",
+   "entry_name": "SPTA1_HUMAN",
+   "gene": "SPTA1",
+   "locus": "",
+   "name": "Spectrin alpha chain, erythrocytic 1",
+   "kind": "protein",
+   "length": 2419,
+   "mass_da": 280014,
+   "localization": {
+    "compartment": "cortex",
+    "region_compartment": "cortex",
+    "fraction": 1.0,
+    "distribution": {
+     "cortex": 1.0
+    },
+    "source": "config proteins[] (Lux 2016 Blood; Steck 1974)",
+    "confidence": 0.8,
+    "membrane_mode": null,
+    "n_tm": 0
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 240000.0,
+    "source": "copies per cell: Lux 2016 Blood; Steck 1974",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "Alpha-spectrin. With beta-spectrin it forms the triangulated net that lets the cell fold through capillaries.",
+    "confidence": 0.8,
+    "scale": "area"
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-P02549-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-P02549-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 76.38,
+    "fraction_plddt_low_or_very_low": 0.175,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P02549-F1-model_v6.cif",
+    "retrieved": "2026-12-13T00:34:58Z",
+    "confidence": 0.764,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Actin capping",
+    "Actin-binding",
+    "Alternative splicing",
+    "Calcium",
+    "Cell shape",
+    "Cytoplasm",
+    "Cytoskeleton",
+    "Direct protein sequencing",
+    "Disease variant",
+    "Elliptocytosis",
+    "Hereditary hemolytic anemia",
+    "Metal-binding",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Pyropoikilocytosis",
+    "Reference proteome",
+    "Repeat",
+    "SH3 domain"
+   ]
+  },
+  {
+   "accession": "P02724",
+   "uniprot": "P02724",
+   "entry_name": "GLPA_HUMAN",
+   "gene": "GYPA",
+   "locus": "",
+   "name": "Glycophorin-A",
+   "kind": "protein",
+   "length": 150,
+   "mass_da": 16430,
+   "localization": {
+    "compartment": "plasma_membrane",
+    "region_compartment": "plasma_membrane",
+    "fraction": 1.0,
+    "distribution": {
+     "plasma_membrane": 1.0
+    },
+    "source": "config proteins[] (Lux 2016 Blood)",
+    "confidence": 0.7,
+    "membrane_mode": "integral",
+    "n_tm": 1
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 800000.0,
+    "source": "copies per cell: Lux 2016 Blood",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "Glycophorin A: the main carrier of the cell's surface sugars, and the MN blood group.",
+    "confidence": 0.7,
+    "scale": "area"
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-P02724-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-P02724-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 59.41,
+    "fraction_plddt_low_or_very_low": 0.753,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P02724-F1-model_v6.cif",
+    "retrieved": "2026-12-13T00:35:00Z",
+    "confidence": 0.594,
+    "needs_attention": true
+   },
+   "membrane": {
+    "type": "integral",
+    "orientation": {
+     "source": "computed",
+     "method": "TM-span axes + UniProt topology"
+    }
+   },
+   "glycans": {
+    "sites": [
+     {
+      "position": 21,
+      "type": "O-linked (GalNAc...) serine"
+     },
+     {
+      "position": 22,
+      "type": "O-linked (GalNAc...) threonine"
+     },
+     {
+      "position": 23,
+      "type": "O-linked (GalNAc...) threonine"
+     },
+     {
+      "position": 29,
+      "type": "O-linked (GalNAc...) threonine"
+     },
+     {
+      "position": 30,
+      "type": "O-linked (GalNAc...) serine"
+     },
+     {
+      "position": 31,
+      "type": "O-linked (GalNAc...) threonine"
+     },
+     {
+      "position": 32,
+      "type": "O-linked (GalNAc...) serine"
+     },
+     {
+      "position": 36,
+      "type": "O-linked (GalNAc...) threonine"
+     },
+     {
+      "position": 38,
+      "type": "O-linked (GalNAc...) serine"
+     },
+     {
+      "position": 41,
+      "type": "O-linked (GalNAc...) serine"
+     },
+     {
+      "position": 44,
+      "type": "O-linked (GalNAc...) threonine"
+     },
+     {
+      "position": 45,
+      "type": "N-linked (GlcNAc...) asparagine"
+     },
+     {
+      "position": 52,
+      "type": "O-linked (GalNAc...) threonine"
+     },
+     {
+      "position": 56,
+      "type": "O-linked (GalNAc...) threonine"
+     },
+     {
+      "position": 63,
+      "type": "O-linked (GalNAc...) serine"
+     },
+     {
+      "position": 66,
+      "type": "O-linked (GalNAc...) serine"
+     },
+     {
+      "position": 69,
+      "type": "O-linked (GalNAc...) threonine"
+     }
+    ],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [
+     [
+      92,
+      114,
+      "Helical"
+     ]
+    ],
+    "topological_domains": [
+     [
+      20,
+      91,
+      "Extracellular"
+     ],
+     [
+      115,
+      150,
+      "Cytoplasmic"
+     ]
+    ],
+    "signal": [
+     [
+      1,
+      19,
+      ""
+     ]
+    ],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Alternative splicing",
+    "Blood group antigen",
+    "Cell membrane",
+    "Direct protein sequencing",
+    "Glycoprotein",
+    "Host cell receptor for virus entry",
+    "Host-virus interaction",
+    "Membrane",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Receptor",
+    "Reference proteome",
+    "Sialic acid",
+    "Signal",
+    "Transmembrane",
+    "Transmembrane helix"
+   ]
+  },
+  {
+   "accession": "P02730",
+   "uniprot": "P02730",
+   "entry_name": "B3AT_HUMAN",
+   "gene": "SLC4A1",
+   "locus": "",
+   "name": "Band 3 anion transport protein",
+   "kind": "protein",
+   "length": 911,
+   "mass_da": 101792,
+   "localization": {
+    "compartment": "plasma_membrane",
+    "region_compartment": "plasma_membrane",
+    "fraction": 1.0,
+    "distribution": {
+     "plasma_membrane": 1.0
+    },
+    "source": "config proteins[] (Lux 2016 Blood, table of membrane protein copies)",
+    "confidence": 0.8,
+    "membrane_mode": "integral",
+    "n_tm": 12
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 1200000.0,
+    "source": "copies per cell: Lux 2016 Blood, table of membrane protein copies",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "Band 3, the anion exchanger: the most abundant membrane protein, and the anchor the skeleton hangs from.",
+    "confidence": 0.8,
+    "scale": "area"
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-P02730-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-P02730-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 82.12,
+    "fraction_plddt_low_or_very_low": 0.167,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P02730-F1-model_v6.cif",
+    "retrieved": "2026-12-13T00:35:01Z",
+    "confidence": 0.821,
+    "needs_attention": false
+   },
+   "membrane": {
+    "type": "integral",
+    "orientation": {
+     "source": "computed",
+     "method": "TM-span axes + UniProt topology"
+    }
+   },
+   "glycans": {
+    "sites": [
+     {
+      "position": 642,
+      "type": "N-linked (GlcNAc...) (complex) asparagine"
+     }
+    ],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [
+     [
+      404,
+      427,
+      "Helical; Name=1"
+     ],
+     [
+      436,
+      456,
+      "Helical; Name=2"
+     ],
+     [
+      460,
+      476,
+      "Discontinuously helical; Name=3"
+     ],
+     [
+      486,
+      506,
+      "Helical; Name=4"
+     ],
+     [
+      519,
+      541,
+      "Helical; Name=5"
+     ],
+     [
+      571,
+      591,
+      "Helical; Name=6"
+     ],
+     [
+      603,
+      623,
+      "Helical; Name=7"
+     ],
+     [
+      664,
+      684,
+      "Helical; Name=8"
+     ],
+     [
+      701,
+      719,
+      "Helical; Name=9"
+     ],
+     [
+      720,
+      737,
+      "Discontinuously helical; Name=10"
+     ],
+     [
+      761,
+      781,
+      "Helical; Name=11"
+     ],
+     [
+      782,
+      800,
+      "Helical; Name=12"
+     ]
+    ],
+    "topological_domains": [
+     [
+      1,
+      403,
+      "Cytoplasmic"
+     ],
+     [
+      428,
+      435,
+      "Extracellular"
+     ],
+     [
+      457,
+      459,
+      "Cytoplasmic"
+     ],
+     [
+      477,
+      485,
+      "Extracellular"
+     ],
+     [
+      507,
+      518,
+      "Cytoplasmic"
+     ],
+     [
+      542,
+      570,
+      "Extracellular"
+     ],
+     [
+      592,
+      602,
+      "Cytoplasmic"
+     ],
+     [
+      624,
+      663,
+      "Extracellular"
+     ],
+     [
+      685,
+      700,
+      "Cytoplasmic"
+     ],
+     [
+      738,
+      760,
+      "Cytoplasmic"
+     ],
+     [
+      801,
+      838,
+      "Cytoplasmic"
+     ],
+     [
+      870,
+      911,
+      "Cytoplasmic"
+     ]
+    ],
+    "signal": [],
+    "lipidation": [
+     [
+      843,
+      843,
+      "S-palmitoyl cysteine"
+     ]
+    ],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Acetylation",
+    "Alternative splicing",
+    "Anion exchange",
+    "Blood group antigen",
+    "Cell membrane",
+    "Direct protein sequencing",
+    "Disease variant",
+    "Elliptocytosis",
+    "Glycoprotein",
+    "Hereditary hemolytic anemia",
+    "Ion transport",
+    "Lipoprotein",
+    "Membrane",
+    "Palmitate",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Reference proteome",
+    "Transmembrane",
+    "Transmembrane helix",
+    "Transport"
+   ]
+  },
+  {
+   "accession": "P04040",
+   "uniprot": "P04040",
+   "entry_name": "CATA_HUMAN",
+   "gene": "CAT",
+   "locus": "",
+   "name": "Catalase",
+   "kind": "protein",
+   "length": 527,
+   "mass_da": 59756,
+   "localization": {
+    "compartment": "cytosol",
+    "region_compartment": "cytosol",
+    "fraction": 1.0,
+    "distribution": {
+     "cytosol": 1.0
+    },
+    "source": "config proteins[] (Bryk & Wisniewski 2017)",
+    "confidence": 0.5,
+    "membrane_mode": null,
+    "n_tm": 0
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 150000.0,
+    "source": "copies per cell: Bryk & Wisniewski 2017",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "",
+    "confidence": 0.5,
+    "scale": "volume"
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-P04040-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-P04040-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 95.81,
+    "fraction_plddt_low_or_very_low": 0.051,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P04040-F1-model_v6.cif",
+    "retrieved": "2026-12-13T00:35:02Z",
+    "confidence": 0.958,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Acetylation",
+    "Direct protein sequencing",
+    "Heme",
+    "Hydrogen peroxide",
+    "Iron",
+    "Metal-binding",
+    "Mitogen",
+    "NADP",
+    "Oxidoreductase",
+    "Peroxidase",
+    "Peroxisome",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Reference proteome"
+   ]
+  },
+  {
+   "accession": "P04075",
+   "uniprot": "P04075",
+   "entry_name": "ALDOA_HUMAN",
+   "gene": "ALDOA",
+   "locus": "",
+   "name": "Fructose-bisphosphate aldolase A",
+   "kind": "protein",
+   "length": 364,
+   "mass_da": 39420,
+   "localization": {
+    "compartment": "cytosol",
+    "region_compartment": "cytosol",
+    "fraction": 1.0,
+    "distribution": {
+     "cytosol": 1.0
+    },
+    "source": "config proteins[] (Bryk & Wisniewski 2017)",
+    "confidence": 0.5,
+    "membrane_mode": null,
+    "n_tm": 0
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 300000.0,
+    "source": "copies per cell: Bryk & Wisniewski 2017",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "",
+    "confidence": 0.5,
+    "scale": "volume"
+   },
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000065774518",
+    "chain": "*",
+    "version": "v1",
+    "tool": "ColabFold v1.6.0 / AlphaFold-Multimer",
+    "provider": "NVIDIA",
+    "oligomer": 2,
+    "oligomeric_state": "dimer",
+    "iptm": 0.91,
+    "pdockq": 0.52,
+    "mean_plddt": 95.32,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000065774518-model_v1.cif",
+    "coverage": 1.0,
+    "monomer_alternative": "AF-P04075-F1",
+    "confidence": 0.932,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Acetylation",
+    "Alternative splicing",
+    "Cytoplasm",
+    "Direct protein sequencing",
+    "Disease variant",
+    "Glycogen storage disease",
+    "Glycolysis",
+    "Hereditary hemolytic anemia",
+    "Hydroxylation",
+    "Isopeptide bond",
+    "Lyase",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Reference proteome",
+    "Schiff base",
+    "Ubl conjugation"
+   ]
+  },
+  {
+   "accession": "P04406",
+   "uniprot": "P04406",
+   "entry_name": "G3P_HUMAN",
+   "gene": "GAPDH",
+   "locus": "",
+   "name": "Glyceraldehyde-3-phosphate dehydrogenase",
+   "kind": "protein",
+   "length": 335,
+   "mass_da": 36053,
+   "localization": {
+    "compartment": "cytosol",
+    "region_compartment": "cytosol",
+    "fraction": 1.0,
+    "distribution": {
+     "cytosol": 1.0
+    },
+    "source": "config proteins[] (Bryk & Wisniewski 2017)",
+    "confidence": 0.5,
+    "membrane_mode": null,
+    "n_tm": 0
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 800000.0,
+    "source": "copies per cell: Bryk & Wisniewski 2017",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "",
+    "confidence": 0.5,
+    "scale": "volume"
+   },
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000065905491",
+    "chain": "*",
+    "version": "v1",
+    "tool": "ColabFold v1.6.0 / AlphaFold-Multimer",
+    "provider": "NVIDIA",
+    "oligomer": 2,
+    "oligomeric_state": "dimer",
+    "iptm": 0.89,
+    "pdockq": 0.7,
+    "mean_plddt": 96.61,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000065905491-model_v1.cif",
+    "coverage": 1.0,
+    "monomer_alternative": "AF-P04406-F1",
+    "confidence": 0.928,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [
+     {
+      "position": 197,
+      "type": "(Microbial infection) N-beta-linked (GlcNAc) arginine"
+     },
+     {
+      "position": 200,
+      "type": "(Microbial infection) N-beta-linked (GlcNAc) arginine"
+     }
+    ],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Acetylation",
+    "ADP-ribosylation",
+    "Alternative splicing",
+    "Apoptosis",
+    "Cytoplasm",
+    "Cytoskeleton",
+    "Direct protein sequencing",
+    "Glycolysis",
+    "Glycoprotein",
+    "Immunity",
+    "Innate immunity",
+    "Isopeptide bond",
+    "Membrane",
+    "Methylation",
+    "NAD",
+    "Nucleus",
+    "Oxidation",
+    "Oxidoreductase",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Reference proteome",
+    "S-nitrosylation",
+    "Transferase",
+    "Translation regulation",
+    "Ubl conjugation"
+   ]
+  },
+  {
+   "accession": "P04921",
+   "uniprot": "P04921",
+   "entry_name": "GLPC_HUMAN",
+   "gene": "GYPC",
+   "locus": "",
+   "name": "Glycophorin-C",
+   "kind": "protein",
+   "length": 128,
+   "mass_da": 13811,
+   "localization": {
+    "compartment": "plasma_membrane",
+    "region_compartment": "plasma_membrane",
+    "fraction": 1.0,
+    "distribution": {
+     "plasma_membrane": 1.0
+    },
+    "source": "config proteins[] (Lux 2016 Blood)",
+    "confidence": 0.6,
+    "membrane_mode": "integral",
+    "n_tm": 1
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 200000.0,
+    "source": "copies per cell: Lux 2016 Blood",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "",
+    "confidence": 0.6,
+    "scale": "area"
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-P04921-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-P04921-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 66.19,
+    "fraction_plddt_low_or_very_low": 0.734,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P04921-F1-model_v6.cif",
+    "retrieved": "2026-12-11T17:55:50Z",
+    "confidence": 0.662,
+    "needs_attention": false
+   },
+   "membrane": {
+    "type": "integral",
+    "orientation": {
+     "source": "computed",
+     "method": "TM-span axes + UniProt topology"
+    }
+   },
+   "glycans": {
+    "sites": [
+     {
+      "position": 3,
+      "type": "O-linked (GalNAc...) serine"
+     },
+     {
+      "position": 4,
+      "type": "O-linked (GalNAc...) threonine"
+     },
+     {
+      "position": 6,
+      "type": "O-linked (GalNAc...) serine"
+     },
+     {
+      "position": 8,
+      "type": "N-linked (GlcNAc...) asparagine"
+     },
+     {
+      "position": 9,
+      "type": "O-linked (GalNAc...) serine"
+     },
+     {
+      "position": 10,
+      "type": "O-linked (GalNAc...) threonine"
+     },
+     {
+      "position": 15,
+      "type": "O-linked (GalNAc...) serine"
+     },
+     {
+      "position": 24,
+      "type": "O-linked (GalNAc...) serine"
+     },
+     {
+      "position": 26,
+      "type": "O-linked (GalNAc...) serine"
+     },
+     {
+      "position": 27,
+      "type": "O-linked (GalNAc...) threonine"
+     },
+     {
+      "position": 28,
+      "type": "O-linked (GalNAc...) threonine"
+     },
+     {
+      "position": 31,
+      "type": "O-linked (GalNAc...) threonine"
+     },
+     {
+      "position": 32,
+      "type": "O-linked (GalNAc...) threonine"
+     },
+     {
+      "position": 33,
+      "type": "O-linked (GalNAc...) threonine"
+     },
+     {
+      "position": 42,
+      "type": "O-linked (GalNAc...) serine"
+     }
+    ],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [
+     [
+      58,
+      81,
+      "Helical; Signal-anchor for type III membrane protein"
+     ]
+    ],
+    "topological_domains": [
+     [
+      1,
+      57,
+      "Extracellular"
+     ],
+     [
+      82,
+      128,
+      "Cytoplasmic"
+     ]
+    ],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Alternative splicing",
+    "Blood group antigen",
+    "Cell membrane",
+    "Direct protein sequencing",
+    "Glycoprotein",
+    "Membrane",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Reference proteome",
+    "Sialic acid",
+    "Transmembrane",
+    "Transmembrane helix"
+   ]
+  },
+  {
+   "accession": "P06733",
+   "uniprot": "P06733",
+   "entry_name": "ENOA_HUMAN",
+   "gene": "ENO1",
+   "locus": "",
+   "name": "Alpha-enolase",
+   "kind": "protein",
+   "length": 434,
+   "mass_da": 47169,
+   "localization": {
+    "compartment": "cytosol",
+    "region_compartment": "cytosol",
+    "fraction": 1.0,
+    "distribution": {
+     "cytosol": 1.0
+    },
+    "source": "config proteins[] (Bryk & Wisniewski 2017)",
+    "confidence": 0.5,
+    "membrane_mode": null,
+    "n_tm": 0
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 300000.0,
+    "source": "copies per cell: Bryk & Wisniewski 2017",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "",
+    "confidence": 0.5,
+    "scale": "volume"
+   },
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000065882296",
+    "chain": "*",
+    "version": "v1",
+    "tool": "ColabFold v1.6.0 / AlphaFold-Multimer",
+    "provider": "NVIDIA",
+    "oligomer": 2,
+    "oligomeric_state": "dimer",
+    "iptm": 0.96,
+    "pdockq": 0.69,
+    "mean_plddt": 96.67,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000065882296-model_v1.cif",
+    "coverage": 1.0,
+    "monomer_alternative": "AF-P06733-F1",
+    "confidence": 0.963,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Acetylation",
+    "Alternative initiation",
+    "Cell membrane",
+    "Cytoplasm",
+    "Direct protein sequencing",
+    "DNA-binding",
+    "Glycolysis",
+    "Hydroxylation",
+    "Isopeptide bond",
+    "Lyase",
+    "Magnesium",
+    "Membrane",
+    "Metal-binding",
+    "Nucleus",
+    "Phosphoprotein",
+    "Plasminogen activation",
+    "Proteomics identification",
+    "Reference proteome",
+    "Repressor",
+    "Transcription",
+    "Transcription regulation",
+    "Ubl conjugation"
+   ]
+  },
+  {
+   "accession": "P06753",
+   "uniprot": "P06753",
+   "entry_name": "TPM3_HUMAN",
+   "gene": "TPM3",
+   "locus": "",
+   "name": "Tropomyosin alpha-3 chain",
+   "kind": "protein",
+   "length": 285,
+   "mass_da": 32950,
+   "localization": {
+    "compartment": "cortex",
+    "region_compartment": "cortex",
+    "fraction": 1.0,
+    "distribution": {
+     "cortex": 1.0
+    },
+    "source": "config proteins[] (Lux 2016 Blood)",
+    "confidence": 0.5,
+    "membrane_mode": null,
+    "n_tm": 0
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 70000.0,
+    "source": "copies per cell: Lux 2016 Blood",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "",
+    "confidence": 0.5,
+    "scale": "area"
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-P06753-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-P06753-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 91.69,
+    "fraction_plddt_low_or_very_low": 0.056,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P06753-F1-model_v6.cif",
+    "retrieved": "2026-12-11T17:56:07Z",
+    "confidence": 0.917,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Acetylation",
+    "Actin-binding",
+    "Alternative splicing",
+    "Chromosomal rearrangement",
+    "Coiled coil",
+    "Cytoplasm",
+    "Cytoskeleton",
+    "Direct protein sequencing",
+    "Disease variant",
+    "Muscle protein",
+    "Nemaline myopathy",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Proto-oncogene",
+    "Reference proteome"
+   ]
+  },
+  {
+   "accession": "P07738",
+   "uniprot": "P07738",
+   "entry_name": "PMGE_HUMAN",
+   "gene": "BPGM",
+   "locus": "",
+   "name": "Bisphosphoglycerate mutase",
+   "kind": "protein",
+   "length": 259,
+   "mass_da": 30005,
+   "localization": {
+    "compartment": "cytosol",
+    "region_compartment": "cytosol",
+    "fraction": 1.0,
+    "distribution": {
+     "cytosol": 1.0
+    },
+    "source": "config proteins[] (Bryk & Wisniewski 2017)",
+    "confidence": 0.6,
+    "membrane_mode": null,
+    "n_tm": 0
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 100000.0,
+    "source": "copies per cell: Bryk & Wisniewski 2017",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "Bisphosphoglycerate mutase, nearly unique to red cells: its product tunes how readily hemoglobin lets oxygen go.",
+    "confidence": 0.6,
+    "scale": "volume"
+   },
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000066078951",
+    "chain": "*",
+    "version": "v1",
+    "tool": "ColabFold v1.6.0 / AlphaFold-Multimer",
+    "provider": "NVIDIA",
+    "oligomer": 2,
+    "oligomeric_state": "dimer",
+    "iptm": 0.93,
+    "pdockq": 0.34,
+    "mean_plddt": 95.45,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000066078951-model_v1.cif",
+    "coverage": 1.0,
+    "monomer_alternative": "AF-P07738-F1",
+    "confidence": 0.942,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [
+     {
+      "position": 3,
+      "type": "N-linked (Glc) (glycation) lysine; in vitro"
+     },
+     {
+      "position": 5,
+      "type": "N-linked (Glc) (glycation) lysine; in vitro"
+     },
+     {
+      "position": 18,
+      "type": "N-linked (Glc) (glycation) lysine; in vitro"
+     },
+     {
+      "position": 43,
+      "type": "N-linked (Glc) (glycation) lysine; in vitro"
+     },
+     {
+      "position": 159,
+      "type": "N-linked (Glc) (glycation) lysine"
+     },
+     {
+      "position": 197,
+      "type": "N-linked (Glc) (glycation) lysine; in vitro"
+     }
+    ],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Acetylation",
+    "Congenital erythrocytosis",
+    "Direct protein sequencing",
+    "Disease variant",
+    "Glycation",
+    "Glycolysis",
+    "Glycoprotein",
+    "Hereditary hemolytic anemia",
+    "Hydrolase",
+    "Isomerase",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Reference proteome"
+   ]
+  },
+  {
+   "accession": "P0CG47",
+   "uniprot": "P0CG47",
+   "entry_name": "UBB_HUMAN",
+   "gene": "UBB",
+   "locus": "",
+   "name": "Polyubiquitin-B [Cleaved into: Ubiquitin]",
+   "kind": "protein",
+   "length": 229,
+   "mass_da": 25762,
+   "localization": {
+    "compartment": "cytosol",
+    "region_compartment": "cytosol",
+    "fraction": 1.0,
+    "distribution": {
+     "cytosol": 1.0
+    },
+    "source": "config proteins[] (Bryk & Wisniewski 2017)",
+    "confidence": 0.5,
+    "membrane_mode": null,
+    "n_tm": 0
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 300000.0,
+    "source": "copies per cell: Bryk & Wisniewski 2017",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "",
+    "confidence": 0.5,
+    "scale": "volume"
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-P0CG47-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-P0CG47-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 93.44,
+    "fraction_plddt_low_or_very_low": 0.044,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0CG47-F1-model_v6.cif",
+    "retrieved": "2026-12-11T17:56:42Z",
+    "confidence": 0.934,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "ADP-ribosylation",
+    "Cytoplasm",
+    "Direct protein sequencing",
+    "Isopeptide bond",
+    "Membrane",
+    "Mitochondrion",
+    "Mitochondrion outer membrane",
+    "Nucleus",
+    "Phosphoprotein",
+    "Reference proteome",
+    "Repeat",
+    "Ubl conjugation"
+   ]
+  },
+  {
+   "accession": "P11142",
+   "uniprot": "P11142",
+   "entry_name": "HSP7C_HUMAN",
+   "gene": "HSPA8",
+   "locus": "",
+   "name": "Heat shock cognate 71 kDa protein",
+   "kind": "protein",
+   "length": 646,
+   "mass_da": 70898,
+   "localization": {
+    "compartment": "cytosol",
+    "region_compartment": "cytosol",
+    "fraction": 1.0,
+    "distribution": {
+     "cytosol": 1.0
+    },
+    "source": "config proteins[] (Bryk & Wisniewski 2017)",
+    "confidence": 0.5,
+    "membrane_mode": null,
+    "n_tm": 0
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 100000.0,
+    "source": "copies per cell: Bryk & Wisniewski 2017",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "",
+    "confidence": 0.5,
+    "scale": "volume"
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-P11142-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-P11142-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 88.31,
+    "fraction_plddt_low_or_very_low": 0.081,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P11142-F1-model_v6.cif",
+    "retrieved": "2026-12-11T17:56:52Z",
+    "confidence": 0.883,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Acetylation",
+    "Alternative splicing",
+    "ATP-binding",
+    "Autophagy",
+    "Cell membrane",
+    "Chaperone",
+    "Cytoplasm",
+    "Direct protein sequencing",
+    "Host-virus interaction",
+    "Hydrolase",
+    "Isopeptide bond",
+    "Lysosome",
+    "Membrane",
+    "Methylation",
+    "mRNA processing",
+    "mRNA splicing",
+    "Nucleotide-binding",
+    "Nucleus",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Reference proteome",
+    "Repressor",
+    "Spliceosome",
+    "Stress response",
+    "Transcription",
+    "Transcription regulation",
+    "Ubl conjugation"
+   ]
+  },
+  {
+   "accession": "P11166",
+   "uniprot": "P11166",
+   "entry_name": "GTR1_HUMAN",
+   "gene": "SLC2A1",
+   "locus": "",
+   "name": "Solute carrier family 2, facilitated glucose transporter member 1",
+   "kind": "protein",
+   "length": 492,
+   "mass_da": 54084,
+   "localization": {
+    "compartment": "plasma_membrane",
+    "region_compartment": "plasma_membrane",
+    "fraction": 1.0,
+    "distribution": {
+     "plasma_membrane": 1.0
+    },
+    "source": "config proteins[] (Lux 2016 Blood)",
+    "confidence": 0.6,
+    "membrane_mode": "integral",
+    "n_tm": 12
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 200000.0,
+    "source": "copies per cell: Lux 2016 Blood",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "GLUT1. Human red cells carry unusually many, linked to vitamin C recycling.",
+    "confidence": 0.6,
+    "scale": "area"
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-P11166-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-P11166-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 90.25,
+    "fraction_plddt_low_or_very_low": 0.061,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P11166-F1-model_v6.cif",
+    "retrieved": "2026-12-13T00:35:11Z",
+    "confidence": 0.902,
+    "needs_attention": false
+   },
+   "membrane": {
+    "type": "integral",
+    "orientation": {
+     "source": "computed",
+     "method": "TM-span axes + UniProt topology"
+    }
+   },
+   "glycans": {
+    "sites": [
+     {
+      "position": 45,
+      "type": "N-linked (GlcNAc...) asparagine"
+     }
+    ],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [
+     [
+      12,
+      33,
+      "Helical; Name=1"
+     ],
+     [
+      67,
+      87,
+      "Helical; Name=2"
+     ],
+     [
+      91,
+      112,
+      "Helical; Name=3"
+     ],
+     [
+      121,
+      144,
+      "Helical; Name=4"
+     ],
+     [
+      156,
+      176,
+      "Helical; Name=5"
+     ],
+     [
+      186,
+      206,
+      "Helical; Name=6"
+     ],
+     [
+      272,
+      293,
+      "Helical; Name=7"
+     ],
+     [
+      307,
+      328,
+      "Helical; Name=8"
+     ],
+     [
+      335,
+      355,
+      "Helical; Name=9"
+     ],
+     [
+      366,
+      388,
+      "Helical; Name=10"
+     ],
+     [
+      402,
+      422,
+      "Helical; Name=11"
+     ],
+     [
+      430,
+      450,
+      "Helical; Name=12"
+     ]
+    ],
+    "topological_domains": [
+     [
+      1,
+      11,
+      "Cytoplasmic"
+     ],
+     [
+      34,
+      66,
+      "Extracellular"
+     ],
+     [
+      88,
+      90,
+      "Cytoplasmic"
+     ],
+     [
+      113,
+      120,
+      "Extracellular"
+     ],
+     [
+      145,
+      155,
+      "Cytoplasmic"
+     ],
+     [
+      177,
+      185,
+      "Extracellular"
+     ],
+     [
+      207,
+      271,
+      "Cytoplasmic"
+     ],
+     [
+      294,
+      306,
+      "Extracellular"
+     ],
+     [
+      329,
+      334,
+      "Cytoplasmic"
+     ],
+     [
+      356,
+      365,
+      "Extracellular"
+     ],
+     [
+      389,
+      401,
+      "Cytoplasmic"
+     ],
+     [
+      423,
+      429,
+      "Extracellular"
+     ],
+     [
+      451,
+      492,
+      "Cytoplasmic"
+     ]
+    ],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Acetylation",
+    "Cataract",
+    "Cell membrane",
+    "Direct protein sequencing",
+    "Disease variant",
+    "Dystonia",
+    "Epilepsy",
+    "Glycoprotein",
+    "Hereditary hemolytic anemia",
+    "Intellectual disability",
+    "Membrane",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Reference proteome",
+    "Sugar transport",
+    "Transmembrane",
+    "Transmembrane helix",
+    "Transport"
+   ]
+  },
+  {
+   "accession": "P11171",
+   "uniprot": "P11171",
+   "entry_name": "EPB41_HUMAN",
+   "gene": "EPB41",
+   "locus": "",
+   "name": "Protein 4.1",
+   "kind": "protein",
+   "length": 864,
+   "mass_da": 97017,
+   "localization": {
+    "compartment": "cortex",
+    "region_compartment": "cortex",
+    "fraction": 1.0,
+    "distribution": {
+     "cortex": 1.0
+    },
+    "source": "config proteins[] (Lux 2016 Blood)",
+    "confidence": 0.7,
+    "membrane_mode": null,
+    "n_tm": 0
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 200000.0,
+    "source": "copies per cell: Lux 2016 Blood",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "",
+    "confidence": 0.7,
+    "scale": "area"
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-P11171-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-P11171-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 63.03,
+    "fraction_plddt_low_or_very_low": 0.57,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P11171-F1-model_v6.cif",
+    "retrieved": "2026-12-11T18:35:14Z",
+    "confidence": 0.63,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Actin-binding",
+    "Alternative splicing",
+    "Calmodulin-binding",
+    "Cell cycle",
+    "Cell division",
+    "Cytoplasm",
+    "Cytoskeleton",
+    "Direct protein sequencing",
+    "Elliptocytosis",
+    "Glycoprotein",
+    "Hereditary hemolytic anemia",
+    "Mitosis",
+    "Nucleus",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Pyropoikilocytosis",
+    "Reference proteome",
+    "Transport"
+   ]
+  },
+  {
+   "accession": "P11277",
+   "uniprot": "P11277",
+   "entry_name": "SPTB1_HUMAN",
+   "gene": "SPTB",
+   "locus": "",
+   "name": "Spectrin beta chain, erythrocytic",
+   "kind": "protein",
+   "length": 2137,
+   "mass_da": 246468,
+   "localization": {
+    "compartment": "cortex",
+    "region_compartment": "cortex",
+    "fraction": 1.0,
+    "distribution": {
+     "cortex": 1.0
+    },
+    "source": "config proteins[] (Lux 2016 Blood; Steck 1974)",
+    "confidence": 0.8,
+    "membrane_mode": null,
+    "n_tm": 0
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 240000.0,
+    "source": "copies per cell: Lux 2016 Blood; Steck 1974",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "",
+    "confidence": 0.8,
+    "scale": "area"
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-P11277-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-P11277-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 79.19,
+    "fraction_plddt_low_or_very_low": 0.158,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P11277-F1-model_v6.cif",
+    "retrieved": "2026-12-13T00:35:12Z",
+    "confidence": 0.792,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Actin capping",
+    "Actin-binding",
+    "Alternative splicing",
+    "Cytoplasm",
+    "Cytoskeleton",
+    "Direct protein sequencing",
+    "Disease variant",
+    "Elliptocytosis",
+    "Hereditary hemolytic anemia",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Reference proteome",
+    "Repeat"
+   ]
+  },
+  {
+   "accession": "P11413",
+   "uniprot": "P11413",
+   "entry_name": "G6PD_HUMAN",
+   "gene": "G6PD",
+   "locus": "",
+   "name": "Glucose-6-phosphate 1-dehydrogenase",
+   "kind": "protein",
+   "length": 515,
+   "mass_da": 59257,
+   "localization": {
+    "compartment": "cytosol",
+    "region_compartment": "cytosol",
+    "fraction": 1.0,
+    "distribution": {
+     "cytosol": 1.0
+    },
+    "source": "config proteins[] (Bryk & Wisniewski 2017)",
+    "confidence": 0.5,
+    "membrane_mode": null,
+    "n_tm": 0
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 60000.0,
+    "source": "copies per cell: Bryk & Wisniewski 2017",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "Its deficiency is the most common human enzyme disorder.",
+    "confidence": 0.5,
+    "scale": "volume"
+   },
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000065905727",
+    "chain": "*",
+    "version": "v1",
+    "tool": "ColabFold v1.6.0 / AlphaFold-Multimer",
+    "provider": "NVIDIA",
+    "oligomer": 2,
+    "oligomeric_state": "dimer",
+    "iptm": 0.87,
+    "pdockq": 0.64,
+    "mean_plddt": 90.59,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000065905727-model_v1.cif",
+    "coverage": 1.0,
+    "monomer_alternative": "AF-P11413-F1",
+    "confidence": 0.888,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Acetylation",
+    "Alternative splicing",
+    "Carbohydrate metabolism",
+    "Cytoplasm",
+    "Direct protein sequencing",
+    "Disease variant",
+    "Glucose metabolism",
+    "Hereditary hemolytic anemia",
+    "Hydroxylation",
+    "Membrane",
+    "NADP",
+    "Oxidoreductase",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Reference proteome"
+   ]
+  },
+  {
+   "accession": "P16157",
+   "uniprot": "P16157",
+   "entry_name": "ANK1_HUMAN",
+   "gene": "ANK1",
+   "locus": "",
+   "name": "Ankyrin-1",
+   "kind": "protein",
+   "length": 1881,
+   "mass_da": 206265,
+   "localization": {
+    "compartment": "cortex",
+    "region_compartment": "cortex",
+    "fraction": 1.0,
+    "distribution": {
+     "cortex": 1.0
+    },
+    "source": "config proteins[] (Lux 2016 Blood)",
+    "confidence": 0.8,
+    "membrane_mode": null,
+    "n_tm": 0
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 124000.0,
+    "source": "copies per cell: Lux 2016 Blood",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "Ankyrin: ties the spectrin net to band 3.",
+    "confidence": 0.8,
+    "scale": "area"
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-P16157-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-P16157-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 69.75,
+    "fraction_plddt_low_or_very_low": 0.347,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P16157-F1-model_v6.cif",
+    "retrieved": "2026-12-13T00:35:14Z",
+    "confidence": 0.698,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Alternative promoter usage",
+    "Alternative splicing",
+    "ANK repeat",
+    "Cytoplasm",
+    "Cytoskeleton",
+    "Direct protein sequencing",
+    "Disease variant",
+    "Elliptocytosis",
+    "Hereditary hemolytic anemia",
+    "Hydroxylation",
+    "Lipoprotein",
+    "Membrane",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Reference proteome",
+    "Repeat",
+    "Sarcoplasmic reticulum"
+   ]
+  },
+  {
+   "accession": "P16452",
+   "uniprot": "P16452",
+   "entry_name": "EPB42_HUMAN",
+   "gene": "EPB42",
+   "locus": "",
+   "name": "Protein 4.2",
+   "kind": "protein",
+   "length": 691,
+   "mass_da": 77009,
+   "localization": {
+    "compartment": "cortex",
+    "region_compartment": "cortex",
+    "fraction": 1.0,
+    "distribution": {
+     "cortex": 1.0
+    },
+    "source": "config proteins[] (Lux 2016 Blood)",
+    "confidence": 0.7,
+    "membrane_mode": null,
+    "n_tm": 0
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 200000.0,
+    "source": "copies per cell: Lux 2016 Blood",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "",
+    "confidence": 0.7,
+    "scale": "area"
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-P16452-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-P16452-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 89.0,
+    "fraction_plddt_low_or_very_low": 0.088,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P16452-F1-model_v6.cif",
+    "retrieved": "2026-12-13T00:35:16Z",
+    "confidence": 0.89,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [],
+    "lipidation": [
+     [
+      2,
+      2,
+      "N-myristoyl glycine"
+     ]
+    ],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Alternative splicing",
+    "Cell membrane",
+    "Cell shape",
+    "Cytoplasm",
+    "Cytoskeleton",
+    "Direct protein sequencing",
+    "Disease variant",
+    "Erythrocyte maturation",
+    "Hereditary hemolytic anemia",
+    "Lipoprotein",
+    "Membrane",
+    "Myristate",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Reference proteome"
+   ]
+  },
+  {
+   "accession": "P23276",
+   "uniprot": "P23276",
+   "entry_name": "KELL_HUMAN",
+   "gene": "KEL",
+   "locus": "",
+   "name": "Kell blood group glycoprotein",
+   "kind": "protein",
+   "length": 732,
+   "mass_da": 82824,
+   "localization": {
+    "compartment": "plasma_membrane",
+    "region_compartment": "plasma_membrane",
+    "fraction": 1.0,
+    "distribution": {
+     "plasma_membrane": 1.0
+    },
+    "source": "config proteins[] (Lux 2016 Blood)",
+    "confidence": 0.5,
+    "membrane_mode": "integral",
+    "n_tm": 1
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 5000.0,
+    "source": "copies per cell: Lux 2016 Blood",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "",
+    "confidence": 0.5,
+    "scale": "area"
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-P23276-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-P23276-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 87.44,
+    "fraction_plddt_low_or_very_low": 0.104,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P23276-F1-model_v6.cif",
+    "retrieved": "2026-12-13T00:35:18Z",
+    "confidence": 0.874,
+    "needs_attention": false
+   },
+   "membrane": {
+    "type": "integral",
+    "orientation": {
+     "source": "computed",
+     "method": "TM-span axes + UniProt topology"
+    }
+   },
+   "glycans": {
+    "sites": [
+     {
+      "position": 94,
+      "type": "N-linked (GlcNAc...) asparagine"
+     },
+     {
+      "position": 115,
+      "type": "N-linked (GlcNAc...) asparagine"
+     },
+     {
+      "position": 191,
+      "type": "N-linked (GlcNAc...) asparagine; in KEL2 antigen"
+     },
+     {
+      "position": 345,
+      "type": "N-linked (GlcNAc...) asparagine"
+     },
+     {
+      "position": 627,
+      "type": "N-linked (GlcNAc...) asparagine"
+     }
+    ],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [
+     [
+      48,
+      67,
+      "Helical; Signal-anchor for type II membrane protein"
+     ]
+    ],
+    "topological_domains": [
+     [
+      1,
+      47,
+      "Cytoplasmic"
+     ],
+     [
+      68,
+      732,
+      "Extracellular"
+     ]
+    ],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "Blood group antigen",
+    "Cell membrane",
+    "Direct protein sequencing",
+    "Disulfide bond",
+    "Glycoprotein",
+    "Hydrolase",
+    "Membrane",
+    "Metal-binding",
+    "Metalloprotease",
+    "Phosphoprotein",
+    "Protease",
+    "Proteomics identification",
+    "Reference proteome",
+    "Signal-anchor",
+    "Transmembrane",
+    "Transmembrane helix",
+    "Zinc"
+   ]
+  },
+  {
+   "accession": "P23634",
+   "uniprot": "P23634",
+   "entry_name": "AT2B4_HUMAN",
+   "gene": "ATP2B4",
+   "locus": "",
+   "name": "Plasma membrane calcium-transporting ATPase 4",
+   "kind": "protein",
+   "length": 1241,
+   "mass_da": 137920,
+   "localization": {
+    "compartment": "plasma_membrane",
+    "region_compartment": "plasma_membrane",
+    "fraction": 1.0,
+    "distribution": {
+     "plasma_membrane": 1.0
+    },
+    "source": "config proteins[] (Lux 2016 Blood)",
+    "confidence": 0.5,
+    "membrane_mode": "integral",
+    "n_tm": 10
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 1000.0,
+    "source": "copies per cell: Lux 2016 Blood",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "Calcium pump; few copies but essential to keeping the cell flexible.",
+    "confidence": 0.5,
+    "scale": "area"
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-P23634-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-P23634-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 72.62,
+    "fraction_plddt_low_or_very_low": 0.278,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P23634-F1-model_v6.cif",
+    "retrieved": "2026-12-11T20:07:56Z",
+    "confidence": 0.726,
+    "needs_attention": false
+   },
+   "membrane": {
+    "type": "integral",
+    "orientation": {
+     "source": "computed",
+     "method": "TM-span axes + UniProt topology"
+    }
+   },
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [
+     [
+      93,
+      113,
+      "Helical"
+     ],
+     [
+      151,
+      171,
+      "Helical"
+     ],
+     [
+      357,
+      376,
+      "Helical"
+     ],
+     [
+      410,
+      427,
+      "Helical"
+     ],
+     [
+      841,
+      860,
+      "Helical"
+     ],
+     [
+      871,
+      891,
+      "Helical"
+     ],
+     [
+      912,
+      934,
+      "Helical"
+     ],
+     [
+      953,
+      974,
+      "Helical"
+     ],
+     [
+      994,
+      1015,
+      "Helical"
+     ],
+     [
+      1026,
+      1047,
+      "Helical"
+     ]
+    ],
+    "topological_domains": [
+     [
+      1,
+      92,
+      "Cytoplasmic"
+     ],
+     [
+      114,
+      150,
+      "Extracellular"
+     ],
+     [
+      172,
+      356,
+      "Cytoplasmic"
+     ],
+     [
+      377,
+      409,
+      "Extracellular"
+     ],
+     [
+      428,
+      840,
+      "Cytoplasmic"
+     ],
+     [
+      861,
+      870,
+      "Extracellular"
+     ],
+     [
+      892,
+      911,
+      "Cytoplasmic"
+     ],
+     [
+      935,
+      952,
+      "Extracellular"
+     ],
+     [
+      975,
+      993,
+      "Cytoplasmic"
+     ],
+     [
+      1016,
+      1025,
+      "Extracellular"
+     ],
+     [
+      1048,
+      1241,
+      "Cytoplasmic"
+     ]
+    ],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Alternative splicing",
+    "ATP-binding",
+    "Calcium",
+    "Calcium transport",
+    "Calmodulin-binding",
+    "Cell membrane",
+    "Cell projection",
+    "Cilium",
+    "Direct protein sequencing",
+    "Flagellum",
+    "Ion transport",
+    "Magnesium",
+    "Membrane",
+    "Metal-binding",
+    "Nucleotide-binding",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Reference proteome",
+    "Translocase",
+    "Transmembrane",
+    "Transmembrane helix",
+    "Transport"
+   ]
+  },
+  {
+   "accession": "P28289",
+   "uniprot": "P28289",
+   "entry_name": "TMOD1_HUMAN",
+   "gene": "TMOD1",
+   "locus": "",
+   "name": "Tropomodulin-1",
+   "kind": "protein",
+   "length": 359,
+   "mass_da": 40569,
+   "localization": {
+    "compartment": "cortex",
+    "region_compartment": "cortex",
+    "fraction": 1.0,
+    "distribution": {
+     "cortex": 1.0
+    },
+    "source": "config proteins[] (Lux 2016 Blood)",
+    "confidence": 0.5,
+    "membrane_mode": null,
+    "n_tm": 0
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 30000.0,
+    "source": "copies per cell: Lux 2016 Blood",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "",
+    "confidence": 0.5,
+    "scale": "area"
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-P28289-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-P28289-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 84.56,
+    "fraction_plddt_low_or_very_low": 0.164,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P28289-F1-model_v6.cif",
+    "retrieved": "2026-12-13T00:35:19Z",
+    "confidence": 0.846,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Actin-binding",
+    "Alternative splicing",
+    "Cytoplasm",
+    "Cytoskeleton",
+    "Direct protein sequencing",
+    "Proteomics identification",
+    "Reference proteome"
+   ]
+  },
+  {
+   "accession": "P29972",
+   "uniprot": "P29972",
+   "entry_name": "AQP1_HUMAN",
+   "gene": "AQP1",
+   "locus": "",
+   "name": "Aquaporin-1",
+   "kind": "protein",
+   "length": 269,
+   "mass_da": 28526,
+   "localization": {
+    "compartment": "plasma_membrane",
+    "region_compartment": "plasma_membrane",
+    "fraction": 1.0,
+    "distribution": {
+     "plasma_membrane": 1.0
+    },
+    "source": "config proteins[] (Lux 2016 Blood)",
+    "confidence": 0.6,
+    "membrane_mode": "integral",
+    "n_tm": 6
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 150000.0,
+    "source": "copies per cell: Lux 2016 Blood",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "Aquaporin-1, the water channel first found in this cell.",
+    "confidence": 0.6,
+    "scale": "area"
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-P29972-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-P29972-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 90.75,
+    "fraction_plddt_low_or_very_low": 0.097,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P29972-F1-model_v6.cif",
+    "retrieved": "2026-12-13T00:35:21Z",
+    "confidence": 0.907,
+    "needs_attention": false
+   },
+   "membrane": {
+    "type": "integral",
+    "orientation": {
+     "source": "computed",
+     "method": "TM-span axes + UniProt topology"
+    }
+   },
+   "glycans": {
+    "sites": [
+     {
+      "position": 42,
+      "type": "N-linked (GlcNAc...) asparagine"
+     },
+     {
+      "position": 205,
+      "type": "N-linked (GlcNAc...) asparagine"
+     }
+    ],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [
+     [
+      12,
+      29,
+      "Helical; Name=Helix 1"
+     ],
+     [
+      47,
+      65,
+      "Helical; Name=Helix 2"
+     ],
+     [
+      91,
+      109,
+      "Helical; Name=Helix 3"
+     ],
+     [
+      134,
+      153,
+      "Helical; Name=Helix 4"
+     ],
+     [
+      164,
+      181,
+      "Helical; Name=Helix 5"
+     ],
+     [
+      207,
+      224,
+      "Helical; Name=Helix 6"
+     ]
+    ],
+    "topological_domains": [
+     [
+      2,
+      11,
+      "Cytoplasmic"
+     ],
+     [
+      30,
+      46,
+      "Extracellular"
+     ],
+     [
+      66,
+      68,
+      "Cytoplasmic"
+     ],
+     [
+      83,
+      90,
+      "Cytoplasmic"
+     ],
+     [
+      110,
+      133,
+      "Extracellular"
+     ],
+     [
+      154,
+      163,
+      "Cytoplasmic"
+     ],
+     [
+      182,
+      186,
+      "Extracellular"
+     ],
+     [
+      200,
+      206,
+      "Extracellular"
+     ],
+     [
+      225,
+      269,
+      "Cytoplasmic"
+     ]
+    ],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Alternative splicing",
+    "Blood group antigen",
+    "Cell membrane",
+    "Direct protein sequencing",
+    "Glycoprotein",
+    "Membrane",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Reference proteome",
+    "Repeat",
+    "Transmembrane",
+    "Transmembrane helix",
+    "Transport"
+   ]
+  },
+  {
+   "accession": "P30613",
+   "uniprot": "P30613",
+   "entry_name": "KPYR_HUMAN",
+   "gene": "PKLR",
+   "locus": "",
+   "name": "Pyruvate kinase PKLR",
+   "kind": "protein",
+   "length": 574,
+   "mass_da": 61830,
+   "localization": {
+    "compartment": "cytosol",
+    "region_compartment": "cytosol",
+    "fraction": 1.0,
+    "distribution": {
+     "cytosol": 1.0
+    },
+    "source": "config proteins[] (Bryk & Wisniewski 2017)",
+    "confidence": 0.5,
+    "membrane_mode": null,
+    "n_tm": 0
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 100000.0,
+    "source": "copies per cell: Bryk & Wisniewski 2017",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "",
+    "confidence": 0.5,
+    "scale": "volume"
+   },
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000065974243",
+    "chain": "*",
+    "version": "v1",
+    "tool": "ColabFold v1.6.0 / AlphaFold-Multimer",
+    "provider": "NVIDIA",
+    "oligomer": 2,
+    "oligomeric_state": "dimer",
+    "iptm": 0.82,
+    "pdockq": 0.69,
+    "mean_plddt": 86.8,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000065974243-model_v1.cif",
+    "coverage": 1.0,
+    "monomer_alternative": "AF-P30613-F1",
+    "confidence": 0.844,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Allosteric enzyme",
+    "Alternative splicing",
+    "ATP-binding",
+    "Disease variant",
+    "Glycolysis",
+    "Hereditary hemolytic anemia",
+    "Kinase",
+    "Magnesium",
+    "Manganese",
+    "Metal-binding",
+    "Nucleotide-binding",
+    "Phosphoprotein",
+    "Potassium",
+    "Proteomics identification",
+    "Pyruvate",
+    "Reference proteome",
+    "Transferase"
+   ]
+  },
+  {
+   "accession": "P32119",
+   "uniprot": "P32119",
+   "entry_name": "PRDX2_HUMAN",
+   "gene": "PRDX2",
+   "locus": "",
+   "name": "Peroxiredoxin-2",
+   "kind": "protein",
+   "length": 198,
+   "mass_da": 21892,
+   "localization": {
+    "compartment": "cytosol",
+    "region_compartment": "cytosol",
+    "fraction": 1.0,
+    "distribution": {
+     "cytosol": 1.0
+    },
+    "source": "config proteins[] (Bryk & Wisniewski 2017)",
+    "confidence": 0.6,
+    "membrane_mode": null,
+    "n_tm": 0
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 5000000.0,
+    "source": "copies per cell: Bryk & Wisniewski 2017",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "Peroxiredoxin 2, often the third most abundant protein here: the cell carries oxygen and must survive it.",
+    "confidence": 0.6,
+    "scale": "volume"
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-P32119-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-P32119-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 97.75,
+    "fraction_plddt_low_or_very_low": 0.01,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P32119-F1-model_v6.cif",
+    "retrieved": "2026-12-11T17:58:55Z",
+    "confidence": 0.978,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Acetylation",
+    "Alternative splicing",
+    "Antioxidant",
+    "Cytoplasm",
+    "Direct protein sequencing",
+    "Disulfide bond",
+    "Oxidoreductase",
+    "Peroxidase",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Redox-active center",
+    "Reference proteome"
+   ]
+  },
+  {
+   "accession": "P35611",
+   "uniprot": "P35611",
+   "entry_name": "ADDA_HUMAN",
+   "gene": "ADD1",
+   "locus": "",
+   "name": "Alpha-adducin",
+   "kind": "protein",
+   "length": 737,
+   "mass_da": 80955,
+   "localization": {
+    "compartment": "cortex",
+    "region_compartment": "cortex",
+    "fraction": 1.0,
+    "distribution": {
+     "cortex": 1.0
+    },
+    "source": "config proteins[] (Lux 2016 Blood)",
+    "confidence": 0.5,
+    "membrane_mode": null,
+    "n_tm": 0
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 30000.0,
+    "source": "copies per cell: Lux 2016 Blood",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "",
+    "confidence": 0.5,
+    "scale": "area"
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-P35611-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-P35611-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 64.88,
+    "fraction_plddt_low_or_very_low": 0.54,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P35611-F1-model_v6.cif",
+    "retrieved": "2026-12-11T17:59:04Z",
+    "confidence": 0.649,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "Acetylation",
+    "Actin-binding",
+    "Alternative splicing",
+    "Calmodulin-binding",
+    "Cell membrane",
+    "Cytoplasm",
+    "Cytoskeleton",
+    "Direct protein sequencing",
+    "Membrane",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Reference proteome"
+   ]
+  },
+  {
+   "accession": "P35612",
+   "uniprot": "P35612",
+   "entry_name": "ADDB_HUMAN",
+   "gene": "ADD2",
+   "locus": "",
+   "name": "Beta-adducin",
+   "kind": "protein",
+   "length": 726,
+   "mass_da": 80854,
+   "localization": {
+    "compartment": "cortex",
+    "region_compartment": "cortex",
+    "fraction": 1.0,
+    "distribution": {
+     "cortex": 1.0
+    },
+    "source": "config proteins[] (Lux 2016 Blood)",
+    "confidence": 0.5,
+    "membrane_mode": null,
+    "n_tm": 0
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 30000.0,
+    "source": "copies per cell: Lux 2016 Blood",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "",
+    "confidence": 0.5,
+    "scale": "area"
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-P35612-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-P35612-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 65.88,
+    "fraction_plddt_low_or_very_low": 0.514,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P35612-F1-model_v6.cif",
+    "retrieved": "2026-12-13T00:35:23Z",
+    "confidence": 0.659,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "Actin-binding",
+    "Alternative splicing",
+    "Calmodulin-binding",
+    "Cell membrane",
+    "Cytoplasm",
+    "Cytoskeleton",
+    "Direct protein sequencing",
+    "Membrane",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Reference proteome"
+   ]
+  },
+  {
+   "accession": "P60174",
+   "uniprot": "P60174",
+   "entry_name": "TPIS_HUMAN",
+   "gene": "TPI1",
+   "locus": "",
+   "name": "Triosephosphate isomerase",
+   "kind": "protein",
+   "length": 249,
+   "mass_da": 26669,
+   "localization": {
+    "compartment": "cytosol",
+    "region_compartment": "cytosol",
+    "fraction": 1.0,
+    "distribution": {
+     "cytosol": 1.0
+    },
+    "source": "config proteins[] (Bryk & Wisniewski 2017)",
+    "confidence": 0.5,
+    "membrane_mode": null,
+    "n_tm": 0
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 300000.0,
+    "source": "copies per cell: Bryk & Wisniewski 2017",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "",
+    "confidence": 0.5,
+    "scale": "volume"
+   },
+   "structure": {
+    "source": "AlphaFold DB (complex)",
+    "id": "AF-0000000066251401",
+    "chain": "*",
+    "version": "v1",
+    "tool": "ColabFold v1.6.0 / AlphaFold-Multimer",
+    "provider": "NVIDIA",
+    "oligomer": 2,
+    "oligomeric_state": "dimer",
+    "iptm": 0.94,
+    "pdockq": 0.7,
+    "mean_plddt": 96.77,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000066251401-model_v1.cif",
+    "coverage": 1.0,
+    "monomer_alternative": "AF-P60174-F1",
+    "confidence": 0.954,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Acetylation",
+    "Alternative promoter usage",
+    "Alternative splicing",
+    "Cytoplasm",
+    "Direct protein sequencing",
+    "Disease variant",
+    "Gluconeogenesis",
+    "Glycolysis",
+    "Hereditary hemolytic anemia",
+    "Isomerase",
+    "Isopeptide bond",
+    "Lyase",
+    "Methylation",
+    "Nitration",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Reference proteome",
+    "Ubl conjugation"
+   ]
+  },
+  {
+   "accession": "P60709",
+   "uniprot": "P60709",
+   "entry_name": "ACTB_HUMAN",
+   "gene": "ACTB",
+   "locus": "",
+   "name": "Actin, cytoplasmic 1",
+   "kind": "protein",
+   "length": 375,
+   "mass_da": 41737,
+   "localization": {
+    "compartment": "cortex",
+    "region_compartment": "cortex",
+    "fraction": 1.0,
+    "distribution": {
+     "cortex": 1.0
+    },
+    "source": "config proteins[] (Lux 2016 Blood)",
+    "confidence": 0.7,
+    "membrane_mode": null,
+    "n_tm": 0
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 500000.0,
+    "source": "copies per cell: Lux 2016 Blood",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "Actin, as short protofilaments of about 14 subunits at the net's junctions, not long cables.",
+    "confidence": 0.7,
+    "scale": "area"
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-P60709-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-P60709-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 95.19,
+    "fraction_plddt_low_or_very_low": 0.026,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P60709-F1-model_v6.cif",
+    "retrieved": "2026-12-11T18:00:39Z",
+    "confidence": 0.952,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Acetylation",
+    "ATP-binding",
+    "Cytoplasm",
+    "Cytoskeleton",
+    "Deafness",
+    "Direct protein sequencing",
+    "Disease variant",
+    "Dystonia",
+    "Hydrolase",
+    "Intellectual disability",
+    "Isopeptide bond",
+    "Methylation",
+    "Nucleotide-binding",
+    "Nucleus",
+    "Oxidation",
+    "Proteomics identification",
+    "Reference proteome",
+    "Ubl conjugation"
+   ]
+  },
+  {
+   "accession": "Q00013",
+   "uniprot": "Q00013",
+   "entry_name": "EM55_HUMAN",
+   "gene": "MPP1",
+   "locus": "",
+   "name": "55 kDa erythrocyte membrane protein",
+   "kind": "protein",
+   "length": 466,
+   "mass_da": 52296,
+   "localization": {
+    "compartment": "cortex",
+    "region_compartment": "cortex",
+    "fraction": 1.0,
+    "distribution": {
+     "cortex": 1.0
+    },
+    "source": "config proteins[] (Lux 2016 Blood)",
+    "confidence": 0.5,
+    "membrane_mode": null,
+    "n_tm": 0
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 80000.0,
+    "source": "copies per cell: Lux 2016 Blood",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "",
+    "confidence": 0.5,
+    "scale": "area"
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-Q00013-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-Q00013-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 78.12,
+    "fraction_plddt_low_or_very_low": 0.251,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-Q00013-F1-model_v6.cif",
+    "retrieved": "2026-12-13T00:35:25Z",
+    "confidence": 0.781,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Acetylation",
+    "Alternative splicing",
+    "Cell membrane",
+    "Cell projection",
+    "Direct protein sequencing",
+    "Lipoprotein",
+    "Membrane",
+    "Palmitate",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Reference proteome",
+    "SH3 domain"
+   ]
+  },
+  {
+   "accession": "Q02094",
+   "uniprot": "Q02094",
+   "entry_name": "RHAG_HUMAN",
+   "gene": "RHAG",
+   "locus": "",
+   "name": "Ammonium transporter Rh type A",
+   "kind": "protein",
+   "length": 409,
+   "mass_da": 44198,
+   "localization": {
+    "compartment": "plasma_membrane",
+    "region_compartment": "plasma_membrane",
+    "fraction": 1.0,
+    "distribution": {
+     "plasma_membrane": 1.0
+    },
+    "source": "config proteins[] (Lux 2016 Blood)",
+    "confidence": 0.6,
+    "membrane_mode": "integral",
+    "n_tm": 12
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 200000.0,
+    "source": "copies per cell: Lux 2016 Blood",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "Rh-associated glycoprotein, an ammonium transporter.",
+    "confidence": 0.6,
+    "scale": "area"
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-Q02094-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-Q02094-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 95.62,
+    "fraction_plddt_low_or_very_low": 0.032,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-Q02094-F1-model_v6.cif",
+    "retrieved": "2026-12-13T00:35:27Z",
+    "confidence": 0.956,
+    "needs_attention": false
+   },
+   "membrane": {
+    "type": "integral",
+    "orientation": {
+     "source": "computed",
+     "method": "TM-span axes + UniProt topology"
+    }
+   },
+   "glycans": {
+    "sites": [
+     {
+      "position": 37,
+      "type": "N-linked (GlcNAc...) asparagine"
+     },
+     {
+      "position": 355,
+      "type": "N-linked (GlcNAc...) asparagine"
+     }
+    ],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [
+     [
+      3,
+      23,
+      "Helical"
+     ],
+     [
+      52,
+      72,
+      "Helical"
+     ],
+     [
+      80,
+      100,
+      "Helical"
+     ],
+     [
+      114,
+      134,
+      "Helical"
+     ],
+     [
+      143,
+      163,
+      "Helical"
+     ],
+     [
+      168,
+      188,
+      "Helical"
+     ],
+     [
+      209,
+      229,
+      "Helical"
+     ],
+     [
+      240,
+      260,
+      "Helical"
+     ],
+     [
+      269,
+      291,
+      "Helical"
+     ],
+     [
+      296,
+      318,
+      "Helical"
+     ],
+     [
+      333,
+      353,
+      "Helical"
+     ],
+     [
+      363,
+      383,
+      "Helical"
+     ]
+    ],
+    "topological_domains": [
+     [
+      1,
+      2,
+      "Cytoplasmic"
+     ],
+     [
+      24,
+      51,
+      "Extracellular"
+     ],
+     [
+      73,
+      79,
+      "Cytoplasmic"
+     ],
+     [
+      101,
+      113,
+      "Extracellular"
+     ],
+     [
+      135,
+      142,
+      "Cytoplasmic"
+     ],
+     [
+      164,
+      167,
+      "Extracellular"
+     ],
+     [
+      189,
+      208,
+      "Cytoplasmic"
+     ],
+     [
+      230,
+      239,
+      "Extracellular"
+     ],
+     [
+      261,
+      268,
+      "Cytoplasmic"
+     ],
+     [
+      292,
+      295,
+      "Extracellular"
+     ],
+     [
+      319,
+      332,
+      "Cytoplasmic"
+     ],
+     [
+      354,
+      362,
+      "Extracellular"
+     ],
+     [
+      384,
+      409,
+      "Cytoplasmic"
+     ]
+    ],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Alternative splicing",
+    "Ammonia transport",
+    "Direct protein sequencing",
+    "Disease variant",
+    "Glycoprotein",
+    "Hereditary hemolytic anemia",
+    "Membrane",
+    "Proteomics identification",
+    "Reference proteome",
+    "Transmembrane",
+    "Transmembrane helix",
+    "Transport"
+   ]
+  },
+  {
+   "accession": "Q08495",
+   "uniprot": "Q08495",
+   "entry_name": "DEMA_HUMAN",
+   "gene": "DMTN",
+   "locus": "",
+   "name": "Dematin",
+   "kind": "protein",
+   "length": 405,
+   "mass_da": 45514,
+   "localization": {
+    "compartment": "cortex",
+    "region_compartment": "cortex",
+    "fraction": 1.0,
+    "distribution": {
+     "cortex": 1.0
+    },
+    "source": "config proteins[] (Lux 2016 Blood)",
+    "confidence": 0.6,
+    "membrane_mode": null,
+    "n_tm": 0
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 140000.0,
+    "source": "copies per cell: Lux 2016 Blood",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "",
+    "confidence": 0.6,
+    "scale": "area"
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-Q08495-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-Q08495-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 63.41,
+    "fraction_plddt_low_or_very_low": 0.603,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-Q08495-F1-model_v6.cif",
+    "retrieved": "2026-12-13T00:35:28Z",
+    "confidence": 0.634,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Actin capping",
+    "Actin-binding",
+    "Alternative splicing",
+    "Cell membrane",
+    "Cell projection",
+    "Cytoplasm",
+    "Cytoskeleton",
+    "Direct protein sequencing",
+    "Disulfide bond",
+    "Membrane",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Reference proteome",
+    "Repeat",
+    "Tumor suppressor"
+   ]
+  },
+  {
+   "accession": "Q08722",
+   "uniprot": "Q08722",
+   "entry_name": "CD47_HUMAN",
+   "gene": "CD47",
+   "locus": "",
+   "name": "Leukocyte surface antigen CD47",
+   "kind": "protein",
+   "length": 323,
+   "mass_da": 35214,
+   "localization": {
+    "compartment": "plasma_membrane",
+    "region_compartment": "plasma_membrane",
+    "fraction": 1.0,
+    "distribution": {
+     "plasma_membrane": 1.0
+    },
+    "source": "config proteins[] (Lux 2016 Blood)",
+    "confidence": 0.5,
+    "membrane_mode": "integral",
+    "n_tm": 5
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 25000.0,
+    "source": "copies per cell: Lux 2016 Blood",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "The do-not-eat-me signal that keeps macrophages from clearing the cell.",
+    "confidence": 0.5,
+    "scale": "area"
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-Q08722-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-Q08722-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 86.31,
+    "fraction_plddt_low_or_very_low": 0.155,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-Q08722-F1-model_v6.cif",
+    "retrieved": "2026-12-11T18:02:00Z",
+    "confidence": 0.863,
+    "needs_attention": false
+   },
+   "membrane": {
+    "type": "integral",
+    "orientation": {
+     "source": "computed",
+     "method": "TM-span axes + UniProt topology"
+    }
+   },
+   "glycans": {
+    "sites": [
+     {
+      "position": 23,
+      "type": "N-linked (GlcNAc...) asparagine"
+     },
+     {
+      "position": 34,
+      "type": "N-linked (GlcNAc...) asparagine"
+     },
+     {
+      "position": 50,
+      "type": "N-linked (GlcNAc...) asparagine"
+     },
+     {
+      "position": 73,
+      "type": "N-linked (GlcNAc...) asparagine"
+     },
+     {
+      "position": 111,
+      "type": "N-linked (GlcNAc...) asparagine"
+     },
+     {
+      "position": 206,
+      "type": "N-linked (GlcNAc...) asparagine"
+     }
+    ],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [
+     [
+      142,
+      162,
+      "Helical"
+     ],
+     [
+      177,
+      197,
+      "Helical"
+     ],
+     [
+      208,
+      228,
+      "Helical"
+     ],
+     [
+      236,
+      256,
+      "Helical"
+     ],
+     [
+      269,
+      289,
+      "Helical"
+     ]
+    ],
+    "topological_domains": [
+     [
+      19,
+      141,
+      "Extracellular"
+     ],
+     [
+      163,
+      176,
+      "Cytoplasmic"
+     ],
+     [
+      198,
+      207,
+      "Extracellular"
+     ],
+     [
+      229,
+      235,
+      "Cytoplasmic"
+     ],
+     [
+      257,
+      268,
+      "Extracellular"
+     ],
+     [
+      290,
+      323,
+      "Cytoplasmic"
+     ]
+    ],
+    "signal": [
+     [
+      1,
+      18,
+      ""
+     ]
+    ],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Alternative splicing",
+    "Angiogenesis",
+    "Apoptosis",
+    "Cell adhesion",
+    "Cell membrane",
+    "Direct protein sequencing",
+    "Disulfide bond",
+    "Glycoprotein",
+    "Immunoglobulin domain",
+    "Inflammatory response",
+    "Membrane",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Pyrrolidone carboxylic acid",
+    "Reference proteome",
+    "Signal",
+    "Transmembrane",
+    "Transmembrane helix"
+   ]
+  },
+  {
+   "accession": "Q14773",
+   "uniprot": "Q14773",
+   "entry_name": "ICAM4_HUMAN",
+   "gene": "ICAM4",
+   "locus": "",
+   "name": "Intercellular adhesion molecule 4",
+   "kind": "protein",
+   "length": 271,
+   "mass_da": 29265,
+   "localization": {
+    "compartment": "plasma_membrane",
+    "region_compartment": "plasma_membrane",
+    "fraction": 1.0,
+    "distribution": {
+     "plasma_membrane": 1.0
+    },
+    "source": "config proteins[] (Lux 2016 Blood)",
+    "confidence": 0.5,
+    "membrane_mode": "integral",
+    "n_tm": 1
+   },
+   "abundance": {
+    "ppm": null,
+    "ppm_in_compartment": null,
+    "copies_per_cell": 3000.0,
+    "source": "copies per cell: Lux 2016 Blood",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "note": "",
+    "confidence": 0.5,
+    "scale": "area"
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-Q14773-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-Q14773-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 83.25,
+    "fraction_plddt_low_or_very_low": 0.228,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-Q14773-F1-model_v6.cif",
+    "retrieved": "2026-12-13T00:35:30Z",
+    "confidence": 0.833,
+    "needs_attention": false
+   },
+   "membrane": {
+    "type": "integral",
+    "orientation": {
+     "source": "computed",
+     "method": "TM-span axes + UniProt topology"
+    }
+   },
+   "glycans": {
+    "sites": [
+     {
+      "position": 68,
+      "type": "N-linked (GlcNAc...) asparagine"
+     },
+     {
+      "position": 78,
+      "type": "N-linked (GlcNAc...) asparagine"
+     },
+     {
+      "position": 190,
+      "type": "N-linked (GlcNAc...) asparagine"
+     },
+     {
+      "position": 223,
+      "type": "N-linked (GlcNAc...) asparagine"
+     }
+    ],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [
+     [
+      241,
+      261,
+      "Helical"
+     ]
+    ],
+    "topological_domains": [
+     [
+      31,
+      240,
+      "Extracellular"
+     ],
+     [
+      262,
+      271,
+      "Cytoplasmic"
+     ]
+    ],
+    "signal": [
+     [
+      1,
+      30,
+      ""
+     ]
+    ],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "Alternative splicing",
+    "Blood group antigen",
+    "Cell adhesion",
+    "Cell membrane",
+    "Direct protein sequencing",
+    "Disulfide bond",
+    "Glycoprotein",
+    "Immunoglobulin domain",
+    "Membrane",
+    "Proteomics identification",
+    "Reference proteome",
+    "Repeat",
+    "Secreted",
+    "Signal",
+    "Transmembrane",
+    "Transmembrane helix"
+   ]
+  }
+ ],
+ "complexes": [
+  {
+   "id": "hemoglobin",
+   "name": "Hemoglobin A (alpha2 beta2)",
+   "kind": "complex",
+   "compartment": "cytosol",
+   "localization": {
+    "compartment": "cytosol",
+    "region_compartment": "cytosol",
+    "source": "config complexes[]",
+    "confidence": 0.9
+   },
+   "members": [],
+   "membrane_chains": [],
+   "bulk_side": "inner",
+   "abundance": {
+    "ppm_in_compartment": null,
+    "copies_per_cell": 280000000.0,
+    "source": "copies per cell: mean corpuscular hemoglobin about 30 pg / 64.5 kDa",
+    "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
+    "scale": "volume",
+    "note": "About 97% of the cytosolic protein mass; roughly 5 mM in the cell, which is why red cells look the way they do.",
+    "confidence": 0.85
+   },
+   "structure": {
+    "source": "PDB",
+    "id": "1HHO",
+    "chain": "*",
+    "method": "X-RAY DIFFRACTION",
+    "resolution_A": 2.1,
+    "title": "STRUCTURE OF HUMAN OXYHAEMOGLOBIN AT 2.1 ANGSTROMS RESOLUTION",
+    "url": "https://files.rcsb.org/download/1HHO.cif.gz",
+    "confidence": 0.9,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "provenance": {
+    "definition": "config complexes[]"
+   }
+  }
+ ]
+}

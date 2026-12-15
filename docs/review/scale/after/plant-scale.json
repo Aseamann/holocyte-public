@@ -1,0 +1,280 @@
+{
+  "context": true,
+  "region": [
+    [
+      -240,
+      -155,
+      -180
+    ],
+    [
+      240,
+      190,
+      180
+    ]
+  ],
+  "blobs": 233535,
+  "onLoad": 0,
+  "counts": [
+    5500,
+    419
+  ],
+  "plate": false,
+  "fixed": 460407,
+  "frames": {
+    "far": {
+      "nm": 43000,
+      "scale": 0,
+      "target": [
+        0,
+        -8100,
+        0
+      ],
+      "visible": 2198,
+      "layers": 16,
+      "streamed": 0
+    },
+    "mid": {
+      "nm": 3200,
+      "scale": 0.5,
+      "target": [
+        -10,
+        1,
+        0
+      ],
+      "visible": 6296,
+      "layers": 3,
+      "streamed": 0
+    },
+    "near": {
+      "nm": 109,
+      "scale": 1,
+      "target": [
+        -10,
+        1,
+        0
+      ],
+      "visible": 6238,
+      "layers": 237,
+      "streamed": 3727
+    },
+    "retreat": {
+      "nm": 3200,
+      "scale": 0.5,
+      "target": [
+        -10,
+        1,
+        0
+      ],
+      "visible": 6296,
+      "layers": 3,
+      "streamed": 0
+    },
+    "return": {
+      "nm": 43000,
+      "scale": 0,
+      "target": [
+        0,
+        -8100,
+        0
+      ],
+      "visible": 2198,
+      "layers": 16,
+      "streamed": 0
+    }
+  },
+  "fine": 143,
+  "destinations": {
+    "cytosol": {
+      "nm": 30,
+      "scale": 1,
+      "target": [
+        -41.08240509033203,
+        -79.24871826171875,
+        -11.630142211914062
+      ],
+      "visible": 6300,
+      "layers": 166,
+      "streamed": 2537
+    },
+    "nucleus": {
+      "nm": 11400,
+      "scale": 0,
+      "target": [
+        -10700,
+        -8100,
+        0
+      ],
+      "visible": 5294,
+      "layers": 9,
+      "streamed": 0
+    },
+    "chromatin": {
+      "nm": 145,
+      "scale": 1,
+      "target": [
+        -10700,
+        -6530,
+        0
+      ],
+      "visible": 6300,
+      "layers": 1070,
+      "streamed": 7983
+    },
+    "mito_matrix": {
+      "nm": 146,
+      "scale": 1,
+      "target": [
+        -10830,
+        -14269,
+        4006
+      ],
+      "visible": 6300,
+      "layers": 1216,
+      "streamed": 9727
+    },
+    "cristae": {
+      "nm": 140,
+      "scale": 1,
+      "target": [
+        -10828,
+        -14570,
+        4006
+      ],
+      "visible": 6300,
+      "layers": 1264,
+      "streamed": 9594
+    },
+    "er_membrane": {
+      "nm": 137,
+      "scale": 1,
+      "target": [
+        -10600,
+        -4379,
+        0
+      ],
+      "visible": 6300,
+      "layers": 989,
+      "streamed": 9648
+    },
+    "golgi": {
+      "nm": 137,
+      "scale": 1,
+      "target": [
+        -10700,
+        -12103,
+        0
+      ],
+      "visible": 6300,
+      "layers": 976,
+      "streamed": 8937
+    },
+    "vacuole": {
+      "nm": 34000,
+      "scale": 0,
+      "target": [
+        1900,
+        -8100,
+        0
+      ],
+      "visible": 3555,
+      "layers": 14,
+      "streamed": 0
+    },
+    "sap": {
+      "nm": 23,
+      "scale": 1,
+      "target": [
+        1900,
+        -8100,
+        0
+      ],
+      "visible": 6300,
+      "layers": 4722,
+      "streamed": 91965
+    },
+    "tonoplast": {
+      "nm": 106,
+      "scale": 1,
+      "target": [
+        1900,
+        -2870,
+        0
+      ],
+      "visible": 6300,
+      "layers": 466,
+      "streamed": 8919
+    },
+    "envelope": {
+      "nm": 110,
+      "scale": 1,
+      "target": [
+        0,
+        -552,
+        0
+      ],
+      "visible": 6300,
+      "layers": 913,
+      "streamed": 8419
+    },
+    "grana": {
+      "nm": 125,
+      "scale": 1,
+      "target": [
+        614.8631294424196,
+        -1396.4507711628287,
+        -52.03303157138466
+      ],
+      "visible": 6300,
+      "layers": 871,
+      "streamed": 5680
+    },
+    "chloroplast": {
+      "nm": 4350,
+      "scale": 0,
+      "target": [
+        0,
+        -1390,
+        0
+      ],
+      "visible": 6300,
+      "layers": 8,
+      "streamed": 0
+    },
+    "stroma": {
+      "nm": 65,
+      "scale": 1,
+      "target": [
+        0,
+        -1390,
+        0
+      ],
+      "visible": 6300,
+      "layers": 468,
+      "streamed": 2144
+    },
+    "wall": {
+      "nm": 592,
+      "scale": 1,
+      "target": [
+        0,
+        82,
+        0
+      ],
+      "visible": 4585,
+      "layers": 17,
+      "streamed": 0
+    },
+    "plasma_membrane": {
+      "nm": 85,
+      "scale": 1,
+      "target": [
+        505,
+        0,
+        0
+      ],
+      "visible": 6300,
+      "layers": 349,
+      "streamed": 2575
+    }
+  }
+}

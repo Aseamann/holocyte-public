@@ -1,0 +1,119 @@
+{
+ "n": 686,
+ "tot_copies": 127951.5,
+ "rows": [
+  [
+   "Copy number (detected in PaxDb)",
+   562,
+   127703.5
+  ],
+  [
+   "Any structure",
+   685,
+   127949.5
+  ],
+  [
+   "  experimental (PDB)",
+   74,
+   28925.7
+  ],
+  [
+   "  AlphaFold DB",
+   611,
+   99023.8
+  ],
+  [
+   "Structure confidence >= threshold",
+   614,
+   123892.7
+  ],
+  [
+   "Membrane-associated",
+   220,
+   14894.8
+  ],
+  [
+   "  with an orientation",
+   220,
+   14894.8
+  ],
+  [
+   "  oriented by OPM",
+   1,
+   108.9
+  ]
+ ],
+ "compartments": [
+  [
+   "cytoplasm",
+   337,
+   82853.60000000002
+  ],
+  [
+   "membrane",
+   146,
+   10148.199999999997
+  ],
+  [
+   "lipoprotein",
+   52,
+   1819.8999999999994
+  ],
+  [
+   "ribosome",
+   52,
+   15500.300000000001
+  ],
+  [
+   "nucleoid",
+   48,
+   6655.500000000001
+  ],
+  [
+   "surface",
+   18,
+   5973.5
+  ],
+  [
+   "membrane_peripheral",
+   18,
+   2172.2
+  ],
+  [
+   "attachment_organelle",
+   11,
+   2073.8
+  ],
+  [
+   "attachment_organelle_membrane",
+   4,
+   754.5
+  ]
+ ],
+ "loc_sources": [
+  [
+   "predicted from sequence",
+   288
+  ],
+  [
+   "UniProt subcellular location",
+   139
+  ],
+  [
+   "UniProt transmembrane features",
+   110
+  ],
+  [
+   "UniProt keyword 'Ribosomal protein'",
+   52
+  ],
+  [
+   "UniProt lipidation / Lipid-anchor topology",
+   49
+  ],
+  [
+   "UniProt keywords",
+   48
+  ]
+ ]
+}
