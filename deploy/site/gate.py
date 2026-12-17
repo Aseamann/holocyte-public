@@ -33,6 +33,7 @@ import html
 import json
 import mimetypes
 import os
+import re
 import secrets
 import sys
 import threading
@@ -205,15 +206,234 @@ def store_request(path, ip: str, raw: bytes):
     REQ_LOG.setdefault(ip, []).append(now)
     return 200, "Thanks! Your suggestion was saved."
 
+# ---------------------------------------------------------------- indexable pages
+# Each scene gets a real URL a crawler can follow, with its own title, description, canonical
+# link and a visible paragraph. The viewer is still one page; these pages serve the same HTML
+# with the scene preselected, a <base> so relative assets still resolve, and the SEO block
+# rewritten. Text is written from the built scenes, not invented: counts come from
+# scene.json "counts.instances".
+SITE_URL = os.environ.get("SITE_URL", "https://holocyte.austinseamann.com")
+
+SCENE_PAGES = [
+    {"slug": "mycoplasma-pneumoniae", "scene": "mpneumoniae", "name": "Mycoplasma pneumoniae",
+     "title": "Mycoplasma pneumoniae in 3D: a whole bacterial cell, molecule by molecule",
+     "desc": "A complete 3D model of a Mycoplasma pneumoniae cell: about 148,000 molecules of 624 kinds, "
+             "built from PDB and AlphaFold structures at abundances measured by proteomics. Free in your browser.",
+     "about": "<p><b>Mycoplasma pneumoniae</b> is one of the smallest free-living bacteria, and small enough "
+              "that a whole cell can be modelled molecule by molecule. This scene holds about 148,000 molecules "
+              "of 624 kinds inside a cell roughly 700 nm across. Every protein is a real structure from the "
+              "<a href=\"https://www.rcsb.org/\">PDB</a> or <a href=\"https://alphafold.ebi.ac.uk/\">AlphaFold DB</a>, "
+              "present in the numbers that proteomics (<a href=\"https://pax-db.org/\">PaxDb</a>) measured, and "
+              "placed in the compartment where it is known or predicted to sit. Because it lacks a cell wall and "
+              "carries one of the smallest genomes of any culturable organism, it is a long-standing model for "
+              "asking what a cell minimally needs. Cut through it to see the ribosomes and the folded chromosome.</p>"},
+    {"slug": "e-coli", "scene": "ecoli", "name": "E. coli",
+     "title": "E. coli in 3D: ribosomes, chromosome and plasmid",
+     "desc": "An interactive 3D E. coli cell: ribosomes crowding the chromosome, a plasmid loop, and a cytosol "
+             "populated from measured protein abundances. Free, in your browser, no sign-up.",
+     "about": "<p><b>Escherichia coli</b> is the workhorse of molecular biology, and this scene shows why its "
+              "inside is so crowded. The cytosol is populated from measured protein abundances "
+              "(<a href=\"https://pax-db.org/\">PaxDb</a>) using structures from the "
+              "<a href=\"https://www.rcsb.org/\">PDB</a> and <a href=\"https://alphafold.ebi.ac.uk/\">AlphaFold DB</a>, "
+              "across 262 kinds of molecule. Follow the coral ribosomes along the edge of the violet chromosome: "
+              "in a growing cell, transcription and translation happen at the same time, so ribosomes work on "
+              "messenger RNA while it is still being made. The smaller gold loop is a plasmid, the circle of DNA "
+              "that carries the genes used in cloning and antibiotic resistance.</p>"},
+    {"slug": "neuron", "scene": "neuron", "name": "Neuron",
+     "title": "Neuron in 3D: inside a chemical synapse",
+     "desc": "Explore a chemical synapse in 3D: synaptic vesicles, the cleft and the postsynaptic density, "
+             "built from real protein structures. Free in your browser.",
+     "about": "<p>A <b>chemical synapse</b> is where one neuron passes a signal to the next, and almost all of it "
+              "happens within a gap about 20 nm wide. This scene enlarges that junction: orange synaptic vesicles "
+              "wait above the cleft, each holding thousands of neurotransmitter molecules, and the pink layer "
+              "below is the postsynaptic density, the protein mat that holds receptors in place opposite the "
+              "release site. Cryo-electron tomography shows vesicles tethered in a loose mesh rather than floating "
+              "free, and the scene follows that. Proteins come from the "
+              "<a href=\"https://www.rcsb.org/\">PDB</a> and <a href=\"https://alphafold.ebi.ac.uk/\">AlphaFold DB</a>, "
+              "with the surrounding cytosol populated from measured abundances.</p>"},
+    {"slug": "t-cell", "scene": "tcell", "name": "T cell",
+     "title": "T cell in 3D: receptors at the cell surface",
+     "desc": "A 3D model of the edge of a human CD8 T cell: about 219,000 molecules of 1,092 kinds, including the "
+             "T cell receptor, built from real structures at measured abundances. Free in your browser.",
+     "about": "<p>A <b>cytotoxic (CD8) T cell</b> is the cell that recognises and kills infected cells, and it does "
+              "so through contact. This scene models the edge of one: about 219,000 molecules of 1,092 kinds, "
+              "including the T cell receptor itself and the coreceptors and adhesion proteins around it. Structures "
+              "come from the <a href=\"https://www.rcsb.org/\">PDB</a> and "
+              "<a href=\"https://alphafold.ebi.ac.uk/\">AlphaFold DB</a>, identified through "
+              "<a href=\"https://www.uniprot.org/\">UniProt</a>, and each protein appears in the numbers "
+              "proteomics measured rather than a number chosen to look right. Zoom to the membrane to see how "
+              "densely packed the surface is, and how short the receptor gap is compared with the adhesion proteins "
+              "beside it.</p>"},
+    {"slug": "lung-epithelium", "scene": "lung", "name": "Lung cell and SARS-CoV-2",
+     "title": "SARS-CoV-2 infecting a lung cell, in 3D",
+     "desc": "Watch SARS-CoV-2 meet a human lung epithelial cell in 3D: spike, ACE2, the viral envelope and the "
+             "crowded cell surface, built from real structures. Free in your browser.",
+     "about": "<p>This scene shows a <b>human lung epithelial cell</b> at the moment <b>SARS-CoV-2</b> arrives. "
+              "The virion's spike trimers reach toward ACE2, the receptor the virus uses to get in, through a dense "
+              "forest of glycocalyx sugars that coats every cell surface and is usually left out of diagrams. "
+              "Inside the virion are its RNA genome and the nucleoproteins that package it. Structures come from "
+              "the <a href=\"https://www.rcsb.org/\">PDB</a> and "
+              "<a href=\"https://alphafold.ebi.ac.uk/\">AlphaFold DB</a>. The cell is an illustration: the "
+              "placement and timing of the infection steps are schematic, while the molecules themselves are real "
+              "structures at realistic sizes.</p>"},
+    {"slug": "fibroblast", "scene": "fibroblast", "name": "Fibroblast",
+     "title": "Fibroblast in 3D: a cell in its extracellular matrix",
+     "desc": "A 3D model of a human dermal fibroblast at its edge, in the collagen matrix it builds: about 302,000 "
+             "molecules of 1,064 kinds from real structures. Free in your browser.",
+     "about": "<p>A <b>fibroblast</b> is the cell that builds and maintains connective tissue, which means much of "
+              "the interesting material is outside it. This scene models the edge of a human dermal fibroblast "
+              "together with the <b>extracellular matrix</b> it secretes: about 302,000 molecules of 1,064 kinds. "
+              "Structures come from the <a href=\"https://www.rcsb.org/\">PDB</a> and "
+              "<a href=\"https://alphafold.ebi.ac.uk/\">AlphaFold DB</a> at abundances measured by proteomics. "
+              "Fibroblasts are also the usual starting cell for reprogramming into stem cells, and the cell type "
+              "most often grown in culture, so this crowded boundary is one of the most studied in biology.</p>"},
+    {"slug": "red-blood-cell", "scene": "rbc", "name": "Red blood cell",
+     "title": "Red blood cell in 3D: haemoglobin and the membrane skeleton",
+     "desc": "A 3D red blood cell at its edge: haemoglobin packed at its real concentration, with band 3 and the "
+             "spectrin skeleton. Built from real structures, free in your browser.",
+     "about": "<p>The <b>red blood cell</b> is the simplest human cell to model and the most extreme: it has no "
+              "nucleus and no mitochondria, and roughly a third of its weight is a single protein. This scene "
+              "models its edge with about 248,000 molecules of just 40 kinds, dominated by "
+              "<b>haemoglobin</b> at the concentration it genuinely reaches inside the cell, which is why the "
+              "interior looks solid rather than sparse. At the membrane sit band 3, the transporter that lets "
+              "carbon dioxide be carried as bicarbonate, and the spectrin skeleton that lets the cell fold through "
+              "capillaries narrower than itself and spring back. Structures come from the "
+              "<a href=\"https://www.rcsb.org/\">PDB</a> and "
+              "<a href=\"https://alphafold.ebi.ac.uk/\">AlphaFold DB</a>.</p>"},
+    {"slug": "plant-cell", "scene": "plant", "name": "Plant cell",
+     "title": "Plant cell in 3D: inside the cellulose wall",
+     "desc": "Explore a plant cell wall in 3D: cellulose bundles, the enzymes that cut them, and the cytosol "
+             "behind. Built from real protein structures, free in your browser.",
+     "about": "<p>A <b>plant cell</b> is defined by the wall around it, and this scene enlarges that edge to compare "
+              "how the wall is built and how it is broken down. Cellulose bundles give the wall its strength: they "
+              "are the most abundant organic polymer on Earth, and the reason plants can stand up without a "
+              "skeleton. Alongside them are the enzymes that cut cellulose into sugars, the same chemistry used "
+              "industrially to turn plant material into fuel. Behind the wall, the cytosol is populated from "
+              "measured protein abundances using structures from the "
+              "<a href=\"https://www.rcsb.org/\">PDB</a> and "
+              "<a href=\"https://alphafold.ebi.ac.uk/\">AlphaFold DB</a>, across 419 kinds of molecule.</p>"},
+]
+SCENE_BY_SLUG = {s["slug"]: s for s in SCENE_PAGES}
+
+
+HOME_ABOUT = (
+    "<p><b>Holocyte</b> builds whole cells from real structural data and draws them in your browser. "
+    "Every protein, ribosome and DNA segment is a measured or predicted structure from the "
+    "<a href=\"https://www.rcsb.org/\">PDB</a> and <a href=\"https://alphafold.ebi.ac.uk/\">AlphaFold DB</a>, "
+    "identified through <a href=\"https://www.uniprot.org/\">UniProt</a> and present in the numbers that "
+    "proteomics (<a href=\"https://pax-db.org/\">PaxDb</a>) measured, so the crowding you see is the "
+    "crowding that is there. Free to use, and open source.</p>"
+)
+
+
+def cell_nav(current: str = "") -> str:
+    """Ordinary links between the cell pages, so they are reachable without running JavaScript."""
+    items = "".join(
+        f'<li><a href="/cell/{s["slug"]}">{html.escape(s["name"])}</a></li>'
+        for s in SCENE_PAGES if s["slug"] != current)
+    return f'<nav class="cell-nav"><p>Other cells</p><ul>{items}</ul></nav>'
+
+
+def _esc(s: str) -> str:
+    return html.escape(s, quote=True)
+
+
+def seo_block(title: str, desc: str, url: str) -> str:
+    return (
+        f"<title>{_esc(title)}</title>\n"
+        f'<meta name="description" content="{_esc(desc)}">\n'
+        f'<link rel="canonical" href="{url}">\n'
+        f'<meta property="og:title" content="{_esc(title)}">\n'
+        f'<meta property="og:description" content="{_esc(desc)}">\n'
+        f'<meta property="og:url" content="{url}">\n'
+        f'<meta property="og:type" content="website">\n'
+        f'<meta property="og:image" content="{SITE_URL}/og.png">\n'
+        f'<meta property="og:image:width" content="1200">\n'
+        f'<meta property="og:image:height" content="630">\n'
+        f'<meta name="twitter:card" content="summary_large_image">\n'
+        '<script type="application/ld+json">\n'
+        + json.dumps({
+            "@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Holocyte",
+            "description": desc, "url": url, "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web browser",
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+            "author": {"@type": "Person", "name": "Austin Seamann", "url": "https://www.austinseamann.com"},
+        }, indent=2)
+        + "\n</script>"
+    )
+
+
+def scene_page(slug: str) -> bytes | None:
+    """The viewer, with one scene preselected and its own head tags and description."""
+    s = SCENE_BY_SLUG.get(slug)
+    if not s:
+        return None
+    try:
+        page = (PUBLIC / "index.html").read_text(encoding="utf-8")
+    except OSError:
+        return None
+    url = f"{SITE_URL}/cell/{slug}"
+    start, end = page.find("<!--SEO-->"), page.find("<!--/SEO-->")
+    if start < 0 or end < 0:
+        return None
+    head = (
+        '<base href="/">\n'
+        + seo_block(s["title"], s["desc"], url)
+        + f'\n<script>window.HOLOCYTE_SCENE={json.dumps(s["scene"])};</script>'
+    )
+    page = page[:start] + head + page[end + len("<!--/SEO-->"):]
+    # Fill the visible panel. It is ordinary markup, shown to everyone, not crawler-only text.
+    page = page.replace(
+        '<details id="aboutCell" hidden><summary>About this cell</summary><div id="aboutCellText"></div></details>',
+        f'<details id="aboutCell"><summary>About this cell</summary><div id="aboutCellText">{s["about"]}{cell_nav(slug)}</div></details>',
+        1)
+    return page.encode("utf-8")
+
+
+def home_page() -> bytes | None:
+    """The landing page, with the same visible description and links the cell pages carry."""
+    try:
+        page = (PUBLIC / "index.html").read_text(encoding="utf-8")
+    except OSError:
+        return None
+    return page.replace(
+        '<details id="aboutCell" hidden><summary>About this cell</summary><div id="aboutCellText"></div></details>',
+        f'<details id="aboutCell"><summary>About Holocyte</summary>'
+        f'<div id="aboutCellText">{HOME_ABOUT}{cell_nav()}</div></details>',
+        1).encode("utf-8")
+
+
+def robots_txt() -> bytes:
+    return (f"User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {SITE_URL}/sitemap.xml\n").encode()
+
+
+def sitemap_xml() -> bytes:
+    try:
+        stamp = time.strftime("%Y-%m-%d", time.gmtime((PUBLIC / "index.html").stat().st_mtime))
+    except OSError:
+        stamp = time.strftime("%Y-%m-%d", time.gmtime())
+    urls = [(SITE_URL + "/", "1.0")] + [(f"{SITE_URL}/cell/{s['slug']}", "0.8") for s in SCENE_PAGES]
+    body = "".join(
+        f"  <url><loc>{u}</loc><lastmod>{stamp}</lastmod><priority>{pr}</priority></url>\n"
+        for u, pr in urls)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            f"{body}</urlset>\n").encode()
+
+
 # ---------------------------------------------------------------- visit tracking
 # Cookieless and IP-free. A visitor is counted as a salted hash of address and user agent;
 # the salt is random per process and rotates daily, so yesterday's hashes cannot be matched
 # to today's and nothing here identifies a person. Raw addresses are never written.
 STATS_FILE = os.environ.get("STATS_FILE", "/data/analytics.jsonl")
+# Googlebot and Bingbot render JavaScript, so once the site is indexed they would fire the same
+# beacons a person does and inflate every number. Count them separately instead.
+BOT_RE = re.compile(r"bot|crawl|spider|slurp|googlebot|bingbot|duckduckbot|yandexbot|"
+                    r"baiduspider|facebookexternalhit|twitterbot|slackbot|linkedinbot", re.I)
 STATS_EVENTS = {"view", "scene", "panel", "tour", "compartment", "pathway", "animate", "suggest"}
 STATS_LOCK = threading.Lock()
 STATS = {"salt": secrets.token_bytes(16), "day": "", "seen": set(),
-         "events": {}, "scenes": {}, "visits": 0, "started": time.time()}
+         "events": {}, "scenes": {}, "visits": 0, "bots": 0, "started": time.time()}
 
 
 def _stats_day(now: float) -> str:
@@ -238,6 +458,10 @@ def record_hit(ip: str, ua: str, raw: bytes):
     event = str(d.get("event", "")).strip().lower()[:20]
     if event not in STATS_EVENTS:
         return 400, "bad"
+    if BOT_RE.search(ua or ""):
+        with STATS_LOCK:
+            STATS["bots"] += 1
+        return 204, ""   # counted as a bot, kept out of visitors, events, scenes and the log
     scene = " ".join(str(d.get("scene", "")).split())[:40]
     detail = " ".join(str(d.get("detail", "")).split())[:60]
     with STATS_LOCK:
@@ -269,6 +493,9 @@ def metrics_text() -> bytes:
             "# HELP holocyte_visitors_today Distinct visitors seen today (salted hash, resets daily).",
             "# TYPE holocyte_visitors_today gauge",
             f"holocyte_visitors_today {STATS['visits']}",
+            "# HELP holocyte_bot_hits_total Beacons from crawlers, excluded from every count above.",
+            "# TYPE holocyte_bot_hits_total counter",
+            f"holocyte_bot_hits_total {STATS['bots']}",
             "# HELP holocyte_uptime_seconds Seconds since this gate started.",
             "# TYPE holocyte_uptime_seconds gauge",
             f"holocyte_uptime_seconds {int(time.time() - STATS['started'])}",
@@ -312,7 +539,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "same-origin")
-        self.send_header("X-Robots-Tag", "noindex, nofollow")
+        if urllib.parse.urlsplit(self.path).path.startswith(("/api/", "/login", "/logout", "/metrics")):
+            self.send_header("X-Robots-Tag", "noindex, nofollow")
         self.send_header("X-Frame-Options", "SAMEORIGIN")
         for k, v in (extra or {}).items():
             self.send_header(k, v)
@@ -334,10 +562,23 @@ class Handler(BaseHTTPRequestHandler):
                              f"{COOKIE}=; Max-Age=0; Path=/; HttpOnly; Secure; SameSite=Lax"})
         if path == "/healthz":
             return self.send(200, b"ok", "text/plain")
+        if path == "/robots.txt":
+            return self.send(200, robots_txt(), "text/plain; charset=utf-8")
+        if path == "/sitemap.xml":
+            return self.send(200, sitemap_xml(), "application/xml; charset=utf-8")
+        if path.startswith("/cell/"):
+            body = scene_page(path[len("/cell/"):].strip("/"))
+            if body is None:
+                return self.send(404, b"not found", "text/plain")
+            return self.send(200, body)
         if path == "/metrics":  # SWAG blocks this from the internet; scraped over the tailnet
             return self.send(200, metrics_text(), "text/plain; version=0.0.4")
         if not OPEN and path not in PUBLIC_ASSETS and not valid_session(self.cookie()):
             return self.landing()
+        if path in ("/", "/index.html"):
+            body = home_page()
+            if body is not None:
+                return self.send(200, body)
         self.static(path)
 
     def static(self, path: str):

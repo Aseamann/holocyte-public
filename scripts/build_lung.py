@@ -314,14 +314,10 @@ def entry(name, color, beads):
 
 
 for side in (-1,1):
-    neck, upper = [], []
+    neck = []
     for a in np.linspace(-math.pi/2,math.pi/2,38):
         neck.extend(ring(17-(7+side*2)*math.cos(a),7+(7+side*2)*math.sin(a),.53))
-    radius = 42-2*side
-    for angle in np.linspace(math.asin(17/radius),math.pi,143):
-        upper.extend(ring(radius*math.sin(angle),52-radius*math.cos(angle),.57))
     entry('Fusion pore',[.91,.64,.44],neck)
-    entry('Fusing envelope',[.73,.48,.7],upper)
 entry('Released viral RNA',gold,[(5*math.sin(y/4)+max(0,-y)*.45,y,-3+2*math.sin(y/3),1.05)
                                 for y in np.arange(-46,69,.64)])
 entry('Nucleoprotein clusters',[.33,.72,.76],
@@ -491,12 +487,19 @@ context = dict(version=1, seed=91,
     cytoplasm_color=[.42,.5,.72], mitochondria=dict(count=72, radius=185, length=[800,2100], color=[.9,.47,.38]),
     golgi=dict(on=True,color=[.94,.71,.35]), granules=dict(count=0, color=[.52,.7,.75],name='Vesicles'),
     region=dict(box=bounds,pm_y=0))
-scene = dict(templates=templates,fusion_center=fusing_center.tolist(),assembly_center=assembly,illustration='lung', format='holocyte-scene', version=2, scene_version='1.10', context=context, built='2026-12-13',
+scene = dict(templates=templates,fusion_center=fusing_center.tolist(),assembly_center=assembly,illustration='lung', format='holocyte-scene', version=2, scene_version='1.11', context=context, built='2026-12-13',
              caption='Illustrative epithelial cell. Choose Infection site to explore the molecular cutaway. Placement and timing are schematic.',
              organism={'name':'Human lung epithelium · SARS-CoV-2 illustration'}, bounds=bounds,
              region={'box':bounds}, lods=[dict(name='residue',file='shapes_residue.bin',count=len(detail))], files={'instances':'instances.bin','shapes':'shapes.bin'},
              membranes=[dict(id='pm', shape='plane', center=[55,0,0], axis=[0,1,0], basis=[[1,0,0],[0,0,-1]], size=[470,220], thickness=4,holes=[[fusion,17.1]]),
                         dict(id='envelope',shape='sphere',center=center,radius=42,thickness=4,
+                             lipid_colors=[[.73,.48,.7],[.82,.61,.76]],lipid_weights=[.76,.24]),
+                        # The fusing particle. Same sphere as the free virion, with the bottom cap
+                        # removed where it opens into the plasma membrane: the pore beads cover
+                        # that neck. 17.6 nm reaches the rim at horizontal radius 17, which is
+                        # where the bead envelope used to stop.
+                        dict(id='fusing_envelope',shape='sphere',center=fusing_center.tolist(),radius=42,thickness=4,
+                             holes=[[np.add(fusing_center,[0,-42,0]).tolist(),17.6]],
                              lipid_colors=[[.73,.48,.7],[.82,.61,.76]],lipid_weights=[.76,.24])],
              types=types, counts=dict(instances=len(instances), shape_spheres=len(shapes)),
              sources=['https://www.rcsb.org/structure/6M17','https://www.rcsb.org/structure/6XR8','https://www.rcsb.org/structure/7A94','https://www.rcsb.org/structure/6QZP','https://pmc.ncbi.nlm.nih.gov/articles/PMC11721117/'],

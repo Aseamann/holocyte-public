@@ -5,7 +5,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$ROOT/deploy/site/public"
 rm -rf "$OUT" && mkdir -p "$OUT"
-cp "$ROOT/viewer/index.html" "$ROOT/viewer/viewer.js" "$ROOT/viewer/style.css" "$ROOT/viewer/favicon.svg" "$OUT/"
+cp "$ROOT/viewer/index.html" "$ROOT/viewer/viewer.js" "$ROOT/viewer/style.css" "$ROOT/viewer/favicon.svg" "$ROOT/viewer/og.png" "$OUT/"
 cp "$ROOT/viewer/scenes.json" "$OUT/"
 # every scene in scenes.json; public edition: residue detail only (atom detail is for host renders)
 python3 - "$ROOT/viewer" "$OUT" <<'PY'

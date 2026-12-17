@@ -1,5 +1,8 @@
 // Viewer version: bump on every change that users should be able to see (tracker: First added / Last updated).
-const VIEWER_VERSION = '4.17.0';
+const VIEWER_VERSION = '4.19.0';
+// A scene page is served with its own <title>. Keep it rather than resetting the tab name
+// on every HUD update, which would undo it for readers and for crawlers that run scripts.
+const PAGE_TITLE = document.title;
 // Holocyte viewer: WebGL2 sphere-impostor renderer for Holocyte scenes (docs/SCENE_FORMAT.md v1).
 // No dependencies. Pipeline per frame:
 //   G-buffer (color, normal, instance id, depth)  <- far proxies, detail spheres, procedural lipids
@@ -2420,7 +2423,7 @@ function buildLOD(dt) {
   s.nearResidues=close && !!s.resTex && (!s.authored || !!s.crowd);
   const qBudget=QUALITY[S.quality].budget;
   const budget=S.quality==='cinema' ? qBudget*clamp(F.aspect/1.65,1.22,2) :
-    s.authored && s.crowd ? Math.max(440000,qBudget) : s.json.illustration ? Math.max(300000,qBudget) : qBudget;
+    s.authored && s.crowd ? Math.max(440000,qBudget) : s.json.illustration ? Math.max(300000,qBudget*2.5) : qBudget;
   const [ex, ey, ez] = F.eye, fw = F.fwd, rt = F.right, up = F.up;
   const ty = Math.tan(cam.fov / 2) * (1 + Math.abs(F.shiftY || 0)), tx = Math.tan(cam.fov / 2) * F.aspect * (1 + Math.abs(F.shift));
   const kx = Math.sqrt(1 + tx * tx), ky = Math.sqrt(1 + ty * ty);
@@ -2964,7 +2967,7 @@ function frame(now) {
         `detail ${fmt(molScale() > .01 ? lodStats.inst : 0)} mol, ${fmt(molScale() > .01 ? lodStats.spheres : 0)} spheres\n` +
         `proxies ${fmt(molScale() > .01 ? scene.n - lodStats.inst : 0)}` + (st.lip ? `, lipids ${fmt(st.lip)}` : '') +
         (FB.box ? `\nfocus box ${fmt(FB.inst)} mol, ${fmt(FB.spheres)} residue spheres` : '');
-      document.title = 'Holocyte';
+      document.title = PAGE_TITLE;
       canvas.dataset.frames = frameCount;
     }
   } catch (e) {
@@ -3143,7 +3146,7 @@ const TRACK = { on: /^https?:$/.test(location.protocol) && !/claude\.ai$/.test(l
 function track(event, detail) {
   if (!TRACK.on) return;
   try {
-    const body = JSON.stringify({ event, scene: sceneBase ? sceneBase.replace(/\/$/, '') : '',
+    const body = JSON.stringify({ event, scene: sceneBase ? sceneBase.replace(/^\.\//, '').replace(/\/$/, '') : '',
                                   detail: detail || '' });
     const blob = new Blob([body], { type: 'application/json' });
     if (!navigator.sendBeacon || !navigator.sendBeacon('/api/hit', blob)) {
@@ -3447,6 +3450,10 @@ const REFINEMENT = {
   mpneumoniae:[['Nucleoid and surface','Chromosome folding, molecular positions and membrane packing are modeled.']]
 };
 function showRefinement(s) {
+  // Internal QA notes: which parts of a scene are measured and which are illustrative. They are
+  // for working on the model, so the public build leaves them out.
+  if (window.HOLOCYTE_EDITION === 'public') { $('coverage').hidden = true; return; }
+  $('coverage').hidden = false;
   const key=s.json.environment || s.json.illustration || $('sceneSel').value;
   const f=s.json.fidelity;
   const rows=REFINEMENT[key] || [['Coverage','Experimental structures can have illustrative positions and surrounding geometry.']];
@@ -8534,6 +8541,7 @@ $('roadList').addEventListener('click', (e) => {
 function scenePathFor(id) { if (id==='tcr' || id==='tcr6') id='tcell'; const x = SCENES.find((y) => y.id === id); return x ? './' + x.path.replace(/^\.\//, '').replace(/\/?$/, '/') : null; }
 function initialScenePath() {
   if (params.get('scene')) return params.get('scene').replace(/\/?$/, '/');
+  if (window.HOLOCYTE_SCENE) return scenePathFor(window.HOLOCYTE_SCENE) || './' + String(window.HOLOCYTE_SCENE).replace(/\/?$/, '/');
   const h = location.hash.replace(/^#/, '');
   return scenePathFor(h) || (SCENES[0] ? scenePathFor(SCENES[0].id) : './scene/');
 }

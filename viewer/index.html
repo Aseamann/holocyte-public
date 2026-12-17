@@ -2,7 +2,32 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Holocyte</title>
+<!--SEO-->
+<title>Holocyte: interactive 3D whole-cell molecular viewer</title>
+<meta name="description" content="Explore real cells in 3D in your browser, free. Holocyte builds every protein, ribosome and DNA segment from PDB and AlphaFold structures at measured abundances: E. coli, neuron, T cell and more.">
+<link rel="canonical" href="https://holocyte.austinseamann.com/">
+<meta property="og:title" content="Holocyte: interactive 3D whole-cell molecular viewer">
+<meta property="og:description" content="Explore real cells in 3D in your browser, free. Every protein, ribosome and DNA segment built from PDB and AlphaFold structures at measured abundances.">
+<meta property="og:url" content="https://holocyte.austinseamann.com/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://holocyte.austinseamann.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Holocyte",
+  "description": "An interactive 3D whole-cell molecular viewer. Builds cells from real structural data at measured abundances and renders them in the browser.",
+  "url": "https://holocyte.austinseamann.com/",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web browser",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Austin Seamann", "url": "https://www.austinseamann.com" }
+}
+</script>
+<!--/SEO-->
 <meta name="claude:search" content="Holocyte is an interactive 3D whole-cell molecular viewer that renders every protein, ribosome and DNA segment of a packed bacterial cell as ray-cast sphere impostors in WebGL2. It uses ambient occlusion, molecule outlines and depth fog for an illustration-style look. A cutaway plane and thin-slab mode show Goodsell-style cross-sections, and clicking a molecule shows its gene, UniProt entry and structure provenance.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPCEtLSBDZWxsIHZpZXdlciBpY29uOiBhIEdvb2RzZWxsLXN0eWxlIGNyb3NzLXNlY3Rpb24gb2YgdGhlIGNhcHN1bGUgY2VsbCAtLT4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzBiMTIyNiIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMyIDMyKSByb3RhdGUoLTMwKSBzY2FsZSgxLjE3KSB0cmFuc2xhdGUoLTMyIC0zMikiPgogICAgPCEtLSBjeXRvcGxhc20gLS0+CiAgICA8cmVjdCB4PSI5IiB5PSIxOSIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjI2IiByeD0iMTMiIGZpbGw9IiMzYTRmOWUiLz4KICAgIDwhLS0gY3Jvd2RlZCBwcm90ZWlucyAtLT4KICAgIDxnIGZpbGw9IiM3ZjkzZTAiPgogICAgICA8Y2lyY2xlIGN4PSIxNyIgY3k9IjI3IiByPSIzLjIiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjM4IiByPSIzIi8+PGNpcmNsZSBjeD0iMzUiIGN5PSIyNSIgcj0iMi44Ii8+CiAgICAgIDxjaXJjbGUgY3g9IjQ1IiBjeT0iMzciIHI9IjMuMiIvPjxjaXJjbGUgY3g9IjQ4IiBjeT0iMjciIHI9IjIuNiIvPjxjaXJjbGUgY3g9IjI5IiBjeT0iNDAiIHI9IjIuMiIvPgogICAgPC9nPgogICAgPGcgZmlsbD0iI2E5OGNlNiI+CiAgICAgIDxjaXJjbGUgY3g9IjIxIiBjeT0iMjQiIHI9IjIuMiIvPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDAiIHI9IjIuNCIvPjxjaXJjbGUgY3g9IjE0IiBjeT0iMzQiIHI9IjIiLz4KICAgIDwvZz4KICAgIDwhLS0gRE5BIG51Y2xlb2lkIC0tPgogICAgPHBhdGggZD0iTTE1IDMxIEMyMCAyMywgMjQgNDEsIDMwIDMxIFM0MCAyMywgNDQgMzIgUzUwIDM4LCA1MSAzMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjJjOTRjIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8IS0tIHJpYm9zb21lIC0tPgogICAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzNSIgcj0iNC40IiBmaWxsPSIjZTU3Mzk5Ii8+CiAgICA8Y2lyY2xlIGN4PSIzNC41IiBjeT0iMzMiIHI9IjIuNiIgZmlsbD0iI2YyOWJiOCIvPgogICAgPCEtLSBiaWxheWVyOiBvdXRlciBhbmQgaW5uZXIgbGVhZmxldHMgLS0+CiAgICA8cmVjdCB4PSI5IiB5PSIxOSIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjI2IiByeD0iMTMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VmZTNjNCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8cmVjdCB4PSIxMi4yIiB5PSIyMi4yIiB3aWR0aD0iMzkuNiIgaGVpZ2h0PSIxOS42IiByeD0iOS44IiBmaWxsPSJub25lIiBzdHJva2U9IiNlZmUzYzQiIHN0cm9rZS13aWR0aD0iMS4xIiBvcGFjaXR5PSIuNzUiLz4KICAgIDwhLS0gc3VyZmFjZSBsaXBvcHJvdGVpbnMgLS0+CiAgICA8ZyBmaWxsPSIjOWNjZjdkIj4KICAgICAgPGNpcmNsZSBjeD0iMjIiIGN5PSIxNi42IiByPSIyLjMiLz48Y2lyY2xlIGN4PSI0MSIgY3k9IjE2LjgiIHI9IjIiLz48Y2lyY2xlIGN4PSI1Ni42IiBjeT0iMzAiIHI9IjIiLz4KICAgICAgPGNpcmNsZSBjeD0iMzAiIGN5PSI0Ny40IiByPSIyLjMiLz48Y2lyY2xlIGN4PSI3LjYiIGN5PSIzNSIgcj0iMS45Ii8+PGNpcmNsZSBjeD0iNDciIGN5PSI0NyIgcj0iMS44Ii8+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4K">
 <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPCEtLSBDZWxsIHZpZXdlciBpY29uOiBhIEdvb2RzZWxsLXN0eWxlIGNyb3NzLXNlY3Rpb24gb2YgdGhlIGNhcHN1bGUgY2VsbCAtLT4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzBiMTIyNiIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMyIDMyKSByb3RhdGUoLTMwKSBzY2FsZSgxLjE3KSB0cmFuc2xhdGUoLTMyIC0zMikiPgogICAgPCEtLSBjeXRvcGxhc20gLS0+CiAgICA8cmVjdCB4PSI5IiB5PSIxOSIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjI2IiByeD0iMTMiIGZpbGw9IiMzYTRmOWUiLz4KICAgIDwhLS0gY3Jvd2RlZCBwcm90ZWlucyAtLT4KICAgIDxnIGZpbGw9IiM3ZjkzZTAiPgogICAgICA8Y2lyY2xlIGN4PSIxNyIgY3k9IjI3IiByPSIzLjIiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjM4IiByPSIzIi8+PGNpcmNsZSBjeD0iMzUiIGN5PSIyNSIgcj0iMi44Ii8+CiAgICAgIDxjaXJjbGUgY3g9IjQ1IiBjeT0iMzciIHI9IjMuMiIvPjxjaXJjbGUgY3g9IjQ4IiBjeT0iMjciIHI9IjIuNiIvPjxjaXJjbGUgY3g9IjI5IiBjeT0iNDAiIHI9IjIuMiIvPgogICAgPC9nPgogICAgPGcgZmlsbD0iI2E5OGNlNiI+CiAgICAgIDxjaXJjbGUgY3g9IjIxIiBjeT0iMjQiIHI9IjIuMiIvPjxjaXJjbGUgY3g9IjQwIiBjeT0iNDAiIHI9IjIuNCIvPjxjaXJjbGUgY3g9IjE0IiBjeT0iMzQiIHI9IjIiLz4KICAgIDwvZz4KICAgIDwhLS0gRE5BIG51Y2xlb2lkIC0tPgogICAgPHBhdGggZD0iTTE1IDMxIEMyMCAyMywgMjQgNDEsIDMwIDMxIFM0MCAyMywgNDQgMzIgUzUwIDM4LCA1MSAzMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjJjOTRjIiBzdHJva2Utd2lkdGg9IjIuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8IS0tIHJpYm9zb21lIC0tPgogICAgPGNpcmNsZSBjeD0iMzIiIGN5PSIzNSIgcj0iNC40IiBmaWxsPSIjZTU3Mzk5Ii8+CiAgICA8Y2lyY2xlIGN4PSIzNC41IiBjeT0iMzMiIHI9IjIuNiIgZmlsbD0iI2YyOWJiOCIvPgogICAgPCEtLSBiaWxheWVyOiBvdXRlciBhbmQgaW5uZXIgbGVhZmxldHMgLS0+CiAgICA8cmVjdCB4PSI5IiB5PSIxOSIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjI2IiByeD0iMTMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VmZTNjNCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgICA8cmVjdCB4PSIxMi4yIiB5PSIyMi4yIiB3aWR0aD0iMzkuNiIgaGVpZ2h0PSIxOS42IiByeD0iOS44IiBmaWxsPSJub25lIiBzdHJva2U9IiNlZmUzYzQiIHN0cm9rZS13aWR0aD0iMS4xIiBvcGFjaXR5PSIuNzUiLz4KICAgIDwhLS0gc3VyZmFjZSBsaXBvcHJvdGVpbnMgLS0+CiAgICA8ZyBmaWxsPSIjOWNjZjdkIj4KICAgICAgPGNpcmNsZSBjeD0iMjIiIGN5PSIxNi42IiByPSIyLjMiLz48Y2lyY2xlIGN4PSI0MSIgY3k9IjE2LjgiIHI9IjIiLz48Y2lyY2xlIGN4PSI1Ni42IiBjeT0iMzAiIHI9IjIiLz4KICAgICAgPGNpcmNsZSBjeD0iMzAiIGN5PSI0Ny40IiByPSIyLjMiLz48Y2lyY2xlIGN4PSI3LjYiIGN5PSIzNSIgcj0iMS45Ii8+PGNpcmNsZSBjeD0iNDciIGN5PSI0NyIgcj0iMS44Ii8+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4K">
@@ -15,6 +40,7 @@
 <div id="hud">
   <h1>Holocyte</h1>
   <div id="organism"></div>
+  <details id="aboutCell" hidden><summary>About this cell</summary><div id="aboutCellText"></div></details>
   <div id="stats" hidden></div>
 </div>
 
