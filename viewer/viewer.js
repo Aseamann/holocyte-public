@@ -1,5 +1,5 @@
 // Viewer version: bump on every change that users should be able to see (tracker: First added / Last updated).
-const VIEWER_VERSION = '4.19.0';
+const VIEWER_VERSION = '4.19.1';
 // A scene page is served with its own <title>. Keep it rather than resetting the tab name
 // on every HUD update, which would undo it for readers and for crawlers that run scripts.
 const PAGE_TITLE = document.title;
@@ -2082,7 +2082,8 @@ function lipidPoints(ms, f, carved, box, seed, areaPerLipid, conform) {
           if (rho2 > (Rd * 0.7) ** 2 && Math.sin(u * 0.05) * Math.sin(v * 0.05) > 0.6) continue; // fenestrations toward the rim
           const nl = nrm(add(ax, scl(add(scl(b1, u), scl(b2, v)), 1 / Rc)));
           const foot = add(c, add(scl(b1, u), add(scl(b2, v), scl(ax, -rho2 / (2 * Rc)))));
-          push(add(foot, scl(nl, (m.offset || 0) + sg * t / 2)), scl(nl, sg * Math.sign(m.offset || 1)));
+          // The offset locates the bilayer. On either face, tails point back toward its own midplane.
+          push(add(foot, scl(nl, (m.offset || 0) + sg * t / 2)), scl(nl, sg));
         }
       } else if (m.shape === 'capsule') { // tube with hemispherical caps (mitochondria outside the region)
         const rr = (m.radius || 50) + sg * t / 2, L = m.length || 100;
@@ -5848,13 +5849,20 @@ function streamFill(s, c, Rs, part) {
   const erReach=Math.max(0,...(g.erSheets||[]).map(sh=>sh.d+sh.w));
   const neP = (tpl.nuc || erReach) && depth<R2+erReach+Sm
     ? surfacePatches(SH.nucDepth, SH.nucSurf, SH.nucNormal, g.N.center,R2+Math.min(depth+Sm,erReach)) : [];
+  // lipidPoints assigns each head to the nearest patch. Both sides of a seam
+  // must compare the same two centers, even across different stream workers.
+  // Translating all neighbors along the current patch's direction leaves a
+  // strip that neither patch owns on the outside of a curved sheet.
+  const normals = new Map(neP.map(P => [P.ps, P.n]));
+  const envelopeCenter = (p, off) => add(p, scl(normals.get(p), off));
+  const erCenter = (p, off) => add(p, scl(nrm(sub(p, g.N.center)), off));
   if (tpl.nuc) for (const [pi, P] of neP.entries()) {
     if (P.dP>R2+Sm*1.5) continue;
     if (!mine(pi + 7)) continue;
     const holes = g.pores.filter((q) => len(sub(q, P.ps)) < Sm * 1.2).map((q) => [q, 52]);
     for (const off of [-NE_SEP, NE_SEP]) {
-      const pc = add(P.ps, scl(P.n, off)), cm = { conform: 'nuc', conformDepth: off };
-      const Pc = { ...P, ps: pc, cells: P.cells.map((q) => add(q, scl(P.n, off))) };
+      const pc = envelopeCenter(P.ps, off), cm = { conform: 'nuc', conformDepth: off };
+      const Pc = { ...P, ps: pc, cells: P.cells.map(q => envelopeCenter(q, off)) };
       if (len(sub(pc,c)) < Rs + Sm*1.15) mems.push({ shape: 'plane', center: pc, axis: P.n, basis: [P.X, P.Z], size: [Sm * 1.6, Sm * 1.6], thickness: 4, outsideBox: true,
         conform: 'nuc', conformDepth: off, cells: Pc.cells, lipid_colors: [[0.86, 0.80, 0.93], [0.93, 0.87, 0.74]], lipid_weights: [0.7, 0.3], clipC: c, clipR: Rs, holes });
       standIns(Pc, cm, 19, [0.86, 0.80, 0.93], [0.86, 0.80, 0.93], (p) => holes.some(([q, r]) => len(sub(p, q)) < r));
@@ -5876,9 +5884,9 @@ function streamFill(s, c, Rs, part) {
       const at = (u, v, depthOff) => drape({ conform: 'nuc', conformDepth: depthOff }, [P.ps[0] + P.X[0] * u + P.Z[0] * v, P.ps[1] + P.X[1] * u + P.Z[1] * v, P.ps[2] + P.X[2] * u + P.Z[2] * v]);
       for (const sg of [-1, 1]) {
         const off = sh.d + sg * sh.w, nc = scl(P.n, sg); // cytosolic side: away from the lumen
-        const pc = add(P.ps, scl(dirP, off));
+        const pc = erCenter(P.ps, off);
         if (len(sub(pc,c)) < Rs + Sm*1.15) mems.push({ shape: 'plane', center: pc, axis: P.n, basis: [P.X, P.Z], size: [Sm * 1.6, Sm * 1.6], thickness: 4, outsideBox: true,
-          conform: 'nuc', conformDepth: off, cells: P.cells.map((q) => add(q, scl(dirP, off))), cap, lipid_colors: [[0.74, 0.88, 0.70], [0.93, 0.87, 0.74]], lipid_weights: [0.7, 0.3], clipC: c, clipR: Rs });
+          conform: 'nuc', conformDepth: off, cells: P.cells.map(q => erCenter(q, off)), cap, lipid_colors: [[0.74, 0.88, 0.70], [0.93, 0.87, 0.74]], lipid_weights: [0.7, 0.3], clipC: c, clipR: Rs });
         const area = Sm * Sm;
         const nP = lib0.er ? Math.round(lib0.er.density * area) : 0, nR = lib0.ribosome != null ? Math.round(0.0006 * area) : 0;
         for (let i = 0; i < nP + nR; i++) {
