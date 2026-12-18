@@ -1,5 +1,5 @@
 // Viewer version: bump on every change that users should be able to see (tracker: First added / Last updated).
-const VIEWER_VERSION = '4.19.1';
+const VIEWER_VERSION = '4.22.0';
 // A scene page is served with its own <title>. Keep it rather than resetting the tab name
 // on every HUD update, which would undo it for readers and for crawlers that run scripts.
 const PAGE_TITLE = document.title;
@@ -178,9 +178,11 @@ float wallWeight(vec3 p) {
 }
 uniform float uMolScale;    // 1 near, 0 when zoomed out to the whole cell (molecules shrink as cell-scale blobs grow in)
 uniform vec4 uSCull;        // streaming sphere (center, R): region molecules fade out at its edge like streamed ones; R = 0: off
+uniform mat3 uSAxis;        // streaming region: camera axes divided by their multipliers
 bool streamCull(vec3 p) {
   if (uSCull.w <= 0.0) return false;
-  float d = length(p - uSCull.xyz), R = uSCull.w;
+  // Measured in the same shaped space streamFill used, so detail and stand-ins meet at one edge.
+  float d = length(uSAxis * (p - uSCull.xyz)), R = uSCull.w;
   if (d > R) return true;
   if (d < 0.8 * R) return false;
   float h = fract(sin(dot(p + vec3(7.0, 3.0, 5.0), vec3(12.9898, 78.233, 37.719))) * 43758.5453);
@@ -215,7 +217,10 @@ vec4 qmul(vec4 a, vec4 b) {
 vec4 qaxis(vec3 ax, float a) { return vec4(ax * sin(a * 0.5), cos(a * 0.5)); }
 
 float lodWeight(vec3 p) {
-  float m = distance(p, uCamPos);
+  // Depth along the view direction, not distance from the eye. An eye-centred sphere projects as
+  // a circle, so a molecule in the corner of a wide frame is farther than one at the centre at the
+  // same depth and loses its detail first. Depth makes the detail region a slab: a rectangle.
+  float m = -(uView * vec4(p, 1.0)).z;
   if (uFocus.w >= 0.0) m = min(m, max(0.0, distance(p, uFocus.xyz) - uFocus.w));
   return 1.0 - smoothstep(uLodD * 0.7, uLodD, m);
 }
@@ -2423,8 +2428,12 @@ function buildLOD(dt) {
   }
   s.nearResidues=close && !!s.resTex && (!s.authored || !!s.crowd);
   const qBudget=QUALITY[S.quality].budget;
-  const budget=S.quality==='cinema' ? qBudget*clamp(F.aspect/1.65,1.22,2) :
-    s.authored && s.crowd ? Math.max(440000,qBudget) : s.json.illustration ? Math.max(300000,qBudget*2.5) : qBudget;
+  // Spread the same geometry over four times the pixels and every proxy ball reads as chunky, so
+  // scale with the frame actually rendered. RT is the render target, not the window: resize()
+  // already caps it with maxPx, and detail for pixels that are never drawn is wasted.
+  const pxScale=clamp(RT.w*RT.h/1.8e6,0.7,2);
+  const budget=(S.quality==='cinema' ? qBudget*clamp(F.aspect/1.65,1.22,2) :
+    s.authored && s.crowd ? Math.max(440000,qBudget) : s.json.illustration ? Math.max(300000,qBudget*2.5) : qBudget)*pxScale;
   const [ex, ey, ez] = F.eye, fw = F.fwd, rt = F.right, up = F.up;
   const ty = Math.tan(cam.fov / 2) * (1 + Math.abs(F.shiftY || 0)), tx = Math.tan(cam.fov / 2) * F.aspect * (1 + Math.abs(F.shift));
   const kx = Math.sqrt(1 + tx * tx), ky = Math.sqrt(1 + ty * ty);
@@ -2467,7 +2476,7 @@ function buildLOD(dt) {
         else if (sd - R > chi || sd + R < clo) continue;
       }
       if (info[t].fixedLayer) { m[i] = 0; continue; }
-      let d = Math.sqrt(vx * vx + vy * vy + vz * vz);
+      let d = Math.max(zc, 0);   // view depth, matching lodWeight in the shader
       if (fo) d = Math.min(d, Math.max(0, Math.hypot(x - fo[0], y - fo[1], z - fo[2]) - fo[3]));
       m[i] = d;
       hist[Math.min(NB - 1, (d / binW) | 0)] += cnt;
@@ -2528,6 +2537,16 @@ function setSphereUniforms(p) {
   const currentStream = !scene.authored && STREAM.c && !STREAM.empty && scene?.ctx &&
     (FB.box || len(sub(cam.target,STREAM.c)) < STREAM.R);
   if (L.uSCull) gl.uniform4fv(L.uSCull, currentStream ? [STREAM.c[0], STREAM.c[1], STREAM.c[2], STREAM.R] : [0, 0, 0, 0]);
+  if (L.uSAxis) {
+    const sh = STREAM.shape;
+    // Column-major for WebGL: column j holds the contribution of world axis j, so m[j*3+i] is
+    // axis i of the shaped offset. Identity when the region is still a sphere.
+    const m = new Float32Array(9);
+    if (sh) { const A = [sh.rt, sh.up, sh.fw];
+      for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) m[j * 3 + i] = A[i][j] / sh.k[i]; }
+    else { m[0] = m[4] = m[8] = 1; }
+    gl.uniformMatrix3fv(L.uSAxis, false, m);
+  }
   gl.uniform1f(L.uLodD, lodD);
   if (L.uLocalWeight) {
     let t=scene.crowd ? clamp((localLimit()-localScale())/80,0,1) : 1;
@@ -5642,7 +5661,18 @@ function qmulV(a, b) {
 }
 const NE_SEP = 16, NE_GAP = 24; // nuclear envelope: membranes at +-NE_SEP nm from the surface; molecules keep NE_GAP away
 const FALL = 4.0, SHELL = isMobile ? 1.7 : 2.0; // transition shell: keep probability (Rs/d)^FALL out to SHELL x Rs
-function streamFill(s, c, Rs, part) {
+function streamFill(s, c, Rs, part, shape) {
+  // The streamed region is shaped to the frame, not a ball. SH holds the camera axes and a
+  // multiplier per axis, normalised so the three multiply to 1: the region covers a wide window
+  // without costing more volume than the sphere it replaces. Distances to the centre go through
+  // areach(), so every reach test below reads in units of Rs exactly as it did before.
+  const SHP = shape && shape.k ? shape : null;
+  const areach = SHP
+    ? (p) => { const v = sub(p, c);
+        const x = dot(v, SHP.rt) / SHP.k[0], y = dot(v, SHP.up) / SHP.k[1], z = dot(v, SHP.fw) / SHP.k[2];
+        return Math.sqrt(x * x + y * y + z * z); }
+    : (p) => len(sub(p, c));
+  const kMax = SHP ? Math.max(SHP.k[0], SHP.k[1], SHP.k[2]) : 1;   // bounding box of the ellipsoid
   const PK = part ? part.k : 0, PN = part ? part.n : 1, mine = (i) => i % PN === PK; // share of the work for this worker
   const random=rng32(71123+PK*1013);
   let tileN = 0;
@@ -5715,7 +5745,7 @@ function streamFill(s, c, Rs, part) {
     out.push(pos[0], pos[1], pos[2], q[0], q[1], q[2], q[3], t);
   };
   const outline = (p, col, k) => { // bilayer stand-in in the shell
-    const d = len(sub(p, c));
+    const d = areach(p);
     if (d < Rs * 0.8 || d > R2 || inRegion(p)) return;
     if (d < Rs && hrand(add(p, [7, 3, 5])) > (d - Rs * 0.8) / (Rs * 0.2)) return;
     const pk = d > Rs ? (Rs / d) ** (FALL * 0.6) : 1;
@@ -5733,7 +5763,7 @@ function streamFill(s, c, Rs, part) {
       if ((px - c[0]) ** 2 + (py - c[1]) ** 2 + (pz - c[2]) ** 2 > R2q) continue;
       let p = [px, py, pz];
       if (cm) p = drape(cm, p, [origin[0] + X[0] * m[0] + Z[0] * m[2], origin[1] + X[1] * m[0] + Z[1] * m[2], origin[2] + X[2] * m[0] + Z[2] * m[2]]);
-      const d = len(sub(p, c));
+      const d = areach(p);
       if (d > R2 || inAssembly(p)) continue;
       // dithered hand-over: across the outer fifth of Rs, molecules give way to stand-ins of the same size
       const hand = d > Rs * 0.8 && hrand(add(p, [7, 3, 5])) < (d - Rs * 0.8) / (Rs * 0.2);
@@ -5755,12 +5785,13 @@ function streamFill(s, c, Rs, part) {
   for (const [key, T] of [['cyto', tpl.cyto && tpl.cyto.T], ['mito', tpl.mito && tpl.mito.T], ['nuc', tpl.nuc && tpl.nuc.T], ['gran', tpl.gran && tpl.gran.T]]) {
     if (!T) continue;
     const mols = tpl[key].mols;
-    for (let ix = Math.floor((c[0] - R2) / T); ix <= Math.floor((c[0] + R2) / T); ix++)
-      for (let iy = Math.floor((c[1] - R2) / T); iy <= Math.floor((c[1] + R2) / T); iy++)
-        for (let iz = Math.floor((c[2] - R2) / T); iz <= Math.floor((c[2] + R2) / T); iz++) {
+    const Rb = R2 * kMax;
+    for (let ix = Math.floor((c[0] - Rb) / T); ix <= Math.floor((c[0] + Rb) / T); ix++)
+      for (let iy = Math.floor((c[1] - Rb) / T); iy <= Math.floor((c[1] + Rb) / T); iy++)
+        for (let iz = Math.floor((c[2] - Rb) / T); iz <= Math.floor((c[2] + Rb) / T); iz++) {
           const o = [ix * T, iy * T, iz * T], mid = add(o, [T / 2, T / 2, T / 2]);
-          const dT = len(sub(mid, c));
-          if (dT > R2 + T) continue;
+          const dT = areach(mid);
+          if (dT > R2 + T * kMax) continue;
           const mito = g.mito.find((m) => len(sub(mid, m.p)) < m.L / 2 + m.r && inMito(mid, m, T / 2));
           if ((key === 'mito') !== !!mito) continue;
           const nd = SH.nucDepth(mid);
@@ -5790,7 +5821,7 @@ function streamFill(s, c, Rs, part) {
           if (Math.abs(depthFn(mid)) > Sm * 1.5) continue;
           const ps = surfFn(nrm(sub(mid, c0)));
           if (Math.floor(ps[0] / Sm) !== ix || Math.floor(ps[1] / Sm) !== iy || Math.floor(ps[2] / Sm) !== iz) continue;
-          const dP = len(sub(ps, c));
+          const dP = areach(ps);
           if (dP > reach + Sm * 1.5) continue;
           const n = normFn(ps), X = nrm(cross(n, Math.abs(n[2]) < 0.9 ? [0, 0, 1] : [1, 0, 0])), Z = cross(X, n);
           out.push({ ps, n, X, Z, dP, ix, iz });
@@ -5812,7 +5843,7 @@ function streamFill(s, c, Rs, part) {
       for (let j = 0; j < nb.length && mine; j++) if ((u - nb[j][0]) ** 2 + (v - nb[j][1]) ** 2 < d0) mine = false;
       if (!mine) continue;
       const foot = [P.ps[0] + P.X[0] * u + P.Z[0] * v, P.ps[1] + P.X[1] * u + P.Z[1] * v, P.ps[2] + P.X[2] * u + P.Z[2] * v];
-      const p = drape(cm, foot), d = len(sub(p, c));
+      const p = drape(cm, foot), d = areach(p);
       if (d < Rs * 0.8 || d > R2 || skip(p)) continue;
       if (d < Rs && hrand(add(p, [7, 3, 5])) > (d - Rs * 0.8) / (Rs * 0.2)) continue;
       const pk = d > Rs ? (Rs / d) ** (FALL * 0.6) : 1;
@@ -5863,7 +5894,7 @@ function streamFill(s, c, Rs, part) {
     for (const off of [-NE_SEP, NE_SEP]) {
       const pc = envelopeCenter(P.ps, off), cm = { conform: 'nuc', conformDepth: off };
       const Pc = { ...P, ps: pc, cells: P.cells.map(q => envelopeCenter(q, off)) };
-      if (len(sub(pc,c)) < Rs + Sm*1.15) mems.push({ shape: 'plane', center: pc, axis: P.n, basis: [P.X, P.Z], size: [Sm * 1.6, Sm * 1.6], thickness: 4, outsideBox: true,
+      if (areach(pc) < Rs + Sm*1.15) mems.push({ shape: 'plane', center: pc, axis: P.n, basis: [P.X, P.Z], size: [Sm * 1.6, Sm * 1.6], thickness: 4, outsideBox: true,
         conform: 'nuc', conformDepth: off, cells: Pc.cells, lipid_colors: [[0.86, 0.80, 0.93], [0.93, 0.87, 0.74]], lipid_weights: [0.7, 0.3], clipC: c, clipR: Rs, holes });
       standIns(Pc, cm, 19, [0.86, 0.80, 0.93], [0.86, 0.80, 0.93], (p) => holes.some(([q, r]) => len(sub(p, q)) < r));
     }
@@ -5885,7 +5916,7 @@ function streamFill(s, c, Rs, part) {
       for (const sg of [-1, 1]) {
         const off = sh.d + sg * sh.w, nc = scl(P.n, sg); // cytosolic side: away from the lumen
         const pc = erCenter(P.ps, off);
-        if (len(sub(pc,c)) < Rs + Sm*1.15) mems.push({ shape: 'plane', center: pc, axis: P.n, basis: [P.X, P.Z], size: [Sm * 1.6, Sm * 1.6], thickness: 4, outsideBox: true,
+        if (areach(pc) < Rs + Sm*1.15) mems.push({ shape: 'plane', center: pc, axis: P.n, basis: [P.X, P.Z], size: [Sm * 1.6, Sm * 1.6], thickness: 4, outsideBox: true,
           conform: 'nuc', conformDepth: off, cells: P.cells.map(q => erCenter(q, off)), cap, lipid_colors: [[0.74, 0.88, 0.70], [0.93, 0.87, 0.74]], lipid_weights: [0.7, 0.3], clipC: c, clipR: Rs });
         const area = Sm * Sm;
         const nP = lib0.er ? Math.round(lib0.er.density * area) : 0, nR = lib0.ribosome != null ? Math.round(0.0006 * area) : 0;
@@ -5893,7 +5924,7 @@ function streamFill(s, c, Rs, part) {
           const u = (random() - 0.5) * Sm * 1.6, v = (random() - 0.5) * Sm * 1.6;
           if (!own(u, v)) continue;
           const sp = at(u, v, off);
-          if (!inCap(sp) || len(sub(sp, c)) > R2) continue;
+          if (!inCap(sp) || areach(sp) > R2) continue;
           if (i < nP) {
             const e = lib0.er.entries[Math.floor(random() * lib0.er.entries.length)], Z = cross(P.X, nc);
             emitMol(add(sp, scl(nc, e[5])), qmulV(qFromBasis(P.X, nc, Z), [e[1], e[2], e[3], e[4]]), e[0], 9);
@@ -5927,9 +5958,9 @@ function streamFill(s, c, Rs, part) {
   // Golgi cisternae: membranes, docked enzymes (catalytic domain in the lumen), lumen cargo, rim vesicles
   const GL = lib0.golgi;
   for (const [gi, gz] of (g.golgi || []).entries()) {
-    if (!mine(gi + 13) || len(sub(gz.c, c)) > R2 + gz.R) continue;
+    if (!mine(gi + 13) || areach(gz.c) > R2 + gz.R) continue;
     for (const sg of [-1, 1]) {
-      if (len(sub(gz.c, c)) < Rs + gz.R) mems.push({ shape: 'disc', center: gz.c, axis: gz.n, basis: [gz.b1, gz.b2], radius: gz.R, curvature: gz.Rc, offset: sg * gz.w,
+      if (areach(gz.c) < Rs + gz.R) mems.push({ shape: 'disc', center: gz.c, axis: gz.n, basis: [gz.b1, gz.b2], radius: gz.R, curvature: gz.Rc, offset: sg * gz.w,
         thickness: 4, outsideBox: true, clipC: c, clipR: Rs, lipid_colors: [[0.96, 0.80, 0.52], [0.93, 0.87, 0.74]], lipid_weights: [0.7, 0.3] });
     }
     const surfAt = (rho, a, hOff) => {
@@ -5940,7 +5971,7 @@ function streamFill(s, c, Rs, part) {
     const area = Math.PI * gz.R * gz.R;
     if (GL && GL.mem.length) for (const sg of [-1, 1]) for (let i = 0, n = Math.round(GL.memDens * area); i < n; i++) {
       const S2 = surfAt(gz.R * Math.sqrt(random()), random() * 6.2832, sg * gz.w);
-      if (len(sub(S2.p, c)) > R2) continue;
+      if (areach(S2.p) > R2) continue;
       const t = pickW(GL.mem), oriented = GL.mem.find((e) => e[0] === t)[2];
       // oriented enzymes: shape +z (non-cytoplasmic side) into the lumen; others centered on the bilayer
       const Z = scl(S2.nl, -sg), X0 = nrm(cross(Z, Math.abs(Z[0]) < 0.9 ? [1, 0, 0] : [0, 1, 0])), a = random() * 6.2832;
@@ -5950,7 +5981,7 @@ function streamFill(s, c, Rs, part) {
     if (GL && GL.cyto.length) for (const sg of [-1, 1]) for (let i = 0, n = Math.round(GL.cytoDens * area); i < n; i++) {
       const t = pickW(GL.cyto), r = (s.types[t].reff || 3) + 4;
       const S2 = surfAt(gz.R * Math.sqrt(random()), random() * 6.2832, sg * (gz.w + r)); // coat and traffic proteins on the cytosolic faces
-      if (len(sub(S2.p, c)) <= R2) emitMol(S2.p, randQ(), t, 6);
+      if (areach(S2.p) <= R2) emitMol(S2.p, randQ(), t, 6);
     }
     // lumen: resident soluble proteins plus secretory cargo in transit from the ER
     const cargo = lib0.erLumen ? lib0.erLumen.types : [];
@@ -5965,7 +5996,7 @@ function streamFill(s, c, Rs, part) {
     }
   }
   for (const [vi, v] of (g.gves || []).entries()) {
-    if (!mine(vi + 17) || len(sub(v.p, c)) > Rs + v.r) continue;
+    if (!mine(vi + 17) || areach(v.p) > Rs + v.r) continue;
     mems.push({ shape: 'sphere', center: v.p, radius: v.r, thickness: 4, outsideBox: true, clipC: c, clipR: Rs, lipid_colors: [[0.96, 0.80, 0.52]], lipid_weights: [1] });
   }
   mark('er+golgi');
@@ -5974,7 +6005,7 @@ function streamFill(s, c, Rs, part) {
   const lib = tpl.memLib || {};
   const curved = [];
   for (const [mi, m] of g.mito.entries()) {
-    if (!mine(mi) || len(sub(m.p, c)) > R2 + m.L / 2 + m.r) continue;
+    if (!mine(mi) || areach(m.p) > R2 + m.L / 2 + m.r) continue;
     if (m.region) {
       curved.push({ kind: 'ell', center: m.p, axis: m.d, radii: [m.L / 2, m.r, m.r], key: 'mito_outer', k: 4 });
       curved.push({ kind: 'ell', center: m.p, axis: m.d, radii: [m.L / 2 - m.ims, m.r - m.ims, m.r - m.ims], key: 'mito_inner', k: 4 });
@@ -5985,9 +6016,9 @@ function streamFill(s, c, Rs, part) {
   }
   for (const [ei, e] of g.er.entries()) if (mine(ei + 3)) curved.push({ kind: 'cyl', center: e.c, axis: e.a, Lc: e.L, radius: e.r, key: 'er', k: 9 });
   if (tpl.gran) for (const [gi, q] of g.gran.entries()) {
-    if (!mine(gi + 5) || len(sub(q.p, c)) > R2 + q.r) continue;
+    if (!mine(gi + 5) || areach(q.p) > R2 + q.r) continue;
     curved.push({ kind: 'ell', center: q.p, axis: [1, 0, 0], radii: [q.r, q.r, q.r], key: 'granule', k: 5 });
-    if (len(sub(q.p, c)) < Rs + q.r) mems.push({ shape: 'sphere', center: q.p, radius: q.r, thickness: 4, outsideBox: true, clipC: c, clipR: Rs,
+    if (areach(q.p) < Rs + q.r) mems.push({ shape: 'sphere', center: q.p, radius: q.r, thickness: 4, outsideBox: true, clipC: c, clipR: Rs,
       lipid_colors: [[0.92, 0.74, 0.80], [0.93, 0.87, 0.74]], lipid_weights: [0.6, 0.4] });
   }
   const sampleSurface = (S, dens, fn) => { // area-uniform random points (with outward normals) within R2 of c
@@ -6001,7 +6032,7 @@ function streamFill(s, c, Rs, part) {
         if (random() * wmax > Math.hypot(u[0] * R[1] * R[2], u[1] * R[0] * R[2], u[2] * R[0] * R[1])) continue;
         got++;
         const p = add(S.center, add(scl(ax, u[0] * R[0]), add(scl(b1, u[1] * R[1]), scl(b2, u[2] * R[2]))));
-        if (len(sub(p, c)) > R2) continue;
+        if (areach(p) > R2) continue;
         const gq = nrm([u[0] / R[0], u[1] / R[1], u[2] / R[2]]);
         fn(p, nrm(add(scl(ax, gq[0]), add(scl(b1, gq[1]), scl(b2, gq[2])))), null);
       }
@@ -6011,16 +6042,16 @@ function streamFill(s, c, Rs, part) {
     if (t1 > t0) for (let i = 0, n = Math.round(2 * Math.PI * S.radius * (t1 - t0) * dens); i < n; i++) {
       const t = t0 + random() * (t1 - t0), a = random() * 6.2832, rad = add(scl(b1, Math.cos(a)), scl(b2, Math.sin(a)));
       const p = add(S.center, add(scl(ax, t), scl(rad, S.radius)));
-      if (len(sub(p, c)) <= R2) fn(p, rad, ax);
+      if (areach(p) <= R2) fn(p, rad, ax);
     }
     if (S.kind === 'cap') for (const sg of [-1, 1]) {
       const cc0 = add(S.center, scl(ax, sg * S.Lc / 2));
-      if (len(sub(cc0, c)) > R2 + S.radius) continue;
+      if (areach(cc0) > R2 + S.radius) continue;
       for (let i = 0, n = Math.round(2 * Math.PI * S.radius ** 2 * dens); i < n; i++) {
         let u = nrm([random() - 0.5, random() - 0.5, random() - 0.5]);
         if (dot(u, ax) * sg < 0) u = sub(u, scl(ax, 2 * dot(u, ax)));
         const p = add(cc0, scl(u, S.radius));
-        if (len(sub(p, c)) <= R2) fn(p, u, null);
+        if (areach(p) <= R2) fn(p, u, null);
       }
     }
   };
@@ -6040,7 +6071,7 @@ function streamFill(s, c, Rs, part) {
       const e = L.entries[Math.floor(random() * L.entries.length)], t = e[0];
       const X = tubeAx || nrm(cross(n, Math.abs(n[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0])), Z = cross(X, n);
       const q = qmulV(qFromBasis(X, n, Z), [e[1], e[2], e[3], e[4]]), pos = add(p, scl(n, e[5]));
-      const d = len(sub(pos, c)), reff = s.types[t].reff || 3;
+      const d = areach(pos), reff = s.types[t].reff || 3;
       if (!free(pos, reff)) return;
       const k = okey(pos[0], pos[1], pos[2]); let a = occ.get(k); if (!a) occ.set(k, a = []); a.push(pos[0], pos[1], pos[2], reff);
       const hand = d > Rs * 0.8 && hrand(add(pos, [7, 3, 5])) < (d - Rs * 0.8) / (Rs * 0.2);
@@ -6056,7 +6087,7 @@ function streamFill(s, c, Rs, part) {
     // closed organelle outlines through the shell: bilayer stand-ins beyond 0.8 Rs
     const col = S.k === 9 ? [0.74, 0.88, 0.70] : S.k === 5 ? [0.92, 0.74, 0.80] : [0.93, 0.70, 0.62];
     sampleSurface(S, 1 / 60, (p) => {
-      const d = len(sub(p, c));
+      const d = areach(p);
       if (d < Rs * 0.8 || inRegion(p)) return;
       if (d < Rs && hrand(add(p, [7, 3, 5])) > (d - Rs * 0.8) / (Rs * 0.2)) return;
       const pk = d > Rs ? (Rs / d) ** (FALL * 0.6) : 1;
@@ -6067,7 +6098,7 @@ function streamFill(s, c, Rs, part) {
   mark('curved');
   // organelle membranes in the streamed zone: double membranes of mitochondria, ER tubules
   for (const [mi, m] of g.mito.entries()) {
-    if (!mine(mi) || len(sub(m.p, c)) > Rs + m.L / 2 + m.r) continue;
+    if (!mine(mi) || areach(m.p) > Rs + m.L / 2 + m.r) continue;
     const base = { center: m.p, axis: m.d, thickness: 4, outsideBox: true, clipC: c, clipR: Rs,
       lipid_colors: [[0.93, 0.70, 0.62], [0.86, 0.62, 0.70]], lipid_weights: [0.7, 0.3] };
     if (m.region) {
@@ -6699,7 +6730,7 @@ onmessage = (e) => {
     return;
   }
   try {
-    const recv = Date.now(), t0 = performance.now(), R = m.R, r = streamFill(S, m.c, R, m.part);
+    const recv = Date.now(), t0 = performance.now(), R = m.R, r = streamFill(S, m.c, R, m.part, m.shape);
     const data = new Float32Array(r.data), fine = new Float32Array(r.fine);
     // Transfer protein buffers while the same worker prepares the matching bilayer.
     const carved = m.f > 0 && r.mems.length ? sphereHash(membraneSpheres(data, data.length / 8, S.carve, S.info, S.shapes)) : null;
@@ -6872,7 +6903,16 @@ function updateStream(dt) {
   // side panel's lens shift and the dithered outer fifth of the tile.
   const diagonal=Math.hypot(F.aspect*(1+Math.abs(F.shift)),1+Math.abs(F.shiftY));
   const screenRadius=cam.dist*Math.tan(cam.fov/2)*diagonal*1.25;
-  let Rs = cinema ? clamp(screenRadius,220,670) : clamp(cam.dist * 0.6, 160, isMobile ? 260 : 420);
+  let Rs = cinema ? clamp(screenRadius,220,670) : clamp(Math.max(cam.dist * 0.6, screenRadius), 160, isMobile ? 300 : 560);
+  // Shape the region to the frame. The multipliers are normalised so their product is 1, so a wide
+  // window is covered by widening one axis and shortening the others, at the same volume and so at
+  // the same molecule cost. Capped so an extreme aspect cannot make a splinter.
+  const shapeK = (() => {
+    const ax = clamp(F.aspect * (1 + Math.abs(F.shift || 0)), 0.5, 3), ay = 1 + Math.abs(F.shiftY || 0);
+    const g3 = Math.cbrt(ax * ay);
+    return [ax / g3, ay / g3, 1 / g3];
+  })();
+  const shape = { k: shapeK, rt: F.right.slice(), up: F.up.slice(), fw: F.fwd.slice() };
   // Size a mobile lung close-up to the visible field plus the fade margin.
   // Keep explicit focus boxes and shared surface landmarks at their usual size.
   if (isMobile && scene.json.illustration === 'lung' && !FB.box) Rs = clamp(screenRadius, 95, Rs);
@@ -6939,7 +6979,7 @@ function updateStream(dt) {
         parts.length = leaflets.length = 0;
         STREAM.busy = false;
       };
-      w.postMessage({ seq, c: c.slice(), R, f: s.mem2 && S.lipids ? lipidF() : 0, part: { k, n: pool.length }, posted: Date.now() });
+      w.postMessage({ seq, c: c.slice(), R, shape, f: s.mem2 && S.lipids ? lipidF() : 0, part: { k, n: pool.length }, posted: Date.now() });
       SWORK.posted = Date.now();
     });
     return;
@@ -6947,13 +6987,14 @@ function updateStream(dt) {
   setTimeout(() => {
     try {
       const t0 = performance.now();
-      const R = streamRadius(scene, c, Rs, cap), r = streamFill(scene, c, R);
+      const R = streamRadius(scene, c, Rs, cap), r = streamFill(scene, c, R, null, shape);
       if (scene.mem2 && S.lipids && r.mems.length) {
         r.f = lipidF();
         const L = lipidPoints(r.mems, r.f, sphereHash(membraneSpheres(r.data, r.data.length / 8, carveTypes(scene), scene.info, scene.shapes)), scene.json.region && scene.json.region.box, 11, AREA_PER_LIPID, conformer(scene.ctx.geo.SH));
         r.lip = { out: L.out, pal: L.pal };
       }
-      applyStream(c, Rs, r, R, performance.now() - t0);
+      STREAM.shape = shape;
+    applyStream(c, Rs, r, R, performance.now() - t0);
     } catch (e) { logError(e.stack || String(e)); }
     STREAM.busy = false;
   }, 0);
