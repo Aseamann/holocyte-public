@@ -2,16 +2,27 @@
  "kind": "anatomy",
  "slug": "neuron",
  "inputs": {
-  "config/neuron.toml": "26cce979785c753d1e9434e85c98e69d9142766a3158e3a1b79eb5f6bc2dde7c",
-  "config/human_tcell.toml": "d4defaafe26ee6b99f959e2449fb31421a5312ae8c4c542d4b44e622d297f357",
-  "data/build/human_tcell/scene/scene.json": "a895584e57751ac1294597ac2274026ca819c928f82c168fb09b19adc043f5d6",
+  "config/neuron.toml": "6961bd48cc27c2bb2e2a3f8845abdaff33b0de3384e9e591686878a93a1ee786",
+  "config/human_tcell.toml": "9ef4a0ac4defa75f47c3558772db5247fd6a78fc40aad52dda89ef1e2f44d7c1",
+  "data/build/human_tcell/scene/scene.json": "4b7192492f9f3ceace438fa725f5ae449ca29cba17e956b5a30f7c8ac1bfea20",
   "config/host_abundance.json": "3ff194895a78b8dc51f6e764afeba70f1e04546bab6dfaa8794d893855495adc",
-  "data/build/human_tcell/scene/shapes.bin": "ab35b9cd001efbc56a6e6857e2f3c59e0061ff72b38f3d35edd1ffcad4eec030",
-  "data/build/human_tcell/scene/shapes_residue.bin": "792883c6f58a327c2cc4d16e6eeedaf824a639c81f3d5ed5d330c0638d7ce2f2",
-  "config/cytosol/neuron.json": "9034d103b055da90473d3e7b955726c1e7f855bdb72163c2a3dcbbdde386c526"
+  "data/build/human_tcell/scene/shapes.bin": "5257409b069be5c1a7e3de54528da1d1bdaacb1d98fa401d920d0dabbae2ccb0",
+  "data/build/human_tcell/scene/shapes_residue.bin": "aaff130fbcf09e108b88b760a83a706b907ecee0be162d6659506879bedc7715",
+  "config/cytosol/neuron.json": "180c83dcf77536f96e1b301a312bb979917bbb8b178d70db8f75474a0e6ac893",
+  "config/shapes/neuron.json": "58de5f7460d94f82849f2ee0993c3204021e0d211fd05e490697baa491069e16"
  },
  "coordinates": {
   "3KG2.cif.gz": "e1b348e86a496228b91325a82510f260a18a41e34ce3e1ff2a5154273fdc2bc0",
-  "1TUB.cif.gz": "0b962c80e94560d2f4736327592e499c7a4f2ddedb5c8a208ba01b7dadd5edc8"
+  "1TUB.cif.gz": "0b962c80e94560d2f4736327592e499c7a4f2ddedb5c8a208ba01b7dadd5edc8",
+  "3SOA.cif.gz": "923d9787bbc6ca956466e3405e9444cad536585370b6f3dc1084c9042eb51bbd",
+  "7eu7.opm.pdb": "42af1b4272db0bbdfe96a970697e179ab7d2654f078a9fadb6f2500dc4adde51",
+  "7miy.opm.pdb": "7a1fe63445972c25d168a2f98aebe1e112acf64ebdc066da7dfb6296bc0f5efb",
+  "6wm2.opm.pdb": "eb05d92e00896f429bf2c8c13f55ddec4132825fb8d516e8c0112956544a44f4",
+  "AF-P63027.cif": "30fde120f5619ca9bd276a9d5b392223f662b306307856179fee437451d0a07f",
+  "AF-P21579.cif": "8a7fd871838bd796f1bea3c6654ee5fc174810ca208233d6106976a734649af1",
+  "AF-P08247.cif": "bc1667270fcfc903170955d3bf483c6bdb9fd648882603334ed59ae6e631804d",
+  "AF-Q9P2U7.cif": "0be8835f1904d4560f028ba7a2903af784147df77d430c86b058026fe52ea00c",
+  "AF-Q7L0J3.cif": "8df8e791828d248d9e2488881963262b846e05ef391ee3cf4512638e9b50c680",
+  "AF-P78352.cif": "46e5095fa3c45bb269f1c216f1054029df036381834d397302768e49f0d9e85d"
  }
 }

@@ -69,11 +69,23 @@ def expand(sc, shp, ins, keep):
         R.append(np.tile(loc[:, 3], n))
         col = np.array(t["color"], dtype=np.float32)
         flag = np.tile(loc[:, 4], n)
-        c = np.tile(col, (n * m, 1))
+        c, flag = chain_tone(np.tile(col, (n * m, 1)), flag)
         c[flag == 1] = c[flag == 1] * 0.55 + 0.45  # low confidence: paler
         C.append(c)
         M.append(np.full(n * m, is_membrane_type(t)))
     return np.concatenate(P), np.concatenate(R), np.concatenate(C), np.concatenate(M)
+
+
+def chain_tone(c, flag):
+    """Same subunit tones as chainTone() in the viewer. Returns colors and the plain flag."""
+    k = np.floor(flag / 8).astype(int)
+    s = np.mod(k, 5)
+    tone = np.array([1, .76, 1.17, .88, 1.07])[s]
+    warm = np.array([0, -.055, .055, -.055, .055])[s]
+    out = np.clip(c * tone[:, None] * np.stack([1 + warm, np.ones(len(k)), 1 - warm], 1), 0, 1)
+    out[k == 30] = c[k == 30] * .42 + np.array([.24, .44, .96]) * .58
+    out[k == 31] = np.array([1., .72, .24])
+    return out.astype(np.float32), np.mod(flag, 8)
 
 
 def is_membrane_type(t):
@@ -231,7 +243,7 @@ def expand_job(sc, shp, ins, job, d: Path):
                 sd = p @ n
                 k = (sd >= lo) & (sd <= hi)
                 p, r, flag = p[k], r[k], flag[k]
-            cc = np.tile(col, (len(p), 1))
+            cc, flag = chain_tone(np.tile(col, (len(p), 1)), flag)
             cc[flag == 1] = cc[flag == 1] * 0.55 + 0.45
             cc[flag == 2] = cc[flag == 2] * 0.45 + np.array([0.86, 0.93, 0.78]) * 0.55
             cc[flag == 3] = cc[flag == 3] * 0.28 + np.array([0.90, 0.44, 0.58]) * 0.72

@@ -11,6 +11,12 @@ from holocyte.region import Region
 from holocyte.scene_region import context_spec
 
 
+FINE = {'Wall microfibrils','Cellulose','Exposed cellulose','Cellulose crystal','Hemicellulose','Pectin','Callose',
+        'Chain in the tunnel','Flexible linker','Linker sugars','Released sugars','Glucose',
+        'Doorway membrane','Neighbor membrane','Desmotubule','Cortical ER',
+        'Neighbor cytoplasm','Surface cytoplasm'}
+
+
 def attach_context(scene, config):
     spec = config.get('context')
     if not spec or config['organism']['kind'] != 'anatomy':
@@ -39,7 +45,12 @@ def attach_context(scene, config):
             raise ValueError(f"Missing context layer {v['layer']}")
     if abs(sum(v['share'] for v in anatomy['volumes'])-1) > 1e-6:
         raise ValueError('Distribute exactly one context budget')
-    fixed = sum(t['sphere_count']*t['placed'] for t in scene['types'] if t['kind']=='illustration')
+    # The viewer hides fine layers until the camera comes close, so they do
+    # not count toward the cell overview.
+    for t in scene['types']:
+        if t['name'] in FINE:
+            t['fine'] = True
+    fixed = sum(t['sphere_count']*t['placed'] for t in scene['types'] if t['kind']=='illustration' and not t.get('fine'))
     if fixed + anatomy['blob_budget'] > 1_000_000:
         raise ValueError('Static anatomy and context exceed the cell overview budget')
     scene.pop('plate', None)

@@ -12,6 +12,7 @@ import statistics
 import time
 from pathlib import Path
 
+from . import assemblies
 from .http import CachedClient
 from . import predict
 from .sources import alphafold, glygen, opm, paxdb, pdb, uniprot
@@ -264,6 +265,20 @@ def build(cfg: dict, root: Path, log=print) -> dict:
             ab = {"ppm": None, "copies_per_cell": cfg["abundance"]["missing_copies"],
                   "source": "default (not detected in PaxDb dataset)", "confidence": 0.1}
         st = structure_record(client, p, cfg)
+        if cfg["structures"].get("homo_oligomers"):
+            exp = assemblies.homomer_structure(p["accession"])
+            ho = None if exp or loc["compartment"] not in ("cytoplasm", "nucleoid") else \
+                alphafold.homo_oligomer(client, p["accession"], cfg["structures"].get("min_iptm", 0.75))
+            if exp:
+                st = dict(exp, monomer_alternative=st.get("id"))
+            elif ho:
+                c, pr = ho["complex"], ho["prediction"]
+                score, iptm = c.get("globalMetricValue") or 0, c.get("complexPredictionAccuracy_ipTM") or 0
+                st = {"source": "AlphaFold DB (complex)", "id": c["modelEntityId"], "chain": "*",
+                      "version": f"v{c.get('latestVersion', '')}", "oligomer": ho["n"],
+                      "oligomeric_state": c.get("oligomericState", ""), "iptm": iptm, "mean_plddt": score,
+                      "url": pr["cifUrl"], "coverage": 1.0, "monomer_alternative": st.get("id"),
+                      "confidence": round(min(1.0, score / 200 + iptm * 0.5), 3), "needs_attention": False}
         mem = membrane_record(client, p, loc, st)
         gly = glygen.glycosylation(client, p["accession"]) if glygen_on else \
             {"sites": [], "status": glygen_status}

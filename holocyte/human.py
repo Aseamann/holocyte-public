@@ -16,6 +16,7 @@ import time
 import zipfile
 from pathlib import Path
 
+from . import assemblies
 from . import manifest as BM
 from . import predict
 from .http import CachedClient
@@ -231,6 +232,14 @@ def build(cfg: dict, root: Path, log=print) -> dict:
                                   "note": pc.get("note", ""), "confidence": conf, "scale": scale}
     if forced:
         log(f"copies per cell from config: {len(forced)} proteins")
+    # A published complex uses up part of each member's published copies.
+    for cx in cfg.get("complexes", []):
+        if cx.get("debit_members") and cx.get("copies"):
+            ent = assemblies.entities(client, cx["pdb"])
+            for acc, n in assemblies.chain_counts(client, {"url": assemblies.URL.format(cx["pdb"])}, ent).items():
+                if acc in forced:
+                    forced[acc]["copies"] = max(0.0, forced[acc]["copies"] - n * float(cx["copies"]))
+                    forced[acc]["note"] += f" {n * int(cx['copies']):,} more copies sit in the {cx['name'].lower()}."
     # complex members are represented by their complexes
     members = {}
     for cx in cfg.get("complexes", []):
@@ -243,6 +252,17 @@ def build(cfg: dict, root: Path, log=print) -> dict:
             if hit:
                 members.setdefault(cx["id"], []).append(acc)
     member_set = {a for v in members.values() for a in v}
+    # The shared assembly registry, limited to what this cell's own proteomics detected.
+    shared = []
+    lattice = set()
+    if cfg.get("assemblies", {}).get("shared", not forced):
+        detected = {p["gene"]: (acc, ppm, p["mass_da"]) for acc, (p, ppm, *_rest) in info.items()
+                    if ppm and p["gene"] and acc not in member_set and acc not in forced}
+        taken = {c["id"] for c in cfg.get("complexes", [])}
+        shared, absorbed = assemblies.select(client, detected, skip=taken, log=log)
+        lattice = {a for c in shared for a in c["lattice"]}
+        member_set |= absorbed
+        log(f"shared assemblies: {len(shared)} complexes stand in for {len(absorbed)} single chains")
 
     comp_ppm = {(a, c): x for c, lst in rows_by_comp.items() for x, a in lst}
     keep = {}
@@ -272,7 +292,14 @@ def build(cfg: dict, root: Path, log=print) -> dict:
         p, ppm, dist, src, conf = info[acc]
         st = BM.structure_record(client, p, cfg)
         soluble = not (set(comps) & set(MEMBRANES))
-        if cfg["structures"].get("afdb_homo_oligomers") and soluble:
+        # An experimental homomer in the native state beats a predicted dimer. AlphaFold DB's
+        # complex set stops at two chains, so tetramers and larger rings only exist here.
+        exp = assemblies.homomer_structure(acc, 3) if acc not in lattice else None
+        if exp:
+            st = dict(exp, monomer_alternative=st.get("id"))
+        elif acc in lattice:
+            pass
+        elif cfg["structures"].get("afdb_homo_oligomers") and soluble:
             ho = alphafold.homo_oligomer(client, acc, cfg["structures"].get("min_iptm", 0.75))
             if ho:
                 c, pr = ho["complex"], ho["prediction"]
@@ -285,6 +312,16 @@ def build(cfg: dict, root: Path, log=print) -> dict:
                       "confidence": round(min(1.0, (c.get("globalMetricValue") or 0) / 100 * 0.5 +
                                               (c.get("complexPredictionAccuracy_ipTM") or 0) * 0.5), 3),
                       "needs_attention": False}
+            else:
+                exp = assemblies.homomer_structure(acc)
+                if exp:
+                    st = dict(exp, monomer_alternative=st.get("id"))
+        elif not soluble:
+            exp = assemblies.homomer_structure(acc)
+            if exp:
+                st = dict(exp, monomer_alternative=st.get("id"))
+        if p["gene"] in assemblies.grafts() and st["source"] == "AlphaFold DB" and not soluble:
+            st = dict(st, graft=assemblies.grafts()[p["gene"]])
         for c in sorted(comps):
             sid = f"{acc}" if len(comps) == 1 else f"{acc}@{c}"
             mode = membrane_mode(p, c) if c in MEMBRANES else None
@@ -304,7 +341,7 @@ def build(cfg: dict, root: Path, log=print) -> dict:
                                "note": forced[acc]["note"], "confidence": forced[acc]["confidence"],
                                "scale": forced[acc]["scale"]}
                               if acc in forced else
-                              {"ppm": ppm, "ppm_in_compartment": round(comp_ppm[(acc, c)], 3),
+                              {"ppm": ppm, "ppm_in_compartment": 0.0 if acc in lattice else round(comp_ppm[(acc, c)], 3),
                               "copies_per_cell": None,
                               "source": f"PaxDb {cfg['abundance']['ecm_dataset'] if (ecm and c == 'extracellular') else cfg['abundance']['paxdb_dataset']}",
                               "method": "relative abundance in compartment; counts from compartment density at scene time",
@@ -318,6 +355,7 @@ def build(cfg: dict, root: Path, log=print) -> dict:
                 "features": {"transmembrane": p["transmembrane"], "topological_domains": p["topo_domains"],
                              "signal": p["signal"], "lipidation": p["lipidation"], "transit": p["transit"]},
                 "keywords": p["keywords"],
+                **({"wall_part": True} if acc in lattice else {}),
             })
         if (i + 1) % 100 == 0:
             log(f"  {i + 1}/{len(keep)} ({time.time() - t0:.0f}s, fetched {client.stats['fetches']})")
@@ -336,7 +374,7 @@ def build(cfg: dict, root: Path, log=print) -> dict:
             "id": cx["id"], "name": cx["name"], "kind": "complex", "compartment": cx["compartment"],
             "localization": {"compartment": cx["compartment"], "region_compartment": cx["compartment"],
                              "source": "config complexes[]", "confidence": 0.9},
-            "members": mem, "membrane_chains": mchains, "bulk_side": cx.get("bulk_side", "inner"),
+            "members": mem, "components": complex_parts(client, cx, by_gene), "membrane_chains": mchains, "bulk_side": cx.get("bulk_side", "inner"),
             "abundance": ({"ppm_in_compartment": None, "copies_per_cell": float(cx["copies"]),
                            "source": f"copies per cell: {cx.get('copies_source', 'literature')}",
                            "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
@@ -344,16 +382,18 @@ def build(cfg: dict, root: Path, log=print) -> dict:
                            "confidence": float(cx.get("confidence", 0.7))} if cx.get("copies") else
                           {"ppm_in_compartment": med, "copies_per_cell": None,
                            "source": f"median of {len(ppms)} member ppm (PaxDb)", "confidence": 0.6}),
-            "structure": {"source": "PDB", "id": cx["pdb"], "chain": "*",
+            "structure": {"source": "PDB", "id": cx["pdb"], "chain": "*", **({"assembly": 1} if cx.get("assembly") else {}),
                           "method": ((ent.get("exptl") or [{}])[0]).get("method", ""),
                           "resolution_A": ((ent.get("rcsb_entry_info") or {}).get("resolution_combined") or [None])[0],
                           "title": (ent.get("struct") or {}).get("title", ""),
-                          "url": f"https://files.rcsb.org/download/{cx['pdb']}.cif.gz", "confidence": 0.9,
+                          "url": assemblies.URL.format(cx["pdb"]) if cx.get("assembly") else
+                          f"https://files.rcsb.org/download/{cx['pdb']}.cif.gz", "confidence": 0.9,
                           "needs_attention": False},
             "membrane": membrane,
             "provenance": {"definition": "config complexes[]"},
         })
         log(f"  complex {cx['id']}: {len(mem)} members, median ppm {med:.1f}, membrane chains {mchains}")
+    complexes += shared
     return {
         "schema": "holocyte-manifest", "schema_version": BM.SCHEMA_VERSION, "kind": "region",
         "built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -362,6 +402,17 @@ def build(cfg: dict, root: Path, log=print) -> dict:
                     "alphafold": "AlphaFold DB API", "pdb": "RCSB"},
         "selection": coverage, "entries": entries, "complexes": complexes,
     }
+
+
+def complex_parts(client: CachedClient, cx: dict, by_gene: dict) -> list[dict]:
+    """Subunits of a configured complex, for the molecule panel. Ribosomes and nucleosomes are
+    described as a whole instead."""
+    if cx["compartment"] == "chromatin" or cx.get("members_keyword"):
+        return []
+    genes = {p["accession"]: g for g, p in by_gene.items()}
+    ent = assemblies.entities(client, cx["pdb"])
+    n = assemblies.chain_counts(client, {"url": f"https://files.rcsb.org/download/{cx['pdb']}.cif.gz"}, ent)
+    return [{"accession": u, "n": k, "gene": genes.get(u, "")} for u, k in sorted(n.items(), key=lambda x: -x[1]) if u != "?"]
 
 
 def membrane_chains(client: CachedClient, cx: dict) -> list[str]:

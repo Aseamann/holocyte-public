@@ -70,14 +70,35 @@ def main():
                     "types": sorted(tids), "proteins_in_pathway": size.get(pid, 0),
                     "url": f"https://reactome.org/content/detail/{pid}"})
     out.sort(key=lambda p: (p["top"], -len(p["types"])))
+    # Walkable order: the reactions of each pathway as Reactome lists them, with the scene types that
+    # take part. Broad headings hold pathways rather than reactions, so they get no steps.
+    rx_accs, rx_names = reactome.reactions(client)
+    used = {}
+    for p in out:
+        if len(p["types"]) > 60:
+            continue
+        try:
+            events = reactome.ordered_events(client, p["id"])
+        except Exception as e:  # noqa: BLE001  (one missing page should not lose the rest)
+            print("  no event order for", p["id"], e)
+            continue
+        steps = []
+        for rid in events:
+            tids = sorted(t for t in p["types"] if accs_of[t] & rx_accs.get(rid, set()))
+            if tids:
+                steps.append([rid, *tids])
+        if len(steps) >= 3:
+            p["steps"] = steps
+            used.update({s[0]: rx_names[s[0]] for s in steps})
     doc = {"source": "Reactome (CC BY 4.0), UniProt2Reactome_All_Levels + ReactomePathwaysRelation",
            "retrieved": time.strftime("%Y-%m-%d"), "species": "Homo sapiens",
            "method": "scene types mapped by UniProt accession; complexes through their member proteins",
-           "pathways": out}
+           "order": "steps follow the order in which Reactome lists the reactions of a pathway",
+           "reactions": used, "pathways": out}
     for d in [scene_dir] + ([ROOT / a.viewer] if a.viewer else []):
         (d / "pathways.json").write_text(json.dumps(doc, separators=(",", ":")))
     print(f"{org}: {len(out)} pathways with >= {a.min_types} scene types "
-          f"({len({p['top'] for p in out})} top-level groups)")
+          f"({len({p['top'] for p in out})} top-level groups), {sum('steps' in p for p in out)} with ordered steps")
 
 
 if __name__ == "__main__":

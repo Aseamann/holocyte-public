@@ -25,8 +25,9 @@ import numpy as np
 from . import structure as S
 from .http import CachedClient
 from .sources import opm
+from . import assemblies
 
-SHAPE_VERSION = 5
+SHAPE_VERSION = 7
 VDW_NM = {"C": 0.170, "N": 0.155, "O": 0.152, "S": 0.180, "P": 0.180, "SE": 0.190}
 RES_VOL_NM3 = 0.135
 NUC_VOL_NM3 = 0.30
@@ -40,7 +41,13 @@ def _atoms_for(client: CachedClient, st: dict) -> tuple[list[dict], str]:
         return S.parse_mmcif_atoms(client.get_text(st["url"])), "af"
     if st["source"] == "PDB":
         chains = None if st.get("chain") in (None, "*") else {st["chain"]}
-        return S.parse_mmcif_atoms(client.get_text(st["url"]), chains), "pdb"
+        atoms = S.parse_mmcif_atoms(client.get_text(st["url"]), chains)
+        if st.get("assembly"):  # assembly files carry ligands, lipids and detergent as extra residues
+            atoms = [a for a in atoms if not a["het"]]
+        if st.get("keep_chains"):
+            keep = set(st["keep_chains"])
+            atoms = [a for a in atoms if assemblies.base_chain(a["chain"]) in keep]
+        return atoms, "pdb"
     return [], "none"
 
 
@@ -134,6 +141,26 @@ def build_levels(atoms: list[dict], kind: str, cfg: dict, n_cap: int, frame_fn=N
             "rg_nm": float(math.sqrt(((rc - rc.mean(0)) ** 2).sum(1).mean()))}
 
 
+def shade_chains(lv: dict) -> None:
+    """Tell the viewer which chain each bead belongs to: flag + 8 * shade, five shades in turn.
+    Only protein beads take a shade. Nucleotides keep their own tint."""
+    chains = lv["chains"]
+    order = {c: i for i, c in enumerate(dict.fromkeys(chains.tolist()))}
+    if len(order) < 2:
+        return
+    res = lv["residue"]
+    shade = np.array([order[c] % 5 for c in chains.tolist()], float)
+    protein = res[:, 4] < 1.5
+    res[protein, 4] += 8 * shade[protein]
+    # A far bead averages about a dozen residues, usually from one chain.
+    from scipy.spatial import cKDTree
+    near = cKDTree(res[:, :3]).query(lv["coarse"][:, :3])[1]
+    co = lv["coarse"]
+    cp = (co[:, 4] < 1.5) & protein[near]
+    co[cp, 4] += 8 * shade[near[cp]]
+    lv["chain_count"] = len(order)
+
+
 def orient_complex(atoms: list[dict], membrane_chains: list[str], bulk_outer: bool = False) -> dict | None:
     """Membrane complex: normal = long axis, midplane at the membrane chains' centroid, soluble
     bulk on the -Z (inner) side."""
@@ -167,15 +194,16 @@ def build_one(args) -> dict:
     comp = entry.get("localization", {}).get("compartment", entry.get("compartment", ""))
     st = entry["structure"]
     use_opm = ((entry.get("membrane") or {}).get("orientation") or {}).get("source") == "OPM"
+    assembly = bool(st.get("assembly"))
     if out.exists() and out.with_suffix(".npz").exists():
         d = json.loads(out.read_text())
         cached_opm = (d.get("orientation") or {}).get("method") == "OPM"
         if (d.get("shape_version") == SHAPE_VERSION and d.get("compartment") == comp
-                and d.get("structure_id") == st.get("id") and use_opm == cached_opm):
+                and d.get("structure_id") == st.get("id") and bool(d.get("graft")) == bool(st.get("graft")) and (assembly or use_opm == cached_opm)):
             return d
     client = CachedClient(cache_dir, offline=cfg.get("offline", False))
     rec = {"id": eid, "shape_version": SHAPE_VERSION, "frame": "centroid", "orientation": None,
-           "compartment": comp, "structure_id": st.get("id")}
+           "compartment": comp, "structure_id": st.get("id"), "graft": (st.get("graft") or {}).get("pdb")}
     try:
         atoms, kind = _atoms_for(client, st)
     except Exception as e:  # missing file or parse failure
@@ -187,10 +215,20 @@ def build_one(args) -> dict:
         keep = {(a["chain"], a["resi"]) for a in kept}
         atoms = [a for a in atoms if (a["chain"], a["resi"]) in keep]
         trace = kept
+    if st.get("graft") and atoms:
+        # The trace keeps the host only, so membrane spans are still read from its own numbering.
+        atoms = assemblies.add_partners(client, atoms, st["graft"])
     frame_fn = None
     if trace and comp in MEMBRANE_COMPARTMENTS:
         o = None
-        if use_opm:
+        if assembly:
+            txt = opm.oriented_pdb(client, st["id"])
+            fit = assemblies.opm_transform(atoms, S.parse_pdb_atoms(txt), text=txt) if txt else None
+            if fit:
+                R, t, rmsd, _ = fit
+                frame_fn = lambda p, R=R, t=t / 10.0: p @ R.T + t  # noqa: E731
+                o = {"method": "OPM", "rmsd_A": round(rmsd, 3)}
+        elif use_opm:
             txt = opm.oriented_pdb(client, st["id"])
             chains = None if st.get("chain") == "*" else {st.get("chain", "A")}
             oa = S.parse_pdb_atoms(txt, chains) if txt else []
@@ -212,6 +250,11 @@ def build_one(args) -> dict:
                 frame_fn = lambda p, R=R, c=c: (p - c) @ R.T  # noqa: E731
         if o:
             rec["orientation"] = {"method": o["method"], "n_tm": o.get("n_tm")}
+            if frame_fn is not None and assembly and o["method"] != "OPM":
+                # The span fit centers on one chain. Put the whole assembly on its own axis.
+                P = frame_fn(np.array([[a["x"], a["y"], a["z"]] for a in trace]) / 10.0)
+                off = np.array([*P[:, :2].mean(0), 0.0])
+                frame_fn = lambda p, g=frame_fn, off=off: g(p) - off  # noqa: E731
             rec["frame"] = "membrane"
     elif trace and comp in ("lipoprotein", "gpi_anchored"):
         frame_fn = _anchor_frame(trace, at_c_terminus=(comp == "gpi_anchored"))
@@ -227,15 +270,16 @@ def build_one(args) -> dict:
               "n_residues": 0, "n_nucleotides": 0, "rg_nm": r}
         rec["placeholder"] = True
     else:
-        cap = 160 if entry.get("kind") == "complex" else 48 * int(st.get("oligomer", 1))
+        cap = 160 if entry.get("kind") == "complex" else min(160, 48 * int(st.get("oligomer", 1)))
         lv = build_levels(atoms, kind, cfg, cap, frame_fn)
+        shade_chains(lv)
         rec["placeholder"] = False
     co = lv["coarse"]
     rec.update({"spheres": [[round(float(v), 3) for v in s] for s in co],
                 "radius": round(float(np.max(np.linalg.norm(co[:, :3], axis=1) + co[:, 3])), 3),
                 "n_residues": lv["n_residues"], "n_nucleotides": lv["n_nucleotides"],
                 "rg_nm": round(lv["rg_nm"], 3), "n_residue_spheres": int(len(lv["residue"])),
-                "n_atoms": int(len(lv["atom"]))})
+                "n_atoms": int(len(lv["atom"])), "n_chains": lv.get("chain_count", 1)})
     if "error" not in rec:  # failed downloads are retried on the next run
         out.parent.mkdir(parents=True, exist_ok=True)
         np.savez_compressed(out.with_suffix(".npz"), residue=lv["residue"], atom=lv["atom"],
@@ -289,6 +333,10 @@ def build_library(manifest: dict, cfg: dict, root: Path, workers: int = 12, log=
         if st.get("url"):
             try:
                 client.get_bytes(st["url"], allow_404=True, timeout=300)
+                if st.get("assembly") and e["localization"]["compartment"] in MEMBRANE_COMPARTMENTS:
+                    opm.oriented_pdb(client, st["id"])
+                if st.get("graft"):
+                    client.get_bytes(assemblies.URL.format(st["graft"]["pdb"]))
             except Exception as ex:
                 log(f"  download failed {st['url']}: {ex}")
         mem = e.get("membrane") or {}

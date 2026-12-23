@@ -5,8 +5,8 @@
  "retrieved": "2026-12-13T17:33:42Z",
  "uniprotRetrieved": "2026-12-13T17:34:14Z",
  "taxid": 83333,
- "eligible": 624,
- "coverage": 0.92051,
+ "eligible": 615,
+ "coverage": 0.92066,
  "density": 200.0,
  "proteins": [
   {
@@ -201,10 +201,12 @@
    "ppm": 3810.0,
    "string": "511145.b4243",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0AF93-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0AF93-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "1QU9",
+    "oligomer": 3,
+    "url": "https://files.rcsb.org/download/1QU9-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -311,10 +313,12 @@
    "ppm": 2865.0,
    "string": "511145.b3928",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0AF36-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0AF36-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "2JEE",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/2JEE-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -382,12 +386,12 @@
    "ppm": 2371.0,
    "string": "511145.b3774",
    "structure": {
-    "source": "AlphaFold DB (complex)",
-    "id": "AF-0000000065957320",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000065957320-model_v1.cif",
-    "oligomer": 2,
-    "iptm": 0.88,
-    "oligomeric_state": "dimer"
+    "source": "PDB",
+    "id": "3ULK",
+    "oligomer": 4,
+    "url": "https://files.rcsb.org/download/3ULK-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -455,12 +459,12 @@
    "ppm": 2081.0,
    "string": "511145.b2518",
    "structure": {
-    "source": "AlphaFold DB (complex)",
-    "id": "AF-0000000066033666",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000066033666-model_v1.cif",
-    "oligomer": 2,
-    "iptm": 0.94,
-    "oligomeric_state": "dimer"
+    "source": "PDB",
+    "id": "2HUR",
+    "oligomer": 4,
+    "url": "https://files.rcsb.org/download/2HUR-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -483,10 +487,12 @@
    "ppm": 2060.0,
    "string": "511145.b3831",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P12758-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P12758-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "1RXY",
+    "oligomer": 6,
+    "url": "https://files.rcsb.org/download/1RXY-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -522,12 +528,12 @@
    "ppm": 1939.0,
    "string": "511145.b3609",
    "structure": {
-    "source": "AlphaFold DB (complex)",
-    "id": "AF-0000000066203142",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000066203142-model_v1.cif",
-    "oligomer": 2,
-    "iptm": 0.81,
-    "oligomeric_state": "dimer"
+    "source": "PDB",
+    "id": "1QYN",
+    "oligomer": 4,
+    "url": "https://files.rcsb.org/download/1QYN-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -580,12 +586,12 @@
    "ppm": 1646.0,
    "string": "511145.b3708",
    "structure": {
-    "source": "AlphaFold DB (complex)",
-    "id": "AF-0000000066249351",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000066249351-model_v1.cif",
-    "oligomer": 2,
-    "iptm": 0.91,
-    "oligomeric_state": "dimer"
+    "source": "PDB",
+    "id": "5D8G",
+    "oligomer": 4,
+    "url": "https://files.rcsb.org/download/5D8G-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -623,12 +629,12 @@
    "ppm": 1491.0,
    "string": "511145.b2942",
    "structure": {
-    "source": "AlphaFold DB (complex)",
-    "id": "AF-0000000066002402",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000066002402-model_v1.cif",
-    "oligomer": 2,
-    "iptm": 0.92,
-    "oligomeric_state": "dimer"
+    "source": "PDB",
+    "id": "7R2W",
+    "oligomer": 4,
+    "url": "https://files.rcsb.org/download/7R2W-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -651,10 +657,12 @@
    "ppm": 1408.0,
    "string": "511145.b2416",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P08839-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P08839-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "2HWG",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/2HWG-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -664,10 +672,12 @@
    "ppm": 1407.0,
    "string": "511145.b3870",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0A9C5-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A9C5-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "8V22",
+    "oligomer": 12,
+    "url": "https://files.rcsb.org/download/8V22-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "PDB consensus"
    }
   },
   {
@@ -718,10 +728,12 @@
    "ppm": 1369.0,
    "string": "511145.b3783",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0AG30-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0AG30-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "8Q3N",
+    "oligomer": 6,
+    "url": "https://files.rcsb.org/download/8Q3N-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -770,12 +782,12 @@
    "ppm": 1282.0,
    "string": "511145.b1905",
    "structure": {
-    "source": "AlphaFold DB (complex)",
-    "id": "AF-0000000065903152",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000065903152-model_v1.cif",
-    "oligomer": 2,
-    "iptm": 0.93,
-    "oligomeric_state": "dimer"
+    "source": "PDB",
+    "id": "9BYE",
+    "oligomer": 24,
+    "url": "https://files.rcsb.org/download/9BYE-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "PDB consensus"
    }
   },
   {
@@ -798,10 +810,12 @@
    "ppm": 1261.0,
    "string": "511145.b3164",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P05055-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P05055-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "3CDI",
+    "oligomer": 3,
+    "url": "https://files.rcsb.org/download/3CDI-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -897,10 +911,12 @@
    "ppm": 1146.0,
    "string": "511145.b1850",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0A955-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A955-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "1WBH",
+    "oligomer": 3,
+    "url": "https://files.rcsb.org/download/1WBH-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -1013,12 +1029,12 @@
    "ppm": 953.0,
    "string": "511145.b1207",
    "structure": {
-    "source": "AlphaFold DB (complex)",
-    "id": "AF-0000000065973963",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000065973963-model_v1.cif",
-    "oligomer": 2,
-    "iptm": 0.92,
-    "oligomeric_state": "dimer"
+    "source": "PDB",
+    "id": "6ASV",
+    "oligomer": 6,
+    "url": "https://files.rcsb.org/download/6ASV-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -1041,10 +1057,12 @@
    "ppm": 932.0,
    "string": "511145.b0437",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0A6G7-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A6G7-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "6NB1",
+    "oligomer": 14,
+    "url": "https://files.rcsb.org/download/6NB1-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "PDB consensus"
    }
   },
   {
@@ -1123,12 +1141,12 @@
    "ppm": 868.0,
    "string": "511145.b3916",
    "structure": {
-    "source": "AlphaFold DB (complex)",
-    "id": "AF-0000000066070159",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000066070159-model_v1.cif",
-    "oligomer": 2,
-    "iptm": 0.9,
-    "oligomeric_state": "dimer"
+    "source": "PDB",
+    "id": "1PFK",
+    "oligomer": 4,
+    "url": "https://files.rcsb.org/download/1PFK-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -1138,12 +1156,12 @@
    "ppm": 852.0,
    "string": "511145.b0134",
    "structure": {
-    "source": "AlphaFold DB (complex)",
-    "id": "AF-0000000066060699",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000066060699-model_v1.cif",
-    "oligomer": 2,
-    "iptm": 0.92,
-    "oligomeric_state": "dimer"
+    "source": "PDB",
+    "id": "1M3U",
+    "oligomer": 10,
+    "url": "https://files.rcsb.org/download/1M3U-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -1238,19 +1256,6 @@
    }
   },
   {
-   "gene": "accA",
-   "uniprot": "P0ABD5",
-   "mass": 35242,
-   "ppm": 799.0,
-   "string": "511145.b0185",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0ABD5-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0ABD5-F1-model_v6.cif",
-    "version": "v6"
-   }
-  },
-  {
    "gene": "uspE",
    "uniprot": "P0AAC0",
    "mass": 35707,
@@ -1270,10 +1275,12 @@
    "ppm": 797.0,
    "string": "511145.b1493",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P69910-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P69910-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "2DGK",
+    "oligomer": 6,
+    "url": "https://files.rcsb.org/download/2DGK-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -1283,10 +1290,12 @@
    "ppm": 787.0,
    "string": "511145.b4172",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0A6X3-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A6X3-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "2Y90",
+    "oligomer": 6,
+    "url": "https://files.rcsb.org/download/2Y90-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -1296,10 +1305,12 @@
    "ppm": 773.0,
    "string": "511145.b0893",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0A8L1-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A8L1-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "6R1M",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/6R1M-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -1312,19 +1323,6 @@
     "source": "AlphaFold DB",
     "id": "AF-P0ABS1-F1",
     "url": "https://alphafold.ebi.ac.uk/files/AF-P0ABS1-F1-model_v6.cif",
-    "version": "v6"
-   }
-  },
-  {
-   "gene": "glyS",
-   "uniprot": "P00961",
-   "mass": 76813,
-   "ppm": 763.0,
-   "string": "511145.b3559",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P00961-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P00961-F1-model_v6.cif",
     "version": "v6"
    }
   },
@@ -1361,10 +1359,12 @@
    "ppm": 741.0,
    "string": "511145.b0473",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0A6Z3-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A6Z3-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "2IOQ",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/2IOQ-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -1387,10 +1387,12 @@
    "ppm": 734.0,
    "string": "511145.b1635",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0A9D2-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A9D2-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "1N2A",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/1N2A-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -1400,10 +1402,12 @@
    "ppm": 733.0,
    "string": "511145.b1967",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P31658-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P31658-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "1N57",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/1N57-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -1426,10 +1430,12 @@
    "ppm": 720.0,
    "string": "511145.b1611",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P05042-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P05042-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "6OS7",
+    "oligomer": 4,
+    "url": "https://files.rcsb.org/download/6OS7-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -1452,10 +1458,12 @@
    "ppm": 681.0,
    "string": "511145.b0754",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0AB91-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0AB91-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "8E0S",
+    "oligomer": 4,
+    "url": "https://files.rcsb.org/download/8E0S-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -1478,10 +1486,12 @@
    "ppm": 659.0,
    "string": "511145.b3172",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0A6E4-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A6E4-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "1K92",
+    "oligomer": 4,
+    "url": "https://files.rcsb.org/download/1K92-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -1498,29 +1508,18 @@
    }
   },
   {
-   "gene": "rpoD",
-   "uniprot": "P00579",
-   "mass": 70263,
-   "ppm": 633.0,
-   "string": "511145.b3067",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P00579-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P00579-F1-model_v6.cif",
-    "version": "v6"
-   }
-  },
-  {
    "gene": "ettA",
    "uniprot": "P0A9W3",
    "mass": 62443,
    "ppm": 628.0,
    "string": "511145.b4391",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0A9W3-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A9W3-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "4FIN",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/4FIN-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -1543,10 +1542,12 @@
    "ppm": 614.0,
    "string": "511145.b2523",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P37095-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P37095-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "6OAD",
+    "oligomer": 6,
+    "url": "https://files.rcsb.org/download/6OAD-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -1556,10 +1557,12 @@
    "ppm": 613.0,
    "string": "511145.b4381",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0A6L0-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A6L0-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "1KTN",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/1KTN-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -1569,23 +1572,12 @@
    "ppm": 609.0,
    "string": "511145.b1732",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P21179-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P21179-F1-model_v6.cif",
-    "version": "v6"
-   }
-  },
-  {
-   "gene": "pheS",
-   "uniprot": "P08312",
-   "mass": 36832,
-   "ppm": 603.0,
-   "string": "511145.b1714",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P08312-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P08312-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "6ZTX",
+    "oligomer": 4,
+    "url": "https://files.rcsb.org/download/6ZTX-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -1595,10 +1587,12 @@
    "ppm": 603.0,
    "string": "511145.b0683",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0A9A9-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A9A9-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "8J6W",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/8J6W-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -1608,10 +1602,12 @@
    "ppm": 602.0,
    "string": "511145.b1091",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0A6R0-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A6R0-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "8D1U",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/8D1U-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -1660,10 +1656,12 @@
    "ppm": 576.0,
    "string": "511145.b3384",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P00954-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P00954-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "8I1Y",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/8I1Y-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -1686,10 +1684,12 @@
    "ppm": 571.0,
    "string": "511145.b0888",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0A9P4-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A9P4-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "1TRB",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/1TRB-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -1699,10 +1699,12 @@
    "ppm": 568.0,
    "string": "511145.b3729",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P17169-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P17169-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "4AMV",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/4AMV-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -1712,36 +1714,12 @@
    "ppm": 563.0,
    "string": "511145.b2019",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P60757-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P60757-F1-model_v6.cif",
-    "version": "v6"
-   }
-  },
-  {
-   "gene": "accD",
-   "uniprot": "P0A9Q5",
-   "mass": 33322,
-   "ppm": 551.0,
-   "string": "511145.b2316",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0A9Q5-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A9Q5-F1-model_v6.cif",
-    "version": "v6"
-   }
-  },
-  {
-   "gene": "pheT",
-   "uniprot": "P07395",
-   "mass": 87378,
-   "ppm": 550.0,
-   "string": "511145.b1713",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P07395-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P07395-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "1H3D",
+    "oligomer": 6,
+    "url": "https://files.rcsb.org/download/1H3D-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "PDB consensus"
    }
   },
   {
@@ -1751,10 +1729,12 @@
    "ppm": 543.0,
    "string": "511145.b3938",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0A8U6-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A8U6-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "1CMC",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/1CMC-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -1777,10 +1757,12 @@
    "ppm": 535.0,
    "string": "511145.b0133",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P31663-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P31663-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "1IHO",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/1IHO-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -1972,10 +1954,12 @@
    "ppm": 484.0,
    "string": "511145.b2478",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0A6L2-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A6L2-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "2PUR",
+    "oligomer": 4,
+    "url": "https://files.rcsb.org/download/2PUR-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2011,10 +1995,12 @@
    "ppm": 461.0,
    "string": "511145.b2499",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P08178-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P08178-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "9JZW",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/9JZW-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2024,23 +2010,12 @@
    "ppm": 458.0,
    "string": "511145.b2114",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P00959-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P00959-F1-model_v6.cif",
-    "version": "v6"
-   }
-  },
-  {
-   "gene": "glyQ",
-   "uniprot": "P00960",
-   "mass": 34774,
-   "ppm": 454.0,
-   "string": "511145.b3560",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P00960-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P00960-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "1F4L",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/1F4L-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2063,10 +2038,12 @@
    "ppm": 445.0,
    "string": "511145.b3929",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0A8R0-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A8R0-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "1Q5X",
+    "oligomer": 3,
+    "url": "https://files.rcsb.org/download/1Q5X-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2076,10 +2053,12 @@
    "ppm": 445.0,
    "string": "511145.b3253",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P26646-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P26646-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "1O89",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/1O89-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2089,10 +2068,12 @@
    "ppm": 442.0,
    "string": "511145.b0439",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0A9M0-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A9M0-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "6U5Z",
+    "oligomer": 6,
+    "url": "https://files.rcsb.org/download/6U5Z-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2102,10 +2083,12 @@
    "ppm": 437.0,
    "string": "511145.b2514",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P60906-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P60906-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "1HTT",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/1HTT-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2115,10 +2098,12 @@
    "ppm": 434.0,
    "string": "511145.b1637",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0AGJ9-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0AGJ9-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "6HB5",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/6HB5-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2128,10 +2113,12 @@
    "ppm": 432.0,
    "string": "511145.b2780",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0A7E5-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A7E5-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "8FV9",
+    "oligomer": 4,
+    "url": "https://files.rcsb.org/download/8FV9-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2157,19 +2144,6 @@
     "source": "AlphaFold DB",
     "id": "AF-P07012-F1",
     "url": "https://alphafold.ebi.ac.uk/files/AF-P07012-F1-model_v6.cif",
-    "version": "v6"
-   }
-  },
-  {
-   "gene": "hslU",
-   "uniprot": "P0A6H5",
-   "mass": 49594,
-   "ppm": 422.0,
-   "string": "511145.b3931",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0A6H5-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A6H5-F1-model_v6.cif",
     "version": "v6"
    }
   },
@@ -2206,10 +2180,12 @@
    "ppm": 406.0,
    "string": "511145.b0181",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0A722-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A722-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "6P9S",
+    "oligomer": 3,
+    "url": "https://files.rcsb.org/download/6P9S-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2219,10 +2195,12 @@
    "ppm": 404.0,
    "string": "511145.b4129",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0A8N5-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A8N5-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "1E1O",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/1E1O-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2271,10 +2249,12 @@
    "ppm": 385.0,
    "string": "511145.b0469",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P69503-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P69503-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "2DY0",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/2DY0-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2323,10 +2303,12 @@
    "ppm": 369.0,
    "string": "511145.b0595",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0ADI4-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0ADI4-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "2FQ1",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/2FQ1-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2336,10 +2318,12 @@
    "ppm": 365.0,
    "string": "511145.b2908",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P15034-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P15034-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "2BWX",
+    "oligomer": 4,
+    "url": "https://files.rcsb.org/download/2BWX-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2349,10 +2333,12 @@
    "ppm": 359.0,
    "string": "511145.b4232",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0A993-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A993-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "2GQ1",
+    "oligomer": 4,
+    "url": "https://files.rcsb.org/download/2GQ1-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2414,10 +2400,12 @@
    "ppm": 338.0,
    "string": "511145.b0098",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P10408-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P10408-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "2FSF",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/2FSF-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2492,10 +2480,12 @@
    "ppm": 322.0,
    "string": "511145.b4054",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P04693-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P04693-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "3FSL",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/3FSL-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2518,10 +2508,12 @@
    "ppm": 313.0,
    "string": "511145.b3008",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P06721-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P06721-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "4ITX",
+    "oligomer": 4,
+    "url": "https://files.rcsb.org/download/4ITX-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2557,10 +2549,12 @@
    "ppm": 307.0,
    "string": "511145.b0125",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0A9M2-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A9M2-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "5KNX",
+    "oligomer": 4,
+    "url": "https://files.rcsb.org/download/5KNX-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2622,10 +2616,12 @@
    "ppm": 300.0,
    "string": "511145.b3640",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P06968-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P06968-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "1EUW",
+    "oligomer": 3,
+    "url": "https://files.rcsb.org/download/1EUW-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2648,10 +2644,12 @@
    "ppm": 295.0,
    "string": "511145.b3744",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P00963-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P00963-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "12AS",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/12AS-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2661,10 +2659,12 @@
    "ppm": 294.0,
    "string": "511145.b0171",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0A7E9-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A7E9-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "2BNE",
+    "oligomer": 6,
+    "url": "https://files.rcsb.org/download/2BNE-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2687,10 +2687,12 @@
    "ppm": 293.0,
    "string": "511145.b0031",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P04036-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P04036-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "1DIH",
+    "oligomer": 4,
+    "url": "https://files.rcsb.org/download/1DIH-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2726,10 +2728,12 @@
    "ppm": 285.0,
    "string": "511145.b4393",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0A881-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A881-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "6ENI",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/6ENI-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2752,10 +2756,12 @@
    "ppm": 278.0,
    "string": "511145.b1517",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P76143-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P76143-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "3GLC",
+    "oligomer": 10,
+    "url": "https://files.rcsb.org/download/3GLC-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2765,10 +2771,12 @@
    "ppm": 276.0,
    "string": "511145.b2533",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0ADG4-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0ADG4-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "6IB7",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/6IB7-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2804,10 +2812,12 @@
    "ppm": 274.0,
    "string": "511145.b1127",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P29745-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P29745-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "1VIX",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/1VIX-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2817,10 +2827,12 @@
    "ppm": 272.0,
    "string": "511145.b0963",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P0A731-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A731-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "1B93",
+    "oligomer": 6,
+    "url": "https://files.rcsb.org/download/1B93-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2869,10 +2881,12 @@
    "ppm": 262.0,
    "string": "511145.b0243",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P07004-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P07004-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "8ZON",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/8ZON-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2921,9 +2935,24 @@
    "ppm": 256.0,
    "string": "511145.b3959",
    "structure": {
+    "source": "PDB",
+    "id": "1GS5",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/1GS5-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
+   }
+  },
+  {
+   "gene": "lptB",
+   "uniprot": "P0A9V1",
+   "mass": 26801,
+   "ppm": 252.0,
+   "string": "511145.b3201",
+   "structure": {
     "source": "AlphaFold DB",
-    "id": "AF-P0A6C8-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A6C8-F1-model_v6.cif",
+    "id": "AF-P0A9V1-F1",
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P0A9V1-F1-model_v6.cif",
     "version": "v6"
    }
   }
@@ -2937,5 +2966,275 @@
    "P0A6F5": 14,
    "P0A6F9": 7
   }
- }
+ },
+ "assemblies": [
+  {
+   "id": "RNAP",
+   "name": "RNA polymerase holoenzyme",
+   "function": "Copies genes into RNA. The sigma-70 subunit held on its face recognizes where a gene begins and lets go once copying starts.",
+   "note": "",
+   "ppm": 1654.5,
+   "detected": "4 of 4",
+   "members": [
+    "P00579",
+    "P0A7Z4",
+    "P0A800",
+    "P0A8T7",
+    "P0A8V2"
+   ],
+   "components": [
+    {
+     "accession": "P0A7Z4",
+     "n": 2,
+     "gene": "rpoA"
+    },
+    {
+     "accession": "P0A8V2",
+     "n": 1,
+     "gene": "rpoB"
+    },
+    {
+     "accession": "P0A8T7",
+     "n": 1,
+     "gene": "rpoC"
+    },
+    {
+     "accession": "P00579",
+     "n": 1,
+     "gene": "rpoD"
+    },
+    {
+     "accession": "P0A800",
+     "n": 1,
+     "gene": "rpoZ"
+    }
+   ],
+   "structure": {
+    "source": "PDB",
+    "id": "4LJZ",
+    "assembly": 1,
+    "url": "https://files.rcsb.org/download/4LJZ-assembly1.cif.gz",
+    "oligomer": 6
+   },
+   "mass": 385990
+  },
+  {
+   "id": "PHERS",
+   "name": "Phenylalanyl-tRNA synthetase",
+   "function": "Attaches the amino acid phenylalanine to its tRNA, ready for the ribosome.",
+   "note": "",
+   "ppm": 288.25,
+   "detected": "2 of 2",
+   "members": [
+    "P07395",
+    "P08312"
+   ],
+   "components": [
+    {
+     "accession": "P08312",
+     "n": 2,
+     "gene": "pheS"
+    },
+    {
+     "accession": "P07395",
+     "n": 2,
+     "gene": "pheT"
+    }
+   ],
+   "structure": {
+    "source": "PDB",
+    "id": "6P24",
+    "assembly": 1,
+    "url": "https://files.rcsb.org/download/6P24-assembly1.cif.gz",
+    "oligomer": 4
+   },
+   "mass": 236720
+  },
+  {
+   "id": "GLYRS",
+   "name": "Glycyl-tRNA synthetase",
+   "function": "Attaches the amino acid glycine to its tRNA, ready for the ribosome.",
+   "note": "",
+   "ppm": 304.25,
+   "detected": "2 of 2",
+   "members": [
+    "P00960",
+    "P00961"
+   ],
+   "components": [
+    {
+     "accession": "P00960",
+     "n": 2,
+     "gene": "glyQ"
+    },
+    {
+     "accession": "P00961",
+     "n": 2,
+     "gene": "glyS"
+    }
+   ],
+   "structure": {
+    "source": "PDB",
+    "id": "7EIV",
+    "assembly": 1,
+    "url": "https://files.rcsb.org/download/7EIV-assembly1.cif.gz",
+    "oligomer": 4
+   },
+   "mass": 183260
+  },
+  {
+   "id": "ACC_CT",
+   "name": "Acetyl-CoA carboxyltransferase",
+   "function": "Finishes the first committed step in making fatty acids, and so sets how fast the cell can build membrane.",
+   "note": "",
+   "ppm": 337.5,
+   "detected": "2 of 2",
+   "members": [
+    "P0A9Q5",
+    "P0ABD5"
+   ],
+   "components": [
+    {
+     "accession": "P0ABD5",
+     "n": 2,
+     "gene": "accA"
+    },
+    {
+     "accession": "P0A9Q5",
+     "n": 2,
+     "gene": "accD"
+    }
+   ],
+   "structure": {
+    "source": "PDB",
+    "id": "2F9Y",
+    "assembly": 1,
+    "url": "https://files.rcsb.org/download/2F9Y-assembly1.cif.gz",
+    "oligomer": 4
+   },
+   "mass": 122760
+  },
+  {
+   "id": "SUCCD",
+   "name": "Succinyl-CoA synthetase",
+   "function": "Turns succinyl-CoA into succinate in the citric acid cycle and makes an ATP directly.",
+   "note": "",
+   "ppm": 938.0,
+   "detected": "2 of 2",
+   "members": [
+    "P0A836",
+    "P0AGE9"
+   ],
+   "components": [
+    {
+     "accession": "P0A836",
+     "n": 2,
+     "gene": "sucC"
+    },
+    {
+     "accession": "P0AGE9",
+     "n": 2,
+     "gene": "sucD"
+    }
+   ],
+   "structure": {
+    "source": "PDB",
+    "id": "2SCU",
+    "assembly": 1,
+    "url": "https://files.rcsb.org/download/2SCU-assembly1.cif.gz",
+    "oligomer": 4
+   },
+   "mass": 147400
+  },
+  {
+   "id": "CARAB",
+   "name": "Carbamoyl phosphate synthetase",
+   "function": "Makes carbamoyl phosphate, a starting point for arginine and for the pyrimidines in DNA and RNA. A tunnel almost 10 nm long joins its active sites.",
+   "note": "",
+   "ppm": 118.75,
+   "detected": "2 of 2",
+   "members": [
+    "P00968",
+    "P0A6F1"
+   ],
+   "components": [
+    {
+     "accession": "P0A6F1",
+     "n": 4,
+     "gene": "carA"
+    },
+    {
+     "accession": "P00968",
+     "n": 4,
+     "gene": "carB"
+    }
+   ],
+   "structure": {
+    "source": "PDB",
+    "id": "1JDB",
+    "assembly": 1,
+    "url": "https://files.rcsb.org/download/1JDB-assembly1.cif.gz",
+    "oligomer": 8
+   },
+   "mass": 632280
+  },
+  {
+   "id": "HSLUV",
+   "name": "HslUV protease",
+   "function": "Unfolds damaged proteins with a ring motor and feeds them into a barrel that cuts them up. A simpler relative of the proteasome.",
+   "note": "",
+   "ppm": 43.208,
+   "detected": "2 of 2",
+   "members": [
+    "P0A6H5",
+    "P0A7B8"
+   ],
+   "components": [
+    {
+     "accession": "P0A7B8",
+     "n": 12,
+     "gene": "hslV"
+    },
+    {
+     "accession": "P0A6H5",
+     "n": 6,
+     "gene": "hslU"
+    }
+   ],
+   "structure": {
+    "source": "PDB",
+    "id": "1G4A",
+    "assembly": 1,
+    "url": "https://files.rcsb.org/download/1G4A-assembly1.cif.gz",
+    "oligomer": 18
+   },
+   "mass": 463320
+  },
+  {
+   "id": "SUCB",
+   "name": "Oxoglutarate dehydrogenase E2 core",
+   "function": "A cube of 24 chains at the center of the oxoglutarate dehydrogenase complex in the citric acid cycle.",
+   "note": "",
+   "ppm": 54.625,
+   "detected": "1 of 1",
+   "members": [
+    "P0AFG6"
+   ],
+   "components": [
+    {
+     "accession": "P0AFG6",
+     "n": 24,
+     "gene": "sucB"
+    }
+   ],
+   "structure": {
+    "source": "PDB",
+    "id": "1SCZ",
+    "assembly": 1,
+    "url": "https://files.rcsb.org/download/1SCZ-assembly1.cif.gz",
+    "oligomer": 24
+   },
+   "mass": 615120
+  }
+ ]
 }

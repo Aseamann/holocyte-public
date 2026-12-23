@@ -2,19 +2,22 @@
  "kind": "anatomy",
  "slug": "plant",
  "inputs": {
-  "config/plant.toml": "2a681bfa5f29467c2d059965a4cf7ac4f9845e9b4db01cb284f49f16de32d2b3",
-  "config/human_tcell.toml": "d4defaafe26ee6b99f959e2449fb31421a5312ae8c4c542d4b44e622d297f357",
-  "data/build/human_tcell/scene/scene.json": "a895584e57751ac1294597ac2274026ca819c928f82c168fb09b19adc043f5d6",
+  "config/plant.toml": "a0e12e25da64cb2de1c3897830e615f0e288bf4a8a33d431e3fe808e7fb1b0b3",
+  "config/human_tcell.toml": "9ef4a0ac4defa75f47c3558772db5247fd6a78fc40aad52dda89ef1e2f44d7c1",
+  "data/build/human_tcell/scene/scene.json": "4b7192492f9f3ceace438fa725f5ae449ca29cba17e956b5a30f7c8ac1bfea20",
   "config/host_abundance.json": "3ff194895a78b8dc51f6e764afeba70f1e04546bab6dfaa8794d893855495adc",
-  "data/build/human_tcell/scene/shapes.bin": "ab35b9cd001efbc56a6e6857e2f3c59e0061ff72b38f3d35edd1ffcad4eec030",
-  "data/build/human_tcell/scene/shapes_residue.bin": "792883c6f58a327c2cc4d16e6eeedaf824a639c81f3d5ed5d330c0638d7ce2f2",
-  "config/cytosol/plant.json": "2e2a22d73c040553ba8f14b7180fa0cdc33edfcbf2a94c5cea50ff3e5440f80f"
+  "data/build/human_tcell/scene/shapes.bin": "5257409b069be5c1a7e3de54528da1d1bdaacb1d98fa401d920d0dabbae2ccb0",
+  "data/build/human_tcell/scene/shapes_residue.bin": "aaff130fbcf09e108b88b760a83a706b907ecee0be162d6659506879bedc7715",
+  "config/cytosol/plant.json": "e24e08ae96088a6ea22bcaa36ee5e1a2059a7b010668e06ae4d0dd62bd1e8104"
  },
  "coordinates": {
   "1RCX.cif.gz": "1550a0e317cb0550a36587f41da22dc0f07ea5b4bd72d2efe419443493a28b73",
+  "1TUB.cif.gz": "0b962c80e94560d2f4736327592e499c7a4f2ddedb5c8a208ba01b7dadd5edc8",
   "6wlb.opm.pdb": "60131401776fd3ad37edc9ef8a66d20f649f866ba64b2326e80c7eedb3cbeb40",
   "2mwk.ref.pdb": "ff7c852a468cde13c6bcb93b184900e7448d81df8489055e14b7bb1ee823833b",
   "3qr3.ref.pdb": "18456427c284a3ae70a14e2b7bc9fab78078169444a78a14ae423edcdd96204f",
+  "4c4c.ref.pdb": "c869e7b2c2d8fa02abfb41e3342809fc51f6786a4869b9c0d8b9603bebf4098a",
+  "3zyz.ref.pdb": "b3af5a1778f71aa0bcc9c4e9df599e81d09c5acb60f6b6b3b6e7d5eab83e75dd",
   "1z98.opm.pdb": "17245d699078c773fe0f1da7632ce5adadf521414f283448be053dcf9ae60282",
   "5ksd.opm.pdb": "5898fb6a33f7000aa76e70b9375a424ed293c63e181bb71f3db990079ffb3e56",
   "5a2n.opm.pdb": "beba7d4d4aac98016e66c0ec5bd668c197d33e1ca25f86378354c0c0b3a12759",
@@ -22,6 +25,7 @@
   "4a01.opm.pdb": "ffc97de65603ffe0fe560915249a8d330ebc130450b1456892d3de49066ad884",
   "5i32.opm.pdb": "2f334964116d552f51511616a76f5c5927d04fcb33e0c1eed3482a35a051238b",
   "5e1j.opm.pdb": "31b96bae67c48d6f459c59798af900209eaf6f55335f6c509ecd3c75626b8ea7",
+  "7uw9.opm.pdb": "aa39236f35dfb80d3230d621910e319064dafe00729e3029d7e2dfc31e15cc68",
   "1ag6.ref.pdb": "5a8a9003063da50849a9ce88f683d7de2a9848188e585c65f60e4d8b4969a085",
   "1a70.ref.pdb": "181eeca8356aa313bbf28eb2c368b69ab21c4223ca9d84fe57da6bba4596290a",
   "7bgh.opm.pdb": "3256005a540a557b9204538dd38ac4a9442541f4933f9c3dfef417497a2431c7",
@@ -29,6 +33,8 @@
   "7xzi.opm.pdb": "145b51d9f3e24ceac83160632237f64e1e3cd8ed86e133238135a6133b514fdc",
   "1rwt.opm.pdb": "80945ed0cb772c2cc14ca5c7e18b27f8cd911f168d90345b37582bdc5354208c",
   "3jcu.opm.pdb": "856ec2cdf6fcb2b32c6d75f9789f331eb5d99323e5e6076d9f4fc516d70ee1c7",
-  "6rqf.opm.pdb": "7a1826fca6a9beb75c98ca975a94bb99a9b4fba9cbadda2c55fd2da6399d168c"
+  "6rqf.opm.pdb": "7a1826fca6a9beb75c98ca975a94bb99a9b4fba9cbadda2c55fd2da6399d168c",
+  "5l8r.opm.pdb": "739b0ecc29ed6166dc0a4d9f89e9134ca0d44f8711203f8d1f1c403bdf351ee5",
+  "6fkf.opm.pdb": "25516ec88c429c10721606e7ddd261a07bbcbf6fbdc45b735b001ae2009cc317"
  }
 }

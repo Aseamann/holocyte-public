@@ -29,6 +29,7 @@ DEFAULT_INTERVALS = {
     "pax-db.org": 0.5,
     "opm-back.cc.lehigh.edu": 0.5,
     "api.glygen.org": 0.5,
+    "reactome.org": 0.12,
 }
 
 

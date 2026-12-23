@@ -11,6 +11,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from holocyte import assemblies
 from holocyte.pack_cytosol import LOCK, ROOT, SOURCE, alphafold
 
 
@@ -38,12 +39,17 @@ def check_tile(key):
     base = ROOT/'viewer'/key
     scene = json.loads((base/'scene.json').read_text())
     bodies = scene['bodies']
-    for first,second in combinations(bodies,2):
+    # The plant vacuole drapes around its neighbors, so its bounding box spans them.
+    for first,second in combinations([b for b in bodies if not b.get('drape')],2):
         gaps = (np.abs(np.subtract(first['center'],second['center']))
                 - np.add(first['half'],second['half']))
         assert max(gaps)>=24, (first,second)
     if key=='plant':
-        assert sum(b['name']=='Chloroplast' for b in bodies)==5
+        chloroplasts=[b for b in bodies if b['name']=='Chloroplast']
+        assert len(chloroplasts)==18
+        # They sit along every wall at uneven depths and differ in size.
+        assert np.std([b['center'] for b in chloroplasts],axis=0).min()>3000
+        assert len({tuple(sorted(b['axes'])) for b in chloroplasts})>=16
         assert {'ER','Golgi','Nucleus','Vacuole','Mitochondria'} <= {b['name'] for b in bodies}
     if key=='ecoli':
         groups = Counter(tuple(t['attachment']) for t in scene['types'] if 'attachment' in t)
@@ -71,16 +77,37 @@ def check_tile(key):
     assert gap.min()>-3e-5, (key,gap.min())
 
     proteins = {p['uniprot']:p for p in profile['proteins']}
-    assert set(proteins)=={p['accession'] for t in types.values() for p in t['components']}
+    # Complexes carry their own budget line. Their subunits must be gone from
+    # the single-chain list, or the same protein would be counted twice.
+    machines = {m['id']:m for m in profile.get('assemblies',[])}
+    subunits = {p['accession'] for m in machines.values() for p in m['components']}
+    assert not subunits & set(proteins)
+    assert set(proteins)=={p['accession'] for t in types.values() if not t.get('machine') for p in t['components']}
+    assert {t['machine'] for t in types.values() if t.get('machine')} <= set(machines)
     assert all('residue' in t.get('lod',{}) for t in types.values())
     units = Counter()
     density=tomllib.loads((ROOT/f'config/{key}.toml').read_text())['abundance']['density_g_per_l']['cytosol']
     assert density==meta['density']
     stock = density * side**3 * .602214076
-    scale = stock/sum(p['ppm']*p['mass'] for p in proteins.values())
+    scale = stock/(sum(p['ppm']*p['mass'] for p in proteins.values())
+                   +sum(m['ppm']*m['mass'] for m in machines.values()))
+    placed = {t['machine']:counts[i] for i,t in types.items() if t.get('machine')}
+    assert all(placed.get(k,0)==round(scale*m['ppm']) for k,m in machines.items())
     mass = 0
     for i,t in types.items():
         parts = t['components']
+        if t.get('machine'):
+            machine = machines[t['machine']]
+            assert parts==machine['components'] and t['massDa']==machine['mass']
+            # Isoforms compete for one position, so a set of them counts once.
+            rule = next(a for a in assemblies.registry() + assemblies.local(key) if a['id']==t['machine'])
+            slot = lambda g: next((i for i,iso in enumerate(rule.get('isoforms',[])) if g in iso),g)
+            filled = {}
+            for p in parts:
+                filled[slot(p['gene'])] = max(filled.get(slot(p['gene']),0),p['n'])
+            assert sum(filled.values())<=machine['structure']['oligomer'], t['machine']
+            mass += counts[i]*t['massDa']
+            continue
         assert sum(p['n'] for p in parts) == t['structure'].get('oligomer',1)
         assert t['massDa'] == sum(proteins[p['accession']]['mass']*p['n'] for p in parts)
         for p in parts:
@@ -125,7 +152,7 @@ def check_tile(key):
             assert cKDTree(anchors[:,:3]).query(anchors[:,:3],2)[0][:,1].min()>10
     else:
         assert {'er','erFluid','golgi','golgiFluid','surface','mito','innerMito','matrix','nuclear'}<=roles
-        assert all(np.all(np.less(b['axes'],b['half'])) for b in bodies if not b['box'])
+        assert all(np.all(np.less(b['axes'],b['half'])) for b in bodies if not b['box'] and not b.get('drape'))
         # Reconstruct the shipped world points including their radii. A nucleolus
         # is nested, so the sibling bounding-box check above cannot catch this.
         chrom=next(t for t in scene['types'] if t['name']=='Chromatin' and t['kind']=='illustration')
@@ -149,19 +176,38 @@ def check_tile(key):
                 assert len({t['structure']['id'] for t in local if t['localRole']==role})>=expected
             assert 12<scene['envelopeGap']<15
             assert all(t['kind']=='protein' for t in local if t['localRole'] in ('lumen','stroma'))
-            assert structures['3QR3']['placed']==structures['2MWK']['placed']>0
-            assert all(structures[k]['lod']['residue'][1]>30 for k in ('3QR3','2MWK'))
+            assert structures['3QR3']['placed']+structures['4C4C']['placed']==structures['2MWK']['placed']==2
+            assert structures['3ZYZ']['placed']==1
+            assert all(structures[k]['lod']['residue'][1]>30 for k in ('3QR3','2MWK','4C4C','3ZYZ'))
             assert len([t for t in local if t['localRole']=='sap' and t['kind']=='solute'])==3
             hosts={b['center'][0]:b for b in bodies if b['name']=='Chloroplast'}
             assert set(g[0] for g in scene['grana'])==set(hosts)
-            assert len(set(g[-1] for g in scene['grana']))>len(hosts)
-            for host,x,y,z,w,tilt in scene['grana']:
+            assert len(set(g[5] for g in scene['grana']))>len(hosts)
+            for host,x,y,z,w,tilt,axis in scene['grana']:
                 # Sample the rim, including the thickness of the shell.
                 body=hosts[host]
                 a=np.linspace(0,2*np.pi,72)
-                rim=np.array([x+w*np.cos(a),y+tilt*w*np.cos(a),z+183*np.sin(a)]).T
+                rim=np.array([w*np.cos(a),tilt*w*np.cos(a),183*np.sin(a)]).T
+                # Stacks turn with the wall their chloroplast lies against.
+                rim=rim[:,[[0,1,2],[1,0,2],[0,2,1]][axis]]+[x,y,z]
                 assert np.linalg.norm((rim-body['center'])/(np.array(body['axes'])-28),axis=1).max()<1
             assert {'chlOuter','chlInner','thylakoid','lumen','stroma','tonoplast'}<=roles
+            # The vacuole membrane clears every organelle and the cell surface.
+            sys.path.insert(0,str(ROOT/'scripts'))
+            from build_illustrations import vacuole_depth, vacuole_neighbors
+            sac=next(b for b in bodies if b.get('drape'))
+            others=vacuole_neighbors([b for b in bodies if b is not sac])
+            skin=next(t for t in scene['types'] if t['name']=='Vacuole' and t['kind']=='illustration')
+            at=np.fromfile(base/'shapes.bin','<f4',count=skin['sphere_count']*5,offset=skin['sphere_offset']*20).reshape(-1,5)[:,:3]
+            at=at+inst[inst[:,7]==skin['id'],:3]
+            assert abs(vacuole_depth(at,sac['drape'],others)[0]).max()<2
+            for b in bodies:
+                if 'axes' in b:
+                    assert np.linalg.norm((at-b['center'])/b['half'],axis=1).min()>1.02,b
+            # Channels keep the measured width and join both membranes.
+            door=scene['doorways']
+            assert door['radius']*2==39 and door['tube']*2==19 and len(door['pores'])==7
+            assert cKDTree(door['pores']).query(door['pores'],2)[0][:,1].min()>2*(door['radius']+door['flare'])
         else:
             assert len(scene['vesicles'])==94
             nuclei=[np.array(b['center']) for b in bodies if 'neuron nucleus' in b['name']]

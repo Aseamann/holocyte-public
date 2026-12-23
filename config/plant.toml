@@ -12,7 +12,7 @@ build = "data/build"
 
 # Y-up, nm. Includes the outer wall, the synthase rosette and its cytosolic face.
 [region]
-box = [[-240,-155,-180],[240,190,180]]
+box = [[-240,-155,-180],[240,320,180]]
 pm_z = 0
 mitochondrion = false
 er_tubules = false
@@ -22,9 +22,9 @@ er_tubules = false
 # superellipsoid. The organelle sites come from its reserved bodies.
 shape_kind = "superellipsoid"
 cell_radii = [14700,8100,8200]
-nucleus_radii = [2300,2880,2700]
-nucleus_offset = [-10700,0,0]
-mitochondria = 8
+nucleus_radii = [1600,2900,2700]
+nucleus_offset = [-12650,0,0]
+mitochondria = 13
 granules = 0
 golgi = true
 shape_noise = 0
@@ -33,22 +33,24 @@ near_nm = 2200
 far_nm = 4200
 # Visual sampling ceilings. Thin wall fibers and grana use the original geometry.
 blob_budget = 450000
-judgment = "A rounded wall surrounds a large sap-filled vacuole. Five chloroplasts and a peripheral nucleus share the original section and its reserved volumes. This is an illustrative leaf cell."
+judgment = "A rounded wall surrounds a large sap-filled vacuole. Eighteen chloroplasts, the mitochondria and the nucleus share the thin layer of cytoplasm between them. Their number, sizes and positions are illustrative."
 coverage_note = "Plant has the lowest measured abundance coverage of the four newer scenes. Human models stand in for several organelles."
 
 [[context.volumes]]
 layer = "Cytoplasm"
 power = 8
-share = 0.51
+# The layer between wall and vacuole is about half a micron thick, in nm.
+step = 190
+share = 0.38
 [[context.volumes]]
 layer = "Cell sap"
 body = "vacuole"
-share = 0.32
+share = 0.24
 [[context.volumes]]
 layer = "Chromatin"
 body = "nucleus"
-share = 0.06
+share = 0.05
 [[context.volumes]]
 layer = "Chloroplast stroma"
 body = "chloroplast"
-share = 0.11
+share = 0.33

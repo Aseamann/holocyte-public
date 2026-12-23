@@ -33,6 +33,8 @@ prefer_experimental = true
 min_pdb_coverage = 0.7      # experimental entry must cover this fraction of the sequence
 low_confidence = 0.6        # below this, flag the entry for attention
 plddt_disorder_cut = 50.0
+homo_oligomers = true       # native homomers from the PDB, then confident AlphaFold DB dimers
+min_iptm = 0.75
 
 [glycans]
 query_glygen = true         # probed once; Mycoplasma is not in GlyGen

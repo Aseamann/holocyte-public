@@ -1,6 +1,6 @@
 # Coverage report: Homo sapiens red blood cell (cell-edge region)
 
-Built 2026-12-13T00:35:30Z. 37 protein entries (37 distinct proteins) and 1 complexes.
+Built 2026-12-22T07:58:10Z. 37 protein entries (37 distinct proteins) and 2 complexes.
 
 | Compartment | Proteins kept | Candidates | Share of compartment abundance | AlphaFold mean confidence |
 | --- | ---: | ---: | ---: | ---: |
@@ -22,3 +22,4 @@ Glycosylation sites on kept proteins: 61 (UniProt CARBOHYD).
 ## Complexes
 
 - Hemoglobin A (alpha2 beta2): PDB 1HHO (STRUCTURE OF HUMAN OXYHAEMOGLOBIN AT 2.1 ANGSTROMS RESOLUTION); 0 member proteins; membrane chains n/a
+- Ankyrin-1 complex: PDB 8CTE (Class 2 of erythrocyte ankyrin-1 complex (Composite map)); 0 member proteins; membrane chains n/a

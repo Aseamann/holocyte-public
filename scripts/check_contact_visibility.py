@@ -26,7 +26,7 @@ def review(browser,out,url):
     errors=[]
     page.on('pageerror',lambda e: errors.append(str(e)))
     page.add_init_script(INIT+DRAWS)
-    page.goto(url+'?notour=1&q=low&style=realistic#tcell')
+    page.goto(url+'?notour=1&ui=advanced&q=low&style=realistic#tcell')
     page.wait_for_function('window.cellviewer?.scene?.json.contact && !!window.reviewFrame')
     page.evaluate("""()=>{
         window.c=cellviewer;
@@ -37,7 +37,7 @@ def review(browser,out,url):
         window.shot=i=>change(moviePreset,'route-'+i);
         window.feature=i=>c.scene.featureButtons[i].click();
     }""")
-    assert page.evaluate('[c.scene.n,c.scene.nt]')==[272709,1626]
+    assert page.evaluate('[c.scene.n,c.scene.nt]')==[210224,1710]
     page.evaluate(CHECK,False)
 
     def capture(name,paired):

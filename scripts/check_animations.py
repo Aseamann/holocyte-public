@@ -48,7 +48,7 @@ def check(browser,out,cell):
     page.add_init_script(INIT)
     page.route("**/api/ping",lambda r:r.fulfill(json=dict(ok=True,blender=True,movies=True,snapshot=True)))
     page.route("**/api/render",lambda r:r.fulfill(json=dict(job='test')))
-    page.goto(f'http://127.0.0.1:8765/?notour=1&q=low&style=realistic#{cell}')
+    page.goto(f'http://127.0.0.1:8765/?notour=1&ui=advanced&q=low&style=realistic#{cell}')
     page.wait_for_function("window.cellviewer?.scene?.destinations?.size && !!window.reviewFrame",timeout=90000)
     page.evaluate("window.c=cellviewer;panel.classList.add('collapsed');document.body.classList.add('noui');void 0")
     page.wait_for_function("!renderSec.hidden")

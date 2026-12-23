@@ -16,7 +16,8 @@ def verify_models():
     scene = json.loads((LUNG / 'scene.json').read_text())
     full = (LUNG / 'shapes_residue.bin').read_bytes()
     compact = (LUNG / 'shapes_mobile.bin').read_bytes()
-    assert 0 < len(compact) < len(full) / 10
+    # The assemblies added in viewer 4.23 took this from 1.4 to 2.2 MB.
+    assert 0 < len(compact) < len(full) / 8
     offset = 0
     for t in scene['types']:
         lod = t.get('lod', {})
@@ -40,7 +41,7 @@ def review(pw, out):
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.on('request', lambda req: assets.append(req.url.split('?')[0].split('/')[-1]))
     page.add_init_script(INIT)
-    page.goto('http://127.0.0.1:8765/?notour=1#lung')
+    page.goto('http://127.0.0.1:8765/?notour=1&ui=advanced#lung')
     page.wait_for_function('window.cellviewer?.scene?.destinations?.size && !!window.reviewFrame')
     page.evaluate('window.c=cellviewer; void 0')
     page.evaluate(DRAW)

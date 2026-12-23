@@ -68,6 +68,7 @@ pdb = "8H9S"
 compartment = "mito_inner_membrane"
 members_gene_prefix = ["ATP5"]
 membrane_entity_terms = ["subunit c", "subunit a", "membrane subunit"]
+membrane_orientation = "OPM"
 
 [[complexes]]
 id = "tcr_cd3"
@@ -90,7 +91,12 @@ seed = 3
 
 [context]
 # Whole-cell context drawn around the molecular region (viewer generates it; nm, viewer frame, y up).
-# A CD8 T cell is roughly a 7 um sphere with a large nucleus and cytotoxic granules.
+# Outline, nucleus, mitochondria, lytic granules and Golgi position are those of one real killer T
+# cell, imaged whole by FIB-SEM while it attacked a tumor cell (OpenOrganelle jrc_ctl-id8-2). It is
+# a mouse OT-I cell and an activated one, so it is larger than a resting human T cell in blood. The
+# molecules inside still come from human CD8 T cell proteomics. The region sits on the face
+# pressed against the tumor cell. The radii below are only used if `measured` is removed.
+measured = "tcell"
 cell_radii = [3600.0, 3500.0, 3600.0]
 nucleus_radii = [2500.0, 2300.0, 2500.0]
 nucleus_offset = [250.0, -350.0, 0.0]

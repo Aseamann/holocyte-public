@@ -161,6 +161,8 @@ def build_scene(manifest: dict, lib: dict, cfg: dict, out_dir: Path, log=print) 
         else:
             comp_c = comp
         copies = (e["abundance"]["copies_per_cell"] or 0) * scale
+        if e.get("kind") != "complex":
+            copies /= e["structure"].get("oligomer") or 1  # one assembly stands for all its chains
         if copies < 0.5:
             continue
         sph = sh["spheres"]
@@ -180,7 +182,7 @@ def build_scene(manifest: dict, lib: dict, cfg: dict, out_dir: Path, log=print) 
             "copies": round(copies, 1), "placed": 0,
             "confidence": st.get("confidence", 0.0),
             "structure": {k: st[k] for k in ("source", "id", "chain", "version", "method",
-                                              "resolution_A", "mean_plddt", "coverage") if k in st},
+                                              "resolution_A", "mean_plddt", "coverage", "oligomer", "oligomeric_state", "iptm", "assembly", "state_source") if k in st},
             "frame": sh["frame"], "orientation": sh.get("orientation"),
             "placeholder": sh.get("placeholder", False),
             "provenance": {

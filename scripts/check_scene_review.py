@@ -12,6 +12,7 @@ window.requestAnimationFrame = f => {
 };"""
 DRAW = """() => {
   const c=cellviewer;
+  c.EASE.steps=[1]; c.EASE.level=0; // the software renderer would lower the resolution
   if (c.cam.anim) Object.assign(c.cam,c.cam.anim.to,{anim:null});
   c.setDirty();
   reviewFrame(performance.now());
@@ -27,7 +28,7 @@ def review(browser, out, cell, size):
     errors = []
     page.on('pageerror', lambda e: (print(e,flush=True), errors.append(str(e))))
     page.add_init_script(INIT)
-    page.goto(f'http://127.0.0.1:8765/?notour=1&q=low&style=realistic#{cell}')
+    page.goto(f'http://127.0.0.1:8765/?notour=1&ui=advanced&q=low&style=realistic#{cell}')
     page.wait_for_function('!!window.cellviewer?.sceneObj && !!window.reviewFrame', timeout=90000)
     page.evaluate('window.c=cellviewer; void 0')
 

@@ -13,7 +13,7 @@ from check_scene_review import DRAW, INIT, sync_playwright
 
 # Stable feature ID (zero based) and the middle of the zoom ramp in nm.
 SITES = {'neuron': (2, 3200), 'plant': (1, 3200), 'ecoli': (6, 1350)}
-MEASURED = {'tcell': [272709, 1626], 'rbc': [248134, 40]}
+MEASURED = {'tcell': [210224, 1710], 'rbc': [243186, 40]}
 
 
 def flight(page, out, cell):
@@ -56,7 +56,7 @@ def check(browser, out, cell, baseline=False, sample_flight=False):
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.add_init_script(INIT)
-    page.goto(f'http://127.0.0.1:8765/?notour=1&q=low&style=realistic#{cell}')
+    page.goto(f'http://127.0.0.1:8765/?notour=1&ui=advanced&q=low&style=realistic#{cell}')
     page.wait_for_function('window.cellviewer?.scene?.destinations?.size && !!window.reviewFrame')
     page.evaluate("""window.c=cellviewer; panel.classList.add('collapsed');
         document.body.classList.add('noui'); c.S.motion=false; void 0""")
@@ -69,7 +69,8 @@ def check(browser, out, cell, baseline=False, sample_flight=False):
       const {json:j,ctx,n,nt}=c.scene;
       return {context:!!j.context, region:j.region?.box, blobs:ctx?.count||0,
         onLoad:c.molScale(), counts:[n,nt], plate:!!j.plate,
-        fixed:j.types.reduce((n,t)=>n+(t.kind==='illustration'?t.placed*t.sphere_count:0),0)};
+        fixed:j.types.reduce((n,t)=>n+(t.kind==='illustration' && !t.fine?t.placed*t.sphere_count:0),0),
+        fine:j.types.reduce((n,t)=>n+(t.fine?t.placed*t.sphere_count:0),0)};
     }""")
     print(cell, info, flush=True)
     if cell in MEASURED:
@@ -81,6 +82,7 @@ def check(browser, out, cell, baseline=False, sample_flight=False):
     if not baseline:
         assert not info['plate'] and info['context'] and info['region']
         assert info['blobs']>0 and info['blobs']+info['fixed']<=1_000_000
+        assert info['fine']<=450_000  # drawn only when close
         assert info['onLoad']==0
         assert page.evaluate('''()=>{
           const {json:j,ctx}=c.scene, [lo,hi]=j.region.box;

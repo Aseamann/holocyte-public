@@ -5,8 +5,8 @@
  "retrieved": "2026-12-13T17:33:42Z",
  "uniprotRetrieved": "2026-12-13T17:33:50Z",
  "taxid": 3702,
- "eligible": 642,
- "coverage": 0.92048,
+ "eligible": 611,
+ "coverage": 0.92069,
  "density": 200.0,
  "proteins": [
   {
@@ -307,10 +307,12 @@
    "ppm": 773.0,
    "string": "3702.Q8RY71",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-Q8RY71-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-Q8RY71-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "5GQ0",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/5GQ0-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -574,12 +576,12 @@
    "ppm": 506.0,
    "string": "3702.Q9SJQ9",
    "structure": {
-    "source": "AlphaFold DB (complex)",
-    "id": "AF-0000000065774645",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000065774645-model_v1.cif",
-    "oligomer": 2,
-    "iptm": 0.91,
-    "oligomeric_state": "dimer"
+    "source": "PDB",
+    "id": "6RS1",
+    "oligomer": 4,
+    "url": "https://files.rcsb.org/download/6RS1-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -699,12 +701,12 @@
    "ppm": 429.0,
    "string": "3702.O23254",
    "structure": {
-    "source": "AlphaFold DB (complex)",
-    "id": "AF-0000000065920962",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000065920962-model_v1.cif",
-    "oligomer": 2,
-    "iptm": 0.95,
-    "oligomeric_state": "dimer"
+    "source": "PDB",
+    "id": "7Q00",
+    "oligomer": 4,
+    "url": "https://files.rcsb.org/download/7Q00-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -1326,19 +1328,6 @@
    }
   },
   {
-   "gene": "PBF1",
-   "uniprot": "P42742",
-   "mass": 24644,
-   "ppm": 159.0,
-   "string": "3702.P42742",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P42742-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P42742-F1-model_v6.cif",
-    "version": "v6"
-   }
-  },
-  {
    "gene": "EIF4A1",
    "uniprot": "P41376",
    "mass": 46704,
@@ -1413,19 +1402,6 @@
     "source": "AlphaFold DB",
     "id": "AF-O22287-F1",
     "url": "https://alphafold.ebi.ac.uk/files/AF-O22287-F1-model_v6.cif",
-    "version": "v6"
-   }
-  },
-  {
-   "gene": "PBA1",
-   "uniprot": "Q8LD27",
-   "mass": 25151,
-   "ppm": 141.0,
-   "string": "3702.Q8LD27",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-Q8LD27-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-Q8LD27-F1-model_v6.cif",
     "version": "v6"
    }
   },
@@ -1514,10 +1490,12 @@
    "ppm": 131.0,
    "string": "3702.Q39172",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-Q39172-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-Q39172-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "2J3H",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/2J3H-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -1556,19 +1534,6 @@
     "source": "AlphaFold DB",
     "id": "AF-P51818-F1",
     "url": "https://alphafold.ebi.ac.uk/files/AF-P51818-F1-model_v6.cif",
-    "version": "v6"
-   }
-  },
-  {
-   "gene": "PAE1",
-   "uniprot": "O81149",
-   "mass": 25947,
-   "ppm": 124.0,
-   "string": "3702.O81149",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-O81149-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-O81149-F1-model_v6.cif",
     "version": "v6"
    }
   },
@@ -1612,32 +1577,6 @@
    }
   },
   {
-   "gene": "PBG1",
-   "uniprot": "Q7DLR9",
-   "mass": 27651,
-   "ppm": 116.0,
-   "string": "3702.Q7DLR9",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-Q7DLR9-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-Q7DLR9-F1-model_v6.cif",
-    "version": "v6"
-   }
-  },
-  {
-   "gene": "PAE2",
-   "uniprot": "Q42134",
-   "mass": 25977,
-   "ppm": 114.0,
-   "string": "3702.Q42134",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-Q42134-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-Q42134-F1-model_v6.cif",
-    "version": "v6"
-   }
-  },
-  {
    "gene": "UGP1",
    "uniprot": "P57751",
    "mass": 51920,
@@ -1673,19 +1612,6 @@
     "source": "AlphaFold DB",
     "id": "AF-Q9SXE9-F1",
     "url": "https://alphafold.ebi.ac.uk/files/AF-Q9SXE9-F1-model_v6.cif",
-    "version": "v6"
-   }
-  },
-  {
-   "gene": "PBE1",
-   "uniprot": "O23717",
-   "mass": 29668,
-   "ppm": 108.0,
-   "string": "3702.O23717",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-O23717-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-O23717-F1-model_v6.cif",
     "version": "v6"
    }
   },
@@ -1794,19 +1720,6 @@
    }
   },
   {
-   "gene": "PAC1",
-   "uniprot": "O81148",
-   "mass": 27475,
-   "ppm": 99.4,
-   "string": "3702.O81148",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-O81148-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-O81148-F1-model_v6.cif",
-    "version": "v6"
-   }
-  },
-  {
    "gene": "SDH",
    "uniprot": "Q9FJ95",
    "mass": 39256,
@@ -1872,19 +1785,6 @@
    }
   },
   {
-   "gene": "PAF1",
-   "uniprot": "P34066",
-   "mass": 30476,
-   "ppm": 92.6,
-   "string": "3702.P34066",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P34066-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P34066-F1-model_v6.cif",
-    "version": "v6"
-   }
-  },
-  {
    "gene": "HPR2",
    "uniprot": "Q9CA90",
    "mass": 34161,
@@ -1907,19 +1807,6 @@
     "source": "AlphaFold DB",
     "id": "AF-Q9M9F1-F1",
     "url": "https://alphafold.ebi.ac.uk/files/AF-Q9M9F1-F1-model_v6.cif",
-    "version": "v6"
-   }
-  },
-  {
-   "gene": "PAG1",
-   "uniprot": "O23715",
-   "mass": 27377,
-   "ppm": 86.9,
-   "string": "3702.O23715",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-O23715-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-O23715-F1-model_v6.cif",
     "version": "v6"
    }
   },
@@ -1959,19 +1846,6 @@
     "source": "AlphaFold DB",
     "id": "AF-Q9FWA3-F1",
     "url": "https://alphafold.ebi.ac.uk/files/AF-Q9FWA3-F1-model_v6.cif",
-    "version": "v6"
-   }
-  },
-  {
-   "gene": "PAD1",
-   "uniprot": "P30186",
-   "mass": 27337,
-   "ppm": 82.5,
-   "string": "3702.P30186",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P30186-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P30186-F1-model_v6.cif",
     "version": "v6"
    }
   },
@@ -2034,10 +1908,12 @@
    "ppm": 78.3,
    "string": "3702.Q9MAH0",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-Q9MAH0-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-Q9MAH0-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "8QX1",
+    "oligomer": 4,
+    "url": "https://files.rcsb.org/download/8QX1-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2050,19 +1926,6 @@
     "source": "AlphaFold DB",
     "id": "AF-Q9M2E2-F1",
     "url": "https://alphafold.ebi.ac.uk/files/AF-Q9M2E2-F1-model_v6.cif",
-    "version": "v6"
-   }
-  },
-  {
-   "gene": "PAA1",
-   "uniprot": "O81146",
-   "mass": 27294,
-   "ppm": 77.4,
-   "string": "3702.O81146",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-O81146-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-O81146-F1-model_v6.cif",
     "version": "v6"
    }
   },
@@ -2112,10 +1975,12 @@
    "ppm": 74.7,
    "string": "3702.P54609",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P54609-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P54609-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "9M3Y",
+    "oligomer": 6,
+    "url": "https://files.rcsb.org/download/9M3Y-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2138,10 +2003,12 @@
    "ppm": 72.9,
    "string": "3702.Q9ZUY6",
    "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-Q9ZUY6-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-Q9ZUY6-F1-model_v6.cif",
-    "version": "v6"
+    "source": "PDB",
+    "id": "6H0N",
+    "oligomer": 2,
+    "url": "https://files.rcsb.org/download/6H0N-assembly1.cif.gz",
+    "assembly": 1,
+    "state_source": "UniProt"
    }
   },
   {
@@ -2271,19 +2138,6 @@
     "source": "AlphaFold DB",
     "id": "AF-Q8LFQ6-F1",
     "url": "https://alphafold.ebi.ac.uk/files/AF-Q8LFQ6-F1-model_v6.cif",
-    "version": "v6"
-   }
-  },
-  {
-   "gene": "PAF2",
-   "uniprot": "O23712",
-   "mass": 30410,
-   "ppm": 65.1,
-   "string": "3702.O23712",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-O23712-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-O23712-F1-model_v6.cif",
     "version": "v6"
    }
   },
@@ -2431,19 +2285,6 @@
    }
   },
   {
-   "gene": "CCT3",
-   "uniprot": "Q84WV1",
-   "mass": 60339,
-   "ppm": 57.1,
-   "string": "3702.Q84WV1",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-Q84WV1-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-Q84WV1-F1-model_v6.cif",
-    "version": "v6"
-   }
-  },
-  {
    "gene": "NTF2",
    "uniprot": "Q9FME2",
    "mass": 49543,
@@ -2492,19 +2333,6 @@
     "source": "AlphaFold DB",
     "id": "AF-Q9S9N1-F1",
     "url": "https://alphafold.ebi.ac.uk/files/AF-Q9S9N1-F1-model_v6.cif",
-    "version": "v6"
-   }
-  },
-  {
-   "gene": "PBC1",
-   "uniprot": "Q9XI05",
-   "mass": 22798,
-   "ppm": 54.6,
-   "string": "3702.Q9XI05",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-Q9XI05-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-Q9XI05-F1-model_v6.cif",
     "version": "v6"
    }
   },
@@ -2572,124 +2400,249 @@
     "url": "https://alphafold.ebi.ac.uk/files/AF-P42697-F1-model_v6.cif",
     "version": "v6"
    }
-  },
-  {
-   "gene": "ARP2",
-   "uniprot": "P22738",
-   "mass": 44546,
-   "ppm": 51.9,
-   "string": "3702.P22738",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P22738-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P22738-F1-model_v6.cif",
-    "version": "v6"
-   }
-  },
-  {
-   "gene": "BPA1",
-   "uniprot": "Q9LFD5",
-   "mass": 27234,
-   "ppm": 51.9,
-   "string": "3702.Q9LFD5",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-Q9LFD5-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-Q9LFD5-F1-model_v6.cif",
-    "version": "v6"
-   }
-  },
-  {
-   "gene": "UMK3",
-   "uniprot": "O04905",
-   "mass": 22482,
-   "ppm": 51.1,
-   "string": "3702.O04905",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-O04905-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-O04905-F1-model_v6.cif",
-    "version": "v6"
-   }
-  },
-  {
-   "gene": "GLN1-3",
-   "uniprot": "Q9LVI8",
-   "mass": 38595,
-   "ppm": 50.0,
-   "string": "3702.Q9LVI8",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-Q9LVI8-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-Q9LVI8-F1-model_v6.cif",
-    "version": "v6"
-   }
-  },
-  {
-   "gene": "PAA2",
-   "uniprot": "O81147",
-   "mass": 27350,
-   "ppm": 49.8,
-   "string": "3702.O81147",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-O81147-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-O81147-F1-model_v6.cif",
-    "version": "v6"
-   }
-  },
-  {
-   "gene": "PATL4",
-   "uniprot": "Q94C59",
-   "mass": 61189,
-   "ppm": 49.6,
-   "string": "3702.Q94C59",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-Q94C59-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-Q94C59-F1-model_v6.cif",
-    "version": "v6"
-   }
-  },
-  {
-   "gene": "DDI1",
-   "uniprot": "Q1EBV4",
-   "mass": 45359,
-   "ppm": 49.5,
-   "string": "3702.Q1EBV4",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-Q1EBV4-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-Q1EBV4-F1-model_v6.cif",
-    "version": "v6"
-   }
-  },
-  {
-   "gene": "CPK3",
-   "uniprot": "Q42479",
-   "mass": 59336,
-   "ppm": 49.5,
-   "string": "3702.Q42479",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-Q42479-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-Q42479-F1-model_v6.cif",
-    "version": "v6"
-   }
-  },
-  {
-   "gene": "PAB1",
-   "uniprot": "O23708",
-   "mass": 25701,
-   "ppm": 49.1,
-   "string": "3702.O23708",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-O23708-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-O23708-F1-model_v6.cif",
-    "version": "v6"
-   }
   }
  ],
- "pair": null
+ "pair": null,
+ "assemblies": [
+  {
+   "id": "P20S",
+   "name": "20S proteasome",
+   "function": "A hollow barrel of 28 chains that cuts up proteins the cell has marked as damaged or no longer needed.",
+   "note": "",
+   "ppm": 64.0,
+   "detected": "24 of 24",
+   "members": [
+    "F4JJE5",
+    "O23708",
+    "O23710",
+    "O23712",
+    "O23714",
+    "O23715",
+    "O23717",
+    "O24616",
+    "O24633",
+    "O81146",
+    "O81147",
+    "O81148",
+    "O81149",
+    "O81153",
+    "P30186",
+    "P34066",
+    "P42742",
+    "Q42134",
+    "Q7DLR9",
+    "Q7DLS1",
+    "Q8L4A7",
+    "Q8LD27",
+    "Q9LIP2",
+    "Q9XI05"
+   ],
+   "components": [
+    {
+     "accession": "O81146",
+     "n": 2,
+     "gene": "PAA1"
+    },
+    {
+     "accession": "O81147",
+     "n": 2,
+     "gene": "PAA2"
+    },
+    {
+     "accession": "O23708",
+     "n": 2,
+     "gene": "PAB1"
+    },
+    {
+     "accession": "Q8L4A7",
+     "n": 2,
+     "gene": "PAB2"
+    },
+    {
+     "accession": "O81148",
+     "n": 2,
+     "gene": "PAC1"
+    },
+    {
+     "accession": "F4JJE5",
+     "n": 2,
+     "gene": "PAC2"
+    },
+    {
+     "accession": "P30186",
+     "n": 2,
+     "gene": "PAD1"
+    },
+    {
+     "accession": "O24616",
+     "n": 2,
+     "gene": "PAD2"
+    },
+    {
+     "accession": "O81149",
+     "n": 2,
+     "gene": "PAE1"
+    },
+    {
+     "accession": "Q42134",
+     "n": 2,
+     "gene": "PAE2"
+    },
+    {
+     "accession": "P34066",
+     "n": 2,
+     "gene": "PAF1"
+    },
+    {
+     "accession": "O23712",
+     "n": 2,
+     "gene": "PAF2"
+    },
+    {
+     "accession": "O23715",
+     "n": 2,
+     "gene": "PAG1"
+    },
+    {
+     "accession": "Q8LD27",
+     "n": 2,
+     "gene": "PBA1"
+    },
+    {
+     "accession": "O23710",
+     "n": 2,
+     "gene": "PBB1"
+    },
+    {
+     "accession": "Q7DLS1",
+     "n": 2,
+     "gene": "PBB2"
+    },
+    {
+     "accession": "Q9XI05",
+     "n": 2,
+     "gene": "PBC1"
+    },
+    {
+     "accession": "O81153",
+     "n": 2,
+     "gene": "PBC2"
+    },
+    {
+     "accession": "O23714",
+     "n": 2,
+     "gene": "PBD1"
+    },
+    {
+     "accession": "O24633",
+     "n": 2,
+     "gene": "PBD2"
+    },
+    {
+     "accession": "O23717",
+     "n": 2,
+     "gene": "PBE1"
+    },
+    {
+     "accession": "Q9LIP2",
+     "n": 2,
+     "gene": "PBE2"
+    },
+    {
+     "accession": "P42742",
+     "n": 2,
+     "gene": "PBF1"
+    },
+    {
+     "accession": "Q7DLR9",
+     "n": 2,
+     "gene": "PBG1"
+    }
+   ],
+   "structure": {
+    "source": "PDB",
+    "id": "7QVE",
+    "assembly": 1,
+    "url": "https://files.rcsb.org/download/7QVE-assembly1.cif.gz",
+    "proxy_species": "spinach",
+    "oligomer": 28
+   },
+   "mass": 688160
+  },
+  {
+   "id": "TRIC_PLANT",
+   "name": "TRiC/CCT chaperonin",
+   "function": "A barrel of two stacked rings that closes around freshly made actin and tubulin and lets them fold in isolation.",
+   "note": "",
+   "ppm": 18.575,
+   "detected": "8 of 8",
+   "members": [
+    "F4JJE0",
+    "O04450",
+    "Q84WV1",
+    "Q8L7N0",
+    "Q94K05",
+    "Q9LV21",
+    "Q9M888",
+    "Q9SF16",
+    "Q9ZV56"
+   ],
+   "components": [
+    {
+     "accession": "Q9ZV56",
+     "n": 2,
+     "gene": "CCT1"
+    },
+    {
+     "accession": "F4JJE0",
+     "n": 2,
+     "gene": "CCT2"
+    },
+    {
+     "accession": "Q84WV1",
+     "n": 2,
+     "gene": "CCT3"
+    },
+    {
+     "accession": "Q9LV21",
+     "n": 2,
+     "gene": "CCT4"
+    },
+    {
+     "accession": "O04450",
+     "n": 2,
+     "gene": "CCT5"
+    },
+    {
+     "accession": "Q9M888",
+     "n": 2,
+     "gene": "CCT6A"
+    },
+    {
+     "accession": "Q8L7N0",
+     "n": 2,
+     "gene": "CCT6B"
+    },
+    {
+     "accession": "Q9SF16",
+     "n": 2,
+     "gene": "CCT7"
+    },
+    {
+     "accession": "Q94K05",
+     "n": 2,
+     "gene": "CCT8"
+    }
+   ],
+   "structure": {
+    "source": "PDB",
+    "id": "7X0A",
+    "assembly": 1,
+    "url": "https://files.rcsb.org/download/7X0A-assembly1.cif.gz",
+    "proxy_species": "human",
+    "oligomer": 16
+   },
+   "mass": 882090
+  }
+ ]
 }

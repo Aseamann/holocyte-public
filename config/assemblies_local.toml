@@ -1,0 +1,88 @@
+# Assemblies for the cells that are not human. Same fields as config/assemblies.toml.
+# stoich gives chain counts per gene when the deposited chains carry another strain's or
+# species' accessions. proxy_species marks a structure from a relative.
+
+[[ecoli]]
+id = "RNAP"
+name = "RNA polymerase holoenzyme"
+pdb = "4LJZ"
+genes = ["rpoA", "rpoB", "rpoC", "rpoD"]
+members_genes = ["rpoZ"]
+count_genes = ["rpoB", "rpoC"]
+function = "Copies genes into RNA. The sigma-70 subunit held on its face recognizes where a gene begins and lets go once copying starts."
+
+[[ecoli]]
+id = "PHERS"
+name = "Phenylalanyl-tRNA synthetase"
+pdb = "6P24"
+genes = ["pheS", "pheT"]
+function = "Attaches the amino acid phenylalanine to its tRNA, ready for the ribosome."
+
+[[ecoli]]
+id = "GLYRS"
+name = "Glycyl-tRNA synthetase"
+pdb = "7EIV"
+genes = ["glyQ", "glyS"]
+function = "Attaches the amino acid glycine to its tRNA, ready for the ribosome."
+
+[[ecoli]]
+id = "ACC_CT"
+name = "Acetyl-CoA carboxyltransferase"
+pdb = "2F9Y"
+genes = ["accA", "accD"]
+stoich = { accA = 2, accD = 2 }
+function = "Finishes the first committed step in making fatty acids, and so sets how fast the cell can build membrane."
+
+[[ecoli]]
+id = "SUCCD"
+name = "Succinyl-CoA synthetase"
+pdb = "2SCU"
+genes = ["sucC", "sucD"]
+function = "Turns succinyl-CoA into succinate in the citric acid cycle and makes an ATP directly."
+
+[[ecoli]]
+id = "CARAB"
+name = "Carbamoyl phosphate synthetase"
+pdb = "1JDB"
+genes = ["carA", "carB"]
+function = "Makes carbamoyl phosphate, a starting point for arginine and for the pyrimidines in DNA and RNA. A tunnel almost 10 nm long joins its active sites."
+
+[[ecoli]]
+id = "HSLUV"
+name = "HslUV protease"
+pdb = "1G4A"
+genes = ["hslU", "hslV"]
+function = "Unfolds damaged proteins with a ring motor and feeds them into a barrel that cuts them up. A simpler relative of the proteasome."
+
+[[ecoli]]
+id = "SUCB"
+name = "Oxoglutarate dehydrogenase E2 core"
+pdb = "1SCZ"
+genes = ["sucB"]
+function = "A cube of 24 chains at the center of the oxoglutarate dehydrogenase complex in the citric acid cycle."
+
+[[plant]]
+id = "P20S"
+name = "20S proteasome"
+pdb = "7QVE"
+proxy_species = "spinach"
+genes = ["PAA1", "PAA2", "PAB1", "PAB2", "PAC1", "PAC2", "PAD1", "PAD2", "PAE1", "PAE2", "PAF1", "PAF2", "PAG1", "PBA1", "PBB1", "PBB2", "PBC1", "PBC2", "PBD1", "PBD2", "PBE1", "PBE2", "PBF1", "PBG1"]
+# Arabidopsis reuses these symbols (PAE2 is also a pectin acetylesterase, PAA1 a copper pump),
+# so the subunits are pinned by accession.
+accessions = ["O81146", "O81147", "O23708", "Q8L4A7", "O81148", "F4JJE5", "P30186", "O24616", "O81149", "Q42134", "P34066", "O23712", "O23715", "Q8LD27", "O23710", "Q7DLS1", "Q9XI05", "O81153", "O23714", "O24633", "O23717", "Q9LIP2", "P42742", "Q7DLR9"]
+stoich_all = 2
+min_detected = 0.5
+isoforms = [["PAA1", "PAA2"], ["PAB1", "PAB2"], ["PAC1", "PAC2"], ["PAD1", "PAD2"], ["PAE1", "PAE2"], ["PAF1", "PAF2"], ["PBB1", "PBB2"], ["PBC1", "PBC2"], ["PBD1", "PBD2"], ["PBE1", "PBE2"]]
+function = "A hollow barrel of 28 chains that cuts up proteins the cell has marked as damaged or no longer needed."
+
+[[plant]]
+id = "TRIC_PLANT"
+name = "TRiC/CCT chaperonin"
+pdb = "7X0A"
+proxy_species = "human"
+genes = ["CCT1", "CCT2", "CCT3", "CCT4", "CCT5", "CCT6A", "CCT7", "CCT8"]
+members_genes = ["TCP1", "CCT6B"]
+stoich_all = 2
+min_detected = 0.5
+isoforms = [["CCT6A", "CCT6B"]]
+function = "A barrel of two stacked rings that closes around freshly made actin and tubulin and lets them fold in isolation."

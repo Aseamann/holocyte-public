@@ -260,7 +260,7 @@ for gene, color, locations in [
     ('CD81',[.56,.76,.45],[(-11,1),(13,-2),(8,8),(-7,-11)]),
     ('CD47',[.52,.7,.89],[(-15,-6),(16,-9),(-20,6),(22,4)]),
     ('ATP1A1',[.78,.51,.67],[(-9,10),(19,11),(9,-15),(-26,-11)])]:
-    source = next(t for t in catalog if t.get('gene')==gene)
+    source = next(t for t in catalog if t.get('gene')==gene or (gene=='ATP1A1' and t['structure'].get('id')=='7E1Z'))
     start,count = source['lod']['residue']
     trace = residue[start:start+count,:3][:,[0,2,1]]*[1,1,-1]
     for x,z in locations+[(fusion[0]+32+locations[0][0]*.4,locations[0][1]-6),
@@ -425,7 +425,9 @@ def tile(key, rows, size):
             index = len(types)
             remap[old] = index
             start = source['sphere_offset']
-            entry = {k:source[k] for k in ('name','kind','gene','structure','compartment','color','membrane') if k in source}
+            entry = {k:source[k] for k in ('name','kind','gene','structure','compartment','color','membrane','components','note') if source.get(k)}
+            if source['kind']=='complex' and source.get('components'):
+                entry['machine'] = source['structure']['id']
             entry.update(id=index, placed=0, sphere_offset=len(shapes),sphere_count=source['sphere_count'],
                          provenance={'placement':'Illustrative human tissue tile'})
             types.append(entry)
@@ -446,7 +448,7 @@ patch=[]
 for x in range(-90,100,20):
     for z in range(-90,100,20):
         gene = rng.choice(['CD81','CD47','ATP1A1'])
-        old = next(t['id'] for t in catalog if t.get('gene')==gene)
+        old = next(t['id'] for t in catalog if t.get('gene')==gene or (gene=='ATP1A1' and t['structure'].get('id')=='7E1Z'))
         patch.append((x+rng.uniform(-5,5),0,z+rng.uniform(-5,5),-.70710678,0,0,.70710678,old))
 tile('surface',np.array(patch),200)
 
@@ -480,12 +482,23 @@ for t in types:
 bounds = [[-180,-140,-110],[290,150,110]]
 for t in types:
     t.setdefault('compartment', 'Infection illustration')
+# Nucleus outline and its depth below the airway surface come from one ciliated cell in a FIB-SEM
+# volume of human airway (config/shapes/lung.json). Neighboring cells interlock there and are not
+# segmented, so the tapering side walls are a drawing sized to fit that nucleus.
+seen = json.loads((root/'config/shapes/lung.json').read_text())
+nuclear = np.array(seen['nucleus']['surface'], float)
+latitude = (np.arange(len(nuclear))+.5)/len(nuclear)*np.pi-np.pi/2
+around = np.arange(nuclear.shape[1])/nuclear.shape[1]*2*np.pi
+extent = [float(np.abs(v).max()) for v in (nuclear*np.cos(latitude)[:,None]*np.cos(around),
+          nuclear*np.cos(latitude)[:,None]*np.sin(around), nuclear*np.sin(latitude)[:,None])]
 context = dict(version=1, seed=91,
-    cell=dict(center=[0,-7500,0], radii=[4850,7500,4850], color=[.38,.73,.72]),
-    shape=dict(kind='columnar', noise=.014, seed=45, nucleus_noise=.065, nucleus_indent=.12),
-    nucleus=dict(center=[-300,-9750,0], radii=[2820,3100,2630], color=[.55,.47,.78], pores_per_um2=5),
-    cytoplasm_color=[.42,.5,.72], mitochondria=dict(count=72, radius=185, length=[800,2100], color=[.9,.47,.38]),
-    golgi=dict(on=True,color=[.94,.71,.35]), granules=dict(count=0, color=[.52,.7,.75],name='Vesicles'),
+    cell=dict(center=[0,-13600,0], radii=[6500,13600,6300], color=[.38,.73,.72]),
+    shape=dict(kind='columnar', noise=.014, seed=45, taper=.5, cilia=dict(count=260,length=[5800,7000],radius=125),
+               source=seen['source'], measured=seen['measured'], method=seen['method']),
+    # On the line through the Golgi stack, so the ERGIC stop keeps its place beside it.
+    nucleus=dict(center=[-774,-seen['nucleus']['depth'],0], radii=extent, surface=seen['nucleus']['surface'], color=[.55,.47,.78], pores_per_um2=5),
+    cytoplasm_color=[.42,.5,.72], mitochondria=dict(count=190, apical=.62, radius=185, length=[800,2100], color=[.9,.47,.38]),
+    golgi=dict(on=True,color=[.94,.71,.35],position=[-54.8, 7220.8, 0]), granules=dict(count=0, color=[.52,.7,.75],name='Vesicles'),
     region=dict(box=bounds,pm_y=0))
 scene = dict(templates=templates,fusion_center=fusing_center.tolist(),assembly_center=assembly,illustration='lung', format='holocyte-scene', version=2, scene_version='1.11', context=context, built='2026-12-13',
              caption='Illustrative epithelial cell. Choose Infection site to explore the molecular cutaway. Placement and timing are schematic.',
@@ -502,7 +515,8 @@ scene = dict(templates=templates,fusion_center=fusing_center.tolist(),assembly_c
                              holes=[[np.add(fusing_center,[0,-42,0]).tolist(),17.6]],
                              lipid_colors=[[.73,.48,.7],[.82,.61,.76]],lipid_weights=[.76,.24])],
              types=types, counts=dict(instances=len(instances), shape_spheres=len(shapes)),
-             sources=['https://www.rcsb.org/structure/6M17','https://www.rcsb.org/structure/6XR8','https://www.rcsb.org/structure/7A94','https://www.rcsb.org/structure/6QZP','https://pmc.ncbi.nlm.nih.gov/articles/PMC11721117/'],
+             sources=['https://www.rcsb.org/structure/6M17','https://www.rcsb.org/structure/6XR8','https://www.rcsb.org/structure/7A94','https://www.rcsb.org/structure/6QZP','https://pmc.ncbi.nlm.nih.gov/articles/PMC11721117/',
+                      seen['source']['url'],'https://www.pnas.org/doi/10.1073/pnas.2318771121'],
              views=[
                  dict(title='Spike and ACE2', target=[0,18,0], dist=72,
                       text='Illustrative composite of the 7A94 spike trimer and the 6M17 ACE2 dimer (teal and blue). The interface is schematic.'),

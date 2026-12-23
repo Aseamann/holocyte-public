@@ -7,7 +7,7 @@ def check(browser,cell,out):
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.add_init_script(INIT)
-    page.goto(f'http://127.0.0.1:8765/?notour=1&q=low&style=realistic#{cell}')
+    page.goto(f'http://127.0.0.1:8765/?notour=1&ui=advanced&q=low&style=realistic#{cell}')
     page.wait_for_function('window.cellviewer?.scene?.destinations?.size>0',timeout=60000)
     page.evaluate('window.c=cellviewer;void 0')
     assert page.evaluate("coverageList.children.length>0 && !coverageList.innerText.includes('Experimental structures can have')")

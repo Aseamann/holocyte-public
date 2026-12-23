@@ -144,7 +144,10 @@ def region(j,base,shapes,ts,path):
         t['regionCopies']=model['copies']
     budget.update(available_nm3=volume,molecules=round(n),surface_placed=len(membrane),pinned=len(fixed))
     placed=pack(items,window,1908)
-    assert all(window.compartment_ok('',r[:3],types[int(r[7])]['r_eff']) for r in placed)
+    # The packer tests 64-bit positions and the file stores 32-bit ones. Allow that rounding only.
+    bad=[(types[int(r[7])]['name'],types[int(r[7])]['r_eff']) for r in placed
+         if not window.compartment_ok('',r[:3],types[int(r[7])]['r_eff']-.001)]
+    assert not bad,(len(bad),bad[:5])
     out=np.vstack([fixed,membrane,placed])
     out=out[np.argsort(out[:,7],kind='stable')]
     counts=Counter(out[:,7])

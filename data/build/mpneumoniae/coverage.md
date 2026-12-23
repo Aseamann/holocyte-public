@@ -1,13 +1,13 @@
 # Coverage report: Mycoplasma pneumoniae M129
 
-Built 2026-12-11T15:33:59Z. 686 proteins from UniProt proteome UP000000808; about 127,952 protein copies per cell (cell volume 4.24e+07 nm^3 x 200.0 g/L protein / 40000.0 Da mean mass).
+Built 2026-12-22T08:00:24Z. 686 proteins from UniProt proteome UP000000808; about 127,952 protein copies per cell (cell volume 4.24e+07 nm^3 x 200.0 g/L protein / 40000.0 Da mean mass).
 
 | Item | Proteins | Share of types | Share of copies |
 | --- | ---: | ---: | ---: |
 | Copy number (detected in PaxDb) | 562 | 82% | 100% |
 | Any structure | 685 | 100% | 100% |
 |   experimental (PDB) | 74 | 11% | 23% |
-|   AlphaFold DB | 611 | 89% | 77% |
+|   AlphaFold DB | 532 | 78% | 48% |
 | Structure confidence >= threshold | 614 | 90% | 97% |
 | Membrane-associated | 220 | 32% | 12% |
 |   with an orientation | 220 | 32% | 12% |

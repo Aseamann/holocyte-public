@@ -17,3 +17,4 @@ data/build/neuron/scene/
 data/build/plant/scene/
 data/build/ecoli/scene/
 data/build/lung/scene/
+.publish-private

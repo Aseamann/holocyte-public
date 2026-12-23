@@ -96,7 +96,7 @@ def review(browser, name):
     page.add_init_script(INIT + CAPTURE)
     errors = []
     page.on('pageerror', lambda exc: errors.append(str(exc)))
-    page.goto(f'http://127.0.0.1:8765/?notour=1&q=low#{name}')
+    page.goto(f'http://127.0.0.1:8765/?notour=1&ui=advanced&q=low#{name}')
     page.wait_for_function('!!window.cellviewer?.scene?.destinations?.size', timeout=90000)
     page.evaluate("window.c=cellviewer;panel.classList.add('collapsed');void 0")
     if name in ('plant','neuron'):

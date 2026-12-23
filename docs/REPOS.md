@@ -37,6 +37,8 @@ diff it prints, then commit and push from that clone.
 
 - Never hard-code a host, tailnet name, LAN address or account. Take them from the environment:
   `HOLOCYTE_HOST`, `HOLOCYTE_TAILNET_IP`.
+- `.publish-private` (gitignored) lists the patterns that `publish_public.sh` refuses to publish, one per line.
+  Never write them into a tracked file.
 - `.tracker-redact` (gitignored) holds strings stripped from the generated `docs/TRACKER.md`. Add
   to it rather than editing the generated file.
 - `deploy/site/.env` is never committed, in either repository.

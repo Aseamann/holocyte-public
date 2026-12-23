@@ -1,0 +1,432 @@
+# Multi-chain assemblies shared by every human cell (holocyte/assemblies.py).
+#
+# A cell gets an assembly only when its own proteomics detects at least `min_detected` of the
+# genes in `genes` (default 0.6). Detected subunits are then drawn inside the assembly and no
+# longer as loose single chains. Copies per compartment come from the median, over detected
+# subunits, of abundance / chains per assembly. `count_genes` narrows that to the subunits that
+# are unique to this assembly when a partner is shared.
+#
+# Chain counts are read from the deposited biological assembly, never typed here.
+# only = true keeps the listed genes and drops everything else in the entry (a bound substrate,
+# a filament end, an antibody). The molecule panel says when that was done.
+# isoforms lists genes that fill the same slot. Their abundances are added together.
+# opm = "XXXX" names the OPM entry whose membrane frame the model is superposed on.
+
+# ------------------------------------------------------------------ cytosol
+[[assembly]]
+id = "TRIC"
+name = "TRiC/CCT chaperonin"
+pdb = "7X0A"
+compartment = "cytosol"
+genes = ["TCP1", "CCT2", "CCT3", "CCT4", "CCT5", "CCT6A", "CCT7", "CCT8"]
+function = "A barrel of two stacked rings that closes around freshly made actin and tubulin and lets them fold in isolation. Eight different subunits make up each ring."
+
+[[assembly]]
+id = "ARP23"
+name = "Arp2/3 complex"
+pdb = "6YW6"
+compartment = "cortex"
+genes = ["ACTR2", "ACTR3", "ARPC1A", "ARPC1B", "ARPC2", "ARPC3", "ARPC4", "ARPC5", "ARPC5L"]
+isoforms = [["ARPC1A", "ARPC1B"], ["ARPC5", "ARPC5L"]]
+function = "Starts a new actin filament as a branch on the side of an existing one. The branched network it builds pushes the cell edge forward."
+
+[[assembly]]
+id = "CAPZ"
+name = "Actin capping protein (CapZ)"
+pdb = "8F8Q"
+only = true
+compartment = "cortex"
+genes = ["CAPZA1", "CAPZA2", "CAPZB"]
+min_detected = 0.6
+isoforms = [["CAPZA1", "CAPZA2"]]
+function = "Clamps onto the fast-growing end of an actin filament and stops it growing or shrinking."
+
+[[assembly]]
+id = "TUBULIN"
+name = "Tubulin alpha/beta dimer"
+pdb = "6I2I"
+only = true
+compartment = "cytosol"
+genes = ["TUBA1B", "TUBB"]
+members_gene_prefix = ["TUBA1", "TUBA4", "TUBB"]
+lattice_genes = ["TUBA1B", "TUBB"]      # single chains stay as parts of the microtubule wall
+count_prefix = ["TUBA1", "TUBA4", "TUBB"]
+isoforms = [["TUBA*"], ["TUBB*"]]
+function = "The building block of microtubules. Dimers add to and fall off the ends of a microtubule, which lets the cell rebuild its internal tracks within minutes."
+
+[[assembly]]
+id = "PA28_20S"
+name = "Proteasome with PA28 activator"
+pdb = "7NAO"
+compartment = "cytosol"
+genes = ["PSME1", "PSME2"]
+min_detected = 1.0
+function = "A protein-cutting barrel with an open gate. The PA28 cap is induced by interferon and favors short peptides that can be shown to T cells."
+
+[[assembly]]
+id = "EIF3"
+name = "Translation initiation factor eIF3"
+pdb = "6ZON"
+only = true
+compartment = "cytosol"
+genes = ["EIF3A", "EIF3B", "EIF3C", "EIF3D", "EIF3E", "EIF3F", "EIF3G", "EIF3H", "EIF3I", "EIF3K", "EIF3L", "EIF3M"]
+function = "The largest initiation factor. It holds the small ribosomal subunit open and helps it load a messenger RNA."
+
+[[assembly]]
+id = "EIF2"
+name = "Translation initiation factor eIF2"
+pdb = "6YBV"
+only = true
+compartment = "cytosol"
+genes = ["EIF2S1", "EIF2S2", "EIF2S3"]
+function = "Carries the first tRNA, the one for methionine, to the ribosome. Stressed cells switch protein synthesis down by phosphorylating it."
+
+[[assembly]]
+id = "FARS"
+name = "Phenylalanyl-tRNA synthetase"
+pdb = "3L4G"
+compartment = "cytosol"
+genes = ["FARSA", "FARSB"]
+function = "Attaches the amino acid phenylalanine to its tRNA, ready for the ribosome."
+
+[[assembly]]
+id = "CALCINEURIN"
+name = "Calcineurin"
+pdb = "1AUI"
+compartment = "cytosol"
+genes = ["PPP3CA", "PPP3R1"]
+function = "A phosphatase switched on by calcium. In T cells it frees the transcription factor NFAT to enter the nucleus, the step that cyclosporin blocks."
+
+[[assembly]]
+id = "CSN"
+name = "COP9 signalosome"
+pdb = "4D10"
+compartment = "cytosol"
+genes = ["GPS1", "COPS2", "COPS3", "COPS4", "COPS5", "COPS6", "COPS7A", "COPS8"]
+min_detected = 0.4
+function = "Removes the small tag NEDD8 from cullin ubiquitin ligases, resetting them for another round of marking proteins for destruction."
+
+[[assembly]]
+id = "V1ATPASE"
+name = "V-ATPase, V1 motor"
+pdb = "6WLZ"
+compartment = "cytosol"
+genes = ["ATP6V1A", "ATP6V1B2", "ATP6V1C1", "ATP6V1D", "ATP6V1E1", "ATP6V1F", "ATP6V1G1", "ATP6V1H"]
+min_detected = 0.4
+function = "The ATP-burning half of the proton pump that acidifies lysosomes. Cells detach it from the membrane half to turn the pump off."
+
+[[assembly]]
+id = "SEPTIN"
+name = "Septin 2/6/7 complex"
+pdb = "2QAG"
+compartment = "cortex"
+genes = ["SEPTIN2", "SEPTIN6", "SEPTIN7"]
+function = "A rod of GTP-binding proteins that joins end to end into filaments under the plasma membrane and at the division furrow."
+
+[[assembly]]
+id = "MYOSIN2"
+name = "Nonmuscle myosin II (folded)"
+pdb = "9Z4Q"
+compartment = "cortex"
+genes = ["MYH9", "MYH10", "MYL6", "MYL12A", "MYL12B"]
+count_genes = ["MYH9", "MYH10"]
+note = "The structure is myosin-2B. MYH9 (2A) has the same fold and light chains."
+isoforms = [["MYH9", "MYH10"]]
+function = "The motor that makes the cell cortex contract. This is the folded storage form. Phosphorylation unfolds it so that many copies can join into a filament and pull on actin."
+
+[[assembly]]
+id = "CALPROTECTIN"
+name = "Calprotectin (S100A8/S100A9)"
+pdb = "4GGF"
+compartment = "cytosol"
+genes = ["S100A8", "S100A9"]
+min_detected = 1.0
+function = "Binds calcium, zinc and manganese. Released by white blood cells, it starves bacteria of metals."
+
+# ------------------------------------------------------------------ nucleus
+[[assembly]]
+id = "KU"
+name = "Ku70/Ku80"
+pdb = "7AXZ"
+compartment = "nucleus"
+genes = ["XRCC5", "XRCC6"]
+function = "A ring that threads onto broken DNA ends within seconds and recruits the enzymes that join them."
+
+[[assembly]]
+id = "U1SNRNP"
+name = "U1 snRNP"
+pdb = "3PGW"
+compartment = "nucleus"
+genes = ["SNRNP70", "SNRPA", "SNRPC", "SNRPB", "SNRPD1", "SNRPD2", "SNRPD3", "SNRPE", "SNRPF", "SNRPG"]
+min_detected = 0.4
+function = "A particle of RNA and protein that recognizes the start of an intron, the first step in splicing a messenger RNA."
+
+[[assembly]]
+id = "SFPQ_NONO"
+name = "SFPQ/NONO dimer"
+pdb = "6WMZ"
+compartment = "nucleus"
+genes = ["SFPQ", "NONO"]
+min_detected = 1.0
+function = "A pair of RNA- and DNA-binding proteins found in paraspeckles, with roles in transcription, splicing and DNA repair."
+
+# ------------------------------------------------------------------ endoplasmic reticulum
+[[assembly]]
+id = "SEC61"
+name = "Sec61 translocon"
+pdb = "8DNZ"
+opm = "8DNZ"
+compartment = "er_membrane"
+genes = ["SEC61A1", "SEC61B", "SEC61G"]
+min_detected = 0.3
+function = "The channel through which new proteins are threaded into the ER, or slipped sideways into its membrane, while the ribosome is still making them."
+
+[[assembly]]
+id = "OSTA"
+name = "Oligosaccharyltransferase (OST-A)"
+pdb = "6S7O"
+opm = "6S7O"
+compartment = "er_membrane"
+genes = ["STT3A", "RPN1", "RPN2", "DDOST", "DAD1", "OSTC", "TMEM258"]
+function = "Transfers a ready-made tree of 14 sugars onto proteins as they enter the ER. Nearly every surface protein starts its glycans here."
+
+[[assembly]]
+id = "SPC"
+name = "Signal peptidase"
+pdb = "7P2P"
+opm = "7P2P"
+compartment = "er_membrane"
+genes = ["SEC11A", "SPCS1", "SPCS2", "SPCS3"]
+function = "Cuts off the signal peptide that directed a new protein to the ER."
+
+[[assembly]]
+id = "EMC"
+name = "ER membrane protein complex"
+pdb = "6WW7"
+opm = "6WW7"
+compartment = "er_membrane"
+genes = ["EMC1", "EMC2", "EMC3", "EMC4", "EMC6", "EMC7", "EMC8", "EMC10"]
+min_detected = 0.35
+function = "Helps difficult membrane proteins, including many receptors, insert their helices into the ER membrane."
+
+[[assembly]]
+id = "TAP"
+name = "TAP peptide transporter"
+pdb = "5U1D"
+opm = "5U1D"
+compartment = "er_membrane"
+genes = ["TAP1", "TAP2"]
+min_detected = 0.5
+function = "Pumps peptides from the cytosol into the ER, where they are loaded onto HLA class I for display to T cells. A viral inhibitor holds it still in this structure."
+
+[[assembly]]
+id = "GLUCII"
+name = "Glucosidase II"
+pdb = "8D43"
+compartment = "er_lumen"
+genes = ["GANAB", "PRKCSH"]
+function = "Trims glucose from new glycans. That trimming is the signal the ER uses to check whether a protein has folded."
+
+[[assembly]]
+id = "P4H2"
+name = "Collagen prolyl 4-hydroxylase"
+pdb = "7ZSC"
+compartment = "er_lumen"
+genes = ["P4HA1", "P4HA2"]
+min_detected = 0.5
+note = "The structure is isoform II (P4HA2 with P4HB) and stands in for isoform I."
+isoforms = [["P4HA1", "P4HA2"]]
+function = "Adds hydroxyl groups to proline in new collagen, which keeps the triple helix stable at body temperature. It needs vitamin C, and scurvy is what happens without it."
+
+# ------------------------------------------------------------------ mitochondria
+[[assembly]]
+id = "RESPIRASOME"
+name = "Respirasome (complexes I, III2, IV)"
+pdb = "5XTH"
+opm = "5XTH"
+compartment = "mito_inner_membrane"
+members_gene_prefix = ["NDUFA", "NDUFB", "NDUFC", "NDUFS", "NDUFV", "MT-ND"]
+# NDUFAF proteins help build complex I and then leave.
+members_exclude = ["NDUFAF1", "NDUFAF2", "NDUFAF3", "NDUFAF4", "NDUFAF5", "NDUFAF6", "NDUFAF7", "NDUFAF8"]
+genes = ["NDUFS1", "NDUFS2", "NDUFS3", "NDUFV1", "NDUFA9", "NDUFB10"]
+count_prefix = ["NDUFS", "NDUFV"]
+function = "Three respiratory machines docked together. They pass electrons from food to oxygen and pump protons across the inner membrane, charging it like a battery."
+
+[[assembly]]
+id = "CIII"
+name = "Respiratory complex III dimer"
+pdb = "5XTE"
+opm = "5XTE"
+compartment = "mito_inner_membrane"
+members_gene_prefix = ["UQCR"]
+members_genes = ["CYC1", "MT-CYB"]
+genes = ["UQCRC1", "UQCRC2", "UQCRFS1", "CYC1"]
+count_genes = ["UQCRC1", "UQCRC2", "CYC1"]
+function = "Passes electrons from the lipid carrier ubiquinone to cytochrome c and pumps protons as it does so."
+
+[[assembly]]
+id = "CIV"
+name = "Cytochrome c oxidase (complex IV)"
+pdb = "5Z62"
+opm = "5Z62"
+compartment = "mito_inner_membrane"
+members_gene_prefix = ["COX4I", "COX5", "COX6", "COX7", "COX8", "MT-CO"]
+members_genes = ["COXFA4"]
+genes = ["MT-CO2", "COX4I1", "COX5A", "COX5B"]
+function = "The step that uses the oxygen we breathe. It hands electrons to oxygen, makes water and pumps protons."
+
+[[assembly]]
+id = "SDH"
+name = "Succinate dehydrogenase (complex II)"
+pdb = "8GS8"
+opm = "8GS8"
+compartment = "mito_inner_membrane"
+genes = ["SDHA", "SDHB", "SDHC", "SDHD"]
+min_detected = 0.5
+function = "Works in both the citric acid cycle and the respiratory chain, feeding electrons from succinate straight into the membrane."
+
+[[assembly]]
+id = "TOM"
+name = "TOM import channel"
+pdb = "7CP9"
+opm = "7CP9"
+compartment = "mito_outer_membrane"
+genes = ["TOMM40", "TOMM22", "TOMM5", "TOMM6", "TOMM7"]
+min_detected = 0.4
+function = "The entry gate of the mitochondrion. Almost all of its roughly 1,000 proteins are made in the cytosol and come in through these two pores."
+
+[[assembly]]
+id = "HSP60_10"
+name = "Hsp60/Hsp10 chaperonin"
+pdb = "9SHG"
+compartment = "mito_matrix"
+genes = ["HSPD1", "HSPE1"]
+min_detected = 1.0
+count_genes = ["HSPD1"]
+function = "A folding chamber capped at both ends by Hsp10. Proteins that have just been imported into the mitochondrion fold inside."
+
+[[assembly]]
+id = "MITORIBOSOME"
+name = "Mitochondrial ribosome (55S)"
+pdb = "8ANY"
+compartment = "mito_matrix"
+members_gene_prefix = ["MRPL", "MRPS"]
+genes = ["MRPL11", "MRPL13", "MRPS7", "MRPS25"]
+min_detected = 0.25
+function = "Makes the 13 proteins encoded by the mitochondrion's own DNA, all of them parts of the respiratory chain."
+
+[[assembly]]
+id = "PDH_E2"
+name = "Pyruvate dehydrogenase E2 core"
+pdb = "6CT0"
+compartment = "mito_matrix"
+genes = ["DLAT"]
+min_detected = 1.0
+function = "Sixty copies of one enzyme form the hollow core of the pyruvate dehydrogenase complex, which turns pyruvate into acetyl-CoA. The E1 and E3 enzymes dock around it."
+
+[[assembly]]
+id = "PDH_E1"
+name = "Pyruvate dehydrogenase E1"
+pdb = "2OZL"
+compartment = "mito_matrix"
+genes = ["PDHA1", "PDHB"]
+function = "Takes carbon dioxide off pyruvate, committing sugar to be burned in the mitochondrion."
+
+[[assembly]]
+id = "OGDH_E2"
+name = "Oxoglutarate dehydrogenase E2 core"
+pdb = "6H05"
+compartment = "mito_matrix"
+genes = ["DLST"]
+min_detected = 1.0
+function = "A cube of 24 chains at the center of the oxoglutarate dehydrogenase complex, one of the control points of the citric acid cycle."
+
+[[assembly]]
+id = "SUCLG"
+name = "Succinyl-CoA synthetase (GTP-forming)"
+pdb = "6WCV"
+compartment = "mito_matrix"
+genes = ["SUCLG1", "SUCLG2"]
+min_detected = 1.0
+count_genes = ["SUCLG2"]
+function = "Turns succinyl-CoA into succinate and makes a GTP directly, without the respiratory chain."
+
+[[assembly]]
+id = "SUCLA"
+name = "Succinyl-CoA synthetase (ATP-forming)"
+pdb = "6G4Q"
+compartment = "mito_matrix"
+genes = ["SUCLG1", "SUCLA2"]
+min_detected = 1.0
+count_genes = ["SUCLA2"]
+function = "Turns succinyl-CoA into succinate and makes an ATP directly, without the respiratory chain."
+
+[[assembly]]
+id = "IDH3"
+name = "Isocitrate dehydrogenase 3"
+pdb = "7CE3"
+compartment = "mito_matrix"
+genes = ["IDH3A", "IDH3B", "IDH3G"]
+count_genes = ["IDH3A"]
+function = "Sets the pace of the citric acid cycle. It speeds up when ADP signals that the cell needs energy."
+
+[[assembly]]
+id = "ETF"
+name = "Electron transfer flavoprotein"
+pdb = "1EFV"
+compartment = "mito_matrix"
+genes = ["ETFA", "ETFB"]
+min_detected = 1.0
+function = "Shuttles electrons from the enzymes that burn fat and amino acids to the respiratory chain."
+
+[[assembly]]
+id = "TFP"
+name = "Mitochondrial trifunctional protein"
+pdb = "5ZQZ"
+compartment = "mito_matrix"
+genes = ["HADHA", "HADHB"]
+min_detected = 1.0
+function = "Carries out the last three steps of each round of burning a long-chain fatty acid, passing the intermediate from one active site to the next."
+
+# ------------------------------------------------------------------ plasma membrane
+[[assembly]]
+id = "NAK_ATPASE"
+name = "Sodium-potassium pump"
+pdb = "7E1Z"
+opm = "7E1Z"
+compartment = "plasma_membrane"
+genes = ["ATP1A1"]
+members_genes = ["ATP1A1", "ATP1B1", "ATP1B3", "FXYD2", "FXYD5"]
+min_detected = 1.0
+count_genes = ["ATP1A1"]
+note = "The structure has the beta-1 subunit. Many blood cells use the closely related beta-3."
+function = "Pushes three sodium ions out and two potassium ions in for each ATP. Up to a third of the energy a resting cell uses goes into this pump."
+
+[[assembly]]
+id = "CD98_LAT1"
+name = "CD98hc/LAT1 amino acid transporter"
+pdb = "6IRT"
+opm = "6IRT"
+compartment = "plasma_membrane"
+genes = ["SLC3A2"]
+members_genes = ["SLC3A2", "SLC7A5"]
+min_detected = 1.0
+count_genes = ["SLC3A2"]
+function = "Brings in large amino acids such as leucine. The CD98 heavy chain carries the transporter to the surface and also binds integrins."
+
+# Integrins are left as AlphaFold single chains. The human structures that show alpha and beta
+# together stop outside the membrane, so there is nothing to place them in the bilayer with.
+
+# ------------------------------------------------------------------ added partner chains
+# The host keeps its full-length AlphaFold model, membrane helix included. The partner chains
+# are carried over from a crystal structure by superposing the shared domain.
+[[graft]]
+genes = ["HLA-A", "HLA-B", "HLA-C", "HLA-E", "HLA-G"]
+pdb = "1DUZ"
+host_chain = "A"
+host_offset = 24          # UniProt numbering minus crystal numbering (signal peptide)
+add_chains = ["B", "C"]
+name = "with beta-2 microglobulin and peptide"
+components = [{ accession = "P61769", gene = "B2M", n = 1 }]
+max_rmsd_A = 3.0
+note = "Full-length AlphaFold model. Beta-2 microglobulin and the bound peptide come from PDB 1DUZ, fitted on the shared domains."

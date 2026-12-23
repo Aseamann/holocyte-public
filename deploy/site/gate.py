@@ -57,6 +57,7 @@ OPEN = os.environ.get("HOLOCYTE_OPEN", "").strip().lower() in ("1", "true", "yes
 mimetypes.add_type("application/octet-stream", ".bin")
 mimetypes.add_type("text/javascript", ".js")
 mimetypes.add_type("image/svg+xml", ".svg")
+mimetypes.add_type("image/webp", ".webp")   # not in the standard table before Python 3.13
 
 
 # ---------------------------------------------------------------- password and sessions

@@ -69,6 +69,7 @@ pdb = "8H9S"
 compartment = "mito_inner_membrane"
 members_gene_prefix = ["ATP5"]
 membrane_entity_terms = ["subunit c", "subunit a", "membrane subunit"]
+membrane_orientation = "OPM"
 
 [region]
 # nm; the plasma membrane is the plane z = 100 with the outside at +z
@@ -83,15 +84,20 @@ cortex_depth = 60.0
 seed = 3
 
 [context]
-# A spread dermal fibroblast (~32 x 18 um, ~3 um thick) in collagen-rich dermis.
+# Outline and nucleus of one real stromal cell on collagen fibrils, chosen near the median of about
+# 100 cells NIST imaged in 3D (config/shapes/fibroblast.json). It is a bone marrow stromal cell, a
+# close relative of the dermal fibroblast. The molecules come from dermal fibroblast proteomics.
+# Confocal blur along the optical axis makes it look somewhat thicker than it is. The radii below
+# are only used if `measured` is removed.
+measured = "fibroblast"
 cell_radii = [16000.0, 1600.0, 9000.0]
 cell_offset_x = 6500.0          # the molecular region sits off-center, away from the nucleus
 nucleus_radii = [6000.0, 1000.0, 4000.0]
 nucleus_offset = [0.0, -250.0, 0.0]
-mitochondria = 70
+mitochondria = 420             # spread through a cell of this volume. Illustrative count
 granules = 0
 golgi = true
-ecm_fibrils = 140
+ecm_fibrils = 190
 shape_noise = 0.22              # spread, lobed outline with broad lamellipodia
 microvilli = 40
 nucleus_noise = 0.06

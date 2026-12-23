@@ -27,7 +27,7 @@ def review(browser,out,cell,size):
     errors=[]
     page.on('pageerror',lambda e: errors.append(str(e)))
     page.add_init_script(INIT)
-    page.goto(f'http://127.0.0.1:8765/?notour=1&q=low&style=realistic#{cell}')
+    page.goto(f'http://127.0.0.1:8765/?notour=1&ui=advanced&q=low&style=realistic#{cell}')
     page.wait_for_function('window.cellviewer?.scene?.json && !!window.reviewFrame',timeout=90000)
     page.evaluate("window.c=cellviewer;panel.classList.add('collapsed');void 0")
 

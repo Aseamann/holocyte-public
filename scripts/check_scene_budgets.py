@@ -22,9 +22,12 @@ def check(key):
         assert t['provenance']['localization'] and t['provenance']['abundance']
         a=t.get('abundance',{})
         if a.get('ppm'):
-            assert t.get('uniprot') and 0<=(a['ppm_in_compartment'] or 0)<=a['ppm']+.001
+            # A complex has no single accession: every subunit must be named.
+            assert t.get('uniprot') or (sum(c['n'] for c in t.get('components',[]))>1 and
+                                        all(c['accession'] and c['n']>0 for c in t['components'])),t['name']
+            assert 0<=(a['ppm_in_compartment'] or 0)<=a['ppm']+.001
             assert not t['compartment'].startswith('viral_')
-            if t.get('crowd'):
+            if t.get('crowd') and not t.get('machine'):
                 assert t['components'][0]['ppm']==a['ppm']
     for role,b in j['budgets'].items():
         assert .5<=b.get('tcell_ratio',1)<=2,(key,role,b)

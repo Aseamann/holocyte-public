@@ -2,43 +2,51 @@
   "scenes": [
     {
       "id": "mpneumoniae",
-      "name": "Mycoplasma pneumoniae (whole cell)",
-      "path": "scene/"
+      "name": "Mycoplasma",
+      "path": "scene/",
+      "sub": "One of the smallest living cells"
     },
     {
       "id": "tcell",
-      "name": "Human CD8 T cell",
-      "path": "scene_tcell/"
+      "name": "Human T cell",
+      "path": "scene_tcell/",
+      "sub": "Hunts down infected cells"
     },
     {
       "id": "fibroblast",
-      "name": "Human fibroblast in extracellular matrix",
-      "path": "scene_fibroblast/"
+      "name": "Human skin cell",
+      "path": "scene_fibroblast/",
+      "sub": "A fibroblast, builder of tough fibers"
     },
     {
       "id": "rbc",
-      "name": "Human red blood cell (cell edge)",
-      "path": "scene_rbc/"
+      "name": "Human red blood cell",
+      "path": "scene_rbc/",
+      "sub": "Carries oxygen around the body"
     },
     {
       "id": "lung",
-      "name": "Lung epithelium · SARS-CoV-2 (illustration)",
-      "path": "lung/"
+      "name": "Human lung cell",
+      "path": "lung/",
+      "sub": "Under attack by the COVID-19 virus"
     },
     {
       "id": "ecoli",
-      "name": "E. coli · plasmid and protein (illustration)",
-      "path": "ecoli/"
+      "name": "E. coli",
+      "path": "ecoli/",
+      "sub": "A bacterium with real propellers"
     },
     {
       "id": "neuron",
-      "name": "Neuron · chemical synapse (illustration)",
-      "path": "neuron/"
+      "name": "Neuron",
+      "path": "neuron/",
+      "sub": "Two brain cells passing a message"
     },
     {
       "id": "plant",
-      "name": "Plant cell · cellulose wall (illustration)",
-      "path": "plant/"
+      "name": "Plant leaf cell",
+      "path": "plant/",
+      "sub": "Turns sunlight into sugar and fiber"
     }
   ],
   "roadmap": [

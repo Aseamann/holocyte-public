@@ -1,5 +1,5 @@
 // Viewer version: bump on every change that users should be able to see (tracker: First added / Last updated).
-const VIEWER_VERSION = '4.22.0';
+const VIEWER_VERSION = '5.0.0';
 // A scene page is served with its own <title>. Keep it rather than resetting the tab name
 // on every HUD update, which would undo it for readers and for crawlers that run scripts.
 const PAGE_TITLE = document.title;
@@ -129,6 +129,15 @@ precision highp float; precision highp int; precision highp sampler2D; precision
 // Shared vertex-stage code: data fetch, LOD weight, Brownian jitter, impostor quad emission.
 const VS_COMMON = GLSL_COMMON + `
 uniform int uStain;
+// Subunits of one assembly share its hue and differ in tone, so a ring or a barrel
+// reads as separate chains. Shades 30 and 31 mark the partners a tour points at.
+vec3 chainTone(vec3 c, float k) {
+  if (k>29.5) return k>30.5 ? vec3(1.,.72,.24) : mix(c,vec3(.24,.44,.96),.58);
+  k=mod(k,5.);
+  float tone = k<.5 ? 1. : k<1.5 ? .76 : k<2.5 ? 1.17 : k<3.5 ? .88 : 1.07;
+  float warm = k<.5 ? 0. : mod(k,2.)<.5 ? .055 : -.055;
+  return clamp(c*tone*vec3(1.+warm,1.,1.-warm),0.,1.);
+}
 
 uniform sampler2D uInst;   // 2 texels per instance: (x,y,z,type) (qx,qy,qz,qw); width 2048
 uniform sampler2D uShape;  // 2 texels per sphere: (x,y,z,r) (flag,0,0,0); width 2048
@@ -413,8 +422,7 @@ void main() {
   // The high bits distinguish chains in residue models. The original
   // confidence and polymer flags stay in the low bits.
   if (flag>=8.) {
-    if (uColorMode==0) col = (t1.w==1. || t1.w==3.) ? col*(.88+.045*mod(flag/8.,5.)) :
-      flag>=16. ? vec3(1.,.72,.24) : mix(col,vec3(.24,.44,.96),.58);
+    if (uColorMode==0) col = chainTone(col,floor(flag/8.));
     flag=mod(flag,8.);
   }
   float soft = 0.0;
@@ -454,8 +462,7 @@ void main() {
   // The high bits distinguish chains in residue models. The original
   // confidence and polymer flags stay in the low bits.
   if (flag>=8.) {
-    if (uColorMode==0) col = (t1.w==1. || t1.w==3.) ? col*(.88+.045*mod(flag/8.,5.)) :
-      flag>=16. ? vec3(1.,.72,.24) : mix(col,vec3(.24,.44,.96),.58);
+    if (uColorMode==0) col = chainTone(col,floor(flag/8.));
     flag=mod(flag,8.);
   }
   float soft = 0.0;
@@ -1002,6 +1009,7 @@ void main() {
 const FS_SURROUNDINGS = GLSL_COMMON + `
 in vec3 tint, norm, localP;
 uniform bool uSpecimen;
+uniform float uGrain;
 uniform vec4 uOrigin;
 uniform vec3 uClipN;
 uniform vec2 uClipR;
@@ -1012,7 +1020,9 @@ void main() {
   float depth = dot(localP*uOrigin.w+uOrigin.xyz,uClipN);
   if (uSpecimen && (depth < uClipR.x || depth > uClipR.y)) discard;
   vec3 n = normalize(norm);
-  if (n.z < 0.) n = -n;
+  // The winding tells which side is seen. Testing n.z instead leaves a ragged rim.
+  if (!gl_FrontFacing) n = -n;
+  n = normalize(vec3(n.xy,max(n.z,.03)));
   // Object-space texture follows the surface during orbit. Filter fine ripples at distance.
   vec3 p=localP;
   vec3 phase = p*18. + 1.8*sin(p.yzx*10.);
@@ -1021,7 +1031,7 @@ void main() {
   float detail = 1.-smoothstep(.008,.038,scale);
   vec3 fine = sin(p*94.+folds*3.)*cos(p.yzx*71.);
   float rim = pow(1.-abs(n.z),2.);
-  float amp = uSpecimen ? .045 : .115;
+  float amp = uSpecimen ? .045 : uGrain;
   n=normalize(n+amp*(folds+.56*detail*fine));
   float shade = 1.+amp*(folds.x+.55*folds.z+.4*detail*fine.y);
   vec3 sheen = mix(vec3(.20,.34,.46),tint,.48)*rim*.29;
@@ -1110,12 +1120,30 @@ function makeTargets(w, h) {
 }
 
 let dpr = 1;
+// A slow GPU draws fewer pixels while the view moves and all of them once it rests. The level
+// that kept up is remembered, so the next movement starts smoothly.
+const EASE = { level: 0, on: false, eye: '', frames: 0, slow: 0, fast: 0, rest: 0, steps: [1, .8, .64, .5] };
+function easeResolution(now, gap) {
+  const eye = F.eye.join() + cam.target.join(), moved = eye !== EASE.eye;
+  EASE.eye = eye;
+  if (moved) EASE.rest = now;
+  const moving = now - EASE.rest < 260 && !ANIM.recording && !ANIM.hd;
+  if (!moving) { EASE.on = false; EASE.frames = EASE.slow = EASE.fast = 0; return; }
+  if (++EASE.frames < 4) return;      // the gap before a movement is idle time
+  EASE.on = EASE.level > 0;
+  EASE.slow = gap > .03 ? EASE.slow + 1 : Math.max(0, EASE.slow - .5);
+  EASE.fast = gap < .018 ? EASE.fast + 1 : 0;
+  if (EASE.slow > 5 && EASE.level < EASE.steps.length - 1) { EASE.level++; EASE.slow = 0; EASE.frames = 1; }
+  else if (EASE.fast > 240 && EASE.level > 0) { EASE.level--; EASE.fast = 0; EASE.frames = 1; }
+}
 function resize() {
   const q = QUALITY[S.quality];
   const cw = Math.max(1, canvas.clientWidth), ch = Math.max(1, canvas.clientHeight);
   dpr = Math.min((window.devicePixelRatio || 1) * (S.quality === "cinema" ? 1.5 : 1), q.scale);
   if (cw * ch * dpr * dpr > q.maxPx) dpr = Math.sqrt(q.maxPx / (cw * ch));
   if (ANIM.hd) dpr=Math.min(dpr*2,3840/Math.max(cw,ch),Math.sqrt(8294400/(cw*ch)));
+  RT.full = cw * ch * dpr * dpr;       // detail budgets follow the resting size
+  if (EASE.on) dpr *= EASE.steps[EASE.level];
   const w = Math.round(cw * dpr), h = Math.round(ch * dpr);
   if (w !== RT.w || h !== RT.h) {
     canvas.width = w; canvas.height = h;
@@ -1234,7 +1262,9 @@ function finishScene(json, types, shapes, inst, typeOf, n) {
     const fixedLayer = assemblyLayer || (authored && (t.kind === "illustration" || !!t.attachment));
     // A complete 80S exceeds the generic 15 nm cutoff. Keep both subunits
     // together at every LOD, including the anchored translation examples.
-    const compact = ['6QZP','4YBB','7P6Z','5GJR'].includes(t.structure?.id);
+    // The same goes for every other resolved machine, however large. Only fibers get sliced.
+    const compact = ['6QZP','4YBB','7P6Z','5GJR'].includes(t.structure?.id) ||
+      ((t.kind === 'complex' || t.machine || t.localRole) && t.structure?.source === 'PDB' && t.compartment !== 'chromatin');
     const extended = fixedLayer || t.kind === 'dna' || t.kind === 'filament' || (radius > 15 && !compact);
     return { off, count: c, radius, proxyR: Math.min(radius, Math.cbrt(v) * 1.02) || radius,
       inPlane, compact, extended, fixedLayer, assemblyLayer, motion:motionMode(json,t,inPlane,extended || radius>15), foot: inPlane ? foot : 0 };
@@ -1449,6 +1479,25 @@ function lobeField(rnd, terms) {
   }
   return (u) => { let v = 0; for (const [w, f, ph, a] of T) v += a * Math.cos(f * (w[0] * u[0] + w[1] * u[1] + w[2] * u[2]) + ph); return v / asum * 1.6; };
 }
+// Distance from the center to a measured surface along a unit direction. The table comes from
+// volume microscopy (scripts/measure_cell_shapes.py): rows of latitude about z, columns of
+// longitude in the cut plane. A cubic B-spline keeps the surface and its normals smooth.
+function radialMap(rows, u) {
+  const nLat = rows.length, nLon = rows[0].length;
+  const a = (Math.asin(clamp(u[2], -1, 1)) / Math.PI + .5) * nLat - .5, b = Math.atan2(u[1], u[0]) / (2 * Math.PI) * nLon;
+  const i0 = Math.floor(a), j0 = Math.floor(b), s = a - i0, t = b - j0;
+  const w = (x) => [(1 - x) ** 3 / 6, (3 * x ** 3 - 6 * x * x + 4) / 6, (-3 * x ** 3 + 3 * x * x + 3 * x + 1) / 6, x ** 3 / 6];
+  const A = w(s), B = w(t);
+  let r = 0;
+  for (let i = 0; i < 4; i++) {
+    // Past a pole the surface continues on the opposite meridian.
+    let row = i0 - 1 + i, turn = 0;
+    if (row < 0) { row = -1 - row; turn = nLon / 2; }
+    else if (row >= nLat) { row = 2 * nLat - 1 - row; turn = nLon / 2; }
+    for (let j = 0; j < 4; j++) r += A[i] * B[j] * rows[row][((j0 - 1 + j + turn) % nLon + nLon) % nLon];
+  }
+  return r;
+}
 function cellShape(C) {
   const sp = C.shape || {}, rnd = rng32((sp.seed || 3) * 7919 + 11);
   const cc = C.cell.center, R = C.cell.radii, N = C.nucleus;
@@ -1462,7 +1511,7 @@ function cellShape(C) {
   const flatW = (p) => {
     const dx = Math.max(0, Math.abs(p[0] - rcx) - rx), dz = Math.max(0, Math.abs(p[2] - rcz) - rz);
     const h = Math.hypot(dx, dz), fade = Math.max(rx, rz) * 3;
-    const up = clamp(((p[1] - cc[1]) / R[1] - 0.35) / 0.35, 0, 1);
+    const up = clamp(((p[1] - cc[1]) / (sp.surface ? pmY - cc[1] : R[1]) - 0.35) / 0.35, 0, 1);
     const t = clamp(1 - h / (sp.microvilli ? fade*.53 : fade), 0, 1);
     return t * t * (3 - 2 * t) * up;
   };
@@ -1472,18 +1521,30 @@ function cellShape(C) {
   // a red cell is a biconcave disc: the rim stays full thickness and the middle is pressed in, so the
   // allowed half-thickness falls off with distance from the axis (Evans & Fung 1972 profile, simplified)
   const dimple = sp.kind === 'biconcave' ? (sp.dimple || 0.6) : 0;
+  // Evans & Fung (1972) measured the thickness by interference microscopy:
+  // T = sqrt(1-x^2) (C0 + C2 x^2 + C4 x^4), x = distance from the axis over the radius.
+  const prof = sp.profile_um?.map(v => v * 500 / R[1]);
   const lvlCell = (p) => {
+    if (sp.surface) {
+      // A long cell is stored in a frame stretched to be roughly round (scale).
+      const k = sp.scale || [1, 1, 1], d = [p[0] - cc[0], p[1] - cc[1], p[2] - cc[2]], w = flatW(p);
+      const e = [d[0] / k[0], d[1] / k[1], d[2] / k[2]], l = Math.hypot(...e) || 1e-9;
+      const lc = l / radialMap(sp.surface, [e[0] / l, e[1] / l, e[2] / l]);
+      return w <= 0 ? lc : lc * (1 - w) + w * d[1] / (pmY - cc[1]);
+    }
     const q = [(p[0] - cc[0]) / R[0], (p[1] - cc[1]) / R[1], (p[2] - cc[2]) / R[2]], l = Math.hypot(...q) || 1e-9;
     const u = [q[0] / l, q[1] / l, q[2] / l], ang = Math.acos(clamp(dot(u, u0), -1, 1));
     const relief = sp.microvilli ? 1.45*lobes(u) + .29*Math.sin(13*u[0]+7*u[1])*Math.sin(11*u[2]-5*u[1]) : lobes(u);
     const w = flatW(p), f = 1 + noise * (1 - Math.exp(-((ang / sig) ** 2))) * (1 - w) * relief;
     if (sp.kind === 'columnar') {
-      return (q[0]**6 + q[1]**6 + q[2]**6)**(1/6) / f;
+      // Ciliated cells are widest at the airway and narrow below the nucleus.
+      const s = clamp((-q[1] - .5) / .5, 0, 1), k = 1 - (sp.taper || 0) * s * s * (3 - 2 * s);
+      return ((q[0]/k)**6 + q[1]**6 + (q[2]/k)**6)**(1/6) / f;
     }
     if (dimple > 0) {
       const rho = Math.hypot(q[0], q[2]);                       // across the disc, 0 at the axis
       if (rho >= 1) return l / f;
-      const t = 1 - dimple * (1 - rho * rho) * (1 - 0.45 * rho * rho); // half-thickness at this radius
+      const x = rho * rho, t = prof ? prof[0] + prof[1] * x + prof[2] * x * x : 1 - dimple * (1 - x) * (1 - 0.45 * x); // half-thickness at this radius
       const lv = Math.hypot(rho, q[1] / Math.max(t, 0.06));
       return lv / f;
     }
@@ -1494,6 +1555,10 @@ function cellShape(C) {
   const hasNuc = N && N.radii && N.radii[0] > 0 && N.radii[1] > 0 && N.radii[2] > 0; // a red cell has none
   const lvlNuc = (p) => {
     if (!hasNuc) return 1e9;
+    if (N.surface) {
+      const d = [p[0] - N.center[0], p[1] - N.center[1], p[2] - N.center[2]], l = Math.hypot(...d) || 1e-9;
+      return l / radialMap(N.surface, [d[0] / l, d[1] / l, d[2] / l]);
+    }
     const q = [(p[0] - N.center[0]) / N.radii[0], (p[1] - N.center[1]) / N.radii[1], (p[2] - N.center[2]) / N.radii[2]], l = Math.hypot(...q) || 1e-9;
     const u = [q[0] / l, q[1] / l, q[2] / l];
     const f = 1 + nNoise * nLobes(u) - indent * Math.exp(-(1 - dot(u, nInd)) * 5);
@@ -1540,10 +1605,35 @@ function inNucleolus(s,body,x,y,z,pad=0) {
   const plant=s.json.environment==='plant';
   return Math.hypot(x-body.center[0]-(plant?-200:750),y-body.center[1],z+(plant?430:0))<950+pad;
 }
-function inGranum(disk,x,y,z,pad=0) {
-  const [,a,b,d,w,tilt]=disk;
+// Grana stack along y by default. The last entry of a disk marks stacks
+// along x (1) or z (2) in chloroplasts that lie flat against another wall.
+const stackFrame=(axis,[x,y,z])=>axis===1?[y,x,z]:axis===2?[x,z,y]:[x,y,z];
+function inGranum(disk,X,Y,Z,pad=0) {
+  const [,A,B,D,w,tilt,axis]=disk;
+  const [x,y,z]=stackFrame(axis,[X,Y,Z]), [a,b,d]=stackFrame(axis,[A,B,D]);
   return Math.abs(y-b-tilt*(x-a))<26+pad &&
     ((x-a)/(w+10+pad))**2+((z-d)/(193+pad))**2<1;
+}
+// Distance inside the two synaptic membranes, matching terminal_depth() in
+// build_illustrations.py. The bouton lies at y > 0 and the spine at y < 0.
+function terminalDepth(x,y,z) {
+  const s=y>0?1:-1, [sx,sz,lift,rise]=s>0?[1.16,.91,90,412]:[.91,.85,115,282];
+  const h=s*(y-3.8*Math.sin(x/70+z/60)-2*Math.cos(z/38)+.00013*x*x), rim=15.25+lift;
+  const lobe=a=>1+.036*Math.sin(3*a+.6*s)+.022*Math.cos(5*a+1);
+  if (h>rim) {
+    const t=Math.min(1,(h-rim)/rise), u=(x-s*84*t*t)/sx, v=z/sz, a=Math.atan2(v,u);
+    const scale=Math.max(0,1-t*t)**.46*(1+.058*Math.sin(5*t+3*a)*Math.sin(Math.PI*t));
+    return Math.min((300*scale*lobe(a)-Math.hypot(u,v))*Math.min(sx,sz),(1-t)*rise);
+  }
+  let r=Math.hypot(x,z), a=Math.atan2(z,x);
+  for (let i=0;i<7;i++) {
+    const t=clamp((r-177)/123,0,1), w=lobe(a);
+    const u=x/(1+t*(sx*w-1)), v=z/(1+t*(sz*w-1));
+    r=Math.hypot(u,v); a=Math.atan2(v,u);
+  }
+  if (r>=300) return 300-r;
+  const t=Math.max(0,(r-177)/123), root=Math.sqrt(1-t*t);
+  return (h-13-.000025*r*r-(1-root)*lift)/Math.hypot(1,.00005*r+(t?lift*t/(root*123):0));
 }
 function paintAnatomy(s,push,rnd) {
   const C=s.json.context, {cell,nucleus:N,anatomy}=C;
@@ -1567,16 +1657,25 @@ function paintAnatomy(s,push,rnd) {
     if (t<0) throw Error('Unknown context volume '+spec.layer);
     const hosts=spec.body ? bodies.filter(b=>b.name.toLowerCase().includes(spec.body)) :
       (spec.centers || [spec.center || cell.center]).map(center=>({center,axes:spec.axes || cell.radii}));
-    const budget=Math.floor(anatomy.blob_budget*spec.share/hosts.length);
+    // Hosts of different sizes share one sampling step.
+    const boxVolume=h=>8*(h.axes||h.half).reduce((a,b)=>a*b,1);
+    const total=hosts.reduce((a,h)=>a+boxVolume(h),0);
     for (const host of hosts) {
-      const {center,axes}=host;
+      const {center}=host, axes=host.axes || host.half;
       const disks=spec.body==='chloroplast' ? s.json.grana.filter(g=>g[0]===center[0]) : null;
-      const volume=8*axes[0]*axes[1]*axes[2];
-      const step=Math.cbrt(volume/budget);
+      const grains=spec.body==='chloroplast' ? (s.json.starch||[]).filter(g=>host.half.every((h,i)=>Math.abs(g[i]-center[i])<h)) : null;
+      const sac=host.drape && drapedSurface(host,bodies);
+      const volume=boxVolume(host);
+      const budget=Math.floor(anatomy.blob_budget*spec.share*volume/total);
+      // A thin layer names its own step. Most of its box is empty.
+      const step=spec.step || Math.cbrt(volume/budget);
       const [nx,ny,nz]=axes.map(x=>Math.max(1,Math.floor(2*x/step)));
       // Only reserve bodies inside this host. The lumen of a body can
       // have its own mixture independent of the surrounding cytoplasm.
-      const obstacles=spec.body ? [] : bodies.filter(b=>b.center.every((v,i)=>Math.abs(v-center[i])<axes[i]+b.half[i]));
+      const inner=spec.body ? [] : bodies.filter(b=>b.center.every((v,i)=>Math.abs(v-center[i])<axes[i]+b.half[i]));
+      const obstacles=inner.filter(b=>!b.drape), drape=inner.find(b=>b.drape);
+      const basin=drape && drapedSurface(drape,bodies);
+      const door=!spec.body && s.json.doorways;
       const terminal=spec.layer==='Bouton cytoplasm' || spec.layer==='Spine cytoplasm';
       const power=spec.power || 2;
       const capsule=C.shape.kind==='capsule';
@@ -1586,14 +1685,23 @@ function paintAnatomy(s,push,rnd) {
         const u=jitter(i,nx),v=jitter(j,ny),w=jitter(k,nz);
         const x=center[0]+axes[0]*u,y=center[1]+axes[1]*v,z=center[2]+axes[2]*w;
         const r=step*(.51+.24*rnd());
+        if (drape && Math.min(axes[0]*(1-Math.abs(u)),axes[1]*(1-Math.abs(v)),axes[2]*(1-Math.abs(w)))>3300) continue;
         if (capsule) {
           if (bacterialRadius(s,x,y,z)>axes[1]-r || (Math.abs(z)<185 && dna(x,y,z,r+2))) continue;
+        } else if (terminal) {
+          if (terminalDepth(x,y,z)<r+4) continue;
+        } else if (sac) {
+          if (sac.depth([x,y,z])<r+20) continue;
         } else if (u**power+v**power+w**power > (1-r/Math.min(...axes))**power) continue;
+        // The builder fills the space under the doorways with a finer sample.
+        if (door && y>-255-r && x>door.clear[0][0]-r && x<door.clear[1][0]+r && z>door.clear[0][1]-r && z<door.clear[1][1]+r) continue;
+        if (basin && basin.depth([x,y,z])>-r*.6-60) continue;
         if (terminal && (Math.abs(y)<42+r || (y>0 && vesicles.some(([a,b,d,h])=>
             (a-x)**2+(b-y)**2+(d-z)**2<(h+r)**2)))) continue;
-        if (obstacles.some(b=>bodyContains(b,x,y,z,r))) continue;
+        if (obstacles.some(b=>bodyContains(b,x,y,z,drape?r*.5:r))) continue;
         if (spec.body==='nucleus' && inNucleolus(s,host,x,y,z,r)) continue;
         if (disks?.some(g=>inGranum(g,x,y,z,r+36))) continue;
+        if (grains?.some(g=>inGrain(g,x,y,z,r))) continue;
         colorScale[0]=.77+.38*rnd();
         push([x,y,z],r,colorScale,s.typeStart[t]);
       }
@@ -1693,12 +1801,36 @@ function genContext(s) {
     for (let i=0;i<=n;i++) if (test(add(p,scl(d,half*(2*i/n-1))))) return true;
     return false;
   }
+  // Organelles placed where the microscope found them, relative to the cell's center. The
+  // surfaces were smoothed, so shrink an organelle until its whole outline fits between them.
+  const DIRS = Array.from({ length: 26 }, (_, i) => { const y = 1 - (2 * i + 1) / 26, q = Math.sqrt(1 - y * y), a = i * 2.39996323; return [q * Math.cos(a), y, q * Math.sin(a)]; });
+  const fits = (p, r) => DIRS.every(d => { const v = add(p, scl(d, r + 45)); return cellD(v) > 0 && nucD(v) < 0; });
+  for (const m of C.mitochondria.items || []) {
+    const p = add(cc, m.p), q = { p, d: nrm(m.d), L: Math.max(m.L, 2 * m.r), r: Math.max(80, m.r), measured: true };
+    if (inBoxP(p, q.L / 2 + 60)) continue;
+    const ends = () => [p, add(p, scl(q.d, shaft(q))), add(p, scl(q.d, -shaft(q)))];
+    for (let k = 0; k < 7 && !ends().every(v => fits(v, q.r)); k++) { q.L *= .84; q.r = Math.max(80, q.r * .93); q.L = Math.max(q.L, 2 * q.r); }
+    if (!ends().every(v => fits(v, q.r))) continue;
+    // Pieces of one branched network touch. Trim them so each closes its own membrane.
+    q.L = Math.max(2 * q.r, q.L - 60);
+    if (mito.some(o => along(p, q.d, shaft(q), v => axisDistance(v, o.p, o.d, shaft(o)) < o.r + q.r - 30))) { q.r *= .8; q.L = Math.max(2 * q.r, q.L * .8); }
+    if (!mito.some(o => axisDistance(p, o.p, o.d, shaft(o)) < o.r + q.r * .5)) mito.push(q);
+  }
+  for (const g of C.granules.items || []) {
+    const p = add(cc, g.p);
+    let r = g.r;
+    while (r > 90 && !fits(p, r)) r *= .92;
+    if (r > 90 && !inBoxP(p, r + 40) && !gran.some(o => len(sub(p, o.p)) < o.r + r) && !along(p, [1, 0, 0], 0, v => mito.some(m => axisDistance(v, m.p, m.d, shaft(m)) < m.r + r))) gran.push({ p, r });
+  }
   // organelles first (cytoplasm fill avoids them)
-  for (let i = 0; i < (C.mitochondria.count || 0); i++) {
+  for (let i = 0; i < (C.mitochondria.items ? 0 : C.mitochondria.count || 0); i++) {
     for (let t = 0; t < 160; t++) {
       const p = [cc[0] + (rnd() * 2 - 1) * R[0] * 0.8, cc[1] + (rnd() * 2 - 1) * R[1] * 0.8, cc[2] + (rnd() * 2 - 1) * R[2] * 0.8];
+      // Mitochondria crowd the zone under the cilia they power (dense apical clusters in EM).
+      const top = C.mitochondria.apical && i < C.mitochondria.count * C.mitochondria.apical;
+      if (top) p[1] = cc[1] + R[1] - 700 - 4300 * Math.sqrt(rnd());
       if (cellD(p) < 300 || nucD(p) > -250 || inBoxP(p, 400)) continue;
-      const d = nrm([rnd() - 0.5, (rnd() - 0.5) * 0.4, rnd() - 0.5]);
+      const d = nrm(top ? [rnd() - 0.5, 1.2 * (rnd() - 0.5), rnd() - 0.5] : [rnd() - 0.5, (rnd() - 0.5) * 0.4, rnd() - 0.5]);
       const L = C.mitochondria.length[0] + rnd() * (C.mitochondria.length[1] - C.mitochondria.length[0]);
       const m = { p, d, L, r: C.mitochondria.radius };
       if (along(p,d,shaft(m),q => blocked(q,m.r))) continue;
@@ -1706,7 +1838,7 @@ function genContext(s) {
       break;
     }
   }
-  for (let i = 0; i < (C.granules.count || 0); i++) {
+  for (let i = 0; i < (C.granules.items ? 0 : C.granules.count || 0); i++) {
     for (let t = 0; t < 160; t++) {
       const p = [cc[0] + (rnd() * 2 - 1) * R[0] * 0.8, cc[1] + (rnd() * 2 - 1) * R[1] * 0.8, cc[2] + (rnd() * 2 - 1) * R[2] * 0.8];
       if (cellD(p) < 350 || nucD(p) > -150 || inBoxP(p, 300)) continue;
@@ -1723,8 +1855,10 @@ function genContext(s) {
   const golgi = [], gves = [];
   let dirG = nrm(add(sub(cc, N.center), [0, R[1] * 0.25, 0]));
   if (!isFinite(dirG[0])) dirG = [0, 1, 0];
+  const seen = C.golgi?.position && add(cc, C.golgi.position);
+  if (seen) dirG = nrm(sub(seen, N.center));
   if (C.golgi && C.golgi.on) {
-    const base = add(SH.nucSurf(dirG), scl(dirG, 320)), [g1, g2] = basis(dirG);
+    const base = seen ? sub(seen, scl(dirG, 140)) : add(SH.nucSurf(dirG), scl(dirG, 320)), [g1, g2] = basis(dirG);
     for (let k = 0; k < 6; k++) {
       const Rk = 560 - Math.abs(k - 2.5) * 55 + rnd() * 40;
       golgi.push({ c: add(base, scl(dirG, k * 55)), n: dirG, b1: g1, b2: g2, R: Rk, Rc: 1700, w: 11, k });
@@ -1755,16 +1889,31 @@ function genContext(s) {
       p = q;
     }
   }
+  // Overviews cut the cell here. The nucleus carries its finest chromatin along this plane. In a
+  // measured cell, stay within the region's depth and cross as many organelles as possible.
+  let planeZ = N.center[2];
+  if (C.shape?.surface) {
+    const crossed = z => mito.reduce((n,m) => n + (Math.abs(m.p[2]-z) < m.r + Math.abs(m.d[2])*m.L/2 ? 1 : 0),0) +
+      gran.reduce((n,q) => n + (Math.abs(q.p[2]-z) < q.r*.8 ? 1.5 : 0),0) + (golgi.length && Math.abs(golgi[2].c[2]-z) < 330 ? 3 : 0);
+    planeZ = 0;
+    for (let z = -220; z <= 220; z += 20) if (crossed(z) > crossed(planeZ)) planeZ = z;
+  }
   // cytoplasm and nucleoplasm fill on a jittered grid
   const h = Math.max(70, Math.cbrt((4 / 3) * Math.PI * R[0] * R[1] * R[2] / (isMobile ? 110000 : 330000)));
   const gx = 1 + (C.shape ? C.shape.noise || 0 : 0) * 1.7;
   for (let x = cc[0] - R[0] * gx; x < cc[0] + R[0] * gx; x += h) for (let y = cc[1] - R[1] * gx; y < cc[1] + R[1] * gx; y += h) for (let z = cc[2] - R[2] * gx; z < cc[2] + R[2] * gx; z += h) {
     const p = [x + (rnd() - 0.5) * h * 0.7, y + (rnd() - 0.5) * h * 0.7, z + (rnd() - 0.5) * h * 0.7];
-    if (cellD(p) < h * 0.95) continue; // stay under the membrane skin, even where the cell is thin
+    const deep = cellD(p);
+    if (deep < h * 0.95) continue; // stay under the membrane skin, even where the cell is thin
+    // cellD runs along the ray from the center. On a long cell the skin slopes away from that ray.
+    if ((C.shape?.scale || C.shape?.profile_um) && deep < h * 9) {
+      const L = SH.lvlCell(p), e = 12, g = [0,1,2].map(i => { const q = p.slice(); q[i] += e; return (SH.lvlCell(q) - L) / e; });
+      if ((1 - L) / (len(g) || 1e-9) < h * 0.95) continue;
+    }
     const nd = nucD(p);
     if (nd > 0) {
       // Reserve the central cut for finer chromatin and nucleolar domains.
-      if (nd <= h * 0.7 || Math.abs(p[2]-N.center[2]) < h*.8+68) continue;
+      if (nd <= h * 0.7 || Math.abs(p[2]-planeZ) < h*.8+68) continue;
       const nl = nucleoli.find((q) => len(sub(p, q.p)) < q.r);
       if (nl) { push(p, h * (0.55 + rnd() * 0.25), jit([0.66, 0.38, 0.50], 0.9 + rnd() * 0.2, 0.12), 2.25); // exclude nucleoli from DNA channel
         continue; }
@@ -1785,7 +1934,8 @@ function genContext(s) {
     // A 3D band around the overview plane. Size by projected area so a large
     // fibroblast costs about as much as a lymphocyte. Use an independent seed.
     const random = rng32(C.seed+619), [rx,ry] = N.radii;
-    const step = Math.max(23,Math.sqrt(Math.PI*rx*ry/(isMobile?16500:23500)));
+    const step = Math.max(23,Math.sqrt(Math.PI*rx*ry/(isMobile?16500:23500)),
+      Math.cbrt(Math.PI*rx*ry*2*(h*.8+72)/(isMobile?110000:210000)));
     const n = Math.ceil((h*.8+72)/step);
     const fields = Array.from({length:9},(_,i)=>{
       const angle=random()*Math.PI*2, scale=65+random()*200;
@@ -1795,7 +1945,7 @@ function genContext(s) {
     for(let i=-Math.ceil(rx*1.2/step);i<=rx*1.2/step;i++)
       for(let j=-Math.ceil(ry*1.2/step);j<=ry*1.2/step;j++)
         for(let k=-n;k<=n;k++) {
-          const p = add(N.center,[i,j,k].map(x => (x+random()*.74-.37)*step));
+          const p = add([N.center[0],N.center[1],planeZ],[i,j,k].map(x => (x+random()*.74-.37)*step));
           const nd=nucD(p);
           if(nd<step*.68+22) continue;
           const gap=Math.min(...nucleoli.map(q=>len(sub(p,q.p))-q.r));
@@ -1850,9 +2000,23 @@ function genContext(s) {
     const Rr = R.map((v) => v * rs), area = 4 * Math.PI * Math.pow((Math.pow(Rr[0] * Rr[1], 1.6) + Math.pow(Rr[0] * Rr[2], 1.6) + Math.pow(Rr[1] * Rr[2], 1.6)) / 3, 1 / 1.6);
     const sp = Math.max(42, Math.sqrt(area / (isMobile ? 50000 : 140000)));
     const disc = C.shape?.kind === 'biconcave';
+    if (C.shape?.surface || C.shape?.profile_um) {
+      // Even directions leave gaps on slopes and far lobes. Size each bead by the patch it covers.
+      const n = isMobile ? 52000 : 135000;
+      for (let i = 0; i < n; i++) {
+        const y = 1 - (2 * i + 1) / n, q = Math.sqrt(1 - y * y), a = i * 2.39996323, k = C.shape.scale || (disc ? [1, .33, 1] : [1, 1, 1]);
+        const e = [q * Math.cos(a), y, q * Math.sin(a)], u = [e[0] * k[0], e[1] * k[1], e[2] * k[2]], g = len(u);
+        const p = SH.cellSurf(scl(u, 1 / g)), m = SH.cellNormal(p), r = len(sub(p, cc)) / g;
+        // Solid angle in the stretched frame times the area it covers after stretching back.
+        const cos = Math.max(.12, Math.abs(m[0] * e[0] * k[0] + m[1] * e[1] * k[1] + m[2] * e[2] * k[2]));
+        const patch = 4 * Math.PI / n * r * r * k[0] * k[1] * k[2] / cos;
+        // Slopes shear the sampling, so cover the long way across each patch.
+        push(p, clamp(Math.sqrt(patch) * 1.12, 40, 900), jit(disc ? [.91,.29,.32] : cell.color, 1, 0.06), 1);
+      }
+    } else
     shell(cc, Rr, sp, sp * (disc ? 1.2 : .93), disc ? [.91,.29,.32] : cell.color, 1, null, SH.cellSurf);
   } // over the region the shader hides them
-  if (SH.hasNuc) shell(N.center, N.radii, 70, 44, [0.80, 0.74, 0.92], 3, p=>Math.abs(p[2]-N.center[2])<38, SH.nucSurf);
+  if (SH.hasNuc) shell(N.center, N.radii, 70, 44, [0.80, 0.74, 0.92], 3, p=>Math.abs(p[2]-planeZ)<38, SH.nucSurf);
   bud('shells');
   // microvilli: membrane tubes with an actin core
   for (const m of SH.mv) {
@@ -1881,6 +2045,8 @@ function genContext(s) {
     const p = SH.nucSurf(nrm([u[0] * N.radii[0], u[1] * N.radii[1], u[2] * N.radii[2]]));
     const nn = SH.nucNormal(p), [e1, e2] = basis(nn);
     pores.push(p);
+    // Thousands of pores cover a large nucleus. Resolve the rings near the overview plane only.
+    if (np > 4000 && Math.abs(p[2] - planeZ) > 1800) { push(p, 46, [0.95, 0.70, 0.36], 10); continue; }
     // nuclear pore complex: eight-fold ring spanning both membranes, ~110 nm across, with a central plug
     for (const h of [-NE_SEP, 0, NE_SEP]) for (let k = 0; k < 8; k++) {
       const a = k * Math.PI / 4 + 0.39;
@@ -1890,34 +2056,38 @@ function genContext(s) {
   }
   bud('er+pores');
   for (const m of mito) {
+    // A large cell holds hundreds. Draw the ones far from the region at a third of the detail.
+    const f = mito.length > 120 && !m.region && len(sub(m.p, [0, C.region.pm_y || 0, 0])) > 5200 ? 2.2 : 1;
     // rounded tube (ellipsoidal ends), smooth outer and inner membranes, cristae plates, dense matrix
     const [e1, e2] = basis(m.d), half = m.L / 2;
     const rad = (t) => m.region ? m.r * Math.sqrt(Math.max(0, 1 - (t / half) ** 2)) : (Math.abs(t) > half - m.r ? m.r * Math.sqrt(Math.max(0, 1 - ((Math.abs(t) - (half - m.r)) / m.r) ** 2)) : m.r);
-    const ring = (t, rr, n, br, col) => { for (let k = 0; k < n; k++) { const a = k * 6.2832 / n + t * 0.02; push(add(m.p, add(scl(m.d, t), add(scl(e1, Math.cos(a) * rr), scl(e2, Math.sin(a) * rr)))), br, col, 4); } };
-    for (let t = -half; t <= half; t += 22) {
+    const ring = (t, rr, n, br, col) => { for (let k = 0; k < n; k++) { const a = k * 6.2832 / n + t * 0.02; push(add(m.p, add(scl(m.d, t), add(scl(e1, Math.cos(a) * rr), scl(e2, Math.sin(a) * rr)))), br * f, col, 4); } };
+    for (let t = -half; t <= half; t += 22 * f) {
       const rr = rad(t);
       if (rr < 6) continue;
-      ring(t, rr, Math.max(6, Math.round(rr * 6.28 / 27)), 17, jit([0.96, 0.66, 0.58], 1, 0.05));          // outer membrane
-      if (rr > 30) ring(t, rr - 18, Math.max(6, Math.round((rr - 18) * 6.28 / 30)), 14, jit([0.88, 0.48, 0.46], 1, 0.06)); // inner membrane
+      ring(t, rr, Math.max(6, Math.round(rr * 6.28 / 27 / f)), 17, jit([0.96, 0.66, 0.58], 1, 0.05));          // outer membrane
+      if (rr > 30) ring(t, rr - 18, Math.max(6, Math.round((rr - 18) * 6.28 / 30 / f)), 14, jit([0.88, 0.48, 0.46], 1, 0.06)); // inner membrane
     }
-    for (let t = -half + 40; t <= half - 40; t += 34) { // cristae: folds of the inner membrane across the matrix
+    for (let t = -half + 40; t <= half - 40; t += 34 * f) { // cristae: folds of the inner membrane across the matrix
       const rr = rad(t) - 18;
       if (rr < 30) continue;
       const a0 = rnd() * 6.28, dirc = add(scl(e1, Math.cos(a0)), scl(e2, Math.sin(a0)));
-      for (let x = -rr * 0.85; x <= rr * 0.85; x += 19) if (Math.abs(x) < rr * (0.55 + 0.3 * rnd())) push(add(m.p, add(scl(m.d, t), scl(dirc, x))), 11, jit([0.86, 0.46, 0.46], 1, 0.06), 4);
+      for (let x = -rr * 0.85; x <= rr * 0.85; x += 19 * f) if (Math.abs(x) < rr * (0.55 + 0.3 * rnd())) push(add(m.p, add(scl(m.d, t), scl(dirc, x))), 11 * f, jit([0.86, 0.46, 0.46], 1, 0.06), 4);
     }
-    for (let t = -half + 20; t <= half - 20; t += 30) { // matrix
+    for (let t = -half + 20; t <= half - 20; t += 30 * f) { // matrix
       const rr = rad(t) - 28;
-      for (let k = 0; rr > 10 && k < Math.max(1, Math.round(rr * rr / 1700)); k++) {
+      for (let k = 0; rr > 10 && k < Math.max(1, Math.round(rr * rr / 1700 / f / f)); k++) {
         const a = rnd() * 6.28, q = Math.sqrt(rnd()) * rr;
-        push(add(m.p, add(scl(m.d, t + (rnd() - 0.5) * 20), add(scl(e1, Math.cos(a) * q), scl(e2, Math.sin(a) * q)))), 15 + rnd() * 7, jit(matrixCol(), 0.85 + rnd() * 0.2, 0.1), 4);
+        push(add(m.p, add(scl(m.d, t + (rnd() - 0.5) * 20), add(scl(e1, Math.cos(a) * q), scl(e2, Math.sin(a) * q)))), (15 + rnd() * 7) * f, jit(matrixCol(), 0.85 + rnd() * 0.2, 0.1), 4);
       }
     }
   }
   bud('mito');
   for (const g of gran) { // membrane shell and a dense cargo core of several lumps
     shell(g.p, [g.r, g.r, g.r], 30, 16, [0.88, 0.58, 0.66], 5, null);
-    for (let k = 0; k < 7; k++) { const u = nrm([rnd() - 0.5, rnd() - 0.5, rnd() - 0.5]); push(add(g.p, scl(u, g.r * 0.35 * rnd())), g.r * (0.42 + rnd() * 0.2), jit(granCol(), 0.95, 0.12), 5); }
+    // Lytic granules in the scanned cell reach a micrometer across, so their cores need finer grain.
+    const big = g.r > 240, lumps = big ? Math.round(700 * Math.min(1, (g.r / 600) ** 2)) + 90 : 7;
+    for (let k = 0; k < lumps; k++) { const u = nrm([rnd() - 0.5, rnd() - 0.5, rnd() - 0.5]); push(add(g.p, scl(u, big ? (g.r - 70) * Math.cbrt(rnd()) : g.r * 0.35 * rnd())), big ? 46 + rnd() * 24 : g.r * (0.42 + rnd() * 0.2), jit(granCol(), 0.95, 0.12), 5); }
   }
   for (const gz of golgi) { // two membranes per cisterna, curved like a shallow bowl, fenestrated toward the rim
     for (let u = -gz.R; u <= gz.R; u += 24) for (let w = -gz.R; w <= gz.R; w += 24) {
@@ -1957,19 +2127,24 @@ function genContext(s) {
     const p0 = [cc[0] + (rnd() * 2 - 1) * R[0] * 1.2, yOff, cc[2] + (rnd() * 2 - 1) * R[2] * 1.2];
     const near = Math.abs(layer) < 1.5;
     const br = C.ecm_fibrils.radius * (near ? 3.2 : 2.4) * (0.75 + rnd() * 0.5);
-    const crimpA = br * (1.2 + rnd() * 1.4), crimpL = 5200 + rnd() * 3800, ph = rnd() * 6.28, span = R[0] * (0.7 + rnd() * 0.8);
+    const crimpA = br * (1.2 + rnd() * 1.4), crimpL = 5200 + rnd() * 3800, ph = rnd() * 6.28, span = Math.min(R[0] * (0.7 + rnd() * 0.8), 30000 + rnd() * 26000);
     const col = jit(C.ecm_fibrils.color, 0.92 + rnd() * 0.12, 0.08);
-    for (let t = -span; t < span; t += br * .86) {
+    // Around a cell this long, far fibrils are single strands. Bundles are resolved near the region.
+    const long = R[0] > 40000;
+    for (let t = -span; t < span; ) {
+      const fine = !long || len(sub(add(p0, scl(d, t)), [0, cc[1], 0])) < 11000;
+      t += br * (fine ? .86 : 1.5);
       const w = Math.sin(t / crimpL * 6.2832 + ph) * crimpA;
       const p = add(add(p0, scl(d, t)), add(scl(side2, w), [0, Math.sin(t / (crimpL * 1.7) + ph) * crimpA * 0.4, 0]));
       if (cellD(p) > -br * 2) continue;
       // a bundle: a core plus a few strands, so it reads as fibrous rather than a rod
-      push(p, br * 0.85, col, 7);
+      push(p, br * (fine ? 0.85 : 1.25), col, 7);
+      if (!fine) continue;
       const a = t * 0.004; push(add(p, add(scl(side2, Math.cos(a) * br * 0.5), [0, Math.sin(a) * br * 0.5, 0])), br * 0.5, jit(col, 1.04, 0.05), 7);
     }
   }
   bud('ecm'); console.log('context blobs ' + JSON.stringify(BUD));
-  return upload({cc,R,N,mito,gran,er,SH,pores,golgi,gves,erSheets,assembly:s.json.assembly_center},cc,Math.max(...R));
+  return upload({cc,R,N,BUD,planeZ,mito,gran,er,SH,pores,golgi,gves,erSheets,assembly:s.json.assembly_center},cc,Math.max(...R));
 
   function upload(geo,center,radius) {
     // Keep depth bands contiguous for Z cuts and drop CPU pages after upload.
@@ -2384,6 +2559,12 @@ const NB = 1024, hist = new Float64Array(NB);
 function localScale(dist=cam.dist) {
   return dist*Math.min(1,Math.max(.45,RT.w/RT.h));
 }
+// A cut keeps whole molecules, except where the point is to look inside one:
+// the plane that opens the Cel7A tunnel along its bound chain.
+function keepWhole() {
+  const t=scene?.json.tunnel;
+  return S.whole && !(t && S.clip && S.clipAxis==='z' && Math.abs(S.clipPos-t[2])<2 && len(sub(cam.target,t))<30);
+}
 function detailFocus() {
   // Resolve the clustered receptors in the en face cut. This stop spans
   // the release site and sits just outside the soluble streaming radius.
@@ -2401,7 +2582,7 @@ const FEATURE_LAYERS=new Set(['Messenger RNA','Nascent chain','Green fluorescent
   'Surface sugars','Lipid tails','Vesicle tethers','Vesicle connectors',
   'Active zone','Postsynaptic density','Cleft bridges','Glutamate']);
 function updateFeatureLOD(s) {
-  const wide=localScale()>720 || !!(cam.anim || ANIM.flight) && localScale()>360;
+  const wide=localScale()>(s.json.doorways?2400:720) || !!(cam.anim || ANIM.flight) && localScale()>360;
   const sap=localScale()<300 && s.json.environment==='plant';
   const readers=!!s.crowd && Math.hypot(Math.max(0,Math.abs(s.crowd[0]+316)-98),
     Math.max(0,Math.abs(s.crowd[1]-87)-27),s.crowd[2])<s.crowdRadius;
@@ -2411,8 +2592,9 @@ function updateFeatureLOD(s) {
   s.hasPatch=!!s.crowd;
   s.wide=wide; s.hideSap=sap;
   s.skipped=s.types.map(t=>t.structure?.id==='2OMF' && !s.crowd ||
-    t.motionGroup && !t.motionRange && !readers || wide && (FEATURE_LAYERS.has(t.name) ||
-    t.crowd && s.json.environment!=='ecoli') || sap && t.name==='Cell sap');
+    t.motionGroup && !t.motionRange && !readers || wide && (t.fine || FEATURE_LAYERS.has(t.name) ||
+    t.crowd && s.json.environment!=='ecoli') || sap && t.name==='Cell sap' ||
+    !!s.crowd && /cytoplasm$/.test(t.name) && t.fine);
   applyCompartments(true);
 }
 function buildLOD(dt) {
@@ -2431,14 +2613,14 @@ function buildLOD(dt) {
   // Spread the same geometry over four times the pixels and every proxy ball reads as chunky, so
   // scale with the frame actually rendered. RT is the render target, not the window: resize()
   // already caps it with maxPx, and detail for pixels that are never drawn is wasted.
-  const pxScale=clamp(RT.w*RT.h/1.8e6,0.7,2);
+  const pxScale=clamp(RT.full/1.8e6,0.7,2);
   const budget=(S.quality==='cinema' ? qBudget*clamp(F.aspect/1.65,1.22,2) :
     s.authored && s.crowd ? Math.max(440000,qBudget) : s.json.illustration ? Math.max(300000,qBudget*2.5) : qBudget)*pxScale;
   const [ex, ey, ez] = F.eye, fw = F.fwd, rt = F.right, up = F.up;
   const ty = Math.tan(cam.fov / 2) * (1 + Math.abs(F.shiftY || 0)), tx = Math.tan(cam.fov / 2) * F.aspect * (1 + Math.abs(F.shift));
   const kx = Math.sqrt(1 + tx * tx), ky = Math.sqrt(1 + ty * ty);
   const cn = clipNormal(), [clo, chi] = clipRange();
-  const fo = detailFocus();
+  const fo = detailFocus(), whole = keepWhole();
   // Static shells cover many microns. Collapsing one to a molecular
   // proxy would turn an entire neurite or membrane into a single ball.
   const mMax = s.authored ? 380 : len(sub(F.eye, s.center)) + s.bR + 1;
@@ -2472,7 +2654,7 @@ function buildLOD(dt) {
         if (base<clo || base>chi) continue;
       } else if (S.clip) {
         const sd = x * cn[0] + y * cn[1] + z * cn[2];
-        if (S.whole && !info[t].extended) { if (sd+shift > chi+1e-5 || sd+shift < clo-1e-5) continue; }
+        if (whole && !info[t].extended) { if (sd+shift > chi+1e-5 || sd+shift < clo-1e-5) continue; }
         else if (sd - R > chi || sd + R < clo) continue;
       }
       if (info[t].fixedLayer) { m[i] = 0; continue; }
@@ -2575,7 +2757,7 @@ function setSphereUniforms(p) {
   gl.uniform1i(L.uFocusIdx, S.cut && S.selIdx != null ? S.selIdx : -1);
   const n = clipNormal(), [lo, hi] = clipRange();
   gl.uniform1i(L.uClipOn, S.clip ? 1 : 0);
-  if (L.uWhole) gl.uniform1i(L.uWhole, S.whole ? 1 : 0);
+  if (L.uWhole) gl.uniform1i(L.uWhole, keepWhole() ? 1 : 0);
   if (L.uGlycans) gl.uniform1i(L.uGlycans, S.glycans ? 1 : 0);
   if (L.uWallSection) {
     const approach = scene.json.environment==='plant' && scene.ctx && !S.clip
@@ -2675,9 +2857,12 @@ function drawGBuffer() {
       gl.uniform4f(p.loc.uOrigin,...(scene.ctx?.center || scene.center),
         (key === 'neighbors' && scene.vessel) || scene.ctx?.R || scene.bR);
       gl.uniform1i(p.loc.uSpecimen, key === 'surface' ? 1 : 0);
+      // Neighbors with their own drawn detail need little surface texture.
+      gl.uniform1f(p.loc.uGrain, {airway:.022,epithelium:.034,node:.05,colony:.05,dermis:.07}[scene.environment] ?? .115);
       gl.bindVertexArray(scene[key].vao);
-      const first = key === 'surface' && fringe ? scene[key].ciliaFirst : 0;
-      gl.drawElements(gl.TRIANGLES, scene[key].count-first, gl.UNSIGNED_INT, first*4);
+      const cut=scene[key].cutCount, open=S.clip && S.clipAxis==='z' && Math.abs(S.clipPos)<2500;
+      const first = key === 'surface' && fringe ? scene[key].ciliaFirst : cut && !open ? cut : 0;
+      gl.drawElements(gl.TRIANGLES, (cut && open ? scene[key].sharedEnd || cut : scene[key].count)-first, gl.UNSIGNED_INT, first*4);
     }
   }
   // Authored shells already carry the far background behind molecular
@@ -2952,7 +3137,7 @@ function frame(now) {
     // Keep updating camera and streaming timers without resubmitting a static molecular scene.
     const appearance = [S.colorMode,S.lipids,S.lipidDensity,S.glycans,S.style,S.highlight,S.picked,
       S.cut,S.labelMode,FB.ready,FB.drawing,cam.fov,scene.environment].join('|');
-    if (!rebuild && !pickReq && !DYN.on && !jitterAmp && !ANIM.playing && !CT.on &&
+    if (!rebuild && !EASE.on && !pickReq && !DYN.on && !jitterAmp && !ANIM.playing && !CT.on &&
         lastView.appearance === appearance && now - lastView.drawn < 500) {
       updateLabels(dt);
       return;
@@ -2960,6 +3145,7 @@ function frame(now) {
     const drawInterval = (now - (lastView.drawn ?? now - 16)) / 1000;
     lastView.appearance = appearance;
     lastView.drawn = now;
+    easeResolution(now, drawInterval);
     if (rebuild) {
       updateScaleBar();
       const t0 = performance.now();
@@ -3361,19 +3547,15 @@ async function openScene(loader) {
     STREAM.c = null; STREAM.R = 0; STREAM.idle = 0;
     FB.box = null; FB.ready = false; $('fbSvg').innerHTML = '';
     updateTypeColors();
-    $('organism').textContent = (json.organism && json.organism.name || 'Unnamed scene');
+    showCellName();
     $('ver').textContent = `Viewer v${VIEWER_VERSION} · scene ${json.scene_version ? 'v' + json.scene_version + ' · ' : ''}${(json.built || '').slice(0, 10) || 'unknown date'}`;
     $('info').hidden = true;
     $('colorMode').querySelector('[value=category]').disabled = !scene.categories.length;
     if (S.colorMode === 'category' && !scene.categories.length) { S.colorMode = 'type'; $('colorMode').value = 'type'; updateTypeColors(); }
     updateClipUI();
-    preset(scene.ctx ? 'split' : 'whole', true);
-    if (scene.authored) {
-      const v = scene.json.views[scene.json.home ?? 0];
-      Object.assign(cam,landmarkCamera(v));
-      ctApplyClip(v.cut ? {axis:v.axis || 'z',pos:v.plane} : null);
-    }
+    homeView(true);
     renderResults();
+    renderRoutes();
     loadPathways(sceneBase);
     buildCompartmentRows();
     setupAnimations();
@@ -3402,12 +3584,12 @@ function fitFlat(hw, hh) { // distance that fits a face-on rectangle of half siz
   return Math.max(hw / tx, hh / ty) * 1.08;
 }
 function pairDistance(width,height) {
-  return Math.max(5530/width,8310/height)*1.08/Math.tan(cam.fov/2);
+  return Math.max(6100/width,8950/height)*1.08/Math.tan(cam.fov/2);
 }
 function contactMapStop() {
   return {id:'pair', title:'Immune synapse · both cells', map:true, quiet:true, wide:true,
-    text:'The cream CD8 cell below meets a blue target cell above. Their modeled contact spans about 5 µm. Follow Receptor contacts to see the two bilayers. The target uses the CD8 pack as a protein proxy.',
-    v:{target:[0,545,0],dist:pairDistance(Math.max(.3,(F.aspect||1.5)*(1-(F.shift||0))),1),yaw:.21,pitch:.025,clip:null}};
+    text:'The cream CD8 cell below presses against a larger blue tumor-like cell above. Their modeled contact spans about 5 µm. Follow Receptor contacts to see the two bilayers. The target uses the CD8 pack as a protein proxy.',
+    v:{target:[0,960,0],dist:pairDistance(Math.max(.3,(F.aspect||1.5)*(1-(F.shift||0))),1),yaw:.21,pitch:.025,clip:null}};
 }
 function enablePair() {
   if (scene.environment!=='synapse') {
@@ -3419,7 +3601,7 @@ function showContactMap() {
   enablePair();
   ctApplyClip(null);
   $('landmarkNote').hidden=false;
-  $('landmarkNote').textContent=st.text;
+  setNote(st.title, st.text);
   flyTo(st.v);
 }
 function leaveContactMap() {
@@ -3448,25 +3630,27 @@ const REFINEMENT = {
     ['Flagella','Only the exposed filament core uses 8CXM. Motors and remaining lengths are schematic.']],
   plant:[
     ['Cell surface','Four transport proteins share the bilayer with the illustrated cellulose synthase sites. Protein frequencies and the layered wall fibers are illustrative.'],
-    ['Chloroplast','TOC-TIC is a green algal model fitted across two locally parallel membranes. Grana spacing is exaggerated for visibility. Protein mixtures use selected examples from several species.'],
-    ['Vacuole','Cell sap shows a sparse sample of water and solutes. Dot counts do not measure concentration.'],
-    ['Wall and enzymes','Cel5A uses 3QR3 with a related Cel7A binding module (2MWK). Their connection, pose and the wall polymers are illustrative.'],
+    ['Chloroplast','TOC-TIC is a green algal model fitted across two locally parallel membranes. Grana repeat every 24.3 nm, as measured by cryo-electron tomography of spinach. Photosystem I and ATP synthase appear only where the membrane faces open stroma. Protein mixtures use selected examples from several species.'],
+    ['Vacuole','The vacuole fills the space the organelles leave free, as in tomograms of leaf mesophyll. Cell sap shows a sparse sample of water and solutes. Dot counts do not measure concentration.'],
+    ['Wall','Two cells share one wall. Crossed cellulose layers and a finer mesh near the membrane follow cryo-electron tomography of onion wall. Fiber spacing is opened up so the layers can be read.'],
+    ['Doorways between cells','Plasmodesmata use widths measured in Arabidopsis: about 39 nm for the channel and 19 nm for the ER strand inside. Real pit fields are often larger and more branched.'],
+    ['Wall enzymes','Cel7A uses 4C4C with its bound cellulose chain, Cel5A uses 3QR3 and beta-glucosidase uses 3ZYZ. Both binding modules use 2MWK. The crystal uses published cellulose spacings. Poses and linkers are illustrative.'],
     ['Nucleus, ER, Golgi and mitochondria','Shared human protein models stand in for these organelles. The cristae are simplified folds.']],
   neuron:[
-    ['Cell body','Each Golgi stack faces a dendritic pole. The local geometry and dendrite choice are illustrative.'],
-    ['Branches and synapse','Distal branches, vesicles and scaffolds are partly schematic. The membrane patches use local approximations.'],
+    ['Cell body','Each Golgi stack faces a dendritic pole. The local geometry is illustrative. Cell bodies and dendrites are about half life size.'],
+    ['Branches and synapse','Dendrites follow two traced human CA1 neurons. The axon and dendrite that meet at the synapse are drawn. Vesicle proteins, PSD-95 and CaMKII use measured copy numbers at illustrative positions.'],
     ['Cytosol and membranes','Cortex abundance weights combine several cell types. The protein selection uses a T-cell reference.'],
     ['Mitochondria','The two membranes and matrix contain proteins. Cristae are simplified and the small terminal mitochondrion has less detail.']],
   tcell:[
     ['Immune synapse','The opposing cell borrows the T-cell protein mixture. Receptor spacing and clustering are illustrative.'],
-    ['Cell interior','Local molecular packing is repeated outside the reference region. Organelle shapes and folds are approximations.']],
+    ['Cell interior','Local molecular packing is repeated outside the reference region. The outline, nucleus, mitochondria, granules and Golgi position come from one mouse killer T cell imaged by FIB-SEM. ER is generated.']],
   lung:[
     ['Entry and assembly','Particle positions, fusion, ERGIC budding and RNA paths are illustrative. Motion is a visual effect.'],
-    ['Host compartments','ER, Golgi and mitochondrial membrane models use a T-cell reference with whole-lung abundance weights. The density targets come from the T-cell model. Individual positions and cell geometry are illustrative.']],
+    ['Host compartments','ER, Golgi and mitochondrial membrane models use a T-cell reference with whole-lung abundance weights. The density targets come from the T-cell model. The nucleus and its depth come from FIB-SEM of human airway. Side walls and individual positions are illustrative.']],
   fibroblast:[
-    ['Extracellular matrix','Collagen arrangement and the cell outline are illustrative.'],
+    ['Extracellular matrix','Collagen arrangement is illustrative. The cell outline and nucleus are those of a real stromal cell on collagen. Confocal blur makes it look somewhat thick.'],
     ['Cell interior','Outside the reference region, local packing is repeated and organelle shapes are approximate.']],
-  rbc:[['Membrane and cortex','Lipid placement and spectrin geometry are representative. Neighbor cells and vessels are schematic.']],
+  rbc:[['Membrane and cortex','The outline is the measured Evans and Fung profile. Lipid placement and spectrin geometry are representative. Neighbor cells and vessels are schematic.']],
   mpneumoniae:[['Nucleoid and surface','Chromosome folding, molecular positions and membrane packing are modeled.']]
 };
 function showRefinement(s) {
@@ -3504,6 +3688,16 @@ function showRefinement(s) {
     a.target='_blank'; a.rel='noopener'; list.append(a);
   }
 }
+// Where the cell's outline comes from. Shown in every edition: the image data asks for credit.
+function showShapeCredit() {
+  const el = $('shapeCredit'), j = scene?.json || {}, sp = j.context?.shape || {};
+  const src = sp.source || j.shapeSource?.source;
+  el.hidden = !src;
+  if (!src) return;
+  const method = sp.method || j.shapeSource?.method || '';
+  el.innerHTML = `<strong>This cell's shape.</strong> ${esc(src.title)} (${esc(src.species)}). ${esc(method)} ` +
+    `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.cite || src.dataset)}</a>${src.license ? ' · ' + esc(src.license) : ''}`;
+}
 // The permanent ID is the original scene index. Order the actual DOM
 // so keyboard travel, screen readers and the visible rows agree.
 function orderLandmarks(s) {
@@ -3513,6 +3707,7 @@ function orderLandmarks(s) {
     s.json.illustration==='lung' ? [2,0,1,3,4,5] : s.json.tour || ids;
   s.featureOrder=[...new Set([...sequence,...ids])].filter(i=>buttons[i]);
   for (const i of s.featureOrder) row.append(buttons[i]);
+  labelLandmarks();
 }
 function setupLandmarks(s) {
   showRefinement(s);
@@ -3545,11 +3740,12 @@ function setupLandmarks(s) {
   $('infectionLabels').hidden = !lung;
   $('btnFocusVirus').hidden = !lung;
   $('btnRegion').textContent = lung ? 'Infection site' : 'Molecular region';
+  const first = s.authored && s.json.views[s.json.home ?? 0];
   note.hidden = !intro;
-  note.textContent = intro;
+  setNote(first ? first.title : '', intro);
   function button(title, action, paired=false) {
     const b = document.createElement('button');
-    b.textContent = title;
+    b.dataset.title = title;
     b.onclick = () => {
       if (CT.on) ctEnd();
       clearFocusBox();
@@ -3575,7 +3771,7 @@ function setupLandmarks(s) {
     applyCompartments();
     S.clip = !!v.cut; S.slab = false; S.clipAxis = v.axis || 'z'; S.clipPos = v.plane || 0;
     updateClipUI();
-    note.textContent = v.text;
+    setNote(v.title, v.text);
     S.focus=v.focus?[...v.target,v.focus]:null;
     flyTo({target:v.target.slice(), dist:s.authored ? landmarkDistance(v) : v.dist, yaw:v.yaw??.12, pitch:v.pitch??.08});
   });
@@ -3586,7 +3782,7 @@ function setupLandmarks(s) {
       const title = level ? site.id+' · '+v.title :
         site.id==='7PHR' ? 'TCR–CD3 + peptide–MHC I' : '6JXR + CD8α';
       button(title, () => {
-        note.textContent = v.text;
+        setNote(title, v.text);
         S.clip=true; S.slab=false; S.clipAxis='z';
         S.clipPos=site.anchor[2]+(v.cut ? v.plane : 8);
         updateClipUI();
@@ -3597,7 +3793,7 @@ function setupLandmarks(s) {
     }
     button(contactMapStop().title,showContactMap,true);
     for (const v of s.json.contact.views) button(v.title, () => {
-      note.textContent = v.text;
+      setNote(v.title, v.text);
       const anchor = s.json.contact.anchor;
       ctApplyClip({axis:'z',pos:anchor[2]+v.plane});
       const target=add(anchor,v.target);
@@ -3633,6 +3829,17 @@ function setupLandmarks(s) {
   }
 }
 
+// The view a cell opens with. Tours and pathway walks return here when they finish.
+function homeView(instant) {
+  preset(scene.ctx ? 'split' : 'whole', instant);
+  if (scene.authored) {
+    const v = scene.json.views[scene.json.home ?? 0], to = landmarkCamera(v);
+    if (instant) Object.assign(cam, to, {anim:null}); else flyTo(to);
+    ctApplyClip(v.cut ? {axis:v.axis || 'z',pos:v.plane} : null);
+    markView(document.querySelector(`[data-preset="${v.cut ? 'split' : 'whole'}"]`));
+  }
+  if (!instant && cam.anim) cam.anim.dur = Math.max(cam.anim.dur, 2.8);
+}
 const RED_CELL_ANGLE = {yaw:.18, pitch:.63};
 const CLOSE_UP_ANGLE = {yaw:.12, pitch:.08};
 function redCellOverview() {
@@ -3665,7 +3872,19 @@ function preset(name, instant) {
   let to;
   S.focus = null; S.cut = null;
   if (['whole','split','section'].includes(name)) {
-    const cx = scene.ctx, center = cx ? cx.center : c;
+    const cx = scene.ctx, sp = scene.json.context?.shape;
+    let center = cx ? cx.center : c, reach = cx?.R;
+    if (cx && sp?.surface) { // frame the outline itself, which is not centered on the point it is measured from
+      const lo = [1e9,1e9,1e9], hi = [-1e9,-1e9,-1e9], pts = [];
+      for (let i = 0; i < 400; i++) { const y = 1 - (2*i+1)/400, q = Math.sqrt(1-y*y), a = i*2.39996323, k = sp.scale || [1,1,1], p = cx.geo.SH.cellSurf(nrm([q*Math.cos(a)*k[0],y*k[1],q*Math.sin(a)*k[2]])); pts.push(p); p.forEach((v,j) => { lo[j] = Math.min(lo[j],v); hi[j] = Math.max(hi[j],v); }); }
+      // The cut stays in the plane through the nucleus and the molecular region.
+      center = [(lo[0]+hi[0])/2, (lo[1]+hi[1])/2, cx.geo.planeZ];
+      // Project onto the default view (yaw and pitch .35) and fit both directions of the window.
+      const [tx,ty] = halfFov(), cy = Math.cos(.35), sy = Math.sin(.35);
+      let w = 0, h = 0;
+      for (const p of pts) { const [x,y,z] = sub(p,center); w = Math.max(w, Math.abs(x*cy) + Math.abs(z*sy)); h = Math.max(h, Math.abs(y*cy) + .5*sy*(Math.abs(x*sy) + Math.abs(z*cy))); }
+      reach = Math.max(w/tx, h/ty) * Math.sin(Math.atan(Math.min(tx,ty)));
+    }
     const section = name === 'section';
     S.clip = name !== 'whole'; S.slab = section; S.clipAxis = 'z'; S.clipPos = center[2];
     if (section) S.slabTh = cx ? Math.round(Math.min(1200, cx.R * .16)) : 30;
@@ -3673,9 +3892,10 @@ function preset(name, instant) {
     const kind = scene.json.context?.shape?.kind;
     const flat = cx && Math.min(...cx.geo.R) < .3*cx.R;
     const disc = kind === 'biconcave', column = kind === 'columnar';
-    const dist = cx ? cx.R / Math.sin(Math.atan(Math.min(tx,ty))) * (column ? 1.33 : 1.14)
+    const dist = cx ? reach / Math.sin(Math.atan(Math.min(tx,ty))) * (column ? 1.42 : 1.14)
                     : fitDist() * .88;
-    to = disc ? redCellOverview() : {target:center.slice(),dist,yaw:.35,
+    // Leave room for the cilia above the cell.
+    to = disc ? redCellOverview() : {target:column && sp.cilia ? add(center,[0,sp.cilia.length[1]*.42,0]) : center.slice(),dist,yaw:.35,
       pitch:column ? .2 : flat ? .85 : .35};
     if (section) to.yaw=to.pitch=0;
   } else if (name === 'region') {
@@ -3715,7 +3935,7 @@ function preset(name, instant) {
     S.clipAxis = 'z'; S.clipPos = region ? v.plane : 0;
     S.slab = name==='section';
     if (S.slab) S.slabTh = j.environment==='ecoli' ? 128 : 1200;
-    $('landmarkNote').textContent = v.text;
+    setNote(v.title, v.text);
   }
   if (scene.json.overview && ['whole','split','section'].includes(name)) {
     const v = scene.json.views.at(-1);
@@ -3749,9 +3969,37 @@ function locTag(ty) {
   else { label = src.includes('hpa') ? 'HPA' : src.includes('config') ? 'curated' : 'UniProt'; cls = 'db'; }
   return ` <span class="loctag ${cls}" title="${esc((ty.provenance || {}).localization || '')}">${label}</span>`;
 }
+// What each molecule does, in a sentence or two (scripts/build_protein_notes.py). One small
+// file serves every scene. It loads with the first scene so a click never waits for it.
+const FN = { data: null };
+async function loadFunctions() {
+  try {
+    const r = await fetch('functions.json', { cache: 'no-cache' });
+    if (r.ok) FN.data = await r.json();
+  } catch (e) { return; }
+  if (S.selType != null && !$('info').hidden) showFunction(scene.types[S.selType]);
+}
+function functionNote(ty) {
+  const d = FN.data;
+  if (!d) return null;
+  const parts = ty.components || [], acc = ty.uniprot || (parts.length === 1 ? parts[0].accession : null);
+  return d.names[ty.name] || (ty.kind === 'complex' || !acc ? d.models[(ty.structure || {}).id] : null) || d.proteins[acc] || null;
+}
+function showFunction(ty) {
+  const el = $('infoFn'), n = functionNote(ty);
+  el.hidden = !FN.data;
+  if (el.hidden) return;
+  const acc = ty.uniprot || ((ty.components || []).length === 1 ? ty.components[0].accession : '');
+  const link = acc && n && n[1] !== 'Holocyte' ? `<a href="https://www.uniprot.org/uniprotkb/${encodeURIComponent(acc)}#function" target="_blank" rel="noopener">${esc(n[1])}</a>` : '';
+  const text = n && n[0] ? n[0] : ty.uniprot || (ty.components || []).length ? 'UniProt has no function recorded for this protein yet.' : '';
+  el.hidden = !text;
+  el.innerHTML = esc(text) + (link ? ` <span class="src">${link}</span>` : '');
+  if (S.simple) gloss(el, 6);
+}
 function showInfo(t, idx) {
   const ty = scene.types[t], inf = scene.info[t];
   $('info').hidden = false;
+  showFunction(ty);
   $('infoName').textContent = ty.name || ('Type ' + t);
   const st = ty.structure || {};
   const conf = ty.confidence != null ? ty.confidence : null;
@@ -3778,11 +4026,11 @@ function showInfo(t, idx) {
     const pack=scene.json.templates.cytosol;
     rows.push(['PaxDb sample',esc(pack.label)],['Per '+pack.tile_nm+' nm cube',ty.tileCopies.toLocaleString()+' particles'],
       ['Mass',(ty.massDa/1000).toFixed(1)+' kDa']);
-    for (const part of ty.components) {
+    for (const part of ty.machine ? [] : ty.components) {
       const link='https://www.uniprot.org/uniprotkb/'+encodeURIComponent(part.accession);
       rows.push(['Subunit',part.n+' × <a target="_blank" rel="noopener" href="'+link+'">'+esc(part.gene)+'</a> · '+part.ppm+' ppm']);
     }
-    if (ty.components.length>1) rows.push(['Binding','Illustrative allocation of 25% of the limiting subunit budget, rounded down.']);
+    if (ty.components.length>1 && !ty.machine) rows.push(['Binding','Illustrative allocation of 25% of the limiting subunit budget, rounded down.']);
   } else if (ty.localRole || ty.budget) rows.push(['Loaded instances',scene.typeCount[t].toLocaleString()]);
   else rows.push(['Copies', `${(ty.copies != null ? ty.copies : scene.typeCount[t]).toLocaleString()}` +
     (ty.copies != null && ty.copies !== scene.typeCount[t] ? ` (${scene.typeCount[t].toLocaleString()} placed)` : '')]);
@@ -3797,25 +4045,42 @@ function showInfo(t, idx) {
   rows.push(['Structure', esc([st.source, st.id, st.version].filter(Boolean).join(' '))]);
   if (st.oligomer) {
     if (ty.localRole && st.source==='PDB') rows.push(['Model chains',String(st.oligomer)]);
-    else if (st.source==='PDB') rows.push(['Experimental model',st.oligomer+' chains'+(st.chain?' · extracted subcomplex':' · assembly 1')]);
+    else if (st.source==='PDB') rows.push(['Experimental model',st.oligomer+' chains'+(st.chain && st.chain!=='*'?' · extracted subcomplex':' · biological assembly')]);
     else rows.push(['Predicted assembly',esc(st.oligomeric_state || st.oligomer+' chains')+' · ipTM '+(st.iptm ?? 'unreported')]);
   }
+  const natural = FN.data && ty.uniprot && FN.data.proteins[ty.uniprot];
+  if (natural && natural[2]) rows.push(['Native state', esc(natural[2]) + ' · UniProt']);
+  if (ty.components && (!ty.tileCopies || ty.machine)) {
+    const list = ty.components.slice(0, 14).map((p) => `<a href="https://www.uniprot.org/uniprotkb/${encodeURIComponent(p.accession)}" target="_blank" rel="noopener">${esc(p.gene || p.accession)}</a>${p.n > 1 ? ' ×' + p.n : ''}`);
+    rows.push(['Subunits', list.join(', ') + (ty.components.length > 14 ? ` and ${ty.components.length - 14} more` : '')]);
+    // Close relatives can fill the same position, so the genes may outnumber the chains.
+    const sites = ty.components.reduce((n, c) => n + (c.n || 1), 0), chains = ty.structure?.oligomer_chains || ty.structure?.oligomer;
+    if (chains && sites > chains) rows.push(['', `Some are alternatives for one position. Each copy holds ${chains} chains.`]);
+    if (ty.detected) rows.push(['Detected', esc(ty.detected) + ' marker subunits in this cell']);
+  }
+  if (ty.note) rows.push(['Note', esc(ty.note)]);
   if (ty.tileCopies && !st.oligomer) rows.push(['Assembly',st.id?'Single-chain model, native state unassigned':'Mass-based sphere, native state unassigned']);
   if (conf != null) rows.push([ty.tileCopies?'Mean pLDDT / 100':'Confidence', conf.toFixed(2) + `<span class="confbar"><i style="width:${(conf * 100).toFixed(0)}%;background:${css(confColor(conf))}"></i></span>`]);
   rows.push(['Shape', `${inf.count} spheres, radius ${inf.radius.toFixed(1)} nm`]);
   const prov = ty.provenance || {};
   for (const k of Object.keys(prov)) rows.push(['Source: ' + esc(k), esc(typeof prov[k] === 'string' ? prov[k] : JSON.stringify(prov[k]))]);
   if (idx != null) rows.push(['Instance', `#${idx} at ${instPos(idx).map((v) => v.toFixed(0)).join(', ')} nm`]);
-  $('infoList').innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+  const full = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+  $('infoList').innerHTML = !S.simple ? full : plainRows(ty, inf).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('') +
+    `<details class="more"><summary>Technical details</summary><dl>${full}</dl></details>`;
   S.selType = t; S.selIdx = idx;
+  showRoutesFor(t);
   $('btnIsolate').classList.toggle('on', S.highlight === t);
   $('btnFocus').disabled = idx == null;
   panelGroup('paneInspect'); setPanel(true);
 }
 function showLipidInfo() {
   S.picked = 0; S.selType = null; S.selIdx = null;
+  $('infoRoutes').hidden = true;
   const lf = leaflets();
   $('info').hidden = false;
+  $('infoFn').hidden = false;
+  $('infoFn').textContent = 'A sheet two lipids thick that seals the compartment. Oily tails face inward and water-loving heads face out, so ions and most molecules can only cross through proteins.';
   $('infoName').textContent = 'Lipid bilayer (procedural)';
   const cell = scene.json.cell || {};
   $('infoList').innerHTML = [
@@ -3855,10 +4120,10 @@ function focusSelected() {
   flyTo({ target: p, dist: Math.max(40,dist) });
   dirty = true;
 }
-function selectType(t) {
+function selectType(t, near = cam.target) {
   // nearest instance of the type to the current view target
   let best = -1, bd = Infinity;
-  const s = scene.typeStart[t], e = s + scene.typeCount[t], tg = cam.target;
+  const s = scene.typeStart[t], e = s + scene.typeCount[t], tg = near;
   for (let i = s; i < e; i++) {
     const d = Math.hypot(scene.inst[i * 8] - tg[0], scene.inst[i * 8 + 1] - tg[1], scene.inst[i * 8 + 2] - tg[2]);
     if (d < bd) { bd = d; best = i; }
@@ -4731,6 +4996,19 @@ const RIBOSOME_SHOTS={
   scene_tcell:[[28,3,0],72,18],
   scene_fibroblast:[[-13,-3,-14],75,18]
 };
+// These points say where to look. A rebuilt scene packs its ribosomes elsewhere,
+// so aim at the center of the closest one that is really there.
+function ribosomeShot(key) {
+  const shot=RIBOSOME_SHOTS[key];
+  if (!shot) return null;
+  let best=null, bd=Infinity;
+  for (let i=0;i<scene.n;i++) {
+    if (!/^(70S|80S) ribosome/i.test(scene.types[scene.typeOf[i]].name || '')) continue;
+    const q=[0,1,2].map(k=>scene.inst[i*8+k]), d=len(sub(q,shot[0]));
+    if (d<bd) { bd=d; best=q; }
+  }
+  return [best || shot[0],shot[1],shot[2]];
+}
 function cameraJourneys(key) {
   const j=scene.json;
   const local=(title,target,dist,plane=target[2]+2)=>({
@@ -4757,7 +5035,7 @@ function cameraJourneys(key) {
   const cortex=local('Cortex',[-15,63,-5],97);
   const tip=local('Cell tip',[221,0,0],169);
   const inside=local('Cytoplasm',[-70,50,0],130);
-  const shot=RIBOSOME_SHOTS[key];
+  const shot=ribosomeShot(key);
   const ribosome=shot && {...local('Ribosome',shot[0],shot[1]),focus:shot[2]};
   const hemoglobin=local('Hemoglobin',[3,0,1],43);
   switch (key) {
@@ -4793,8 +5071,8 @@ function cameraJourneys(key) {
       break;
     case 'plant':
       addRoute('Inside the chloroplast',4,5,6);
-      addRoute('Building a cell wall',7,9,1,2);
-      addRoute('Among the fibers',0,2,3);
+      addRoute('Building a cell wall',10,7,9,1,2);
+      addRoute('Among the fibers',0,2,3,11);
       break;
     case 'neuron':
       addRoute('From neuron to receptor',4,6,2,7);
@@ -4839,10 +5117,11 @@ function prepareAnimation() {
 // reuse the same geometry, even where the browser normally streams it.
 function setupAnimations() {
   const key=(sceneBase||'').split('/').filter(x=>x && x!=='.').pop();
+  const ribo=ribosomeShot(key) || [];
   const shots={
-    scene:[['Across the cell tip',[221,0,0],169],['Inside the ribosome',...RIBOSOME_SHOTS.scene],['Membrane arc',[0,149,0],114]],
-    scene_tcell:[['Along the glycocalyx',[-5,121,-15],110],['Under the membrane',[76,74,15],92],['Ribosome in section',...RIBOSOME_SHOTS.scene_tcell]],
-    scene_fibroblast:[['Across the cell surface',[0,103,0],155],['Inside the cortex',[-77,74,0],94],['Ribosome in section',...RIBOSOME_SHOTS.scene_fibroblast]],
+    scene:[['Across the cell tip',[221,0,0],169],['Inside the ribosome',...ribo],['Membrane arc',[0,149,0],114]],
+    scene_tcell:[['Along the glycocalyx',[-5,121,-15],110],['Under the membrane',[76,74,15],92],['Ribosome in section',...ribo]],
+    scene_fibroblast:[['Across the cell surface',[0,103,0],155],['Inside the cortex',[-77,74,0],94],['Ribosome in section',...ribo]],
     scene_rbc:[['Membrane profile',[0,100,0],104],['Below the surface',[-15,63,-5],97],['Among hemoglobins',[3,0,1],43]],
     lung:[['Receptor contact',0],['Inside the particle',1],['Translation',4]],
     ecoli:[['Over the three pores',6],['Along the message',2],['GroEL folding chamber',9]],
@@ -5818,8 +6097,12 @@ function streamFill(s, c, Rs, part, shape) {
       for (let iy = Math.floor((c[1] - reach) / Sm); iy <= Math.floor((c[1] + reach) / Sm); iy++)
         for (let iz = Math.floor((c[2] - reach) / Sm); iz <= Math.floor((c[2] + reach) / Sm); iz++) {
           const mid = [(ix + 0.5) * Sm, (iy + 0.5) * Sm, (iz + 0.5) * Sm];
-          if (Math.abs(depthFn(mid)) > Sm * 1.5) continue;
-          const ps = surfFn(nrm(sub(mid, c0)));
+          if (Math.abs(depthFn(mid)) > Sm * 2.2) continue;
+          // Nearest surface point, not the one straight out from the center. Where a measured outline
+          // slopes away from the center line, the straight projection lands in a neighboring cube and
+          // the cube the surface really crosses is left without a patch.
+          let ps = surfFn(nrm(sub(mid, c0)));
+          for (let k = 0; k < 3; k++) { const m = normFn(ps); ps = surfFn(nrm(sub(sub(mid, scl(m, dot(sub(mid, ps), m))), c0))); }
           if (Math.floor(ps[0] / Sm) !== ix || Math.floor(ps[1] / Sm) !== iy || Math.floor(ps[2] / Sm) !== iz) continue;
           const dP = areach(ps);
           if (dP > reach + Sm * 1.5) continue;
@@ -6129,12 +6412,12 @@ const ENVIRONMENTS = {
   capillary:['Capillary · single file','8 µm lumen, one file of red cells. The wall is open for visibility.'],
   venule:['Venule · blood flow','30 µm lumen with red cells and platelets. A static illustration of the blood column.'],
   artery:['Artery · layered wall','1 mm lumen. The window shows the inner lining, muscular media and outer connective tissue. Blood cells are sampled sparsely.'],
-  synapse:['Immune synapse · two cells','An illustrative target cell apposed to a CD8 T cell. Use Split cell to see inside both. The target borrows the CD8 protein mixture.'],
-  node:['Lymph node · T-cell zone','Lymphocytes and branched stromal fibers in an illustrative T-cell zone.'],
-  epithelium:['Airway epithelium','Neighboring epithelial cells and an apical fringe. The molecular scene is at the central surface.'],
-  dermis:['Dermis · collagen bundles','A fibroblast among interwoven collagen bundles.'],
-  airway:['Airway surface','The bacterium lies above a ciliated epithelial surface.'],
-  colony:['Nearby bacteria','Illustrative neighboring cells in the same field.']
+  synapse:['Immune synapse · two cells','A drawn tumor-like cell pressed against a CD8 T cell. Use Split cell to see inside both. Its outline, ruffles and organelles are illustrative, and it borrows the CD8 protein mixture.'],
+  node:['Lymph node · T-cell zone','Resting lymphocytes, about 7 µm across, crowd around this larger activated cell. A dendritic cell and a net of reticular fibers run between them. The arrangement is illustrative.'],
+  epithelium:['Airway epithelium','Ciliated, goblet and basal cells on their basement membrane, drawn at the size of this cell. Split cell opens the front row too. A capillary and collagen lie below. The arrangement is illustrative.'],
+  dermis:['Dermis · collagen bundles','Collagen bundles with neighboring fibroblasts, which are turned copies of the measured outline. The arrangement is illustrative.'],
+  airway:['Airway surface · true scale','Each post is one cilium, about 0.25 µm thick and 6 to 7 µm tall, so nearly as thick as the bacterium. The bacterium holds a cilium by its tip. Short microvilli cover the cell surface below.'],
+  colony:['Nearby bacteria','Neighbors with the size and outline of this cell. Their positions are illustrative.']
 };
 function setupSurroundings(s) {
   const select = $('surroundings'), prior = select.value;
@@ -6189,7 +6472,21 @@ $('returnCell').onclick = () => preset('whole');
 
 // Target cell in the same nm coordinates as the five 7PHR contacts.
 // Adapt the underside to the T-cell surface across a ~5 µm footprint.
+// Smooth value noise on a fixed lattice, about -1 to 1.
+function noise3(x,y,z) {
+  const i=Math.floor(x),j=Math.floor(y),k=Math.floor(z);
+  const h=(a,b,c)=>{ let n=Math.imul(a,73856093)^Math.imul(b,19349663)^Math.imul(c,83492791);
+    n=Math.imul(n^n>>>13,1274126177); return ((n^n>>>16)>>>0)/2147483648-1; };
+  const f=t=>t*t*t*(t*(6*t-15)+10), u=f(x-i),v=f(y-j),w=f(z-k);
+  const e=(b,c)=>lerp(h(i,b,c),h(i+1,b,c),u);
+  return lerp(lerp(e(j,k),e(j+1,k),v),lerp(e(j,k+1),e(j+1,k+1),v),w);
+}
+// The target is a drawn tumor-like cell. It is larger than a T cell and has the
+// uneven outline, curved ruffles and dense microvilli seen in electron
+// micrographs of cultured cells. It flattens where the killer cell presses.
+const TARGET={center:[260,4760,-120], radii:[5750,4720,5100], nuc:[-620,5250,-160], nucRadii:[2700,2250,2480]};
 function targetSurface(s) {
+  if (s.targetShape) return s.targetShape;
   const SH=s.ctx.geo.SH, {sin,cos}=Math;
   const bottom=new Map();
   function interfaceY(x,z) {
@@ -6203,84 +6500,139 @@ function targetSurface(s) {
     bottom.set(k,hi+38);
     return hi+38;
   }
-  return (u,v)=>{
+  const {center:c,radii:R}=TARGET;
+  s.targetShape=(u,v,smooth=false)=>{
     const a=2*Math.PI*u, b=Math.PI*v;
-    const r=sin(b)*(1+.053*sin(4*a+b)*sin(b)+.037*cos(7*a-2*b)*sin(b)+.017*sin(14*a)*sin(5*b));
-    const x=4740*r*cos(a), z=4290*r*sin(a);
-    let y=4140-4110*cos(b)+110*sin(3*a)*r*r;
+    const d=[sin(b)*cos(a),-cos(b),sin(b)*sin(a)];
+    const n=(f,o)=>noise3(d[0]*f+o,d[1]*f+2.3*o,d[2]*f-o);
+    let r=1+.115*n(1.5,3.1)+.055*n(3.4,7.7);
+    if (!smooth) {
+      r+=.017*n(9,1.4)+.005*n(24,5.2);
+      // Ruffles are curved ridges, gathered in a few patches of the surface.
+      const patch=clamp(n(2.1,11.3)*2.4+.25,0,1);
+      const fold=Math.max(0,1-Math.abs(n(5.2,4.6)+.22*n(13,8.8))*8.5);
+      r+=.044*patch*fold*fold*(3-2*fold);
+    }
+    const x=c[0]+R[0]*r*d[0], z=c[2]+R[2]*r*d[2];
+    let y=c[1]+R[1]*r*d[1];
     if (v<.5) {
-      const d=Math.hypot(x,z), w=clamp((d-2280)/715,0,1);
+      const q=Math.hypot(x,z), w=clamp((q-2280)/900,0,1);
       if (w<1) y=lerp(interfaceY(x,z),y,w*w*(3-2*w));
     }
     return [x,y,z];
   };
+  return s.targetShape;
 }
 
 function targetInterior(s) {
   const random=rng32(442), surf=targetSurface(s);
   // Bounded, lazy illustration. Use the target's own coordinates for skin
   // normals, volumes and stains, independent of the CD8 nucleus below.
-  const center=[0,4140,0], radii=[4740,4110,4290];
-  const nuc=[-530,4650,-80], nucRadii=[2280,2030,2150];
-  const data=new Float32Array(180000*8);
+  const {center,radii,nuc,nucRadii}=TARGET;
+  const limit=330000, data=new Float32Array(limit*8);
   let n=0;
   function put(p,r,c,k) {
+    if (n>=data.length) return;
     const f=.82+.29*random();
     data.set([...p,r,c[0]*f,c[1]*f,c[2]*f,k],n); n+=8;
   }
-  const inside=p=>len(sub(p,nuc).map((d,i)=>d/nucRadii[i]));
+  // An uneven nucleus with one shallow fold, as in many cultured tumor cells.
+  const notch=nrm([.93,-.22,.28]);
+  const lobe=d=>1+.10*noise3(d[0]*1.7+5,d[1]*1.7,d[2]*1.7)+.035*noise3(d[0]*4.3,d[1]*4.3+9,d[2]*4.3)
+    -.20*Math.exp((dot(d,notch)-1)*9);
+  const inside=p=>{ const q=sub(p,nuc).map((d,i)=>d/nucRadii[i]), r=len(q); return r/lobe(scl(q,1/(r||1))); };
+  const depthOf=p=>len(sub(p,center).map((d,j)=>d/radii[j]));
   const membrane=[.43,.69,.84], cyto=[.43,.56,.74], chrom=[.67,.53,.8];
+  const nearPlane=()=>(random()+random()-1);   // favor the plane the default section opens
   // Curved ER cisternae follow part of the nuclear envelope. A shorter
   // peripheral stack occupies a separate sector on the opposite side.
-  const sheets=[[2.78,1.16,3],[4.34,.96,3],[.03,.56,5]];
+  const sheets=[[2.55,1.0,3],[4.25,1.1,4],[5.35,.52,2],[-.16,.50,5]];
   const sector=(p,a,w)=>Math.abs(Math.atan2(Math.sin(p-a),Math.cos(p-a)))<w;
   for (const [angle,width,count] of sheets) {
     const golgi=count===5;
-    for (let j=0;j<count;j++) for (let z=-510;z<=510;z+=60) {
-      const w=width*(1-.14*(z/510)**2-.03*j);
-      for (let u=-w/2;u<w/2;u+=.023) {
-        const a=angle+u, d=(golgi?570:190)+j*116+47*Math.sin(9*a+z/290)-z*z/4500;
-        put(add(nuc,[(nucRadii[0]+d)*Math.cos(a),(nucRadii[1]+d)*Math.sin(a),z]),
-            43,golgi?[.45,.84,.63]:[.63,.7,.99],golgi?6:9);
+    for (let j=0;j<count;j++) for (let z=-660;z<=660;z+=58) {
+      const w=width*(1-.16*(z/660)**2-.05*j+.10*Math.sin(j*2.3+z/260));
+      for (let u=-w/2;u<w/2;u+=.0195) {
+        // Fenestrations break the outer sheets into a net.
+        if (!golgi && noise3(u*9+j*3,z/210,angle)>.52-.07*j) continue;
+        const a=angle+u, d=(golgi?330:170)+j*(golgi?92:128)+52*Math.sin(8*a+z/290+j*.6)-z*z/5200;
+        const e=lobe(nrm([Math.cos(a),Math.sin(a),z/nucRadii[2]]))*Math.sqrt(Math.max(.2,1-(z/nucRadii[2])**2));
+        put(add(nuc,[(nucRadii[0]*e+d)*Math.cos(a),(nucRadii[1]*e+d)*Math.sin(a),z]),
+            golgi?36:41,golgi?[.45,.84,.63]:[.63,.7,.99],golgi?6:9);
       }
     }
   }
-  const occupied=[];
-  for (let i=0;i<150 && occupied.length<34;i++) {
-    const a=random()*6.283,r=2680+random()*920;
-    const c=add(nuc,[Math.cos(a)*r,Math.sin(a)*r,random()*3200-1600]);
-    const h=250+random()*280;
-    if (inside(c)<1.17 || len(sub(c,center).map((d,j)=>d/radii[j]))>.81 ||
-        (Math.abs(c[2]-nuc[2])<800 && sheets.some(([b,w])=>sector(a,b,w/2+.28))) ||
-        occupied.some(([p,t])=>len(sub(c,p))<t+h+310)) continue;
-    occupied.push([c,h]);
-    for (let j=-h;j<=h;j+=48) {
-      const bend=90*Math.sin(j/180);
-      put(add(c,[-Math.sin(a)*j+Math.cos(a)*bend,Math.cos(a)*j+Math.sin(a)*bend,55*Math.cos(j/135)]),
-          127+17*Math.cos(j/80),[.93,.54,.34],4);
+  const solid=[];   // [point, radius] spheres that the cytoplasm avoids
+  const cells=new Map(), key=p=>Math.floor(p[0]/700)*4096+Math.floor(p[1]/700)*64+Math.floor(p[2]/700);
+  const hits=(p,pad)=>{
+    for (let i=-1;i<2;i++) for (let j=-1;j<2;j++) for (let k=-1;k<2;k++)
+      for (const [q,r] of cells.get(key([p[0]+700*i,p[1]+700*j,p[2]+700*k]))||[]) if (len(sub(p,q))<r+pad) return true;
+    return false;
+  };
+  const block=(p,r)=>{ const k=key(p); if (!cells.has(k)) cells.set(k,[]); cells.get(k).push([p,r]); solid.push(p); };
+  const inSheet=p=>{
+    const [x,y,z]=sub(p,nuc), a=Math.atan2(y/nucRadii[1],x/nucRadii[0]);
+    return Math.abs(z)<720 && inside(p)<1.33 && sheets.some(([b,w])=>sector(a,b,w/2+.04));
+  };
+  // Long, branched mitochondria.
+  for (let i=0,made=0;i<900 && made<78;i++) {
+    const d=nrm([random()-.5,random()-.5,.7*nearPlane()]);
+    let p=add(center,d.map((v,j)=>v*radii[j]*(.42+.46*random())));
+    let way=nrm(cross(d,[random()-.5,random()-.5,random()-.5]));
+    const path=[], steps=14+Math.floor(random()*30), r0=118+random()*42;
+    for (let j=0;j<steps;j++) {
+      if (inside(p)<1.10 || depthOf(p)>.88 || p[1]<620 || hits(p,r0+60) || inSheet(p)) break;
+      path.push(p);
+      way=nrm(add(way,scl([random()-.5,random()-.5,random()-.5],.62)));
+      p=add(p,scl(way,52));
+    }
+    if (path.length<9) continue;
+    made++;
+    path.forEach((q,j)=>{
+      const end=Math.min(j,path.length-1-j);
+      const r=r0*Math.min(1,.62+.2*end)*(1+.08*Math.sin(j*.9+i));
+      put(q,r,[.93,.54,.34],4); block(q,r);
+    });
+  }
+  // Tubular ER reaches from the sheets toward the cell edge.
+  for (let i=0;i<150;i++) {
+    const d=nrm([random()-.5,random()-.5,.55*nearPlane()]);
+    let p=add(nuc,d.map((v,j)=>v*nucRadii[j]*1.24)), way=nrm(add(d,scl([random()-.5,random()-.5,random()-.5],1.3)));
+    for (let j=0;j<62;j++) {
+      if (inside(p)<1.05 || depthOf(p)>.91 || p[1]<340 || hits(p,45)) break;
+      put(p,34,[.60,.68,.96],9);
+      way=nrm(add(way,scl([random()-.5,random()-.5,random()-.5],.55)));
+      p=add(p,scl(way,38));
     }
   }
-  for (let i=0;i<61000;i++) {
-    const p=surf(random(),Math.acos(1-2*random())/Math.PI);
-    put(p,68,membrane,1);
-    const q=mix3(center,p,Math.cbrt(random())*.968);
-    if (inside(q)<1.055) continue;
-    const [x,y,z]=sub(q,nuc);
-    if (Math.abs(z)<610 && inside(q)<1.54 &&
-        sheets.some(([a,w])=>sector(Math.atan2(y/2030,x/2280),a,w/2))) continue;
-    if (occupied.some(([p])=>len(sub(p,q))<285)) continue;
-    put(q,59+random()*40,cyto,0);
+  // Endosomes, lysosomes and a few lipid droplets.
+  for (let i=0,made=0;i<2200 && made<130;i++) {
+    const d=nrm([random()-.5,random()-.5,.8*nearPlane()]);
+    const p=add(center,d.map((v,j)=>v*radii[j]*(.40+.50*random())));
+    const kind=random(), r=kind<.12?230+110*random():kind<.45?170+110*random():75+70*random();
+    if (inside(p)<1.08+r/2400 || depthOf(p)>.9 || p[1]<450+r || hits(p,r+40) || inSheet(p)) continue;
+    made++; block(p,r);
+    put(p,r,kind<.12?[.97,.87,.52]:kind<.45?[.86,.46,.66]:[.95,.70,.45],5);
   }
-  const bodies=[[-760,330,10,510],[805,-440,-230,365]];
-  for (let i=0;i<38000;i++) {
+  for (let i=0;i<112000;i++) {
+    const u=random(), v=Math.acos(1-2*random())/Math.PI;
+    const p=surf(u,v);
+    if (i<84000) put(p,66,membrane,1);
+    const q=mix3(center,surf(u,v,true),Math.cbrt(random())*.965);
+    if (inside(q)<1.04 || hits(q,34) || inSheet(q)) continue;
+    put(q,54+random()*40,cyto,0);
+  }
+  const bodies=[[-900,420,10,560],[930,-560,-230,400],[150,980,600,330]];
+  for (let i=0;i<58000;i++) {
     const a=random()*6.283,b=Math.acos(1-2*random());
     const dir=[Math.cos(a)*Math.sin(b),Math.sin(a)*Math.sin(b),Math.cos(b)];
-    const surface=i<10000;
-    const r=surface?1:Math.cbrt(random())*.955;
+    const surface=i<14500;
+    const r=(surface?1:Math.cbrt(random())*.962)*lobe(dir);
     const delta=dir.map((d,j)=>d*r*nucRadii[j]);
-    const body=!surface && bodies.some(p=>len(sub(delta,p))<p[3]);
-    const dense=r>.85 || Math.sin(delta[0]/240)+Math.cos(delta[1]/175+delta[2]/225)>1;
-    put(add(nuc,delta),surface?60:72,surface?[.77,.69,.94]:body?[.97,.47,.52]:
+    const body=!surface && bodies.some(p=>len(sub(delta,p))<p[3]*(1+.18*noise3(delta[0]/190,delta[1]/190,delta[2]/190)));
+    // Dense chromatin lines the envelope and gathers in clumps.
+    const dense=r/lobe(dir)>.90 || noise3(delta[0]/330,delta[1]/330,delta[2]/330)+.5*noise3(delta[0]/140,delta[1]/140,delta[2]/140)>.27;
+    put(add(nuc,delta),surface?56:65,surface?[.77,.69,.94]:body?[.97,.47,.52]:
         dense?[.51,.37,.68]:chrom,surface?3:body?2.2:2);
   }
   const obj={};
@@ -6289,7 +6641,8 @@ function targetInterior(s) {
 }
 
 function makeSurroundings(s, specimen) {
-  let ciliaFirst = 0;
+  const began=performance.now();
+  let ciliaFirst = 0, cutCount = 0, sharedEnd = 0;   // cut faces, then parts for both, then the uncut fronts
   const env = s.environment;
   const vertices = [], indices = [], C = s.json.context;
   const lung = s.json.illustration === 'lung';
@@ -6320,6 +6673,46 @@ function makeSurroundings(s, specimen) {
       return add(c, [size[0]*r*cos(a), size[1]*sin(t), size[2]*r*sin(a)]);
     }, color);
   }
+  // Neighbors repeat real outlines. Capture a drawn shape once, then place turned copies of it.
+  function capture(draw) {
+    const v0=vertices.length, i0=indices.length;
+    draw();
+    return {v:vertices.splice(v0), i:indices.splice(i0).map(k=>k-v0/9)};
+  }
+  function turn(yaw=0,pitch=0,roll=0,k=1) {   // columns of a rotation scaled by k
+    const [cy,sy,cp,sp,cr,sr]=[cos(yaw),sin(yaw),cos(pitch),sin(pitch),cos(roll),sin(roll)];
+    return [[k*(cy*cr+sy*sp*sr),k*cp*sr,k*(cy*sp*sr-sy*cr)],[k*(sy*sp*cr-cy*sr),k*cp*cr,k*(sy*sr+cy*sp*cr)],[k*sy*cp,-k*sp,k*cy*cp]];
+  }
+  function stamp(m,at,[X,Y,Z],tint) {   // at is in nm from the center of the cell
+    const base=vertices.length/9, o=add(center,at), v=m.v;
+    for (let i=0;i<v.length;i+=9) {
+      const a=v[i]-center[0], b=v[i+1]-center[1], c=v[i+2]-center[2];
+      const n=nrm(add(scl(X,v[i+3]),add(scl(Y,v[i+4]),scl(Z,v[i+5]))));
+      vertices.push(o[0]+X[0]*a+Y[0]*b+Z[0]*c,o[1]+X[1]*a+Y[1]*b+Z[1]*c,o[2]+X[2]*a+Y[2]*b+Z[2]*c,...n);
+      for (let k=0;k<3;k++) vertices.push(tint ? tint[k]*(.96+.08*v[i+6+k]) : v[i+6+k]);
+    }
+    for (const k of m.i) indices.push(base+k);
+  }
+  const nm=p=>scl(p,1/R);                 // nm from the center, for patch()
+  function rod(curve,radius,tint,sides=6,steps=14) {   // a tube along curve(0..1), radius may vary
+    const wide=typeof radius==='function' ? radius : ()=>radius;
+    patch(sides,steps,(u,v)=>{
+      const axis=nrm(sub(curve(v+.002),curve(v-.002))), [a,b]=basis(axis), r=wide(v);
+      return nm(add(curve(v),add(scl(a,r*cos(tau*u)),scl(b,r*sin(tau*u)))));
+    },tint);
+  }
+  // The outline of the cell itself, sampled once.
+  function ownOutline(cols,rows) {
+    const g=s.ctx.geo, size=g.R, seen=new Map();
+    return capture(()=>patch(cols,rows,(u,v)=>{
+      const key=u+','+v;
+      if (!seen.has(key)) {
+        const a=tau*u, t=(v-.5)*3.1414;
+        seen.set(key,nm(sub(g.SH.cellSurf(nrm([size[0]*cos(a)*cos(t),size[1]*sin(t),size[2]*sin(a)*cos(t)])),center)));
+      }
+      return seen.get(key);
+    },[1,1,1]));
+  }
   if (specimen && C.shape?.kind !== 'biconcave') {
     const g = s.ctx.geo, size = g.R;
     // Use the same implicit surface as the streamed layers. Sample once per vertex.
@@ -6348,11 +6741,16 @@ function makeSurroundings(s, specimen) {
     if (lung) {
       ciliaFirst = indices.length;
       const rnd=rng32(37);
-      for (let i=0;i<260;i++) {
-        const x=(rnd()-.5)*1.07,z=(rnd()-.5)*1.07,h=.12+.16*rnd();
-        if (Math.hypot(x,z)<.045) continue;
+      // Length and number from electron microscopy of human airway cells: 200 to 300 cilia, 6 to 7 um.
+      const cil=C.shape.cilia || {count:260,length:[.12*R,.28*R],radius:.007*R};
+      const wide=[1.66*size[0]/R,1.66*size[2]/R], fat=cil.radius/R;
+      for (let i=0;i<cil.count;i++) {
+        const x=(rnd()-.5)*wide[0],z=(rnd()-.5)*wide[1],h=(cil.length[0]+(cil.length[1]-cil.length[0])*rnd())/R;
+        if (Math.hypot(x,z)<340/R) continue;
         const base=(1-(x*R/size[0])**6-(z*R/size[2])**6)**(1/6)-.024;
-        patch(7,9,(u,v) => [x+.007*cos(tau*u)+v*v*.05,base+v*h,z+.007*sin(tau*u)], [.57,.82,.75]);
+        // The beat is coordinated, so neighbors lean together.
+        const lean=.10+.05*sin(x*9+z*4), thin=v=>v>.94?Math.sqrt(Math.max(.02,1-((v-.94)/.06)**2)):1;
+        patch(7,12,(u,v) => [x+fat*thin(v)*cos(tau*u)+v*v*lean,base+v*h,z+fat*thin(v)*sin(tau*u)], [.57,.82,.75]);
       }
     }
   } else if (specimen) {
@@ -6360,7 +6758,8 @@ function makeSurroundings(s, specimen) {
     const h = s.ctx.geo.R[1]/R;
     patch(112,64,(u,v) => {
       const a = tau*u, t = (v-.5)*3.1414, r = cos(t);
-      const y = h*sin(t)*(1-C.shape.dimple*(1-r*r)*(1-.45*r*r));
+      const e = C.shape.profile_um, x = r*r;
+      const y = h*sin(t)*(e ? (e[0]+e[1]*x+e[2]*x*x)*500/s.ctx.geo.R[1] : 1-C.shape.dimple*(1-x)*(1-.45*x));
       return [r*cos(a),y,r*sin(a)];
     }, [.92,.255,.29]);
   } else if (s.authored) {
@@ -6374,6 +6773,13 @@ function makeSurroundings(s, specimen) {
       },tint);
     }
     if (env==='ecoli') {
+      const flagella=s.types.filter(t=>t.name==='Flagella').map(t=>{
+        const {off,count}=s.info[t.id], home=sub(instPos(s.typeStart[t.id]),center), a=s.shapes;
+        return u=>{
+          const h=clamp(u,-.01,1.01)*(count-1), i=clamp(Math.floor(h),0,count-2), f=h-i, k=(off+i)*5;
+          return add(home,[0,1,2].map(d=>a[k+d]+(a[k+5+d]-a[k+d])*f));
+        };
+      });
       for (let i=0;i<20;i++) {
         const x = -4750+(i%5)*1960+330*rnd(), y = -1700+1120*Math.floor(i/5)+100*rnd();
         const z = -1210-rnd()*1470, angle = (rnd()-.5)*1.8;
@@ -6383,7 +6789,9 @@ function makeSurroundings(s, specimen) {
           const a=(v-.5)*1480, r=Math.sqrt(Math.max(0,335**2-Math.max(0,Math.abs(a)-405)**2));
           return local(at(a,r*cos(tau*u),r*sin(tau*u)));
         },tint);
-        for (let j=0;j<3;j++) thread(t=>at(-685-t*2060,132*sin(t*9+j),130*cos(t*9+j)),10,tint);
+        // The flagella of the specimen, turned with each neighbor's body.
+        const tails=flagella.length ? flagella : [t=>[-685-t*2060,132*sin(t*9),130*cos(t*9)]];
+        for (let j=0;j<4;j++) thread(t=>at(...tails[(i+j)%tails.length](t)),10,tint);
         for (let j=0;j<9;j++) {
           const a=tau*rnd();
           oval(local(at(790*rnd()-395,331*cos(a),331*sin(a))),[15/R,15/R,15/R],tint);
@@ -6393,39 +6801,118 @@ function makeSurroundings(s, specimen) {
       for (let i=0;i<16;i++) {
         const x=(i%4-1.5)*23100+16300*(rnd()-.5), y=(Math.floor(i/4)-1.5)*16500+12400*(rnd()-.5);
         const z=-14500-rnd()*24400, tint=i%2?[.25,.38,.47]:[.4,.34,.51];
-        oval(local([x,y,z]),[4200/R,3650/R,3500/R],tint,.09);
-        for (let j=0;j<8;j++) {
-          const a=tau*j/8+rnd()*.4;
-          const path=t=>[x+17000*t*cos(a)+900*sin(t*9),y+17000*t*sin(a)+540*sin(t*14+j),z+2200*cos(5*t+j)];
-          thread(path,290,tint);
-          const root=path(.43);
-          thread(t=>add(root,[9400*t*cos(a+.51),9400*t*sin(a+.51)+470*sin(t*12),900*sin(t*4)]),145,tint);
+        oval(local([x,y,z]),[4500/R,4000/R,3800/R],tint,.09);
+        // The traced arbors of the two cells in front, turned about their long axis.
+        const arbor=s.json.arbors?.[i%2] || [], M=turn(tau*rnd(),.25*(rnd()-.5),.5*(rnd()-.5)+(i%3 ? 0 : 2.6),.88+.2*rnd());
+        for (const line of arbor) {
+          const at=t=>{
+            const h=clamp(t,-.01,1.01)*(line.length-1), k=clamp(Math.floor(h),0,line.length-2), f=h-k;
+            const q=line[k].map((v,d)=>v+(line[k+1][d]-v)*f);
+            return [add([x,y,z],add(scl(M[0],q[0]),add(scl(M[1],q[1]),scl(M[2],q[2])))),Math.max(150,q[3])];
+          };
+          patch(6,Math.max(2,line.length-1),(u,v)=>{
+            const [p,r]=at(v), axis=nrm(sub(at(v+.004)[0],at(v-.004)[0])), [e1,e2]=basis(axis);
+            return local(add(p,add(scl(e1,r*cos(tau*u)),scl(e2,r*sin(tau*u)))));
+          },tint);
         }
       }
     } else if (env==='plant') {
-      for (let i=-2;i<=2;i++) for (let j=-2;j<=2;j++) {
-        const c=[i*30100,-8100+j*16900,-16800];
-        patch(44,32,(u,v)=>{
-          const a=tau*u,b=(v-.5)*3.1414, q=[cos(a)*cos(b),sin(b),sin(a)*cos(b)];
-          const k=Math.hypot(...q.map(x=>x**4))**.25;
-          return local(add(c,q.map((x,h)=>x/k*[14800,8290,8110][h])));
-        },[.34,.48,.34]);
-        for (let k=0;k<13;k++) oval(local(add(c,[23000*(rnd()-.5),11400*(rnd()-.5),8120])),
-          [1270/R,600/R,470/R],[.32,.55,.38],.07);
+      // The tissue continues on every side. While the cell is cut open the
+      // cells beside it are cut in the same plane. They reuse this cell's
+      // own section, mirrored and taken at another depth.
+      const top=s.json.doorways?.top || 340, [rx,ry,rz]=C?C.cell.radii:[14700,8100,8200];
+      const cells=[], pitch=2*rx+top, rise=2*ry+top;
+      for (let row=-2;row<=2;row++) for (let col=-2;col<=2;col++) {
+        const x=[-4100,7600,0,-9000,3900][row+2]+col*pitch;
+        if (row || col) cells.push([x,-ry+row*rise,row*5+col+12]);
       }
+      const vac=s.json.bodies?.find(b=>b.drape), sap=vac && drapedSurface(vac,s.json.bodies);
+      const disc=(edge,cx,cy,z,tint,cols=40)=>patch(cols,3,(u,v)=>{
+        const k=.002+.998*v, e=edge(u); return local([cx+e[0]*k,cy+e[1]*k,z]);},tint);
+      const outline=(a,b,grow=0)=>u=>{
+        const x=cos(tau*u),y=sin(tau*u),k=((x/a)**8+(y/b)**8)**-.125; return [x*(k+grow),y*(k+grow)];};
+      if (sap) for (const [cx,cy,n] of cells) {
+        const rand=rng32(700+n), fx=n%2?-1:1, fy=n%3?-1:1, z0=[90,-560,420,-930,760][n%5];
+        disc(outline(rx,ry,top/2),cx,cy,-560,[.58,.59,.33],240);
+        disc(outline(rx,ry,-40),cx,cy,-500,[.27,.40,.48],240);
+        const inside=(x,y)=>sap.depth([fx*x,-ry+fy*y,z0]);
+        const reach=[];
+        for (let i=0;i<=320;i++) {
+          const a=tau*i/320, x=cos(a),y=sin(a);
+          let t=300;
+          while (t<rx && inside(x*(t+220),y*(t+220))>0) t+=220;
+          let lo=t,hi=t+220;
+          for (let k=0;k<7;k++) { const m=(lo+hi)/2; if (inside(x*m,y*m)>0) lo=m; else hi=m; }
+          reach.push(lo);
+        }
+        // Follow the organelles without spikes where a ray grazes one.
+        const near=reach.map((_,i)=>Math.min(...[-3,-2,-1,0,1,2,3].map(k=>reach[(i+k+320)%320])));
+        near.forEach((_,i)=>{ reach[i]=[-3,-2,-1,0,1,2,3].reduce((a,k)=>a+near[(i+k+320)%320]/7,0); });
+        const shore=pad=>u=>{
+          const h=clamp(u,0,1)*320,i=Math.min(319,Math.floor(h)),t=reach[i]+(reach[i+1]-reach[i])*(h-i)-pad;
+          return [t*cos(tau*u),t*sin(tau*u)];};
+        disc(shore(0),cx,cy,-440,[.27,.52,.60],200);
+        disc(shore(210),cx,cy,-380,[.30,.56,.72],200);
+        for (const b of s.json.bodies) {
+          if (!b.axes) continue;
+          const h=1-((z0-b.center[2])/b.axes[2])**2;
+          if (h<=.04) continue;
+          const k=Math.sqrt(h), [a,e]=[b.axes[0]*k,b.axes[1]*k];
+          const x=cx+fx*b.center[0], y=cy+fy*(b.center[1]+ry);
+          const ring=(q,w)=>u=>[q*cos(tau*u),w*sin(tau*u)];
+          if (b.name==='Mitochondria') disc(ring(a,e),x,y,-320,[.70,.36,.26]);
+          if (b.name==='Nucleus') {
+            disc(ring(a,e),x,y,-320,[.48,.33,.53]);
+            disc(ring(a-230,e-230),x,y,-260,[.36,.27,.50]);
+            disc(ring(560*k,560*k),x+130,y+260,-200,[.66,.42,.56],24);
+          }
+          if (b.name!=='Chloroplast') continue;
+          disc(ring(a,e),x,y,-320,[.28,.60,.48]);
+          disc(ring(a-130,e-130),x,y,-260,[.24,.42,.38]);
+          for (let i=0;i<11;i++) {
+            const q=tau*rand(), r=.78*Math.sqrt(rand());
+            const [w,t]=a>e?[190,105]:[105,190];
+            if (Math.min(a,e)<420) continue;
+            disc(u=>{const c=cos(tau*u),d=sin(tau*u),m=(c**8+d**8)**-.125;return [w*m*c,t*m*d];},
+              x+(a-w-130)*r*cos(q),y+(e-t-130)*r*sin(q),-200+i,[.54,.70,.33],12);
+          }
+        }
+      }
+      cutCount=indices.length;
+      for (const [x,y] of cells) patch(44,32,(u,v)=>{
+        const a=tau*u,b=(v-.5)*3.1414, q=[cos(a)*cos(b),sin(b),sin(a)*cos(b)];
+        const k=Math.hypot(...q.map(x=>x**4))**.25;
+        return local(add([x,y,0],q.map((x,h)=>x/k*([rx,ry,rz][h]+top/2-30))));
+      },[.36,.42,.26]);
     }
   } else if (env === 'synapse') {
     const surf=targetSurface(s),random=rng32(216);
-    const local=p=>scl(sub(p,center),1/R);
-    patch(154,104,(u,v)=>local(surf(u,v)),[.42,.68,.83]);
-    // Shallow surface folds follow the contour, outside the contact.
-    for (let i=0;i<170;i++) {
-      const a=random(),b=.28+random()*.6,span=.013+.045*random();
-      patch(12,6,(u,v)=>{
-        const p=surf(a+span*u,b+.006*Math.sin(u*5+i)+.005*(v-.5));
-        const normal=nrm(sub(p,[0,4140,0]));
-        return local(add(p,scl(normal,(34+31*Math.sin(i))*Math.sin(v*Math.PI)*Math.sin(u*Math.PI))));
-      },[.44,.7,.84]);
+    const local=p=>scl(sub(p,center),1/R), tint=[.42,.68,.83];
+    patch(300,190,(u,v)=>local(surf(u,v)),tint);
+    const frame=(u,v)=>{
+      const p=surf(u,v),e=.004;
+      const n=nrm(cross(sub(surf(u+e,v),surf(u-e,v)),sub(surf(u,v+e),surf(u,v-e))));
+      return [p,dot(n,sub(p,TARGET.center))<0?scl(n,-1):n];
+    };
+    const outside=p=>p[1]>1500 || Math.hypot(p[0],p[2])>3500;
+    // Microvilli crowd the free surface. A few longer filopodia reach out.
+    for (let i=0;i<1150;i++) {
+      const u=random(),v=Math.acos(1-2*random())/Math.PI, [p,m]=frame(u,v);
+      if (!outside(p) || noise3(p[0]/1500,p[1]/1500,p[2]/1500)<-.38) continue;
+      const long=i%62===0, L=long?1500+1500*random():260+620*random()**1.6, r=long?58:38+11*random();
+      const d=nrm(add(m,scl([random()-.5,random()-.5,random()-.5],long?.7:.95))), [e1,e2]=basis(d), sway=.16*(random()-.3);
+      patch(long?8:6,long?12:7,(a,v)=>{
+        const t=1-(1-v)**2, w=r*Math.sqrt(Math.max(.002,1-Math.max(0,(t-1+r/L)*L/r)**2));
+        const side=add(scl(e1,Math.cos(tau*a)*w+L*sway*t*t),scl(e2,Math.sin(tau*a)*w));
+        return local(add(sub(p,scl(m,40)),add(scl(d,(L+40)*t),side)));
+      },[.47,.72,.86]);
+    }
+    // Rounded blebs.
+    for (let i=0;i<26;i++) {
+      const [p,m]=frame(random(),.36+.6*random());
+      if (!outside(p)) continue;
+      const r=170+360*random()**2;
+      oval(local(add(p,scl(m,r*.45))),[r/R,r/R,r/R],[.45,.71,.85],.03);
     }
   } else if (env === 'patch') {
     // Continue the 26 x 20 nm reference patch on three sides, leaving the cut face open.
@@ -6498,7 +6985,7 @@ function makeSurroundings(s, specimen) {
     const blood = (x,y,z,angle,detail) => {
       patch(detail,Math.ceil(detail/2),(u,v) => {
         const a = tau*u, t = (v-.5)*3.1414, r = cos(t);
-        const h = sin(t)*(.105+.4*r*r), d = r*sin(a);
+        const h = sin(t)*(.81+7.83*r*r-4.39*r**4)*.128, d = r*sin(a);   // Evans and Fung 1972
         return [x+bloodR*r*cos(a), y+bloodR*(cos(angle)*h+sin(angle)*d),
                 z+bloodR*(cos(angle)*d-sin(angle)*h)];
       }, [.76+.17*rnd(),.18+.06*rnd(),.23]);
@@ -6518,18 +7005,19 @@ function makeSurroundings(s, specimen) {
       const sightlines=C.shape?.kind==='biconcave' ? Array.from({length:6},(_,i)=>
         camEye({target:[0,0,0],dist:1,
           yaw:lerp(RED_CELL_ANGLE.yaw,CLOSE_UP_ANGLE.yaw,i/5),
-          pitch:lerp(RED_CELL_ANGLE.pitch,CLOSE_UP_ANGLE.pitch,i/5)})) : [];
+          pitch:lerp(RED_CELL_ANGLE.pitch,CLOSE_UP_ANGLE.pitch,i/5)})) :
+        [[.35,.35],[.2,.2],[0,0]].map(([yaw,pitch])=>camEye({target:[0,0,0],dist:1,yaw,pitch}));
       // A local group remains visible when returning from the vessel overview.
       for(let i=0;i<9;i++) {
-        const a=tau*i/9, h=(i%2 ? 2.35 : 2.73)*bloodR;
-        const p=[h*cos(a),h*sin(a),-(i%2 ? .42 : 1.75)*bloodR];
+        const a=tau*i/9, h=Math.max((i%2 ? 2.35 : 2.73)*bloodR,1.03+(i%2 ? 1.1 : 1.5)*bloodR);
+        const p=[h*cos(a),h*sin(a),-(i%2 ? .42 : 1.75)*bloodR];   // clear of a larger cell too
         points.push(p);
         blood(...p,rnd()*Math.PI,36);
       }
       for (let i=0; i<(artery ? 3200 : 600); i++) {
         const x = (rnd()*2-1)*length*radius, a = tau*rnd(), h = Math.sqrt(rnd())*(radius-bloodR);
         const y = h*cos(a), z = h*sin(a);
-        if (Math.hypot(x,y,z) < 2.1*bloodR || (z>0 && Math.abs(x)<1.15*bloodR && Math.abs(y)<bloodR)) continue;
+        if (Math.hypot(x,y,z) < Math.max(2.1*bloodR,1.04+bloodR) || (z>0 && Math.abs(x)<1.15*bloodR && Math.abs(y)<bloodR)) continue;
         const candidate=[x,y,z];
         if (z>0 && sightlines.some(dir=>dot(candidate,dir)>0 && len(cross(candidate,dir))<1+bloodR)) continue;
         if ((!artery || Math.hypot(x,y,z)<5*bloodR) && points.some(p => Math.hypot(x-p[0],y-p[1],z-p[2]) < 2*bloodR)) continue;
@@ -6546,37 +7034,57 @@ function makeSurroundings(s, specimen) {
       }
     }
   } else if (env === 'node') {
+    // Resting lymphocytes are 6 to 8 um across, so they are much smaller than this activated cell.
     const rnd = rng32(56);
-    // Pack neighboring cells in depth and connect the stromal network around them.
-    const cells=[];
-    const palette=[[.36,.53,.74],[.34,.66,.63],[.63,.45,.69],[.48,.56,.79]];
-    for (let i=0;i<900 && cells.length<46;i++) {
-      const h=.61+.29*rnd(), p=[(rnd()-.5)*7,(rnd()-.5)*5.8,.2-5*rnd()];
-      if (len(p)<1.29+h || cells.some(c=>len(sub(p,c.p))<1.09*(h+c.h))) continue;
-      cells.push({p,h});
-      const color=scl(palette[Math.floor(4*rnd())],.88+.27*rnd());
-      oval(p,[h,h,h],color,.075);
-      for (let m=0;m<52;m++) {
-        const y=2*rnd()-1, a=tau*rnd(), w=Math.sqrt(1-y*y);
-        const axis=[w*cos(a),y,w*sin(a)], [a1,a2]=basis(axis), height=.14+.13*rnd();
-        patch(5,4,(u,v)=>{
-          const r=.026*Math.sqrt(Math.max(.001,1-v**6));
-          return add(p,scl(add(scl(axis,.9+height*v),
-            add(scl(a1,r*cos(tau*u)),scl(a2,r*sin(tau*u)+.06*v*v))),h));
-        },color);
+    const resting=[0,1,2].map(k=>capture(()=>{
+      const r0=3500, lump=(n)=>1+.05*noise3(n[0]*2+9*k,n[1]*2,n[2]*2)+.02*noise3(n[0]*6,n[1]*6+7*k,n[2]*6);
+      patch(26,17,(u,v)=>{
+        const a=tau*u, t=(v-.5)*3.1414, n=[cos(t)*cos(a),sin(t),cos(t)*sin(a)];
+        return nm(scl(n,r0*lump(n)));
+      },[1,1,1]);
+      for (let m=0;m<46;m++) {   // short, sparse microvilli
+        const y=2*rnd()-1, a=tau*rnd(), w=Math.sqrt(1-y*y), n=[w*cos(a),y,w*sin(a)], L=260+330*rnd();
+        const lean=nrm(add(n,scl([rnd()-.5,rnd()-.5,rnd()-.5],.8)));
+        rod(t=>add(scl(n,r0*lump(n)-40),scl(lean,L*t)),v=>70*Math.sqrt(Math.max(.01,1-v**6)),[1,1,1],5,4);
       }
+    }));
+    const own=ownOutline(44,28), cells=[], palette=[[.36,.53,.74],[.34,.62,.63],[.55,.45,.69],[.44,.54,.77]];
+    const free=(p,h)=>len(p)>1.04+h && !(p[2]>0 && Math.hypot(p[0],p[1])<1.1+h) && cells.every(c=>len(sub(p,c.p))>1.01*(h+c.h));
+    // A dendritic cell reaches between the lymphocytes behind the specimen.
+    const hub=[-1.05,1.0,-1.35];
+    cells.push({p:hub,h:.42});
+    oval(hub,[.40,.33,.34],[.80,.52,.42],.16);
+    for (let i=0;i<13;i++) {
+      const y=2*rnd()-1, a=tau*rnd(), w=Math.sqrt(1-y*y), n=[w*cos(a),y,w*sin(a)], L=5200+7600*rnd(), q=scl(hub,R), sway=basis(n)[0];
+      rod(t=>add(q,add(scl(n,2200+L*t),scl(sway,900*sin(3.4*t+i)))),v=>760*(1-v)**1.4+110,[.80,.52,.42],9,22);
     }
-    for (let i=0;i<9;i++) {
-      const a = tau*i/9;
-      for(const fork of [-1,1]) patch(42,8,(u,v) => {
-        const t=a+u*fork*Math.PI/9, r=1.62+.23*sin(5*t)+.05*cos(tau*v);
-        return [r*cos(t),r*sin(t),-.7+.56*sin(3*t)+.15*sin(2*t)+.05*sin(tau*v)];
-      },[.86,.64,.45]);
-      patch(30,7,(u,v)=>{
-        const r=1.62+.23*sin(5*a)+2.6*u, t=a+.1*sin(6*u)+.04*cos(tau*v)/r;
-        return [r*cos(t),r*sin(t),-.7+.56*sin(3*a)+.15*sin(2*a)-1.2*u+.042*sin(tau*v)];
-      },[.86,.64,.45]);
+    // Two more activated cells share the outline of this one.
+    for (const [p,y,x,z] of [[[2.05,.75,-1.35],2.2,.4,.9],[[-2.2,-.95,-.9],4.1,-.5,2.3]]) {
+      cells.push({p,h:.86}); stamp(own,scl(p,R),turn(y,x,z,.82),[1,.80,.52]);
     }
+    for (let i=0;i<9000 && cells.length<230;i++) {
+      const k=.86+.32*rnd(), h=3500*k/R, p=[(rnd()-.5)*8.4,(rnd()-.5)*6,.55-5.2*rnd()];
+      if (!free(p,h)) continue;
+      cells.push({p,h});
+      stamp(resting[i%3],scl(p,R),turn(tau*rnd(),tau*rnd(),tau*rnd(),k),scl(palette[Math.floor(4*rnd())],.88+.24*rnd()));
+    }
+    // Reticular fibers about 1 um thick join star-shaped stromal cells into a net.
+    const knots=[];
+    for (let i=0;i<900 && knots.length<26;i++) {
+      const p=[(rnd()-.5)*8,(rnd()-.5)*5.6,-.4-4.2*rnd()];
+      if (len(p)<1.5 || knots.some(q=>len(sub(p,q))<1.25)) continue;
+      knots.push(p);
+      oval(p,[.17,.11,.13],[.80,.62,.46],.2);
+    }
+    knots.forEach((p,i)=>{
+      const near=knots.map((q,j)=>[len(sub(p,q)),j]).filter(([d,j])=>j>i && d<2.7).sort((a,b)=>a[0]-b[0]).slice(0,3);
+      for (const [d,j] of near) {
+        const q=knots[j], mid=scl(add(p,q),.5);
+        // Bow around the specimen.
+        const away=len(mid)<1.5 ? scl(nrm(mid),1.6-len(mid)) : scl([sin(i),cos(i*2),sin(j)],.12*d);
+        rod(t=>scl(add(add(scl(p,1-t),scl(q,t)),scl(away,4*t*(1-t))),R),v=>520+620*(2*v-1)**4,[.80,.62,.46],8,26);
+      }
+    });
   } else if (env === 'dermis') {
     const rnd = rng32(591);
     for (let i=0;i<23;i++) {
@@ -6590,60 +7098,225 @@ function makeSurroundings(s, specimen) {
         }, scl([.84,.62+.09*sin(i),.55],tone));
       }
     }
-    for(let i=0;i<6;i++){
-      const x=(i%3-1)*1.32,y=(i<3?1:-1)*(.72+.22*rnd()), z=-.47;
-      patch(36,14,(u,v)=>{
-        const l=1.6*u-.8,w=.14*sin(u*Math.PI)**2;
-        return [x+l,y+.21*l+w*cos(tau*v),z+.5*w*sin(tau*v)];
-      },[.6,.71,.7]);
-      oval([x,y,z+.04],[.19,.094,.065],[.43,.43,.65]);
+    // Neighboring fibroblasts are turned copies of the measured outline.
+    const own=ownOutline(72,40);
+    for (const [x,y,z,yaw,pitch,roll,k] of [[-1.25,.62,-.62,.5,.3,.34,.86],[.75,.78,-.95,2.9,-.2,-.30,.94],[1.45,-.35,-.55,3.5,.4,.22,.8],
+      [-.55,-.66,-.85,.3,-.3,-.42,.9],[-1.95,-.25,-1.2,2.7,.2,.5,1],[.35,1.35,-1.3,.2,.5,.16,.9]])
+      stamp(own,[x*R,y*R,z*R],turn(yaw,pitch,roll,k),[1,.86,.62]);
+  } else if (env === 'epithelium') {
+    // Pseudostratified airway lining at the size of the specimen: every cell stands on the basement
+    // membrane, nuclei sit at different heights, and basal cells fill the wedges between the columns.
+    const rnd=rng32(77), g=s.ctx.geo, [rx,ry,rz]=g.R, cil=C.shape.cilia, seen=new Map();
+    const top=ry, floor=-ry-160;
+    const wall=(a,t)=>{   // the specimen's own column, by azimuth and latitude
+      const key=a.toFixed(6)+','+t.toFixed(6);
+      if (!seen.has(key)) seen.set(key,sub(g.SH.cellSurf(nrm([rx*cos(a)*cos(t),ry*sin(t),rz*sin(a)*cos(t)])),center));
+      return seen.get(key);
+    };
+    const goblet=(a,t)=>{   // narrow foot, wide top packed with mucus
+      const y=sin(t), c=cos(a), d=sin(a), k=(Math.abs(c)**4+Math.abs(d)**4)**-.25;
+      const w=y>.93 ? Math.sqrt(Math.max(0,1-((y-.93)/.07)**2)) : 1;
+      const foot=y<-.94 ? Math.sqrt(Math.max(0,1-((-.94-y)/.06)**2)) : 1;
+      const h=clamp((y+.62)/1.25,0,1), m=(.40+.58*h*h*(3-2*h))*w*foot;
+      return [rx*m*k*c,ry*y,rz*m*k*d];
+    };
+    const kinds={
+      ciliated:{form:wall,tints:[[.33,.62,.60],[.28,.55,.62],[.36,.60,.52]]},
+      goblet:{form:goblet,tints:[[.60,.56,.74],[.66,.55,.66]]}};
+    const cells=[];
+    for (let row=0;row<5;row++) for (let i=-4;i<=4;i++) {
+      if (!row && !i) continue;
+      const x=i*(2*rx+130)+(row%2)*rx, z=-row*(2*rz+130);
+      const goblets=[[-1,0],[3,0],[0,1],[-3,1],[2,2],[-2,3],[1,4]];
+      const kind=goblets.some(([a,b])=>a===i && b===row) ? 'goblet' : 'ciliated';
+      cells.push({x,z,row,kind,flip:rnd()<.5?-1:1,k:.94+.05*rnd(),tint:scl(kinds[kind].tints[Math.floor(rnd()*kinds[kind].tints.length)],.9+.2*rnd())});
     }
-  } else if (env === 'epithelium' || env === 'airway') {
-    const rnd = rng32(77), airway = env === 'airway';
-    const curve = v => Math.sign(v)*Math.pow(Math.abs(v),.38);
-    for (let row=0; row<3; row++) for (let i=-3; i<=3; i++) {
-      if (i===0 && !airway && row===0) continue;
-      const x = (i+(row%2)*.5)*1.34, y = (airway ? -1.83 : -.03)+.055*sin(i*2+row), depth=-.15-1.27*row;
-      const secretory=(i+row*3+7)%5===1;
-      patch(48,32,(u,v) => {
-        const a = tau*u, t = (v-.5)*3.1414;
-        return [x+.655*curve(cos(t)*cos(a))+.026*sin(8*t+i), y+curve(sin(t)), depth+.62*curve(cos(t)*sin(a))];
-      }, secretory ? [.44,.54,.69] : [.2+.09*rnd(),.49+.15*rnd(),.56+.07*rnd()]);
-      if (secretory) {
-        for(let j=0;j<26;j++) oval([x+.87*(rnd()-.5),y+1+.08*rnd(),depth+.7*(rnd()-.5)],
-          [.084,.12,.08],[.65,.8,.81],.07);
-        continue;
-      }
-      for (let j=0; j<158; j++) {
-        const base=x+(rnd()-.5)*1.12, height=.18+.15*rnd(), z=depth+(rnd()-.5)*.85;
-        patch(6,9,(u,v) => [base+.008*cos(tau*u)+(.075+.034*sin(6*base))*v*v,y+.92+height*v,z+.008*sin(tau*u)+.04*sin(3*v)*v], [.49,.78,.73]);
+    const body=(q,from,span,cols=30)=>patch(cols,34,(u,v)=>{
+      const p=kinds[q.kind].form(from+span*u,(v-.5)*3.1414);
+      return nm([q.x+q.flip*q.k*p[0],p[1],q.z+q.k*p[2]]);
+    },q.tint);
+    const wave=(x,z)=>.10+.055*sin(x/2600+z/3900);   // neighbors beat together
+    function cilia(q,front) {
+      if (q.kind!=='ciliated') return;
+      const rand=rng32(q.x*7+q.z*3|0);
+      for (let i=0;i<(q.row?150:230);i++) {
+        const a=rand()*2-1, b=rand()*2-1, L=cil.length[0]+(cil.length[1]-cil.length[0])*rand();
+        if (q.row<1 && front!==(b>0)) continue;
+        const x=q.x+a*rx*.84, z=q.z+b*rz*.84, y=top*(1-a**6*.3-b**6*.3)**(1/6)-220, lean=wave(x,z)*R;
+        patch(q.row>1?4:5,q.row>1?5:7,(u,v)=>{
+          const w=cil.radius*(v>.92 ? Math.sqrt(Math.max(.02,1-((v-.92)/.08)**2)) : 1);
+          return nm([x+w*cos(tau*u)+v*v*lean,y+L*v,z+w*sin(tau*u)]);
+        },[.50,.76,.70]);
       }
     }
-    if (airway) {
-      for(let i=0;i<9;i++) {
-        const x=(i%3-1)*1.72+.4*(rnd()-.5), y=-.14+.91*Math.floor(i/3)+.4*rnd();
-        const z=-1.2-.86*rnd(), tilt=rnd()-.5;
+    function mucus(q,front) {   // granules swell the top of a goblet cell
+      if (q.kind!=='goblet') return;
+      const rand=rng32(q.x*5+q.z|0);
+      for (let i=0;i<44;i++) {
+        const a=tau*rand(), w=.78*Math.sqrt(rand()), x=w*cos(a)*rx, z=w*sin(a)*rz, h=380+330*rand();
+        if (q.row<1 && front!==(z>0)) continue;
+        oval(nm([q.x+x,top-260+120*rand()-1100*w**6,q.z+z]),[h/R,h*.8/R,h/R],[.80,.77,.88],.04);
+      }
+    }
+    // Everything below the cells. The front edge follows the cut.
+    function ground(edge) {
+      const wide=62000, deep=-66000, sheet=(x,z)=>floor-150*(1+sin(x/5200+z/7100));
+      patch(60,20,(u,v)=>{ const x=wide*(2*u-1), z=lerp(edge,deep,v); return nm([x,sheet(x,z),z]); },[.80,.70,.60]);
+      patch(60,4,(u,v)=>{ const x=wide*(2*u-1); return nm([x,sheet(x,edge)-3600*v,edge]); },[.72,.60,.52]);   // 4 um of reticular fibers
+      const rand=rng32(41);
+      for (let i=0;i<64;i++) {
+        const y=floor-5600-13500*rand(), z=edge-1200-24000*rand(), rise=5200*(rand()-.5), phase=tau*rand(), w=260+330*rand();
+        rod(t=>[wide*(2*t-1),y+rise*(2*t-1)+900*sin(9*t+phase),z+1500*sin(6*t+phase)],w,scl([.80,.61,.55],.85+.25*rand()),6,44);
+      }
+      // A capillary runs under the lining, cut at the front.
+      const cx=9800, cy=floor-9600, tube=(k)=>(u,v)=>nm([cx+k*cos(tau*u)*(1+.04*sin(2*tau*u)),cy+.86*k*sin(tau*u),lerp(edge+700,deep,v)]);
+      patch(44,10,tube(4900),[.62,.33,.38]);
+      patch(44,10,tube(4300),[.44,.20,.26]);
+      patch(44,1,(u,v)=>nm([cx+lerp(4300,4900,v)*cos(tau*u)*(1+.04*sin(2*tau*u)),cy+.86*lerp(4300,4900,v)*sin(tau*u),edge+700]),[.78,.46,.48]);
+      for (let i=0;i<4;i++) {
+        const M=turn(.5+.3*i,1.15+.2*sin(i*3),.4*i), at=[cx+500*sin(i*4),cy+350*cos(i*3),edge-2300-6400*i];
         patch(30,16,(u,v)=>{
-          const a=(v-.5)*3.1414, l=.71*sin(a), w=.3*cos(a)*(1+.21*sin(a));
-          const q=w*cos(tau*u)+.062*sin(5*l);
-          return [x+l*cos(tilt)-q*sin(tilt),y+l*sin(tilt)+q*cos(tilt),z+w*sin(tau*u)];
-        },[.66,.52+.12*rnd(),.37]);
+          const a=tau*u,t=(v-.5)*3.1414,r=cos(t),h=sin(t)*(.81+7.83*r*r-4.39*r**4)*500;
+          const q=[3500*r*cos(a),h,3500*r*sin(a)];
+          return nm(add(at,add(scl(M[0],q[0]),add(scl(M[1],q[1]),scl(M[2],q[2])))));
+        },[.82,.22,.25]);
       }
-    } else {
-      for(let j=0;j<20;j++) patch(56,7,(u,v)=>[7*u-3,-1.12+.026*sin(23*u+j)+.018*cos(tau*v),
-        .48-.083*j+.018*sin(tau*v)],[.74,.56,.51]);
+      for (const [x,y,z,tilt] of [[-15500,floor-9200,edge-3200,.10],[27500,floor-12500,edge-6800,-.16]]) {   // fibroblasts
+        patch(40,12,(u,v)=>{
+          const l=(2*u-1), w=2100*Math.max(.02,1-l*l)**1.6+130;
+          return nm([x+13500*l,y+13500*l*tilt+w*cos(tau*v),z+.7*w*sin(tau*v)]);
+        },[.63,.68,.66]);
+      }
     }
+    const basal=[];
+    for (let row=0;row<4;row++) for (let i=-4;i<4;i++)
+      basal.push([(i+.5)*(2*rx+130)+(row%2)*rx,-row*(2*rz+130)-(row?0:900),3600+900*rnd(),row]);
+    const wedge=(q,from,span)=>patch(24,16,(u,v)=>{
+      const [x,z,h]=q, a=from+span*u, t=(v-.5)*3.1414, y=sin(t), w=cos(t)**.7*(y>0?1-.42*y:1);
+      return nm([x+4300*w*cos(a),floor+240+h*(1+y),z+4300*w*sin(a)]);
+    },[.70,.58,.45]);
+
+    // 1. Faces of the front row in the plane of the cut.
+    const front=cells.filter(q=>!q.row), P=Math.PI;
+    for (const q of front) {
+      const form=kinds[q.kind].form, flip=q.flip<0, rand=rng32(q.x|0);
+      const edge=(side,t)=>{ const p=form(side>0 ? 0 : P,t); return [q.flip*q.k*p[0],p[1]]; };
+      const span=t=>{ const a=edge(1,t),b=edge(-1,t); return a[0]<b[0] ? [a,b] : [b,a]; };
+      const face=(inset,z,tint)=>patch(8,44,(u,v)=>{
+        const [a,b]=span((v-.5)*3.1414), w=Math.max(0,(b[0]-a[0])/2-inset), y=(a[1]+b[1])/2;
+        return nm([q.x+(a[0]+b[0])/2+w*(2*u-1),clamp(y,-ry+inset,ry-inset),z]);
+      },tint);
+      const spot=(x,y,a,b,z,tint,turnBy=0,rough=0,cols=22)=>patch(cols,2,(u,v)=>{
+        const e=tau*u, k=(.002+.998*v)*(1+rough*sin(3*e+x)), X=a*k*cos(e), Y=b*k*sin(e);
+        return nm([q.x+x+X*cos(turnBy)-Y*sin(turnBy),y+X*sin(turnBy)+Y*cos(turnBy),z]);
+      },tint);
+      body(q,P,P,18);
+      face(0,20,scl(q.tint,1.12));
+      face(260,60,q.kind==='goblet' ? [.38,.36,.52] : [.30,.36,.55]);
+      const slim=q.kind==='goblet', ny=slim ? -8600 : [-5200,-2300,-6900,-3700][Math.abs(Math.round(q.x/rx))%4], nr=slim ? [2350,3000] : [4100,4900];
+      const nx=slim ? 0 : 350*q.flip;
+      spot(nx,ny,nr[0],nr[1],100,[.60,.50,.62],.12*q.flip,.035,40);
+      spot(nx,ny,nr[0]-230,nr[1]-230,140,[.42,.33,.50],.12*q.flip,.035,40);
+      for (let i=0;i<16;i++) {   // condensed chromatin
+        const a=tau*rand(), w=.80*Math.sqrt(rand()), h=260+420*rand();
+        spot(nx+w*nr[0]*cos(a),ny+w*nr[1]*sin(a),h,h*.7,170+i,[.55,.40,.40],a,.12,14);
+      }
+      spot(nx+900,ny+700,720,680,200,[.66,.36,.42],0,.05);
+      if (slim) {
+        for (let i=0;i<150;i++) {   // mucus granules fill the upper half
+          const y=lerp(-2600,ry-900,Math.sqrt(rand())), [a,b]=span(Math.asin(clamp(y/ry,-1,1))), h=420+330*rand(), w=(b[0]-a[0])/2-h-330;
+          if (w>0) spot((a[0]+b[0])/2+w*(2*rand()-1),y,h,h*.92,100+i*.7,scl([.78,.74,.87],.86+.2*rand()),0,.05,14);
+        }
+      } else {
+        for (let i=0;i<34;i++) {   // mitochondria crowd under the cilia
+          const y=ry-1500-6200*rand()**1.3, w=(rx-1300)*(2*rand()-1), L=420+520*rand();
+          spot(w,y,L,210,100+i,[.74,.44,.36],P/2+.7*(rand()-.5),.04,14);
+        }
+        for (let i=-19;i<=19;i++) spot(i*300,ry*(1-(Math.abs(i*300)/rx)**6*.3)**(1/6)-560,95,260,160,[.62,.84,.78],0,0,8);   // basal bodies
+        for (let i=0;i<6;i++) spot(1900*q.flip+40*i,1700+330*i,1500-90*i,85,120,[.86,.68,.38],.1*sin(i),0,16);   // Golgi
+      }
+      for (let i=0;i<9;i++) {   // rough ER beside the nucleus
+        const side=rand()<.5?-1:1, y=ny+nr[1]*(1.7*rand()-.6), [a,b]=span(Math.asin(clamp(y/ry,-1,1))), room=(b[0]-a[0])/2-nr[0]-500;
+        if (room>300) spot(side*(nr[0]+room*.55),y,90,900+500*rand(),110,[.36,.62,.62],.15*side,0,14);
+      }
+    }
+    for (const q of basal.filter(q=>!q[3])) {
+      wedge(q,P,P);
+      const [x,z,h]=q, disc=(k,dz,tint,ky=1)=>patch(24,2,(u,v)=>{
+        const y=sin(tau*u), w=Math.abs(cos(tau*u))**.7*Math.sign(cos(tau*u))*(y>0?1-.42*y:1), e=(.002+.998*v)*k;
+        return nm([x+4300*w*e,floor+240+h*(1+y*e*ky),z+dz]);
+      },tint);
+      disc(1,20,[.78,.65,.50]); disc(.93,60,[.44,.38,.48]); disc(.62,100,[.52,.38,.52],.92); disc(.56,140,[.40,.29,.45],.92);
+    }
+    ground(-40);
+    cutCount=indices.length;
+    // 2. Parts shown in both states.
+    for (const q of cells) {
+      if (q.row) { body(q,0,tau); mucus(q); cilia(q); }
+      else { mucus(q,false); cilia(q,false); }
+    }
+    for (const q of basal) if (q[3]) wedge(q,0,tau);
+    sharedEnd=indices.length;
+    // 3. The intact front row.
+    for (const q of front) { body(q,0,tau); mucus(q,true); cilia(q,true); }
+    for (const q of basal) if (!q[3]) wedge(q,0,tau);
+    ground(rz-300);
+  } else if (env === 'airway') {
+    // True scale: a cilium is about as thick as this bacterium is wide.
+    const rnd=rng32(91), floor=-980, own=bacterium();
+    const skin=(x,z)=>floor+70*noise3(x/900,z/900,2)+26*noise3(x/260,z/260,5);
+    patch(110,80,(u,v)=>{ const x=9000*(2*u-1), z=lerp(1500,-9000,v); return nm([x,skin(x,z),z]); },[.30,.52,.56]);
+    // Each cilium stands in a shallow collar and leans with its neighbors. Its tip is 6 to 7 um up.
+    const posts=[];
+    const lean=(x,z)=>[.16+.05*sin(x/1700+z/2300),.05*sin(z/1500)];
+    function cilium(x,z,tint=[.47,.73,.68]) {
+      const y=skin(x,z)-40, L=6000+900*rnd(), [a,b]=lean(x,z), at=t=>[x+a*L*t*t,y+L*t,z+b*L*t*t];
+      posts.push([x,z]);
+      rod(at,v=>125*(v>.97 ? Math.sqrt(Math.max(.02,1-((v-.97)/.03)**2)) : 1)*(1+.32*Math.exp(-v*L/60)),scl(tint,.9+.2*rnd()),12,30);
+      return at;
+    }
+    // The attachment tip of the specimen touches this one.
+    cilium(482,0,[.56,.82,.76]);
+    for (let i=0;i<2600 && posts.length<330;i++) {
+      const x=(rnd()-.5)*15000, z=-430-7800*rnd()**1.25;
+      if (posts.some(([a,b])=>Math.hypot(a-x,b-z)<335)) continue;
+      cilium(x,z);
+    }
+    for (const [x,z] of [[-1250,-60],[-1640,190],[1240,-170],[1600,120],[2030,-120],[-2080,-30]]) cilium(x,z);
+    for (let i=0;i<620;i++) {   // microvilli between the cilia
+      const x=(rnd()-.5)*7600, z=700-4600*rnd()**1.2, L=260+520*rnd(), a=.35*(rnd()-.5), b=.35*(rnd()-.5);
+      if (posts.some(([p,q])=>Math.hypot(p-x,q-z)<200)) continue;
+      const y=skin(x,z)-20;
+      rod(t=>[x+a*L*t,y+L*t,z+b*L*t],v=>50*Math.sqrt(Math.max(.004,1-v**10)),[.38,.62,.63],8,12);
+    }
+    // More bacteria hold on by their tips.
+    for (const [x,y,z,yaw,pitch,roll] of [[-900,420,-420,.25,0,-.5],[1150,-330,-420,-.5,0,.35],[-1900,-240,-560,.4,0,.7],[1500,800,-760,2.7,0,-.45],[-300,1050,-760,2.9,0,.3]])
+      stamp(own,[x,y,z],turn(yaw,pitch,roll,.94+.1*rnd()),[.70,.63,.36]);
   } else {
-    for (let i=0;i<26;i++) {
-      const a=tau*i/8+.19*Math.floor(i/8), r=i<8 ? 1 : i<16 ? 1.46 : 1.1;
-      const tilt=.68*sin(i*14), x=r*1.98*cos(a),y=r*1.23*sin(a),z=-.84-.19*(i%3)-1.18*Math.floor(i/8);
-      patch(44,18,(u,v)=>{
-        const h=(v-.5)*3.1415, l=.85*sin(h), w=.37*cos(h)*(1-.13*sin(h));
-        const q=w*cos(tau*u)+.075*sin(l*5);
-        return [x+l*cos(tilt)-q*sin(tilt),y+l*sin(tilt)+q*cos(tilt),z+w*sin(tau*u)];
-      },[.72,.62+.1*cos(i),.37]);
+    // Neighbors have the outline and size of the specimen.
+    const rnd=rng32(33), own=bacterium(), placed=[];
+    const ends=(p,M)=>[-250,-125,0,125,250].map(t=>add(p,scl(M[0],t)));
+    placed.push(...ends([0,0,0],turn()));
+    for (let i=0,n=0;i<6000 && n<44;i++) {
+      const p=[(rnd()-.5)*3300,(rnd()-.5)*2300,140-1700*rnd()], M=turn(tau*rnd(),.9*(rnd()-.5),tau*rnd(),.9+.16*rnd()), q=ends(p,M);
+      if (p[2]>-330 && Math.hypot(p[0]*.72,p[1])<560) continue;
+      if (q.some(a=>placed.some(b=>len(sub(a,b))<318))) continue;
+      placed.push(...q); n++;
+      stamp(own,p,M,[.74+.08*rnd(),.64+.1*rnd(),.36+.06*rnd()]);
     }
   }
+  // A capsule of the specimen's size with the narrower attachment tip at +x.
+  function bacterium() {
+    const {radius:r,length:L}=s.json.cell;
+    return capture(()=>{
+      patch(30,40,(u,v)=>{
+        const x=(v-.5)*(L+2*r)*.999999, h=Math.sqrt(Math.max(0,r*r-Math.max(0,Math.abs(x)-L/2)**2)), a=tau*u;
+        const k=1+.022*noise3(x/70,3*cos(a),3*sin(a))+.012*noise3(x/22,9*cos(a),9*sin(a));
+        return nm([x,h*k*cos(a),h*k*sin(a)]);
+      },[1,1,1]);
+    });
+  }
+  if (!specimen) s.surroundingStats={vertices:vertices.length/9, triangles:indices.length/3, ms:Math.round(performance.now()-began)};
   const vao = gl.createVertexArray(), vbo = gl.createBuffer(), ibo = gl.createBuffer();
   gl.bindVertexArray(vao);
   gl.bindBuffer(gl.ARRAY_BUFFER,vbo);
@@ -6655,7 +7328,7 @@ function makeSurroundings(s, specimen) {
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ibo);
   gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(indices),gl.STATIC_DRAW);
   gl.bindVertexArray(null);
-  return { vao, vbo, ibo, ciliaFirst, count:indices.length };
+  return { vao, vbo, ibo, ciliaFirst, cutCount, sharedEnd, count:indices.length };
 }
 
 function setFine(s, arr) {
@@ -6671,28 +7344,53 @@ function setFine(s, arr) {
   gl.bufferData(gl.ARRAY_BUFFER, arr instanceof Float32Array ? arr : new Float32Array(arr), gl.STATIC_DRAW);
   s.fine.count = arr.length / 8;
 }
+// A pathway step can name a molecule too rare to occur in the loaded sample. Give it the place of
+// a similar-sized neighbor from the same compartment, and clear the space it needs.
+function seatGuest(s, tOf, row, tag) {
+  const g=s.guest, home=s.types[g.t].compartment, size=s.info[g.t].radius, at=g.at||cam.target;
+  let best=-1, score=Infinity;
+  for (let i=0;i<tOf.length;i++) {
+    const ty=s.types[tOf[i]];
+    if (ty.compartment!==home || tag(i)===ANCHORED || ty.kind==='illustration') continue;
+    const q=row(i), d=Math.hypot(q[0]-at[0],q[1]-at[1],q[2]-at[2]);
+    const cost=d+(g.at ? 0 : 6*Math.abs(size-s.info[tOf[i]].radius));
+    if (cost<score) { score=cost; best=i; }
+  }
+  if (best<0) return;
+  const p=g.at=Array.from(row(best).subarray(0,3));
+  for (let i=0;i<tOf.length;i++) {
+    if (i===best || tag(i)===ANCHORED || s.types[tOf[i]].kind==='illustration') continue;
+    const q=row(i);
+    if (Math.hypot(q[0]-p[0],q[1]-p[1],q[2]-p[2])<.72*(size+s.info[tOf[i]].radius)) tOf[i]=-1;
+  }
+  tOf[best]=g.t;
+}
 function setInstances(s, extra, bound=[]) {
   // rebuild the instance arrays (base region + streamed tiles), sorted by type, and re-upload
   if (!s.base) s.base = { inst: s.inst.slice(), typeOf: s.typeOf.slice(), motionTag:s.motionTag, n: s.n };
   if (!(extra instanceof Float32Array)) extra = new Float32Array(extra);
-  const B = s.base, nE = extra.length / 8, n = B.n + nE;
-  const motionTag=new Uint8Array(n);
+  s.streamed = { extra, bound };
+  const B = s.base, nE = extra.length / 8, all = B.n + nE;
   const fixed=bound.length ? new Set(bound) : null;
-  const tOf = new Int32Array(n);
+  const tOf = new Int32Array(all);
   tOf.set(B.typeOf);
   for (let j = 0; j < nE; j++) tOf[B.n + j] = extra[j * 8 + 7];
+  const row = i => i < B.n ? B.inst.subarray(i * 8, i * 8 + 8) : extra.subarray((i - B.n) * 8, (i - B.n) * 8 + 8);
+  const tag = i => i<B.n ? B.motionTag[i] : fixed?.has(i-B.n) ? ANCHORED : s.info[tOf[i]].motion;
+  if (s.guest?.swap && !tOf.includes(s.guest.t)) seatGuest(s, tOf, row, tag);
   const counts = new Int32Array(s.nt);
-  for (let i = 0; i < n; i++) counts[tOf[i]]++;
+  let n = 0;
+  for (let i = 0; i < all; i++) if (tOf[i] >= 0) { counts[tOf[i]]++; n++; }
   const start = new Int32Array(s.nt);
   for (let t = 1; t < s.nt; t++) start[t] = start[t - 1] + counts[t - 1];
-  const fill = start.slice();
+  const fill = start.slice(), motionTag=new Uint8Array(n);
   const inst = new Float32Array(n * 8), typeOf = new Int32Array(n), it = new Float32Array(n * 8);
-  for (let i = 0; i < n; i++) {
-    const t = tOf[i], k = fill[t]++;
-    const src = i < B.n ? B.inst.subarray(i * 8, i * 8 + 8) : extra.subarray((i - B.n) * 8, (i - B.n) * 8 + 8);
+  for (let i = 0; i < all; i++) {
+    if (tOf[i] < 0) continue;
+    const t = tOf[i], k = fill[t]++, src = row(i);
     inst.set(src, k * 8); inst[k * 8 + 7] = t; typeOf[k] = t;
     it[k * 8] = src[0]; it[k * 8 + 1] = src[1]; it[k * 8 + 2] = src[2];
-    motionTag[k]=i<B.n ? B.motionTag[i] : STREAMED | (fixed?.has(i-B.n) ? ANCHORED : s.info[t].motion);
+    motionTag[k]=i<B.n ? tag(i) : STREAMED | tag(i);
     it[k * 8 + 3]=t+motionTag[k]/64;
     it[k * 8 + 4] = src[3]; it[k * 8 + 5] = src[4]; it[k * 8 + 6] = src[5]; it[k * 8 + 7] = src[6];
   }
@@ -6715,7 +7413,7 @@ function setInstances(s, extra, bound=[]) {
 // new neighborhood fills in. The worker rebuilds the cell shape from the scene's seed (identical result).
 const SWORK = { w: null, failed: false, ready: false, seq: 0, scene: null };
 function streamWorkerSource() {
-  const fns = [targetHeight, rng32, lobeField, cellShape, basis, qrot, qmulV, qFromBasis, qConj, mix3, streamFill, lipidPoints, membraneSpheres, sphereHash, conformer];
+  const fns = [targetHeight, rng32, lobeField, radialMap, cellShape, basis, qrot, qmulV, qFromBasis, qConj, mix3, streamFill, lipidPoints, membraneSpheres, sphereHash, conformer];
   return `'use strict';
 const sub = ${sub}, add = ${add}, scl = ${scl}, dot = ${dot}, cross = ${cross}, len = ${len}, nrm = ${nrm}, clamp = ${clamp};
 const FALL = ${FALL}, SHELL = ${SHELL}, NE_SEP = ${NE_SEP}, NE_GAP = ${NE_GAP}, AREA_PER_LIPID = ${AREA_PER_LIPID};
@@ -7021,7 +7719,60 @@ function neuriteAt(s,c,rad) {
   return tubeSurface(p=>add(center,scl(axis,dot(sub(p,center),axis))),r);
 }
 
+const inGrain=([a,b,c,rx,ry,rz],x,y,z,pad=0)=>((x-a)/(rx+pad))**2+((y-b)/(ry+pad))**2+((z-c)/(rz+pad))**2<1;
+// The plant vacuole fills the space its neighbors leave free. Its membrane
+// keeps a margin from the cell surface and a gap from each organelle, blended
+// with a soft minimum. This repeats vacuole_depth() in build_illustrations.py.
+const DRAPED=new WeakMap();
+function drapedSurface(body,bodies=scene.json.bodies) {
+  if (DRAPED.has(body)) return DRAPED.get(body);
+  const {cell:[cc,cr,power],margin,gap,soft}=body.drape;
+  const others=bodies.filter(b=>b!==body).map(b=>({c:b.center,h:b.half,a:b.axes||b.half.map(x=>x*1.12),pad:b.axes?Math.max(0,b.half[0]-b.axes[0]-83):40}));
+  const n=[0,0,0], reach=gap+soft*8;
+  function shell(p,c,a,pow) {   // first-order distance outside, slope left in n
+    const u=(p[0]-c[0])/a[0],v=(p[1]-c[1])/a[1],w=(p[2]-c[2])/a[2];
+    if (pow===2) {
+      const l=Math.sqrt(u*u+v*v+w*w)||1e-9;
+      n[0]=u/(l*a[0]);n[1]=v/(l*a[1]);n[2]=w/(l*a[2]);
+      const g=Math.hypot(n[0],n[1],n[2])||1e-9;
+      n[0]/=g;n[1]/=g;n[2]/=g;
+      return (l-1)/g;
+    }
+    const p8=x=>{x*=x;x*=x;return x*x;}, l=Math.sqrt(Math.sqrt(Math.sqrt(p8(u)+p8(v)+p8(w))))||1e-9;
+    const p7=x=>{const q=x*x*x;return q*q*x;};
+    n[0]=p7(u/l)/a[0];n[1]=p7(v/l)/a[1];n[2]=p7(w/l)/a[2];
+    const g=Math.hypot(n[0],n[1],n[2])||1e-9;
+    n[0]/=g;n[1]/=g;n[2]/=g;
+    return (l-1)/g;
+  }
+  function field(p,normal) {
+    const first=-shell(p,cc,cr,power)-margin;
+    let sum=1, x=n[0],y=n[1],z=n[2];
+    for (const {c,h,a,pad} of others) {
+      if (Math.abs(p[0]-c[0])>h[0]+reach+pad || Math.abs(p[1]-c[1])>h[1]+reach+pad || Math.abs(p[2]-c[2])>h[2]+reach+pad) continue;
+      const w=Math.exp((first-(shell(p,c,a,2)-gap-pad))/soft);
+      sum+=w; x-=w*n[0]; y-=w*n[1]; z-=w*n[2];
+    }
+    if (normal) { const g=Math.hypot(x,y,z)||1; normal[0]=x/g;normal[1]=y/g;normal[2]=z/g; }
+    return first-soft*Math.log(sum);
+  }
+  const surface={
+    depth:p=>field(p),
+    project(p) {
+      const q=[p[0],p[1],p[2]], m=[0,0,0];
+      for (let i=0;i<6;i++) {
+        const d=clamp(field(q,m),-300,300);
+        if (Math.abs(d)<.01) break;
+        q[0]+=m[0]*d;q[1]+=m[1]*d;q[2]+=m[2]*d;
+      }
+      return [q,m];
+    }
+  };
+  DRAPED.set(body,surface);
+  return surface;
+}
 function bodyContains(body,x,y,z,pad=0) {
+  if (body.drape) return drapedSurface(body).depth([x,y,z])>-155-pad;
   const a=Math.abs(x-body.center[0])/(body.half[0]+pad);
   const b=Math.abs(y-body.center[1])/(body.half[1]+pad);
   const c=Math.abs(z-body.center[2])/(body.half[2]+pad);
@@ -7043,6 +7794,7 @@ function organelleDetail(s,c,rad,bodies,extra,pack) {
       if (stroma) {
         if (Math.abs(x)<265 && Math.abs(y+1390)<250 && Math.abs(z+30)<170) continue;
         if (s.json.grana?.some(g=>g[0]===body.center[0] && inGranum(g,x,y,z))) continue;
+        if (s.json.starch?.some(g=>inGrain(g,x,y,z,8))) continue;
       } else if (inNucleolus(s,body,x,y,z)) continue;
       if (!pack.reserve([x,y,z],stroma?6:5)) continue;
       const q=rand(),u=rand()*6.283,v=rand()*6.283;
@@ -7095,6 +7847,7 @@ function somaSurface(sign) {
 }
 
 function bodySurface(b) {
+  if (b.drape) return drapedSurface(b);
   if (b.axes) return ellipsoidSurface(b.center,b.axes);
   // Compatibility with 2.1 packs, where bounds included the shell beads.
   const pad=b.name==='Mitochondria' ? (b.half[0]<200?3.8:b.half[0]<500?61:45) :
@@ -7106,7 +7859,7 @@ function bodySurface(b) {
 // Every model uses a +Z membrane frame. Turn that axis into the local
 // normal, with a seeded azimuth, and cut lipids around actual coarse beads.
 function localPacking(s,c,rad,extra,nearby) {
-  const pools={}, lipids=[], palette=[], patches=[], placed=new Map();
+  const pools={}, lipids=[], palette=[], patches=[], layers=new Map();
   for (const t of s.types) if (t.localRole) {
     const pool=pools[t.localRole]??={total:0,types:[]};
     pool.total+=t.weight;
@@ -7119,8 +7872,11 @@ function localPacking(s,c,rad,extra,nearby) {
     return pool.types.find(([end])=>value<end)[1];
   }
   const key=(x,y,z)=>(x*16384+y)*16384+z;
-  let largest=0;
-  function reserve(p,r) {
+  // Proteins in facing membranes of a tight stack interlock, so each such membrane keeps its own
+  // list. Everything else shares one.
+  function reserve(p,r,name='') {
+    if (!layers.has(name)) layers.set(name,{placed:new Map(),largest:0});
+    const layer=layers.get(name), {placed,largest}=layer;
     const [x,y,z]=p.map(v=>Math.floor(v/12));
     const reach=Math.ceil((r+largest)/12);
     for (let a=x-reach;a<=x+reach;a++) for (let b=y-reach;b<=y+reach;b++) for (let d=z-reach;d<=z+reach;d++) {
@@ -7128,7 +7884,7 @@ function localPacking(s,c,rad,extra,nearby) {
       if (bin) for (const [q,h] of bin) if (len(sub(p,q))<r+h) return false;
     }
     const k=key(x,y,z);
-    largest=Math.max(largest,r);
+    layer.largest=Math.max(largest,r);
     if (!placed.has(k)) placed.set(k,[]);
     placed.get(k).push([p,r]);
     return true;
@@ -7165,7 +7921,7 @@ function localPacking(s,c,rad,extra,nearby) {
         fn(p,m,rand);
       }
     }
-    const bridge=role==='chlBridge', grana=role==='thylakoid';
+    const bridge=role==='chlBridge', grana=role==='thylakoid' || role==='thylakoidEnd';
     const step=bridge?33:grana?8:role==='outer'?5.7:role==='surface' && s.json.environment==='plant'?7.8:6.4;
     // Small antenna trimers would otherwise take the available space
     // before a much wider photosystem could fit between them.
@@ -7195,11 +7951,27 @@ function localPacking(s,c,rad,extra,nearby) {
       candidates.push({p,m,t,r,angle:rand()*Math.PI*2});
     });
     if (grana) candidates.sort((a,b)=>b.r-a.r);
-    for (const {p,m,t,r,angle} of candidates) {
-      if (nearby.some(([x,y,z,h])=>len(sub(p,[x,y,z]))<h+r) || !reserve(p,r)) continue;
+    function seat(p,m,angle,t) {
       const normal=scl(m,sign), [a,b]=basis(normal);
       const x=add(scl(a,Math.cos(angle)),scl(b,Math.sin(angle)));
       extra.push(...p,...qFromBasis(x,cross(normal,x),normal),t);
+    }
+    const guest=s.guest;
+    if (guest?.role===role && !guest.placed && candidates.length) {
+      // The molecule a pathway step is about can be too rare for this patch. Seat one copy first.
+      const r=Math.max(1.4,s.info[guest.t].foot);
+      const free=candidates.filter(({p})=>!nearby.some(([x,y,z,h])=>len(sub(p,[x,y,z]))<h+r))
+        .sort((a,b)=>len(sub(a.p,c))-len(sub(b.p,c)));
+      for (const {p,m,angle} of free) {
+        if (!reserve(p,r,grana?String(salt):'')) continue;
+        seat(p,m,angle,guest.t);
+        guest.placed=true;
+        break;
+      }
+    }
+    for (const {p,m,t,r,angle} of candidates) {
+      if (nearby.some(([x,y,z,h])=>len(sub(p,[x,y,z]))<h+r) || !reserve(p,r,grana?String(salt):'')) continue;
+      seat(p,m,angle,t);
       if (bridge) nearby.push([...sub(p,scl(m,s.json.envelopeGap)),r]);
     }
     if (bridge) return; // carve this one rigid model into both leaflets of both membranes
@@ -7278,15 +8050,15 @@ function plantWallPatch(s,c,rad,extra) {
   const t=s.types.findIndex(t=>t.localRole==='wallFiber');
   if (t<0 || Math.abs(plantSurface(s).depth(c))>rad+26) return;
   const [o,n]=plantSurface(s).project(s.patchOrigin), [u,v]=basis(n);
-  for (const [height,angle] of [[12,.34],[25,-.72]]) {
+  for (const [height,angle] of [[12,.80],[23,-.74],[34,.86]]) {
     const dir=add(scl(u,Math.cos(angle)),scl(v,Math.sin(angle))),side=cross(n,dir);
     const delta=sub(c,o),x=dot(delta,dir),y=dot(delta,side);
-    for (let j=Math.floor((y-rad)/24);j<=(y+rad)/24;j++) {
-      const offset=j*24+7*Math.sin(71*j+height);
+    for (let j=Math.floor((y-rad)/19);j<=(y+rad)/19;j++) {
+      const offset=j*19+5*Math.sin(71*j+height);
       for (let i=Math.floor((x-rad)/8.48);i<=(x+rad)/8.48;i++) {
         const a=.27*i+j;
         const [q,m]=plantSurface(s).project(add(o,add(scl(dir,i*8.48),scl(side,offset+3*Math.sin(a)))));
-        if (len(sub(q,c))>rad || (q[1]>-200 && Math.abs(q[0])<580 && Math.abs(q[2])<100)) continue;
+        if (len(sub(q,c))>rad || (q[1]>-200 && Math.abs(q[0])<580 && q[2]>-210 && q[2]<100)) continue;
         const b=nrm(cross(m,add(dir,scl(side,.095*Math.cos(a)))));
         extra.push(...add(q,scl(m,height)),...qFromBasis(cross(b,m),b,m),t);
       }
@@ -7376,7 +8148,7 @@ function updateLocalRegion(s) {
   clearLocalLipids(s);
   const nearby=[];
   for (const [t,ty] of s.types.entries()) {
-    const r=({'2O97':2.3,'3KG2':7,'6QZP':13,'4YBB':13,'2OMF':4,'6WLB':8,'1RCX':6,'1KX5':5})[ty.structure?.id];
+    const r=({'2O97':2.3,'3KG2':7,'7EU7':7,'7MIY':6,'3SOA':8,'6QZP':13,'4YBB':13,'2OMF':4,'6WLB':8,'1TUB':3.2,'1RCX':6,'1KX5':5})[ty.structure?.id];
     if (!r) continue;
     // The baked instances come first within each type.
     for (let j=s.typeStart[t];j<s.typeStart[t]+ty.placed;j++) {
@@ -7384,6 +8156,7 @@ function updateLocalRegion(s) {
       if ((cx-x)**2+(cy-y)**2+(c[2]-z)**2<(rad+26)**2) nearby.push([x,y,z,r]);
     }
   }
+  if (s.guest) s.guest.placed=false;
   const pack=localPacking(s,c,rad,extra,nearby);
   const stack=bodies.find(b=>b.box);
   const sheet=stack && cisternae(stack,c,rad,pack);
@@ -7392,15 +8165,15 @@ function updateLocalRegion(s) {
   const inRegion=s.ctx && c.every((x,i)=>x+rad>=s.ctx.boxLo[i] && x-rad<=s.ctx.boxHi[i]);
   const branch=s.branch && len(sub(c,s.branch.center))<s.branch.extent && Math.abs(s.branch.depth(c))<rad+5 ? s.branch : null;
   const terminal=soma && Math.abs(cx)<450 && Math.abs(cy)<540 && Math.abs(c[2])<370;
-  const terminalCores=terminal && s.ctx ? ['Bouton cytoplasm','Spine cytoplasm'].map(name=>{
-    const v=s.ctx.geo.volumes.find(v=>v.layer===name);
-    return ellipsoidSurface(v.center,v.axes);
-  }) : null;
   const vesicles=terminal ? (s.json.vesicles||[]).filter(([x,y,z,r])=>Math.hypot(cx-x,cy-y,c[2]-z)<rad+r+6):[];
   if (key==='ecoli') {
     for (const t of s.types) if (t.localRole && t.placed) {
       for (let j=s.typeStart[t.id];j<s.typeStart[t.id]+t.placed;j++)
-        if (len(sub(instPos(j),c))<rad+8) pack.anchor(j);
+        if (len(sub(instPos(j),c))<rad+40) {
+          pack.anchor(j);
+          // The efflux pump also pierces the outer membrane.
+          if (t.localRole==='efflux') { const p=instPos(j), m=nrm([0,p[1],p[2]]); nearby.push([...add(p,scl(m,30)),6]); }
+        }
     }
     pack.patch('mesh',[.94,.75,.5],bacterialSurface(s,362));
     pack.patch('outer',[.24,.67,.66],bacterialSurface(s,380));
@@ -7423,7 +8196,12 @@ function updateLocalRegion(s) {
     const synthase=s.types.find(t=>t.structure?.id==='6WLB');
     if (synthase) for (let j=s.typeStart[synthase.id];j<s.typeStart[synthase.id]+synthase.placed;j++)
       if (len(sub(instPos(j),c))<rad+16) pack.anchor(j);
-    pack.patch('surface',[.31,.75,.66],plantSurface(s));
+    const door=s.json.doorways, mouth=door && door.radius+door.flare;
+    const open=p=>!door || Math.abs(p[0]-door.pores[0][0])>400 || door.pores.every(([a,b])=>Math.hypot(p[0]-a,p[2]-b)>mouth+6);
+    pack.patch('surface',[.31,.75,.66],plantSurface(s),open);
+    // The neighbor's membrane faces this cell across the shared wall.
+    if (door && Math.abs(cx)<1750 && c[2]>-1650) pack.patch('surface',[.37,.71,.81],{
+      depth:p=>p[1]-door.top, project:p=>[[p[0],door.top,p[2]],[0,-1,0]]},open);
     plantWallPatch(s,c,rad,extra);
   }
   const interiors=[];
@@ -7445,15 +8223,21 @@ function updateLocalRegion(s) {
 
     const disks=[], folds=[];
     if (chl) {
-      for (const [host,x,y,z,width,tilt] of s.json.grana||[]) {
-        if (host!==b.center[0] || Math.abs(x-cx)>rad+width || Math.abs(y-cy)>rad+65) continue;
-        const inDisk=p=>((p[0]-x)/width)**2+((p[2]-z)/183)**2<1;
-        const level=p=>y+tilt*(p[0]-x);
-        disks.push({inDisk,level});
+      const [half,repeat]=s.json.granaSpacing||[15,60];
+      const grana=(s.json.grana||[]).filter(g=>g[0]===b.center[0]);
+      for (const g of grana) {
+        const [host,X,Y,Z,width,tilt,axis]=g;
+        if (len(sub([X,Y,Z],c))>rad+width+65) continue;
+        const F=p=>stackFrame(axis,p), [x,y,z]=F([X,Y,Z]);   // the frame is its own inverse
+        const inDisk=p=>{const q=F(p);return ((q[0]-x)/width)**2+((q[2]-z)/183)**2<1;};
+        const level=q=>y+tilt*(q[0]-x), height=p=>{const q=F(p);return Math.abs(q[1]-level(q));};
+        disks.push({inDisk,height});
         for (const side of [-1,1]) {
-          const n=nrm([-side*tilt,side,0]);
-          pack.patch('thylakoid',[.55,.75,.31],{
-            depth:p=>level(p)+side*15-p[1],project:p=>[[p[0],level(p)+side*15,p[2]],n]
+          const n=F(nrm([-side*tilt,side,0]));
+          const end=!grana.some(h=>{const q=F(h.slice(1,4));return Math.abs(q[0]-x)<60 && Math.abs(q[2]-z)<60 && Math.abs(q[1]-y-side*repeat)<repeat*.4;});
+          pack.patch(end?'thylakoidEnd':'thylakoid',[.55,.75,.31],{
+            depth:p=>{const q=F(p);return level(q)+side*half-q[1];},
+            project:p=>{const q=F(p);return [F([q[0],level(q)+side*half,q[2]]),n];}
           },inDisk,-1,Math.imul(Math.round(y*10)+side,16127)); // OPM +Z faces the lumen
         }
       }
@@ -7523,10 +8307,12 @@ function updateLocalRegion(s) {
       if (vac) return sap?'blocked':'sap';
       if (chl) {
         if (d<(s.json.envelopeGap||22)+6) return 'blocked';
+        if (s.json.starch?.some(g=>inGrain(g,x,y,z,4))) return 'blocked';
         for (const disk of disks) if (disk.inDisk(p)) {
-          const h=Math.abs(y-disk.level(p));
-          if (h<12) return 'lumen';
-          if (h<23) return 'blocked';
+          const h=disk.height(p);
+          const half=(s.json.granaSpacing||[15])[0];
+          if (h<half-3) return 'lumen';
+          if (h<half+(s.json.granaSpacing?2.6:8)) return 'blocked';
         }
         return 'stroma';
       }
@@ -7536,22 +8322,38 @@ function updateLocalRegion(s) {
       }
       return d>40?'nuclear':d<30?'erFluid':'blocked';
     }
-    if (terminal && Math.abs(y)<420) {
+    if (terminal && y>-420 && y<530) {
       const h=Math.abs(y);
       if (h<42 || (y<0 && s.polymerMask(x,y,z,1.5))) return 'blocked';
-      if (vesicles.some(([a,b,d,r])=>(x-a)**2+(y-b)**2+(z-d)**2<(r+4)**2)) return 'blocked';
-      const core=terminalCores?.[y>0?0:1];
-      if (core ? core.depth(p)>0 : y>0 ? (x/302)**2+((h-207)/231)**2+(z/205)**2<1 :
-          (x/233)**2+((h-176)/164)**2+(z/192)**2<1) return '';
+      if (vesicles.some(([a,b,d,r])=>(x-a)**2+(y-b)**2+(z-d)**2<(r+7)**2)) return 'blocked'; // leave room for the protein coat
+      if (terminalDepth(x,y,z)>6) return '';
     }
     if (soma) {
       if (branch?.depth(p)>5 || shaft?.depth(p)>5 || soma.depth(p)>5) return '';
       return 'blocked';
     }
+    const door=s.json.doorways;
+    if (door && Math.abs(x+428)<240 && z>-170 && z<30) {
+      // Keep the fluid out of the ER strand and the tubules that feed it.
+      const h=Math.abs(y-door.top/2)-door.top/2;
+      if (h>0 && door.pores.some(([a,b])=>Math.hypot(x-a,z-b)<door.tube+4+h*h*.006)) return 'blocked';
+      if (Math.abs(h-68)<23 && Math.min(Math.hypot(h-68,z+12),Math.hypot(h-68,z+92))<22) return 'blocked';
+    }
+    if (door && y>door.top+5 && Math.abs(x)<1750 && z>-1650) return '';
     // Preserve the view up into the synthase lobes from the cytoplasmic side.
     if (Math.abs(cx+10)<24 && Math.abs(cy)<16 && Math.abs(c[2])<25 &&
         y<0 && Math.hypot(x+10,z)<32-.12*y) return 'blocked';
     return plantSurface(s).depth(p)>5?'':'blocked';
+  }
+  // Seat the molecule of a pathway step before the crowd around it.
+  const guest=s.guest;
+  if (guest && !guest.placed) for (let i=0;i<600 && !guest.placed;i++) {
+    const h=1-2*(i%60+.5)/60, a=i*2.39996, d=Math.min(rad*.5,4+Math.floor(i/60)*5), w=Math.sqrt(1-h*h)*d;
+    const p=[cx+w*Math.cos(a),cy+w*Math.sin(a),c[2]+h*d], size=s.types[guest.t].r_eff||s.info[guest.t].proxyR;
+    if (medium(p)!==guest.role || carve?.(...p,Math.min(size,3)) || !pack.reserve(p,size)) continue;
+    extra.push(...p,0,0,0,1,guest.t);
+    nearby.push([...p,size]);
+    guest.placed=true;
   }
   // Stream the measured volumes separately. Reuse the cytosol sampler
   // for illustrative roles only, never for a second copy of a packed pool.
@@ -7766,12 +8568,13 @@ function compartmentViews(s,counts) {
       }
       if (plant) {
         body('vacuole','Vacuole overview','Vacuole',34000);
-        at('sap','Cell sap',[1900,-8100,0],23,1,'Water fills the vacuole. Blue represents a sparse sample of water, mint represents ions and gold represents sugars. The ratio is illustrative.');
-        at('tonoplast','Vacuole membrane',[1900,-2870,0],106,3,'Look for TIP water channels, TPC1 ion channels and proton pumps in the boundary between cell sap and cytoplasm.');
+        at('sap','Cell sap',[1500,-8100,0],23,1,'Water fills the vacuole. Blue represents a sparse sample of water, mint represents ions and gold represents sugars. The ratio is illustrative.');
+        at('tonoplast','Vacuole membrane',bodies.find(b=>b.name==='Vacuole')?.landmark||[1900,-2870,0],106,3,'Look for TIP water channels, TPC1 ion channels and proton pumps in the boundary between cell sap and cytoplasm.');
         at('envelope','Chloroplast envelope',[0,-552,0],110,3,'The coral TOC-TIC complex spans both membranes. This green algal model (7XZI) illustrates the route for incoming proteins. Smaller channels and transporters handle metabolites.');
         const disk=j.grana?.filter(([host,x])=>host===0 && x>280)
           .sort((a,b)=>Math.abs(a[2]+1390)-Math.abs(b[2]+1390))[0];
         if (disk) at('grana','Thylakoids',disk.slice(1,4),125,disk[3]+2,'Gold antenna complexes collect light. Teal photosystem II and coral cytochrome b6f take part in electron transfer. Their positions are illustrative.');
+        if (j.doorways) landmark('doorway','Doorways to the next cell',10);
         landmark('chloroplast','Chloroplast',5);
         landmark('stroma','Rubisco',6);
         landmark('wall','Cell wall',0);
@@ -7836,7 +8639,7 @@ function buildCompartmentRows() {
   // stops. Bookmarks and links still use their original scene indices.
   const anatomy=['extracellular','flagella','wall','outer','inner','plasma_membrane','membrane','cortex','cytosol','cytoplasm',
     'nucleus','chromatin','nucleoid','chromosome','plasmid','ribosome','er_membrane','golgi',
-    'mito_matrix','cristae','granule','chloroplast','envelope','grana','stroma','vacuole','tonoplast','sap','axon','terminal','cleft','receptor','dendrite','receiver','receiver_er_membrane','receiver_golgi'];
+    'mito_matrix','cristae','granule','doorway','chloroplast','envelope','grana','stroma','vacuole','tonoplast','sap','axon','terminal','cleft','receptor','dendrite','receiver','receiver_er_membrane','receiver_golgi'];
   const rank=key=>anatomy.includes(key)?anatomy.indexOf(key):anatomy.length;
   for (const [key,view] of [...s.destinations].sort(([a],[b])=>rank(a)-rank(b))) {
     const b=document.createElement('button');
@@ -7896,6 +8699,13 @@ function roughERCenter(g) {
   const sh=g.erSheets[1] || g.erSheets[0];
   return add(g.SH.nucSurf(sh.u0),scl(sh.u0,sh.d));
 }
+// A compartment row names what a molecule sits in. The authored scenes name their stops after
+// the sight itself. Without this a row fell back to the mean position of its molecules, which
+// for a closed membrane is the middle of the cell.
+const GO_ALIAS = { outer_membrane:'outer', inner_membrane:'inner', periplasm:'wall', flagellum:'flagella',
+  thylakoid:'grana', thylakoid_lumen:'grana', chloroplast_envelope:'envelope', vacuole:'sap', cell_wall:'wall',
+  mito_outer_membrane:'mito_matrix', mito_inner_membrane:'cristae', mito_ims:'mito_matrix', er_lumen:'er_membrane',
+  synaptic_cleft:'cleft', vesicle:'terminal', cortex:'cleft' };
 function goCompartment(key) {
   track('compartment', key);
   if (scene) scene.loopView=false;
@@ -7906,6 +8716,7 @@ function goCompartment(key) {
   for (const b of $('landmarks').children) b.setAttribute('aria-pressed','false');
   $('landmarkNote').hidden = true;
   S.focus=null;
+  if (!s.destinations?.has(key) && s.destinations?.has(GO_ALIAS[key])) key=GO_ALIAS[key];
   const v=s.destinations?.get(key);
   const button=document.querySelector('[data-go-key="'+CSS.escape(key)+'"]');
   if (v?.index!=null) { s.featureButtons[v.index].click(); markView(button); return; }
@@ -7934,7 +8745,7 @@ function goCompartment(key) {
   if (g && key === 'nucleus') {
     $('landmarkNote').hidden = false;
     $('landmarkNote').textContent = 'Nuclear section with illustrative chromatin domains and nucleoli. Choose Chromatin close-up for molecular detail.';
-    tgt = g.N.center.slice();
+    tgt = [g.N.center[0], g.N.center[1], g.planeZ ?? g.N.center[2]];
     const [rx,ry,rz] = g.N.radii, [tx,ty]=halfFov();
     dist=1.15*Math.max(Math.hypot(rx/tx,rz),Math.hypot(ry/ty,rz));
   }
@@ -8026,15 +8837,20 @@ function setupComplexes(s) {
   filter.onchange=()=>{if (PW.active?.multimer) highlight();};
   btn.onclick=()=>PW.active?.multimer ? clearPathway() : highlight();
 }
-function setPathway(p) {
-  track('pathway', p && p.name ? p.name : '');
-  $('complexBtn').textContent = p.multimer ? 'Clear complexes' : 'Highlight complexes';
-  PW.active = p; PW.set = new Set(p.types);
+function lightTypes(types, owner) { // keep these molecule types in color and ghost the rest
+  PW.active = owner; PW.set = new Set(types);
   const data = new Float32Array(Math.ceil(scene.nt / 2048) * 2048 * 4);
-  for (const t of p.types) if (t < scene.nt) data[t * 4] = 1;
+  for (const t of types) if (t < scene.nt) data[t * 4] = 1;
   if (PW.tex) gl.deleteTexture(PW.tex);
   PW.tex = floatTex(data, Math.max(scene.nt, 1), 2048);
   S.highlight = -1;
+  LB.timer = 1; dirty = true;
+}
+function setPathway(p) {
+  track('pathway', p && p.name ? p.name : '');
+  $('complexBtn').textContent = p.multimer ? 'Clear complexes' : 'Highlight complexes';
+  if (WALK.route) endWalk();
+  lightTypes(p.types, p);
   if (p.multimer) {
     $('pwInfo').hidden = true;
     LB.timer = 1; dirty = true;
@@ -8045,7 +8861,7 @@ function setPathway(p) {
   const by = new Map();
   for (const t of p.types) { const ty = scene.types[t]; if (!ty) continue; const k = compName(compKeyOf(t)); if (!by.has(k)) by.set(k, []); by.get(k).push(t); }
   const groups = [...by.entries()].map(([k, ts]) => `<div class="pwgrp"><b>${esc(k)}</b> ${ts.sort((a, b) => (scene.types[b].copies || 0) - (scene.types[a].copies || 0)).map((t) => `<a href="#" data-pwt="${t}" title="${esc(scene.types[t].name)}">${esc(scene.types[t].gene || scene.types[t].name.slice(0, 18))}</a>`).join(' ')}</div>`).join('');
-  $('pwInfo').innerHTML = `<h4>${esc(p.name)}</h4><p class="hint">${esc(p.top)} · ${p.types.length} of this cell's molecule kinds take part (Reactome lists ${p.proteins_in_pathway} human proteins). Highlighted where they sit; everything else is ghosted.</p>${groups}<p class="row"><a href="${esc(p.url)}" target="_blank" rel="noopener">Open in Reactome</a> <button id="pwClear" class="ghost">Clear</button></p>`;
+  $('pwInfo').innerHTML = `<h4>${esc(p.name)}</h4><p class="hint">${esc(p.top)} · ${p.types.length} of this cell's molecule kinds take part (Reactome lists ${p.proteins_in_pathway} human proteins). Highlighted where they sit; everything else is ghosted.</p>${groups}<p class="row"><a href="${esc(p.url)}" target="_blank" rel="noopener">Open in Reactome</a> ${p.steps ? '<button id="pwWalk">Walk through it</button> ' : ''}<button id="pwClear" class="ghost">Clear</button></p>`;
   $('pwInfo').hidden = false;
   LB.timer = 1; dirty = true;
   renderPathwayList();
@@ -8062,6 +8878,7 @@ $('pwTop').addEventListener('change', renderPathwayList);
 $('pwList').addEventListener('click', (e) => { const b = e.target.closest('[data-pw]'); if (!b) return; const p = PW.data.pathways.find((x) => x.id === b.dataset.pw); if (p) setPathway(p); });
 $('pwInfo').addEventListener('click', (e) => {
   if (e.target.id === 'pwClear') { clearPathway(); return; }
+  if (e.target.id === 'pwWalk') { startWalk(reactomeRoute(PW.active)); return; }
   const a = e.target.closest('[data-pwt]');
   if (a) { e.preventDefault(); selectType(+a.dataset.pwt); }
 });
@@ -8072,6 +8889,9 @@ $('pwInfo').addEventListener('click', (e) => {
 // ------------------------------------------------------------------------------------------------
 const CT = { on: false, paused: false, i: 0, stops: [], t: 0, dwell: 9, phase: 'idle', legs: [] };
 function ctStops(s) {
+  return ctStopList(s).map(st => { const p = S.simple && plainStop(st.title); return p ? {...st, title:p[0], text:esc(p[1]), key:st.title} : st; });
+}
+function ctStopList(s) {
   const J = s.json, cx = s.ctx, nm = (J.organism && J.organism.name) || 'this cell';
   const nTypes = s.nt, nMol = (s.base ? s.base.n : s.n);
   const st = [];
@@ -8091,7 +8911,7 @@ function ctStops(s) {
     st.push({ title: 'A bacterium without a cell wall', text: `<b>${fmt(nMol)}</b> modeled molecules of <b>${nTypes}</b> kinds. Mycoplasma relies on a flexible membrane instead of a rigid cell wall.`, v: view(c, R * 2.6, 0.5, 0.35, null) });
     st.push({ title: 'Cut open', text: 'A cut through the middle shows the crowded interior: ribosomes, enzymes and the chromosome in a space where molecules nearly touch.', v: view(c, R * 1.6, 0.1, 0.1, { axis: 'z', pos: 0 }) });
     st.push({ title: 'The membrane', text: 'Adhesins on the outer face help the bacterium hold on to the airway lining. Look for proteins projecting past the two rows of lipid heads.', v: view(add(c, [0, (J.cell?.radius || R*.5) - 2, 0]), R * 0.35, 0.5, 0.3, { axis: 'z', pos: 0 }) });
-    st.push({ title: 'Back out', text: 'The cell has no nucleus. Its chromosome shares the same crowded space as the ribosomes that make proteins. Double-tap to explore.', v: view(c, R * 2.4, 1.2, 0.3, null) });
+    st.push({ title: 'Back out', text: 'The cell has no nucleus. Its chromosome shares the same crowded space as the ribosomes that make proteins. Double-tap to explore.', v: view(c, R * 2.4, 0.35, 0.35, null) });
     return st;
   }
   const C = J.context, g = cx.geo, SH = g.SH, R = Math.max(...g.R);
@@ -8156,7 +8976,7 @@ function ctStops(s) {
   const T = J.templates && J.templates.nucleus;
   st.push({ id:'envelope', title: 'The nuclear envelope', text: 'A double membrane wraps the genome. Nuclear pores, each about 110 nm across, are the only gates between nucleus and cytoplasm.', v: view(ns, 1100, 0.2, 0.15, { axis: 'z', pos: 0 }) });
   st.push({ title: 'Chromatin', text: T ? `DNA wound on histones: nucleosomes (PDB 1KX5) in irregular clutches, <b>${fmt(T.nucleosomes)}</b> in every ${T.tile_nm} nm block, among nuclear proteins at their measured abundance.` : 'The genome fills the nucleus as chromatin.', v: view(nIn, 380, 0.4, 0.2, { axis: 'z', pos: 0 }) });
-  st.push({ title: 'Your turn', text: 'Double-tap or double-click a structure to fly closer. A focus box reveals finer details where available.', v: view(cx.center.slice(), wholeD * 0.95, 1.1, 0.3, { axis: 'z', pos: 0 }) });
+  st.push({ title: 'Your turn', text: 'Double-tap or double-click a structure to fly closer. A focus box reveals finer details where available.', v: view(cx.center.slice(), wholeD, 0.35, fibro ? .85 : .35, { axis: 'z', pos: 0 }) });
   return st;
 }
 function ctApplyClip(c) {
@@ -8174,6 +8994,7 @@ function ctGo(i) {
   } else if (!st.map) leaveContactMap();
   $('ctTitle').textContent = st.title;
   $('ctText').innerHTML = st.text;
+  if (S.simple) gloss($('ctText'), 3);
   const height = canvas.clientHeight;
   const room = Math.max(height*.4,height-$('ctour').offsetHeight-72);
   const aspect = canvas.clientWidth/height;
@@ -8197,6 +9018,7 @@ function ctGo(i) {
   } else CT.legs.push({ to: { target: v.target, dist: v.dist, yaw: v.yaw, pitch: v.pitch }, dur: 2.6, clip: true });
   CT.phase = 'fly'; CT.t = 0;
   if (!CT.legs.some((l) => l.clip)) ctApplyClip(v.clip);
+  $('ctSize').textContent = sizeLine(v.dist);
   $('ctStep').textContent = `Stop ${CT.i + 1} of ${CT.stops.length}`;
   $('ctPrev').disabled = CT.i === 0;
   $('ctNext').textContent = CT.i === CT.stops.length - 1 ? 'Finish' : 'Next';
@@ -8220,11 +9042,12 @@ function ctTick(dt) {
     else if (!scene.json.contact && !scene.json.illustration) cam.yaw += dt * .024;
     dirty = true; // slow drift, like a camera on a dolly
     $('ctProg').style.width = (100 * Math.min(1, CT.t / CT.dwell)).toFixed(1) + '%';
-    if (CT.t >= CT.dwell) { if (CT.i < CT.stops.length - 1) ctGo(CT.i + 1); else ctEnd(); }
+    if (CT.t >= CT.dwell) { if (CT.i < CT.stops.length - 1) ctGo(CT.i + 1); else ctFinish(); }
   }
 }
 function ctPause(p) { CT.paused = p; $('ctPlay').textContent = p ? 'Resume' : 'Pause'; if (!p && CT.phase === 'dwell') CT.t = Math.min(CT.t, CT.dwell - 3); }
 function ctStart() {
+  if (WALK.route) endWalk();
   if (ANIM.playing) stopAnim();
   if (!scene) return;
   if (scene.reference) { scene.reference = false; applyCompartments(); }
@@ -8233,13 +9056,15 @@ function ctStart() {
   F.shift = 0;
   F.aspect = canvas.clientWidth/canvas.clientHeight;
   CT.stops = ctStops(scene);
-  for (const stop of CT.stops) stop.wide = !!scene.ctx && stop.v.dist > scene.ctx.R*2;
+  for (const stop of CT.stops) stop.wide = !!scene.ctx && !scene.authored && stop.v.dist > scene.ctx.R*2;
   CT.paused = false;
   CT.prevLabels = S.labelMode; if (S.labelMode && S.labelMode !== 'off') S.labelMode = scene.json.illustration ? 'infection' : 'compartments';
   $('ctour').hidden = false; $('ctPlay').textContent = 'Pause';
   ctGo(0);
 }
 function ctEnd() { if (scene) scene.loopView=false; S.highlight = -1; dirty = true; if (CT.labelsBefore) { S.labelMode = CT.labelsBefore; CT.labelsBefore = null; } CT.on = false; $('ctour').hidden = true; document.body.classList.remove('touring'); if (CT.prevLabels) S.labelMode = CT.prevLabels; }
+// Finishing a tour glides back to the opening view. End tour leaves the camera where it is.
+function ctFinish() { ctEnd(); if (scene) homeView(); }
 $('qInfo').onclick = () => {
   const counts = new Map();
   for (const t of scene?.types || []) {
@@ -8249,13 +9074,390 @@ $('qInfo').onclick = () => {
   $('evidence').textContent = (scene?.json.organism?.name || 'Current scene')+' · molecule types by source · '+
     [...counts].map(([source,count])=>source+' '+count).join(' / ');
   for (const a of $('about').querySelectorAll('a')) { a.target='_blank'; a.rel='noopener'; }
+  showShapeCredit();
   $('about').showModal();
 };
 $('qTour').addEventListener('click', () => (CT.on ? ctEnd() : ctStart()));
-$('ctNext').addEventListener('click', () => { if (CT.i >= CT.stops.length - 1) ctEnd(); else { ctPause(false); ctGo(CT.i + 1); } });
+$('ctNext').addEventListener('click', () => { if (CT.i >= CT.stops.length - 1) ctFinish(); else { ctPause(false); ctGo(CT.i + 1); } });
 $('ctPrev').addEventListener('click', () => { ctPause(false); ctGo(CT.i - 1); });
 $('ctPlay').addEventListener('click', () => ctPause(!CT.paused));
 $('ctExit').addEventListener('click', ctEnd);
+
+// ------------------------------------------------------------------------------------------------
+// Normal and Advanced. Normal uses everyday wording (plain.json) and the main controls. Advanced
+// keeps the technical captions, evidence rows and every control. The choice stays in this browser.
+// ------------------------------------------------------------------------------------------------
+const PLAIN = { data: null };
+async function loadPlain() {
+  for (const [name, put] of [['plain.json', d => { PLAIN.data = d; }], ['routes.json', d => { WALK.data = d.routes; }]]) {
+    try {
+      const r = await fetch(name, { cache: 'no-cache' });
+      if (r.ok) put(await r.json());
+    } catch (e) { /* the technical wording still works */ }
+  }
+  if (!scene) return;
+  labelLandmarks(); renderRoutes();
+  const first = scene.authored && scene.json.views[scene.json.home ?? 0];
+  if (first) setNote(first.title, scene.json.caption || '');
+  if (S.selType != null && !$('info').hidden) showInfo(S.selType, S.selIdx);
+}
+function cellId() { return $('sceneSel').value || (scene?.json.environment ?? ''); }
+function plainStop(title) {
+  const d = PLAIN.data?.tours;
+  return d ? d[cellId()]?.[title] || d.shared[title] || null : null;
+}
+function setNote(title, text) {
+  const note = $('landmarkNote'), p = S.simple && plainStop(title);
+  note.dataset.title = title; note.dataset.text = text;
+  note.textContent = p ? p[1] : text;
+  if (S.simple) gloss(note, 3);
+}
+function labelLandmarks() {
+  for (const b of $('landmarks').children) {
+    if (!b.dataset.title) continue;
+    const p = S.simple && plainStop(b.dataset.title);
+    b.textContent = p ? p[0] : b.dataset.title;
+    // Repeated structure close-ups have no everyday caption, so Normal leaves them out.
+    b.hidden = S.simple && !!PLAIN.data && !p;
+  }
+}
+function setMode(simple, keep=true) {
+  S.simple = simple;
+  document.body.classList.toggle('simple', simple);
+  for (const b of $('modeRow').children) b.setAttribute('aria-pressed', String((b.dataset.mode === 'normal') === simple));
+  if (keep) { try { localStorage.setItem('holocyte-mode', simple ? 'normal' : 'advanced'); } catch (e) { /* ignore */ } }
+  showStats();
+  labelLandmarks();
+  const note = $('landmarkNote');
+  if (note.dataset.text) setNote(note.dataset.title, note.dataset.text);
+  if (scene && S.selType != null && !$('info').hidden) {
+    const top = $('panel').scrollTop, open = !$('panel').classList.contains('collapsed');
+    const group = [...$('panelNav').children].find(b => b.getAttribute('aria-pressed') === 'true')?.getAttribute('aria-controls');
+    showInfo(S.selType, S.selIdx);
+    panelGroup(group); setPanel(open); $('panel').scrollTop = top;
+  }
+  if (scene) renderPathwayList();
+  dirty = true;
+}
+$('modeRow').addEventListener('click', e => { const b = e.target.closest('[data-mode]'); if (b) setMode(b.dataset.mode === 'normal'); });
+{
+  let mode = new URLSearchParams(location.search).get('ui'); // ?ui=advanced for links and tests
+  if (!mode) { try { mode = localStorage.getItem('holocyte-mode'); } catch (e) { /* storage blocked */ } }
+  S.simple = mode !== 'advanced';
+  document.body.classList.toggle('simple', S.simple);
+}
+
+const HAIR = 80000; // nm, a typical human hair
+const round2 = n => { const k = 10 ** Math.max(0, Math.floor(Math.log10(n)) - 1); return Math.round(n / k) * k; };
+function lengthWords(nm) {
+  if (nm >= 1000) return (nm >= 10000 ? Math.round(nm / 1000) : (nm / 1000).toFixed(1).replace(/\.0$/, '')) + ' µm';
+  return (nm >= 10 ? Math.round(nm) : nm.toFixed(1)) + ' nm';
+}
+function hairWords(nm) {
+  const n = HAIR / nm;
+  if (n < .75) return 'wider than a human hair';
+  if (n < 1.4) return 'about as wide as a human hair';
+  if (n < 2.6) return 'about half as wide as a human hair';
+  return `${round2(n).toLocaleString()} of them would fit across a human hair`;
+}
+function sizeLine(dist) { // how much of the world the current stop shows
+  const nm = 2 * dist * Math.tan(cam.fov / 2) * canvas.clientWidth / canvas.clientHeight;
+  const n = HAIR / nm;
+  return `This view is about ${lengthWords(nm)} wide` + (n < 2.6 ? `, ${hairWords(nm)}.` : `. A human hair is ${round2(n).toLocaleString()} times wider.`);
+}
+function plainRows(ty, inf) {
+  const st = ty.structure || {}, rows = [], place = PLAIN.data?.places?.[ty.compartment];
+  rows.push(['Where', esc(place ? place[0].toUpperCase() + place.slice(1) : compName(ty.compartment || ''))]);
+  const wide = 2 * inf.radius;
+  if (ty.kind !== 'illustration') rows.push(['Size', `About ${lengthWords(wide)} across. ${hairWords(wide)[0].toUpperCase() + hairWords(wide).slice(1)}.`]);
+  if (st.oligomer > 1) rows.push(['Built from', `${st.oligomer} protein chains that work as one`]);
+  const n = scene.typeCount[S.selType ?? -1] ?? 0, tile = scene.json.templates?.cytosol?.tile_nm;
+  if (ty.tileCopies && tile) rows.push(['How many', `About ${ty.tileCopies.toLocaleString()} in every cube ${tile} nm wide`]);
+  else if (ty.copies > 1) rows.push(['How many', `${Math.max(1, Math.round(ty.copies)).toLocaleString()} in the part of the cell packed molecule by molecule`]);
+  const src = st.source || '';
+  rows.push(['Shape', src.startsWith('PDB') ? `Measured in an experiment${st.id ? ` (<a href="https://www.rcsb.org/structure/${encodeURIComponent(st.id)}" target="_blank" rel="noopener">see it</a>)` : ''}` :
+    src.startsWith('AlphaFold') ? 'Predicted by a computer from its sequence (AlphaFold)' : 'Drawn as a simple stand-in']);
+  return rows;
+}
+
+// Everyday definitions: the first use of a listed word in a block becomes a button.
+let glossRx = null;
+function gloss(el, most) {
+  const words = PLAIN.data?.glossary;
+  if (!words) return;
+  glossRx ??= new RegExp('\\b(' + Object.keys(words).sort((a, b) => b.length - a.length).join('|') + ')(s?)\\b', 'i');
+  const seen = new Set(), walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+  while (walk.nextNode()) if (!walk.currentNode.parentElement.closest('a,button')) nodes.push(walk.currentNode);
+  for (let node of nodes) for (;;) {
+    let m = null, from = 0;
+    while ((m = glossRx.exec(node.data.slice(from)))) {
+      const key = Object.keys(words).find(k => k.toLowerCase() === m[1].toLowerCase());
+      // Short capitals such as ER must match exactly, or ordinary words would light up.
+      if (!seen.has(key) && (key === key.toLowerCase() || key === m[1])) { m.key = key; m.index += from; break; }
+      from += m.index + m[0].length; m = null;
+    }
+    if (!m || seen.size >= most) break;
+    seen.add(m.key);
+    const rest = node.splitText(m.index), b = document.createElement('button');
+    b.className = 'gl'; b.dataset.term = m.key; b.textContent = m[0]; b.title = words[m.key];
+    node = rest.splitText(m[0].length);
+    rest.replaceWith(b);
+  }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest?.('.gl'), pop = $('glPop');
+  if (!b || pop.dataset.term === b.dataset.term && !pop.hidden) { pop.hidden = true; return; }
+  pop.dataset.term = b.dataset.term;
+  pop.innerHTML = `<b>${esc(b.dataset.term)}</b> ${esc(PLAIN.data.glossary[b.dataset.term])}`;
+  pop.hidden = false;
+  const r = b.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+  pop.style.left = clamp(r.left + r.width / 2 - w / 2, 8, innerWidth - w - 8) + 'px';
+  pop.style.top = (r.top - h - 8 > 8 ? r.top - h - 8 : r.bottom + 8) + 'px';
+});
+
+// ------------------------------------------------------------------------------------------------
+// Choose a cell: a button that always names the current cell, and a sheet of cards.
+// ------------------------------------------------------------------------------------------------
+function showCellName() {
+  const x = SCENES.find(y => y.id === $('sceneSel').value);
+  $('organism').textContent = x && scenePathFor(x.id) === sceneBase ? x.name : scene?.json.organism?.name || x?.name || 'Unnamed scene';
+  const img = $('cellThumb');
+  if (x) { img.hidden = false; img.onerror = () => { img.hidden = true; }; img.src = `thumbs/${x.id}.webp`; } else img.hidden = true;
+  for (const c of document.querySelectorAll('.cellcard')) c.setAttribute('aria-current', String(c.dataset.cell === x?.id));
+}
+function buildCellCards() {
+  $('cellBtn').disabled = SCENES.length < 2;
+  $('cellGrid').innerHTML = SCENES.map(x => `<button class="cellcard" data-cell="${esc(x.id)}">
+    <img src="thumbs/${esc(x.id)}.webp" alt="" loading="lazy" onerror="this.remove()"><b>${esc(x.name)}</b><span>${esc(x.sub || '')}</span></button>`).join('');
+}
+function openCells() {
+  if (SCENES.length < 2) return;
+  $('cells').showModal();
+  document.body.classList.remove('newhere');
+  try { localStorage.setItem('holocyte-cells-seen', '1'); } catch (e) { /* ignore */ }
+}
+$('cellBtn').addEventListener('click', openCells);
+$('cells').addEventListener('click', e => {
+  const b = e.target.closest('.cellcard');
+  if (b) {
+    $('cells').close();
+    if (b.dataset.cell !== $('sceneSel').value) { $('sceneSel').value = b.dataset.cell; $('sceneSel').dispatchEvent(new Event('change')); }
+  } else if (e.target === $('cells') || e.target.closest('.cellclose')) $('cells').close();
+});
+try { if (localStorage.getItem('holocyte-cells-seen') !== '1') document.body.classList.add('newhere'); } catch (e) { /* ignore */ }
+
+// ------------------------------------------------------------------------------------------------
+// Pathway walks: step from one molecule to the next in the order a pathway uses them. routes.json
+// holds plain-language walks for every cell. Human cells add Reactome's own reaction order.
+// ------------------------------------------------------------------------------------------------
+const WALK = { data: null, route: null, i: 0, timer: 0, serial: 0 };
+function stepType(st) { // same rule as scripts/build_routes.py
+  const types = scene.types, up = v => (v || '').toUpperCase();
+  const pick = test => { // one gene can sit in several compartments: take a copy that is already loaded
+    const all = types.map((t, i) => i).filter(i => test(types[i]));
+    return all.find(i => scene.typeCount[i]) ?? all.find(i => types[i].compartment !== 'nucleus') ?? all[0] ?? -1;
+  };
+  for (const g of st.g || []) {
+    let i = pick(t => up(t.gene) === g);
+    if (i < 0) i = pick(t => (t.components || []).some(c => up(c.gene) === g));
+    if (i >= 0) return i;
+  }
+  return st.n ? types.findIndex(t => new RegExp(st.n, 'i').test(t.name)) : -1;
+}
+function sceneRoutes() {
+  if (!scene || !WALK.data) return [];
+  if (scene.routes) return scene.routes;
+  const id = cellId();
+  return scene.routes = WALK.data.filter(r => !r.only || r.only.includes(id)).map(r => ({
+    ...r, steps: r.steps.map(st => ({ title: st.t, text: st.x, view: st.v, type: stepType(st) })) }))
+    .filter(r => { const n = r.steps.filter(x => x.type >= 0).length; return n >= 3 && n / r.steps.length >= .58; });
+}
+function reactomeRoute(p) {
+  const names = PW.data.reactions || {};
+  return { id: p.id, name: p.name, tech: p.top, url: p.url, reactome: true,
+    plain: 'Steps follow the order in which Reactome lists the reactions.',
+    steps: p.steps.map(([rid, ...ts]) => ({ title: names[rid] || rid, text: '', type: ts[0], also: ts.slice(1), url: `https://reactome.org/content/detail/${rid}` })) };
+}
+function routesWith(t) { // walks that include this molecule, curated first
+  const same = i => i === t || (i >= 0 && scene.types[i].uniprot && scene.types[i].uniprot === scene.types[t].uniprot);
+  const out = sceneRoutes().map(r => ({ r, i: r.steps.findIndex(st => same(st.type)) })).filter(x => x.i >= 0);
+  const more = (PW.data?.pathways || []).filter(p => p.steps && p.types.includes(t))
+    .map(p => ({ p, i: p.steps.findIndex(st => st.slice(1).includes(t)) })).filter(x => x.i >= 0)
+    .sort((a, b) => a.p.types.length - b.p.types.length);
+  return [out, more];
+}
+function showRoutesFor(t) {
+  const el = $('infoRoutes'), [main, more] = routesWith(t);
+  el.hidden = !main.length && !more.length;
+  if (el.hidden) return;
+  const row = (attr, name, i, n) => `<button class="rtbtn" ${attr}><b>${esc(name)}</b><small>Step ${i + 1} of ${n}</small><span>Follow</span></button>`;
+  const shown = more.slice(0, S.simple ? (main.length ? 0 : 3) : 8);
+  el.innerHTML = `<h3>Part of a pathway</h3>` +
+    main.map(({ r, i }) => row(`data-route="${esc(r.id)}" data-step="${i}"`, S.simple ? r.name : r.tech, i, r.steps.length)).join('') +
+    shown.map(({ p, i }) => row(`data-rx="${esc(p.id)}" data-step="${i}"`, p.name, i, p.steps.length)).join('');
+}
+$('infoRoutes').addEventListener('click', e => {
+  const b = e.target.closest('.rtbtn');
+  if (!b) return;
+  const r = b.dataset.route ? sceneRoutes().find(x => x.id === b.dataset.route) : reactomeRoute(PW.data.pathways.find(x => x.id === b.dataset.rx));
+  startWalk(r, +b.dataset.step);
+});
+function renderRoutes() {
+  const list = sceneRoutes();
+  $('routeSec').hidden = !list.length;
+  $('routeList').innerHTML = list.map(r => `<button class="rtbtn" data-route="${esc(r.id)}"><b>${esc(S.simple ? r.name : r.tech)}</b><small>${esc(r.plain)}</small><span>${r.steps.filter(x => x.type >= 0).length} steps</span></button>`).join('');
+}
+$('routeList').addEventListener('click', e => { const b = e.target.closest('[data-route]'); if (b) startWalk(sceneRoutes().find(r => r.id === b.dataset.route), 0); });
+function startWalk(route, i = 0) {
+  if (CT.on) ctEnd();
+  if (ANIM.playing) stopAnim();
+  clearFocusBox();
+  track('pathway', route.id);
+  WALK.route = route;
+  document.body.classList.add('walking');
+  lightTypes(route.steps.flatMap(st => [st.type, ...(st.also || [])]).filter(t => t >= 0), route);
+  $('route').hidden = false;
+  if (route.steps[i].type < 0) i = Math.max(nextStep(i, 1), nextStep(i, -1));
+  walkTo(i);
+}
+function nextStep(i, d) { // the closest step that has a molecule in this cell
+  const st = WALK.route.steps;
+  for (let k = i + d; k >= 0 && k < st.length; k += d) if (st[k].type >= 0) return k;
+  return -1;
+}
+function walkTo(i) {
+  const r = WALK.route, st = r.steps[i], ty = scene.types[st.type];
+  WALK.i = i;
+  $('rtName').textContent = (S.simple && !r.reactome ? r.name : r.tech === r.name || !r.reactome ? r.tech : r.name) + ` · step ${i + 1} of ${r.steps.length}`;
+  $('rtTitle').textContent = st.title;
+  $('rtText').textContent = st.text || functionNote(ty)?.[0]?.split(/(?<=\.)\s/)[0] || '';
+  gloss($('rtText'), 3);
+  delete $('rtWho').dataset.guest;
+  $('rtWho').innerHTML = `You are looking at <b>${esc(ty.name)}</b>` + (st.url ? ` · <a href="${esc(st.url)}" target="_blank" rel="noopener">reaction in Reactome</a>` : '');
+  $('rtDots').innerHTML = r.steps.map((x, k) => `<button data-k="${k}" ${x.type < 0 ? 'disabled' : ''} class="${k === i ? 'on' : k < i ? 'done' : ''}" title="${esc(x.title)}${x.type < 0 ? ' (no model in this cell yet)' : ''}" aria-label="Step ${k + 1}: ${esc(x.title)}">${k + 1}</button>`).join('');
+  const missing = r.steps.filter(x => x.type < 0).length;
+  $('rtGap').hidden = !missing;
+  $('rtGap').textContent = `${missing} step${missing > 1 ? 's have' : ' has'} no model in this cell yet, so the walk skips ${missing > 1 ? 'them' : 'it'}.`;
+  $('rtPrev').disabled = nextStep(i, -1) < 0;
+  const next = nextStep(i, 1);
+  $('rtNext').textContent = next < 0 ? 'Finish' : 'Next: ' + r.steps[next].title;
+  walkFly(st.type);
+}
+const ROLE_PLACE = { matrix:'mito_matrix', innerMito:'mito_matrix', mito:'mito_matrix', er:'er_membrane', erFluid:'er_membrane', golgi:'golgi', golgiFluid:'golgi',
+  nuclear:'chromatin', surface:'plasma_membrane', thylakoid:'grana', thylakoidEnd:'grana', lumen:'grana', stroma:'stroma', chlOuter:'envelope', chlInner:'envelope',
+  chlBridge:'envelope', tonoplast:'tonoplast', inner:'inner', outer:'outer', periplasm:'wall', efflux:'wall', mesh:'wall' };
+// Position of the closest copy on a vesicle that no other vesicle hides when seen from outside.
+function vesicleSide(p, q) { // stay on the vesicle's side of the synapse
+  const d = nrm(sub(p, q));
+  return { yaw: Math.atan2(d[0], d[2]), pitch: clamp(Math.asin(d[1]), .1, 1.2) };
+}
+function openVesicle(s, t, from, reach) {
+  const all = s.json.vesicles || [], rows = [];
+  for (let i = s.typeStart[t], e = i + s.typeCount[t]; i < e; i++) rows.push([len(sub(instPos(i), from)), i]);
+  rows.sort((a, b) => a[0] - b[0]);
+  for (const [, i] of rows) {
+    const p = instPos(i), own = all.find(q => len(sub(p, q)) < q[3] + 25);
+    if (!own) continue;
+    const { yaw, pitch } = vesicleSide(p, own);
+    const d = [Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)];
+    const free = all.every(q => {
+      const v = sub(q, p), along = clamp(dot(v, d), q === own ? 8 : 0, reach);
+      return len(sub(v, scl(d, along))) > q[3] + (q === own ? 0 : 10);
+    });
+    if (free) return p;
+  }
+  return null;
+}
+function walkFly(t) {
+  const serial = ++WALK.serial, ty = scene.types[t], s = scene;
+  clearTimeout(WALK.timer);
+  const view = WALK.route.steps[WALK.i].view;
+  const land = (again=0) => {
+    if (serial !== WALK.serial || scene !== s) return;
+    if (!s.typeCount[t]) { if (again < 3) seek(); return; } // lost when the neighborhood was packed again
+    S.clip = S.slab = false; updateClipUI();
+    if ((s.guest?.at || s.guest?.placed) && !$('rtWho').dataset.guest) {
+      $('rtWho').dataset.guest = 1;
+      $('rtWho').append(' · one copy was placed here for this walk');
+    }
+    // Coming from the cell body, the nearest vesicle lies against the outside of the nerve ending.
+    const ending = ty.compartment === 'vesicle' && s.destinations?.get('terminal');
+    const middle = ending && (ending.p || s.json.views[ending.index]?.target);
+    const from = middle && len(sub(middle, cam.target)) > 250 ? middle : cam.target;
+    const clear = middle && openVesicle(s, t, from, 150);
+    selectType(t, clear || from);
+    const p = S.selIdx != null && instPos(S.selIdx), to = cam.anim?.to;
+    if (p && to && !ty.clipOffset) {
+      to.dist = Math.max(34, Math.min(to.dist, fitFlat(scene.info[t].radius * 2.6, scene.info[t].radius * 2.6)));
+      // A protein on a vesicle is easiest to see from outside that vesicle.
+      const v = ty.compartment === 'vesicle' && s.json.vesicles?.find(q => Math.hypot(p[0]-q[0], p[1]-q[1], p[2]-q[2]) < q[3] + 25)
+        || s.json.vesicles?.find(q => len(sub(p, q)) < q[3] + to.dist);
+      if (v) Object.assign(to, vesicleSide(p, v));
+    }
+    S.highlight = -1; // every member of the pathway keeps its color
+    $('btnIsolate').classList.remove('on');
+    if (innerWidth < 700) setPanel(false);
+    dirty = true;
+    // Arriving can swap in a freshly packed neighborhood. Look again for the closest copy.
+    let calm = 0;
+    const check = () => {
+      if (serial !== WALK.serial || scene !== s) return;
+      if (cam.anim || STREAM.busy) { calm = 0; WALK.timer = setTimeout(check, 200); return; }
+      let near = Infinity;
+      for (let i = s.typeStart[t], e = i + s.typeCount[t]; i < e; i++) near = Math.min(near, len(sub(instPos(i), cam.target)));
+      // The swap also drops the selection, which holds the view of the molecule open.
+      if ((near > s.info[t].radius || S.selIdx == null) && again < 3) land(again + 1);
+      else if (++calm < 5) WALK.timer = setTimeout(check, 500); // streaming starts once the camera rests
+    };
+    WALK.timer = setTimeout(check, 1500);
+  };
+  if (view) { // drawn layers such as released glutamate read best from their own featured view
+    const k = s.json.views?.findIndex(v => v.title === view);
+    if (k >= 0) {
+      s.featureButtons[k].click();
+      S.selType = null; showInfo(t, null);
+      if (innerWidth < 700) setPanel(false);
+      return;
+    }
+  }
+  s.guest = null;
+  showInfo(t, null);
+  if (innerWidth < 700) setPanel(false);
+  if (s.typeCount[t]) { land(); return; }
+  seek();
+  function seek() {
+    if (s.authored && (ty.localRole || ty.tileCopies)) { s.guest = { t, role: ty.localRole || '' }; s.crowd = null; }
+    else if (!s.authored) s.guest = { t, swap: true };
+    // Streamed molecules appear once the camera reaches their compartment.
+    goCompartment(ty.compartment === 'nucleus' ? 'chromatin' : ty.tileCopies ? 'cytosol' : ROLE_PLACE[ty.localRole] || ty.compartment);
+    if (ty.localRole === 'thylakoidEnd' && cam.anim) { // only the outermost disks of a stack carry these
+      const at = cam.anim.to.target, stack = s.json.grana.filter(g => !g[6] && Math.hypot(g[1] - at[0], g[3] - at[2]) < 60);
+      const g = stack.reduce((a, b) => b[2] > a[2] ? b : a);
+      cam.anim.to.target = [g[1], g[2] + s.json.granaSpacing[0], g[3]];
+    }
+    let tries = 0;
+    const wait = () => {
+      if (serial !== WALK.serial || scene !== s) return;
+      if (s.guest?.swap && !s.typeCount[t] && !cam.anim && !STREAM.busy && tries > 6) setInstances(s, s.streamed?.extra || [], s.streamed?.bound);
+      if (s.typeCount[t] && !cam.anim) land();
+      else if (++tries < 40) WALK.timer = setTimeout(wait, 250);
+      else { showInfo(t, null); if (innerWidth < 700) setPanel(false); }
+    };
+    WALK.timer = setTimeout(wait, 700);
+  }
+}
+function endWalk(home) {
+  WALK.route = null; WALK.serial++; clearTimeout(WALK.timer);
+  if (scene) scene.guest = null;
+  $('route').hidden = true;
+  document.body.classList.remove('walking');
+  clearPathway(); clearSelection();
+  if (home && scene) homeView();
+}
+$('rtPrev').addEventListener('click', () => { const k = nextStep(WALK.i, -1); if (k >= 0) walkTo(k); });
+$('rtNext').addEventListener('click', () => { const k = nextStep(WALK.i, 1); if (k >= 0) walkTo(k); else endWalk(true); });
+$('rtExit').addEventListener('click', () => endWalk());
+$('rtDots').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) walkTo(+b.dataset.k); });
 
 // ------------------------------------------------------------------------------------------------
 // Getting-started tour: five steps, shown once per browser (reopen with the Tour button).
@@ -8266,7 +9468,7 @@ function ring(n, col, rx, ry) { let s = ''; for (let i = 0; i < n; i++) { const 
 function swatch(x, bg, fg, label) { return `<g transform="translate(${x - 42} 34)"><rect width="84" height="96" rx="12" fill="${bg}" stroke="rgba(255,255,255,.18)"/>${dots(14, fg, 12, 72, 14, 82, 6)}<text x="42" y="118" text-anchor="middle">${label}</text></g>`; }
 const TOUR = [
   { title: 'A cell, built molecule by molecule', art: `<svg viewBox="0 0 560 190"><g transform="translate(280 95) rotate(-12)"><rect x="-150" y="-62" width="300" height="124" rx="62" fill="#3a4f9e"/>${dots(70,'#7f93e0',-130,130,-48,48,3.2)}${dots(22,'#a98ce6',-130,130,-48,48,2.6)}<path d="M-110 0 C-80 -40,-50 40,-20 0 S40 -40,70 5 S110 30,125 0" fill="none" stroke="#f2c94c" stroke-width="5" stroke-linecap="round"/><circle cx="10" cy="18" r="14" fill="#e57399"/><circle cx="18" cy="12" r="8" fill="#f29bb8"/><circle cx="-60" cy="-22" r="12" fill="#e57399"/><rect x="-150" y="-62" width="300" height="124" rx="62" fill="none" stroke="#efe3c4" stroke-width="7"/>${ring(28,'#9ccf7d',162,70)}</g></svg>`,
-    text: 'Explore structures from AlphaFold DB and the PDB. The lung illustration combines a measured interface with schematic surroundings. Use the <b>Scene</b> menu in the panel to switch between a whole bacterium, a human T cell and a fibroblast in its matrix.' },
+    text: 'Explore structures from AlphaFold DB and the PDB. The lung illustration combines a measured interface with schematic surroundings. Press <b>Change cell</b> at the top left to visit any of the eight cells.' },
   { title: 'Look around and inspect', art: `<svg viewBox="0 0 560 190"><circle cx="280" cy="95" r="58" fill="#3a4f9e"/>${dots(30,'#7f93e0',236,324,51,139,4)}<path d="M180 95 a100 40 0 0 1 200 0" fill="none" stroke="#f2c94c" stroke-width="3" stroke-dasharray="6 6"/><path d="M372 86 l12 10 l-15 5z" fill="#f2c94c"/><g transform="translate(410 120)"><circle r="16" fill="none" stroke="#e8ecf6" stroke-width="2.5"/><circle r="5" fill="#e8ecf6"/></g><g transform="translate(300 70)"><rect x="0" y="-16" width="118" height="30" rx="15" fill="#0b1226" stroke="rgba(255,255,255,.3)"/><text x="14" y="4" fill="#e8ecf6" font-size="13" font-family="system-ui">GAPDH · AF 0.97</text></g><line x1="300" y1="70" x2="284" y2="88" stroke="#e8ecf6"/><circle cx="284" cy="90" r="4" fill="#f2c94c"/></svg>`,
     text: '<b>Drag</b> to orbit, <b>pinch</b> or scroll to zoom, two fingers or right-drag to pan. <b>Double-click or double-tap</b> anywhere to fly in: real molecules fill in wherever you look. <b>Tap any molecule</b> to see what it is, where its structure and location came from, and how confident the model is. Labels name what you are looking at.',
     tryLabel: 'Whole cell view', act: () => preset('whole') },
@@ -8290,13 +9492,13 @@ function showTourStep(i) {
   $('tourArt').innerHTML = st.art;
   $('tourDots').innerHTML = TOUR.map((_, k) => `<i class="${k === tourI ? 'on' : ''}"></i>`).join('');
   $('tourBack').hidden = tourI === 0;
-  $('tourNext').textContent = tourI === TOUR.length - 1 ? 'Start exploring' : 'Next';
+  $('tourNext').textContent = tourI === TOUR.length - 1 ? 'Choose a cell' : 'Next';
   $('tourTry').hidden = !st.tryLabel;
   if (st.tryLabel) $('tourTry').textContent = st.tryLabel;
 }
 function openTour() { $('tour').hidden = false; showTourStep(0); $('tourNext').focus(); }
 function closeTour() { $('tour').hidden = true; try { localStorage.setItem(TOUR_KEY, '1'); } catch (e) { /* storage blocked */ } }
-$('tourNext').addEventListener('click', () => (tourI < TOUR.length - 1 ? showTourStep(tourI + 1) : closeTour()));
+$('tourNext').addEventListener('click', () => (tourI < TOUR.length - 1 ? showTourStep(tourI + 1) : (closeTour(), openCells())));
 $('tourBack').addEventListener('click', () => showTourStep(tourI - 1));
 $('tourSkip').addEventListener('click', closeTour);
 $('tourTry').addEventListener('click', () => { const st = TOUR[tourI]; if (st.act && scene) { st.act(); closeTour(); } });
@@ -8424,8 +9626,8 @@ $('btnIsolate').addEventListener('click', () => {
   $('btnIsolate').classList.toggle('on', S.highlight === S.selType);
 });
 $('statsOn').checked=window.HOLOCYTE_EDITION!=='public';
-$('stats').hidden=!$('statsOn').checked;
-$('statsOn').addEventListener('change', e => { $('stats').hidden = !e.target.checked; });
+$('statsOn').addEventListener('change', showStats);
+function showStats() { $('stats').hidden = S.simple || !$('statsOn').checked; }
 $('btnHideUI').addEventListener('click', () => document.body.classList.add('noui'));
 // tap the top-left corner to bring the UI back (phones have no H key)
 canvas.addEventListener('pointerdown', (e) => {
@@ -8490,7 +9692,6 @@ function setLegend(on) {
 }
 $('qLabels').addEventListener('click', () => setLabels(S.labelMode === 'off'));
 $('qLegend').addEventListener('click', () => setLegend($('flegend').hidden));
-$('qScene').addEventListener('change', (e) => { $('sceneSel').value = e.target.value; $('sceneSel').dispatchEvent(new Event('change')); });
 $('labelMode').addEventListener('change', () => { $('qLabels').classList.toggle('on', S.labelMode !== 'off'); });
 try { setLegend(localStorage.getItem('holocyte-legend') !== '0'); } catch (e) { setLegend(true); }
 
@@ -8549,8 +9750,11 @@ resize();
 updateCamera(0);
 requestAnimationFrame(frame);
 // debugging and scripted-capture hook (read-only use is safe; not a stable API)
-window.cellviewer = { cam, S, F, FB, STREAM, CT, _dbg: { ids:()=>{readLabelIds();return {w:LB.w,h:LB.h,data:LB.buf.filter((_,i)=>i%4===0),lipid:LIPID_ID};}, lipidPoints, conformer, streamFill },  ctStart: () => ctStart(), ctGo: (i) => ctGo(i), flyToPoint, rayCellHit, molScale, get sceneObj() { return scene; }, preset, selectType, focusSelected, makeFocusBox, clearFocusBox, get scene() { return scene; }, setDirty: () => { dirty = true; }, updateTypeColors };
+window.cellviewer = { EASE, WALK, sceneRoutes, startWalk, walkTo, endWalk, setMode, homeView, cam, S, F, FB, STREAM, CT, _dbg: { ids:()=>{readLabelIds();return {w:LB.w,h:LB.h,data:LB.buf.filter((_,i)=>i%4===0),lipid:LIPID_ID};}, lipidPoints, conformer, streamFill },  ctStart: () => ctStart(), ctGo: (i) => ctGo(i), flyToPoint, rayCellHit, molScale, get sceneObj() { return scene; }, preset, selectType, focusSelected, makeFocusBox, clearFocusBox, get scene() { return scene; }, setDirty: () => { dirty = true; }, updateTypeColors };
 const params = new URLSearchParams(location.search);
+setMode(S.simple, false);
+loadFunctions();
+loadPlain();
 detectRenderServer();
 // Scene list (scenes.json) and hash routing: #tcell opens that scene; artifacts only pass a plain #name.
 let SCENES = [], ROADMAP = [];
@@ -8567,9 +9771,8 @@ async function loadSceneList() {
   if (SCENES.length > 1) {
     sel.innerHTML = SCENES.map((x) => `<option value="${esc(x.id)}">${esc(x.name || x.id)}</option>`).join('');
     sel.hidden = false;
-    $('qScene').innerHTML = sel.innerHTML;
-    $('qScene').hidden = false;
   }
+  buildCellCards();
   renderRoadmap();
 }
 function renderRoadmap() { // what is built, and what is queued: visitors can back one through Suggest a cell
@@ -8597,13 +9800,14 @@ function initialScenePath() {
 function syncSceneSel(path) {
   const norm = (q) => q.replace(/^\.\//, '').replace(/\/?$/, '/');
   const x = SCENES.find((y) => norm(y.path) === norm(path));
-  if (x) { $('sceneSel').value = x.id; $('qScene').value = x.id; }
+  if (x) $('sceneSel').value = x.id;
+  showCellName();
 }
 $('sceneSel').addEventListener('change', (e) => {
-  $('qScene').value = e.target.value;
   const path = scenePathFor(e.target.value);
   if (!path) return;
   if (CT.on) ctEnd();
+  if (WALK.route) endWalk();
   try { history.replaceState(null, '', '#' + e.target.value); } catch (err) { location.hash = e.target.value; }
   clearFocusBox();
   openScene(() => loadFromUrl(path));

@@ -18,7 +18,7 @@ def windows(key,j):
             yield 'cytosol',t
         elif key!='ecoli' and t.get('localRole'):
             yield t['localRole'],t
-        elif key=='lung' and t['display_group']==t['compartment'] and t.get('uniprot'):
+        elif key=='lung' and t['display_group']==t['compartment'] and (t.get('uniprot') or t.get('machine')):
             role={'nucleus':'nuclear','mito_matrix':'matrix','cytosol':'cyto',
                   'plasma_membrane':'surface'}.get(t['compartment'])
             if role:
@@ -68,13 +68,15 @@ def budgets(key,j,reference,shapes=None):
             data=locked_profile(key)
             if j['templates']['cytosol']['density']!=target:
                 raise ValueError('Rebuild the scene with build_scene.py after changing cytosol density')
-            stock={tuple(sorted(parts.items())):n for _,parts,n in composition(data)}
+            stock={parts['id'] if 'function' in parts else tuple(sorted(parts.items())):n
+                   for _,parts,n in composition(data)}
             for t in ts:
-                t['copies']=stock.pop(tuple(sorted((p['accession'],p['n']) for p in t['components'])),0)
+                t['copies']=stock.pop(t.get('machine') or tuple(sorted((p['accession'],p['n']) for p in t['components'])),0)
             assert not stock,stock
         else:
             weight=[t['abundance']['ppm_in_compartment'] for t in ts]
-            stoich=[t['structure'].get('oligomer') or 1 for t in ts]
+            # Abundance of a machine is already per assembly. A homomer's is per chain.
+            stoich=[1 if t.get('components') else t['structure'].get('oligomer') or 1 for t in ts]
             if area:
                 for t in ts:
                     start=t['sphere_offset']
@@ -85,7 +87,18 @@ def budgets(key,j,reference,shapes=None):
                 costs=[t['massDa'] for t in ts]
                 count=volume_count
             share=np.array(weight)/stoich
-            split(ts,share,count(target,size,np.average(costs,weights=share)))
+            total=count(target,size,np.average(costs,weights=share))
+            split(ts,share,total)
+            # One respirasome covers a tenth of a small membrane tile, so whole-number
+            # rounding can miss the target. Take the nearby total that lands closest.
+            goal=target*size*(1 if area else .602214076)
+            def miss(n):
+                split(ts,share,n)
+                return abs(sum(t['copies']*c for t,c in zip(ts,costs))/goal-1)
+            if miss(total)>.02:
+                near=[round(total)+d for d in range(-6,7) if round(total)+d>0]
+                total=min(near,key=lambda n:(miss(n),abs(n-total)))
+            split(ts,share,total)
         for t in ts:
             t['budget']=role
         n=sum(t['copies'] for t in ts)

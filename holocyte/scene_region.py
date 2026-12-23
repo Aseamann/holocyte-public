@@ -314,6 +314,20 @@ def context_spec(cfg: dict, reg: "RG.Region", lo, hi) -> dict | None:
     if not c:
         return None
     R = c["cell_radii"]
+    shape = None
+    if c.get("measured"):
+        # Outline and organelles of a real cell (scripts/measure_cell_shapes.py)
+        shape = json.loads((Path(__file__).resolve().parents[1] / "config/shapes" / f"{c['measured']}.json").read_text())
+        nlat, nlon = shape["grid"]
+        lat = (np.arange(nlat) + .5) / nlat * np.pi - np.pi / 2
+        lon = np.arange(nlon) / nlon * 2 * np.pi
+        r = np.array(shape["surface"], float)
+
+        def extent(r):
+            xyz = [r * np.cos(lat)[:, None] * np.cos(lon), r * np.cos(lat)[:, None] * np.sin(lon), r * np.sin(lat)[:, None]]
+            return [float(np.abs(v).max()) for v in xyz]
+        stretch = shape.get("scale", [1, 1, 1])
+        R = [a * b for a, b in zip(extent(r), stretch)]
     # The cell is placed so its surface meets the region's plasma membrane plane. For a plain ellipsoid
     # that is one half-thickness below; a biconcave disc is pressed in, so the surface above the region
     # sits lower and the cell must rise to meet it. Same profile the viewer uses (shape.kind/dimple).
@@ -322,9 +336,24 @@ def context_spec(cfg: dict, reg: "RG.Region", lo, hi) -> dict | None:
     if c.get("shape_kind") == "biconcave":
         rho = min(1.0, math.hypot(off_x / R[0], 0.0))          # where the region sits across the disc
         t = 1.0 - c.get("dimple", 0.6) * (1 - rho ** 2) * (1 - 0.45 * rho ** 2)
+        if c.get("profile_um"):
+            c0, c2, c4 = c["profile_um"]
+            t = (c0 + c2 * rho ** 2 + c4 * rho ** 4) * 500 / R[1]
         half = R[1] * t * math.sqrt(max(0.0, 1 - rho ** 2))
     center = [-off_x, reg.pm_z - half, 0.0]
-    return {
+    if shape:
+        # The surface straight up from the center meets the region's plasma membrane.
+        top = r[[nlat // 2 - 1, nlat // 2], nlon // 4].mean() * stretch[1]
+        center = [0.0, reg.pm_z - float(top), 0.0]
+        nuc = shape["nucleus"]
+        measured = {
+            "nucleus": {"center": [center[i] + nuc["center"][i] for i in range(3)],
+                        "radii": extent(np.array(nuc["surface"], float)), "surface": nuc["surface"]},
+            "shape": {"kind": "measured", "surface": shape["surface"], **({"scale": stretch} if "scale" in shape else {}), "source": shape["source"], "measured": shape["measured"],
+                      "fit": shape["fit"], "method": shape["method"]},
+            **{k: {"items": shape[k]} for k in ("mitochondria", "granules") if k in shape},
+            **({"golgi": {"position": shape["golgi"]}} if "golgi" in shape else {})}
+    spec = {
         "version": 1, "seed": 7,
         "cell": {"shape": "ellipsoid", "center": center, "radii": R, "color": [0.93, 0.87, 0.74]},
         "nucleus": {"center": [center[i] + c.get("nucleus_offset", [0, 0, 0])[i] for i in range(3)],
@@ -345,12 +374,16 @@ def context_spec(cfg: dict, reg: "RG.Region", lo, hi) -> dict | None:
         },
         # irregular cell outline (electron microscopy: lymphocytes are not spheres and carry microvilli;
         # fibroblasts are flat and lobed)
-        "shape": {"kind": c.get("shape_kind", "lobed"), "dimple": c.get("dimple", 0.0),
+        "shape": {"kind": c.get("shape_kind", "lobed"), "dimple": c.get("dimple", 0.0), **({"profile_um": c["profile_um"], "source": c["shape_source"]} if c.get("profile_um") else {}),
                   "seed": c.get("shape_seed", 3), "noise": c.get("shape_noise", 0.06), "terms": 7,
                   "microvilli": c.get("microvilli", 0), "microvillus_length": c.get("microvillus_length", [250.0, 700.0]),
                   "microvillus_radius": 45.0, "nucleus_noise": c.get("nucleus_noise", 0.05),
                   "nucleus_indent": c.get("nucleus_indent", 0.0)},
     }
+    if shape:
+        for k, v in measured.items():
+            spec[k].update(v)
+    return spec
 
 
 def build_region_scene(m: dict, cfg: dict, root: Path, out_dir: Path, workers: int = 12, log=print) -> dict:
@@ -437,7 +470,7 @@ def build_region_scene(m: dict, cfg: dict, root: Path, out_dir: Path, workers: i
                 foot += share(e) / tot * footprint_nm2(sh["spheres"], sh["frame"])
         n = area_count(mfrac.get(mc, 0.25), A, foot)
         for e in es:
-            copies[e.get("accession") or e["id"]] = n * share(e) / tot
+            copies[e.get("accession") or e["id"]] = n * share(e) / tot / (e["structure"].get("oligomer") or 1)
         budget_log[mc] = {"area_nm2": round(A), "molecules": round(n)}
         log(f"  {mc:20s} area {A:,.0f} nm2 -> {n:,.0f} molecules")
     # Proteins given as copies per cell (config [[proteins]]): the region holds the same share of them as
@@ -491,6 +524,8 @@ def build_region_scene(m: dict, cfg: dict, root: Path, out_dir: Path, workers: i
         eid = e.get("accession") or e["id"]
         sh = lib.get(eid)
         cp = copies.get(eid, 0.0)
+        if e.get("wall_part"):
+            cp = 1.0  # kept only as a part of the microtubule wall, emptied once that is built
         if not sh or cp < 0.5:
             continue
         lv = SH.load_levels(sdir, eid) or {}
@@ -526,7 +561,8 @@ def build_region_scene(m: dict, cfg: dict, root: Path, out_dir: Path, workers: i
              "copies": round(cp, 1), "placed": 0, "abundance_rank": rank + 1,
              "confidence": st.get("confidence", 0.0),
              "structure": {k: st[k] for k in ("source", "id", "chain", "version", "method", "resolution_A",
-                                              "mean_plddt", "coverage", "oligomer", "oligomeric_state", "iptm") if k in st},
+                                              "mean_plddt", "coverage", "oligomer", "oligomeric_state", "iptm",
+                                              "assembly", "state_source") if k in st},
              "frame": sh["frame"], "orientation": sh.get("orientation"),
              "glycans": {"sites": len(sites), "source": "UniProt CARBOHYD, generic shells"} if len(gly) else None,
              "localization_method": e["localization"].get("source", ""),
@@ -538,6 +574,21 @@ def build_region_scene(m: dict, cfg: dict, root: Path, out_dir: Path, workers: i
                              "n_nucleotides": sh.get("n_nucleotides", 0)})}
         if e.get("id") == "ribosome80S":
             t["color"] = [0.88, 0.45, 0.62]
+        if e.get("kind") == "complex":
+            t["structure"].setdefault("oligomer", sh.get("n_chains") or 1)
+            if e.get("components"):
+                t["components"] = e["components"]
+                if e.get("detected"):
+                    t["detected"] = e["detected"]
+            if e.get("note"):
+                t["note"] = e["note"]
+            if e["structure"].get("keep_chains"):
+                t["structure"]["chain"] = "listed subunits only"
+        if st.get("graft") and not sh.get("placeholder"):
+            g = st["graft"]
+            t["structure"].update(oligomer=sh.get("n_chains") or 1, partner=g["pdb"])
+            t["components"] = [{"accession": e["uniprot"], "gene": e["gene"], "n": 1}, *g["components"]]
+            t["note"] = g["note"]
         types.append(t)
         t_entry[t["id"]] = e
         shapes.append(co2); LOD["residue"].append(res2); LOD["atom"].append(atom2)
@@ -643,6 +694,9 @@ def build_region_scene(m: dict, cfg: dict, root: Path, out_dir: Path, workers: i
     mt = None
     if all(tub.values()):
         mt = {"alpha": tub["TUBA1B"], "beta": tub["TUBB"], "shapes": shapes}
+        for t in tub.values():
+            if t_entry.get(t["id"], {}).get("wall_part"):
+                t["copies"] = 0.0  # free tubulin is packed as the dimer
         log("microtubule: TUBA1B / TUBB")
 
     # linker DNA between nucleosomes (procedural B-DNA, 5 nm, local +Z along the helix)

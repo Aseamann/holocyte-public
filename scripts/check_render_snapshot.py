@@ -27,7 +27,7 @@ def check(browser, cell, key, device=None):
         json=dict(ok=True, blender=True, snapshot=True, edition='full')))
     page.route('**/api/jobs', lambda route: route.fulfill(json=[]))
     page.route('**/api/render', lambda route: route.fulfill(json=dict(job='test')))
-    page.goto(f'http://127.0.0.1:8765/?notour=1&q=low&style=realistic#{cell}')
+    page.goto(f'http://127.0.0.1:8765/?notour=1&ui=advanced&q=low&style=realistic#{cell}')
     page.wait_for_function('!!window.cellviewer?.scene?.destinations?.size && !!window.reviewFrame', timeout=90000)
     page.evaluate("window.c=cellviewer;panel.classList.add('collapsed');void 0")
     page.evaluate("k=>document.querySelector('[data-go-key='+k+']').click()", key)

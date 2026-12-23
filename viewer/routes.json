@@ -1,0 +1,1127 @@
+{
+ "about": "Ordered plain-language walks. Written by scripts/build_routes.py.",
+ "routes": [
+  {
+   "id": "glycolysis",
+   "name": "Getting energy from sugar",
+   "tech": "Glycolysis",
+   "url": "https://reactome.org/content/detail/R-HSA-70171",
+   "plain": "Ten quick steps split one sugar molecule in two and save some of its energy as ATP.",
+   "steps": [
+    {
+     "t": "Sugar comes in",
+     "x": "This gate in the cell skin lets glucose, a simple sugar, into the cell.",
+     "g": [
+      "SLC2A1",
+      "SLC2A3"
+     ]
+    },
+    {
+     "t": "Trap the sugar",
+     "x": "Hexokinase adds a phosphate tag to glucose. The tagged sugar cannot leave the cell. This costs one ATP.",
+     "g": [
+      "HK1",
+      "HK2"
+     ],
+     "n": "^(Glucokinase|PTS system.*(glucose|fructose)|Phosphoenolpyruvate-protein phosphotransferase)"
+    },
+    {
+     "t": "Rearrange it",
+     "x": "This enzyme swaps a few atoms around, so the sugar can later be split evenly.",
+     "g": [
+      "GPI",
+      "PGI",
+      "PGIB"
+     ],
+     "n": "^Glucose-6-phosphate isomerase"
+    },
+    {
+     "t": "Commit",
+     "x": "A second phosphate is added, at the cost of another ATP. This is the main control point. The cell slows it down when energy is plentiful.",
+     "g": [
+      "PFKP",
+      "PFKL",
+      "PFKM",
+      "PFKA"
+     ],
+     "n": "6-phosphofructokinase"
+    },
+    {
+     "t": "Split it in two",
+     "x": "Aldolase cuts the sugar into two smaller pieces.",
+     "g": [
+      "ALDOA",
+      "ALDOC",
+      "FBAB",
+      "FBA8",
+      "FBA6",
+      "FBA5",
+      "FBA4",
+      "FBA"
+     ],
+     "n": "[Ff]ructose-bisphosphate aldolase"
+    },
+    {
+     "t": "Match the halves",
+     "x": "The two pieces are not quite the same. This enzyme converts one into the other, as fast as physics allows.",
+     "g": [
+      "TPI1",
+      "TPIA",
+      "CTIMC"
+     ],
+     "n": "^Triosephosphate isomerase"
+    },
+    {
+     "t": "Take the first energy",
+     "x": "GAPDH strips off high-energy electrons and loads them onto a carrier called NADH.",
+     "g": [
+      "GAPDH",
+      "GAPA",
+      "GAPC1",
+      "GAPC2"
+     ],
+     "n": "^Glyceraldehyde-3-phosphate dehydrogenase"
+    },
+    {
+     "t": "First ATP back",
+     "x": "This enzyme moves a phosphate onto ADP to make ATP. The early costs are now paid back.",
+     "g": [
+      "PGK1",
+      "PGK",
+      "PGK3"
+     ],
+     "n": "^Phosphoglycerate kinase"
+    },
+    {
+     "t": "Shift the tag",
+     "x": "The remaining phosphate is moved to a new spot, ready for the next step.",
+     "g": [
+      "PGAM1",
+      "GPMI"
+     ],
+     "n": "[Pp]hosphoglycerate mutase"
+    },
+    {
+     "t": "Remove water",
+     "x": "Enolase pulls out a water molecule. That leaves the phosphate loaded like a spring.",
+     "g": [
+      "ENO1",
+      "ENO2",
+      "ENO",
+      "LOS2"
+     ],
+     "n": "^(Alpha-|Gamma-)?[Ee]nolase"
+    },
+    {
+     "t": "Second ATP",
+     "x": "Pyruvate kinase releases the spring and makes more ATP. What is left is pyruvate.",
+     "g": [
+      "PKM",
+      "PKLR",
+      "PYKF"
+     ],
+     "n": "^Pyruvate kinase"
+    },
+    {
+     "t": "Recycle the carrier",
+     "x": "When oxygen is short, this enzyme empties the NADH carrier so the process can keep running. It makes lactate.",
+     "g": [
+      "LDHA",
+      "LDHB",
+      "LDH"
+     ],
+     "n": "^L-lactate dehydrogenase"
+    }
+   ]
+  },
+  {
+   "id": "tca",
+   "name": "The energy wheel",
+   "tech": "Pyruvate oxidation and the citric acid cycle",
+   "url": "https://reactome.org/content/detail/R-HSA-71403",
+   "plain": "Inside mitochondria, a loop of reactions strips the last energy out of food.",
+   "steps": [
+    {
+     "t": "Enter the mitochondrion",
+     "x": "This large machine turns pyruvate, the end product of sugar splitting, into a two-carbon fuel. It releases the first carbon dioxide you breathe out.",
+     "g": [
+      "PDHA1",
+      "PDHB"
+     ]
+    },
+    {
+     "t": "Start the wheel",
+     "x": "Citrate synthase joins the two-carbon fuel to a four-carbon partner. That makes citrate, the acid in lemons.",
+     "g": [
+      "CS"
+     ],
+     "n": "^Citrate synthase"
+    },
+    {
+     "t": "Tidy up",
+     "x": "Aconitase moves one group on the citrate so that the next enzyme can work on it.",
+     "g": [
+      "ACO2"
+     ],
+     "n": "^Aconitate hydratase, mito"
+    },
+    {
+     "t": "Energy and CO₂",
+     "x": "Isocitrate dehydrogenase takes off electrons and releases carbon dioxide.",
+     "g": [
+      "IDH3A",
+      "IDH2"
+     ]
+    },
+    {
+     "t": "More energy and CO₂",
+     "x": "A second release of carbon dioxide. The electrons go to a carrier, NADH.",
+     "g": [
+      "OGDH",
+      "DLST"
+     ]
+    },
+    {
+     "t": "A direct payment",
+     "x": "This step makes one energy molecule on the spot.",
+     "g": [
+      "SUCLG1",
+      "SUCLA2"
+     ]
+    },
+    {
+     "t": "Join the next system",
+     "x": "This enzyme belongs to two pathways. It works in the wheel and also feeds electrons into the inner membrane.",
+     "g": [
+      "SDHA"
+     ]
+    },
+    {
+     "t": "Add water",
+     "x": "Fumarase adds a water molecule.",
+     "g": [
+      "FH",
+      "FUM2"
+     ],
+     "n": "^Fumarate hydratase"
+    },
+    {
+     "t": "Back to the start",
+     "x": "The last enzyme rebuilds the four-carbon partner. The wheel can turn again.",
+     "g": [
+      "MDH2"
+     ],
+     "n": "^Malate dehydrogenase, mito"
+    }
+   ]
+  },
+  {
+   "id": "respiration",
+   "name": "How cells make ATP",
+   "tech": "Oxidative phosphorylation",
+   "url": "https://reactome.org/content/detail/R-HSA-163200",
+   "plain": "Mitochondria use electrons from food to pump protons, then let them flow back through a tiny turbine.",
+   "steps": [
+    {
+     "t": "Take the electrons",
+     "x": "Complex I receives electrons from food and uses their energy to pump protons across the inner membrane.",
+     "g": [
+      "NDUFS1"
+     ]
+    },
+    {
+     "t": "A side entrance",
+     "x": "Complex II adds more electrons. It does not pump protons itself.",
+     "g": [
+      "SDHA"
+     ],
+     "n": "^Succinate dehydrogenase"
+    },
+    {
+     "t": "Pass them on",
+     "x": "Complex III hands the electrons on and pumps more protons.",
+     "g": [
+      "UQCRC1"
+     ],
+     "n": "complex III dimer"
+    },
+    {
+     "t": "The shuttle",
+     "x": "Cytochrome c is a small red protein. It ferries electrons one at a time.",
+     "g": [
+      "CYCS"
+     ],
+     "n": "^Cytochrome c$"
+    },
+    {
+     "t": "Meet the oxygen",
+     "x": "Complex IV gives the electrons to oxygen and makes water. This is why you need to breathe.",
+     "g": [
+      "COX4I1"
+     ],
+     "n": "Cytochrome bo3 oxidase"
+    },
+    {
+     "t": "The turbine",
+     "x": "Protons rush back through ATP synthase and turn it like a water wheel. Each turn makes about three ATP.",
+     "g": [
+      "ATP5F1A",
+      "ATPA"
+     ],
+     "n": "^ATP synthase"
+    },
+    {
+     "t": "Ship it out",
+     "x": "This gate swaps finished ATP for used ADP, so the rest of the cell can spend it.",
+     "g": [
+      "SLC25A5",
+      "SLC25A6",
+      "SLC25A4"
+     ],
+     "n": "^ADP/ATP translocase"
+    }
+   ]
+  },
+  {
+   "id": "protein",
+   "name": "Building a protein",
+   "tech": "Translation and folding",
+   "url": "https://reactome.org/content/detail/R-HSA-72766",
+   "plain": "Follow a genetic message as it is read and turned into a working protein.",
+   "steps": [
+    {
+     "t": "Copy the gene",
+     "x": "RNA polymerase reads DNA and writes a working copy in RNA.",
+     "g": [
+      "POLR2A",
+      "POLR2B",
+      "RPOB",
+      "RPOC"
+     ]
+    },
+    {
+     "t": "Protect the message",
+     "x": "This protein coats the tail of the message so it lasts longer and is read more often.",
+     "g": [
+      "PABPC1",
+      "PAB8"
+     ]
+    },
+    {
+     "t": "Untangle it",
+     "x": "This enzyme straightens out knots in the message so it can be read.",
+     "g": [
+      "EIF4A1",
+      "EIF4A2",
+      "TIF4A-1",
+      "INFB"
+     ]
+    },
+    {
+     "t": "Deliver a building block",
+     "x": "This carrier brings the next amino acid, the building block of proteins, to the ribosome.",
+     "g": [
+      "EEF1A1",
+      "EEF1A2",
+      "TUFA"
+     ],
+     "n": "^Elongation factor (1-alpha|Tu$)"
+    },
+    {
+     "t": "Join them up",
+     "x": "The ribosome checks each building block against the message and links it to the growing chain.",
+     "n": "^(80S|70S) ribosome|^ER-bound ribosomes"
+    },
+    {
+     "t": "Move along",
+     "x": "This protein shifts the ribosome forward by one step. Then the next block can come in.",
+     "g": [
+      "EEF2",
+      "FUSA",
+      "LOS1"
+     ],
+     "n": "^Elongation factor (2|G)"
+    },
+    {
+     "t": "Help it fold",
+     "x": "Heat shock protein 70 holds the new chain and stops it sticking to its neighbors.",
+     "g": [
+      "HSPA8",
+      "HSPA1A",
+      "DNAK",
+      "HSP70-1"
+     ],
+     "n": "^(Heat shock (cognate )?7[01] kDa|Chaperone protein DnaK)"
+    },
+    {
+     "t": "A private chamber",
+     "x": "Some proteins can only fold inside a closed barrel like this one.",
+     "g": [
+      "CCT1",
+      "TCP1",
+      "CCT2"
+     ],
+     "n": "TRiC|GroEL|chaperonin"
+    }
+   ]
+  },
+  {
+   "id": "secretion",
+   "name": "From gene to delivery",
+   "tech": "The secretory pathway",
+   "url": "https://reactome.org/content/detail/R-HSA-199977",
+   "plain": "Proteins that leave the cell, or live in its skin, take this route through the ER and Golgi.",
+   "steps": [
+    {
+     "t": "Read the message",
+     "x": "A ribosome sits on the ER and begins to build the protein.",
+     "n": "^(80S|ER-bound) ribosome|80S ribosome"
+    },
+    {
+     "t": "Thread it in",
+     "x": "The new chain is fed through this channel into the ER.",
+     "g": [
+      "SEC61A1"
+     ]
+    },
+    {
+     "t": "Cut the address tag",
+     "x": "Signal peptidase removes the short tag that brought the protein here.",
+     "g": [
+      "SPCS2",
+      "SEC11A",
+      "SPCS3"
+     ],
+     "n": "^Signal peptidase"
+    },
+    {
+     "t": "Add sugar",
+     "x": "This machine attaches a branched sugar to the chain. It helps the protein fold and stay stable.",
+     "g": [
+      "STT3A",
+      "RPN1",
+      "DDOST"
+     ],
+     "n": "[Oo]ligosaccharyltransferase"
+    },
+    {
+     "t": "Keep it from clumping",
+     "x": "BiP holds sticky parts of the chain until they are folded away.",
+     "g": [
+      "HSPA5"
+     ],
+     "n": "BiP"
+    },
+    {
+     "t": "Lock the shape",
+     "x": "Disulfide isomerase forms strong links between parts of the protein.",
+     "g": [
+      "P4HB",
+      "PDIA3"
+     ]
+    },
+    {
+     "t": "Quality check",
+     "x": "Calnexin holds on to proteins that have not folded properly yet.",
+     "g": [
+      "CANX"
+     ]
+    },
+    {
+     "t": "Pack it for transport",
+     "x": "This cargo receptor helps gather finished proteins into bubbles bound for the Golgi.",
+     "g": [
+      "LMAN1",
+      "SEC23A",
+      "TFG"
+     ]
+    },
+    {
+     "t": "Through the Golgi",
+     "x": "Bubbles with this coat carry material back, so the ER does not run short of parts.",
+     "g": [
+      "COPA",
+      "COPB1",
+      "COPE"
+     ],
+     "n": "coatomer"
+    }
+   ]
+  },
+  {
+   "id": "tcr",
+   "name": "Sounding the alarm",
+   "tech": "T cell receptor signaling",
+   "url": "https://reactome.org/content/detail/R-HSA-202403",
+   "plain": "What happens inside a T cell in the first minute after it finds a sick cell.",
+   "steps": [
+    {
+     "t": "Spot the problem",
+     "x": "The receptor recognizes a scrap of foreign protein on another cell.",
+     "g": [
+      "CD3E",
+      "TRAC",
+      "TRBC1"
+     ],
+     "n": "TCR|T cell receptor"
+    },
+    {
+     "t": "A second look",
+     "x": "CD8 steadies the contact by gripping the holder of the scrap.",
+     "g": [
+      "CD8A"
+     ]
+    },
+    {
+     "t": "Flip the first switch",
+     "x": "LCK sits just under the skin and adds phosphate tags to the tail of the receptor.",
+     "g": [
+      "LCK"
+     ]
+    },
+    {
+     "t": "Pass it on",
+     "x": "ZAP70 lands on those tags and becomes active.",
+     "g": [
+      "ZAP70"
+     ]
+    },
+    {
+     "t": "Build a hub",
+     "x": "LAT is a scaffold. Once tagged, it gathers many signaling proteins in one place.",
+     "g": [
+      "LAT"
+     ]
+    },
+    {
+     "t": "Add adaptors",
+     "x": "GRB2 is a connector with no activity of its own. It plugs one protein into another.",
+     "g": [
+      "GRB2",
+      "LCP2"
+     ]
+    },
+    {
+     "t": "Release calcium",
+     "x": "This enzyme cuts a membrane fat into two messengers. One of them releases stored calcium.",
+     "g": [
+      "PLCG1"
+     ]
+    },
+    {
+     "t": "Read the calcium",
+     "x": "Calmodulin binds calcium and changes shape. That switches on its partners.",
+     "g": [
+      "CALM1",
+      "CALM3",
+      "CALM2"
+     ]
+    },
+    {
+     "t": "Free the messenger",
+     "x": "Calcineurin removes tags from a protein that is waiting to enter the nucleus. Some transplant drugs block this step.",
+     "g": [
+      "PPP3CA",
+      "PPP3R1"
+     ]
+    },
+    {
+     "t": "Relay to the nucleus",
+     "x": "MAP kinases carry a second alarm to the nucleus, where new genes are switched on.",
+     "g": [
+      "MAPK1",
+      "MAPK3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "killing",
+   "only": [
+    "tcell"
+   ],
+   "name": "How a T cell kills",
+   "tech": "Perforin and granzyme pathway",
+   "url": "https://reactome.org/content/detail/R-HSA-5620971",
+   "plain": "A T cell stores its weapons in packets and releases them only into the gap with a target.",
+   "steps": [
+    {
+     "t": "Safe storage",
+     "x": "This sugar-covered protein keeps the weapons packed tightly and inactive.",
+     "g": [
+      "SRGN"
+     ]
+    },
+    {
+     "t": "Punch holes",
+     "x": "Perforin opens pores in the skin of the target cell.",
+     "g": [
+      "PRF1"
+     ]
+    },
+    {
+     "t": "Send in the cutter",
+     "x": "Granzyme B enters through those pores. It switches on the machinery a cell uses to take itself apart.",
+     "g": [
+      "GZMB"
+     ]
+    },
+    {
+     "t": "A second cutter",
+     "x": "Granzyme A damages the target in a different way, so escape is harder.",
+     "g": [
+      "GZMA",
+      "GZMK"
+     ]
+    },
+    {
+     "t": "Burst bacteria",
+     "x": "Granulysin can also kill microbes hiding inside the target.",
+     "g": [
+      "GNLY"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "antigen",
+   "name": "Showing what is inside",
+   "tech": "Antigen processing and presentation on MHC class I",
+   "url": "https://reactome.org/content/detail/R-HSA-983169",
+   "plain": "Every cell displays samples of its own proteins, so T cells can check that nothing is wrong.",
+   "steps": [
+    {
+     "t": "Start the tag",
+     "x": "This enzyme activates ubiquitin, a small label that marks proteins for recycling.",
+     "g": [
+      "UBA1"
+     ]
+    },
+    {
+     "t": "Carry the tag",
+     "x": "A second enzyme carries the label to the protein that is due for recycling.",
+     "g": [
+      "UBE2N",
+      "UBE2D3",
+      "UBE2L3",
+      "UBE2V1"
+     ]
+    },
+    {
+     "t": "Pull it out",
+     "x": "This ring-shaped motor pulls tagged proteins out of larger structures.",
+     "g": [
+      "VCP"
+     ]
+    },
+    {
+     "t": "Shred it",
+     "x": "The proteasome cuts the protein into short scraps.",
+     "g": [
+      "PSMA1",
+      "PSMD1"
+     ],
+     "n": "26S proteasome|20S proteasome"
+    },
+    {
+     "t": "Pump scraps into the ER",
+     "x": "TAP moves the scraps into the ER.",
+     "g": [
+      "TAP1",
+      "TAP2"
+     ]
+    },
+    {
+     "t": "Trim to fit",
+     "x": "An enzyme trims each scrap to the right length.",
+     "g": [
+      "ERAP1",
+      "PDIA3"
+     ]
+    },
+    {
+     "t": "Display it",
+     "x": "MHC class I holds one scrap and carries it to the cell surface for T cells to read.",
+     "g": [
+      "HLA-A",
+      "HLA-B",
+      "B2M"
+     ],
+     "n": "MHC"
+    }
+   ]
+  },
+  {
+   "id": "actin",
+   "name": "How cells push forward",
+   "tech": "Actin filament growth",
+   "url": "https://reactome.org/content/detail/R-HSA-2029482",
+   "plain": "Cells move by building thin fibers at the front and taking them apart at the back.",
+   "steps": [
+    {
+     "t": "The brick",
+     "x": "Actin is the building block. The cell keeps a large supply ready.",
+     "g": [
+      "ACTB",
+      "ACTG1"
+     ]
+    },
+    {
+     "t": "Load it",
+     "x": "Profilin prepares each actin and delivers it to the growing end.",
+     "g": [
+      "PFN1"
+     ]
+    },
+    {
+     "t": "Give the order",
+     "x": "This protein tells the branching machine where to start.",
+     "g": [
+      "WAS",
+      "WASL",
+      "CYFIP1"
+     ]
+    },
+    {
+     "t": "Start a branch",
+     "x": "ARP2/3 sticks to a fiber and starts a new one from its side.",
+     "g": [
+      "ACTR2",
+      "ARPC2"
+     ],
+     "n": "Arp2/3"
+    },
+    {
+     "t": "Stop the growth",
+     "x": "Capping protein seals the end when a fiber is long enough.",
+     "g": [
+      "CAPZB",
+      "CAPZA1"
+     ]
+    },
+    {
+     "t": "Tie fibers together",
+     "x": "Actinin links fibers into bundles.",
+     "g": [
+      "ACTN4",
+      "ACTN1"
+     ]
+    },
+    {
+     "t": "Take it apart",
+     "x": "Cofilin cuts old fibers so the bricks can be used again.",
+     "g": [
+      "CFL1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "collagen",
+   "only": [
+    "fibroblast"
+   ],
+   "name": "Spinning collagen",
+   "tech": "Collagen biosynthesis",
+   "url": "https://reactome.org/content/detail/R-HSA-1650814",
+   "plain": "Skin cells build the strongest rope in your body. The process needs vitamin C.",
+   "steps": [
+    {
+     "t": "Prepare the chain",
+     "x": "This enzyme modifies the new chain so three of them can lock together. It needs vitamin C, which is why sailors without it got scurvy.",
+     "g": [
+      "P4HA2",
+      "P4HA1",
+      "P4HB"
+     ]
+    },
+    {
+     "t": "Add anchor points",
+     "x": "This enzyme prepares the spots where fibers will later be tied to each other.",
+     "g": [
+      "PLOD1",
+      "PLOD2"
+     ]
+    },
+    {
+     "t": "Speed up folding",
+     "x": "This helper turns stiff joints in the chain so it can fold in reasonable time.",
+     "g": [
+      "PPIB"
+     ]
+    },
+    {
+     "t": "Hold the rope straight",
+     "x": "HSP47 clamps onto the finished rope and stops it unraveling on the way out.",
+     "g": [
+      "SERPINH1"
+     ]
+    },
+    {
+     "t": "Outside the cell",
+     "x": "Collagen ropes line up outside the cell and form striped fibers.",
+     "g": [
+      "COL1A1"
+     ],
+     "n": "[Cc]ollagen"
+    },
+    {
+     "t": "Glue the cell on",
+     "x": "Fibronectin connects collagen to the cell.",
+     "g": [
+      "FN1"
+     ]
+    },
+    {
+     "t": "Hold tight",
+     "x": "Integrins reach through the cell skin and grip the fibers outside.",
+     "g": [
+      "ITGB1",
+      "ITGA2",
+      "ITGA5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oxygen",
+   "only": [
+    "rbc"
+   ],
+   "name": "Carrying oxygen",
+   "tech": "Gas exchange in red blood cells",
+   "url": "https://reactome.org/content/detail/R-HSA-1480926",
+   "plain": "Red cells pick up oxygen in the lungs, drop it in the body and bring carbon dioxide back.",
+   "steps": [
+    {
+     "t": "Hold the oxygen",
+     "x": "Hemoglobin picks up four oxygen molecules in the lungs and lets go of them where they are needed.",
+     "g": [
+      "HBA1",
+      "HBB"
+     ]
+    },
+    {
+     "t": "Loosen the grip",
+     "x": "This enzyme makes a small molecule that helps hemoglobin let go. The body makes more of it at high altitude.",
+     "g": [
+      "BPGM"
+     ]
+    },
+    {
+     "t": "Deal with CO₂",
+     "x": "Carbonic anhydrase turns carbon dioxide into a form that dissolves in blood. It is among the fastest enzymes known.",
+     "g": [
+      "CA1",
+      "CA2"
+     ]
+    },
+    {
+     "t": "Send it out",
+     "x": "Band 3 trades that dissolved form for chloride through the cell skin.",
+     "g": [
+      "SLC4A1"
+     ]
+    },
+    {
+     "t": "Keep the balance",
+     "x": "Water moves through these channels so the cell does not burst.",
+     "g": [
+      "AQP1"
+     ]
+    },
+    {
+     "t": "Prevent rust",
+     "x": "Oxygen can damage a cell. This enzyme destroys harmful peroxide.",
+     "g": [
+      "CAT",
+      "PRDX2"
+     ]
+    },
+    {
+     "t": "Stay flexible",
+     "x": "Spectrin forms the springy net that lets the cell squeeze through narrow vessels.",
+     "g": [
+      "SPTA1",
+      "SPTB"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "synapse",
+   "name": "Passing a message",
+   "tech": "Glutamatergic synaptic transmission",
+   "url": "https://reactome.org/content/detail/R-HSA-112314",
+   "plain": "How one brain cell speaks to the next, in about a thousandth of a second.",
+   "steps": [
+    {
+     "t": "Power the packet",
+     "x": "This pump charges up each bubble with protons. The charge is used to load it.",
+     "n": "^Vesicle V-ATPase"
+    },
+    {
+     "t": "Fill it",
+     "x": "This transporter uses the charge to pack the bubble with glutamate, the message.",
+     "n": "^Vesicular glutamate transporter"
+    },
+    {
+     "t": "The signal arrives",
+     "x": "An electric pulse opens this gate and calcium rushes in.",
+     "n": "calcium channel"
+    },
+    {
+     "t": "Feel the calcium",
+     "x": "Synaptotagmin senses calcium and gives the signal to release.",
+     "n": "^Synaptotagmin"
+    },
+    {
+     "t": "Zip and open",
+     "x": "This protein zips together with partners on the cell skin. That pulls the bubble open.",
+     "n": "^Synaptobrevin"
+    },
+    {
+     "t": "Cross the gap",
+     "x": "Glutamate spills into the gap and drifts across.",
+     "n": "^Glutamate$",
+     "v": "Across the cleft"
+    },
+    {
+     "t": "Catch the message",
+     "x": "AMPA receptors open when glutamate lands on them. The second cell starts to respond.",
+     "n": "^AMPA receptor"
+    },
+    {
+     "t": "Notice a strong signal",
+     "x": "NMDA receptors open only when the signal is strong. They let in calcium.",
+     "n": "^NMDA receptor"
+    },
+    {
+     "t": "Remember it",
+     "x": "CaMKII is switched on by that calcium and can stay on. It helps turn a brief signal into a lasting memory.",
+     "n": "^CaMKII"
+    },
+    {
+     "t": "Hold more receptors",
+     "x": "PSD-95 keeps receptors in place. A synapse with more of them is stronger.",
+     "n": "^PSD-95"
+    }
+   ]
+  },
+  {
+   "id": "photosynthesis",
+   "name": "From sunlight to sugar",
+   "tech": "Photosynthesis",
+   "url": "https://pdb101.rcsb.org/motm/59",
+   "plain": "Follow the energy of light through the machines of a chloroplast.",
+   "steps": [
+    {
+     "t": "Catch the light",
+     "x": "These proteins are full of green chlorophyll. They work like an antenna and pass the energy inward.",
+     "n": "^Light-harvesting complex II"
+    },
+    {
+     "t": "Split water",
+     "x": "Photosystem II uses the energy to split water. The oxygen it releases is the oxygen you breathe.",
+     "n": "^Photosystem II"
+    },
+    {
+     "t": "Pump protons",
+     "x": "This complex passes electrons along and pumps protons into the sac.",
+     "n": "^Cytochrome b6f"
+    },
+    {
+     "t": "The blue shuttle",
+     "x": "Plastocyanin is a small copper protein. It ferries electrons to the next machine.",
+     "n": "^Plastocyanin"
+    },
+    {
+     "t": "A second boost",
+     "x": "Photosystem I uses another bit of light to raise the energy again.",
+     "n": "^Photosystem I with"
+    },
+    {
+     "t": "Pass on the power",
+     "x": "Ferredoxin carries the high-energy electrons away, where they are used to make sugar.",
+     "n": "^Ferredoxin"
+    },
+    {
+     "t": "The turbine",
+     "x": "Protons flow back out through ATP synthase and make ATP.",
+     "n": "^Chloroplast ATP synthase"
+    },
+    {
+     "t": "Build the sugar",
+     "x": "Rubisco attaches carbon dioxide from the air to a sugar. ATP and electrons from the earlier steps drive this work.",
+     "n": "^Rubisco"
+    },
+    {
+     "t": "Ship it out",
+     "x": "This gate sends finished sugar out of the chloroplast.",
+     "n": "^Triose phosphate translocator"
+    }
+   ]
+  },
+  {
+   "id": "wall",
+   "name": "Fiber: made and unmade",
+   "tech": "Cellulose synthesis and enzymatic breakdown",
+   "url": "https://pdb101.rcsb.org/motm/281",
+   "plain": "A plant spins cellulose fiber. A fungus takes it apart. People use the same enzymes to make fuel.",
+   "steps": [
+    {
+     "t": "Spin the fiber",
+     "x": "This machine joins sugars into chains and pushes them out through the cell skin.",
+     "n": "^Cellulose synthase"
+    },
+    {
+     "t": "A finished fiber",
+     "x": "Many chains stick together side by side. The result is strong for its weight and hard to break down.",
+     "n": "^(Cellulose microfibril|Exposed cellulose|Cellulose Iβ fiber)",
+     "v": "From fiber to fuel"
+    },
+    {
+     "t": "Make a start",
+     "x": "A cutting enzyme from a fungus, Cel5A, snips a chain in the middle and creates loose ends.",
+     "n": "^Cel5A"
+    },
+    {
+     "t": "Pull and snip",
+     "x": "Cel7A holds a loose end, pulls the chain into a tunnel and cuts off two sugars at a time.",
+     "n": "^Cel7A catalytic"
+    },
+    {
+     "t": "Hold on",
+     "x": "A small foot with a flat, sticky side keeps the enzyme on the fiber.",
+     "n": "^Cellulose-binding module|Cel7A binding"
+    },
+    {
+     "t": "Finish the job",
+     "x": "Beta-glucosidase splits each pair into single sugars. Yeast can turn these into ethanol.",
+     "n": "[Bb]eta-glucosidase"
+    }
+   ]
+  },
+  {
+   "id": "clone",
+   "only": [
+    "ecoli"
+   ],
+   "name": "From gene to glow",
+   "tech": "Recombinant protein expression",
+   "url": "https://www.genome.gov/genetics-glossary/Plasmid",
+   "plain": "How a bacterium is asked to make a protein it never had.",
+   "steps": [
+    {
+     "t": "A loop of DNA",
+     "x": "Scientists place a gene in a small ring of DNA, called a plasmid, and give it to the cell.",
+     "n": "^Plasmid$",
+     "v": "Two envelopes, one cell"
+    },
+    {
+     "t": "The new gene",
+     "x": "This section holds the added instructions.",
+     "n": "^Plasmid insert",
+     "v": "A borrowed gene"
+    },
+    {
+     "t": "Copy it to RNA",
+     "x": "RNA polymerase reads the gene and writes a message.",
+     "g": [
+      "RPOB",
+      "RPOC",
+      "RPOA"
+     ]
+    },
+    {
+     "t": "Read the message",
+     "x": "Ribosomes read the message and build the protein.",
+     "n": "^70S ribosome"
+    },
+    {
+     "t": "Help it fold",
+     "x": "Trigger factor waits at the exit of the ribosome and shields the new chain.",
+     "g": [
+      "TIG"
+     ]
+    },
+    {
+     "t": "It glows",
+     "x": "Green fluorescent protein folds into a barrel and starts to glow by itself.",
+     "n": "^Green fluorescent"
+    }
+   ]
+  },
+  {
+   "id": "maltose",
+   "name": "How a bacterium eats",
+   "tech": "Maltose uptake",
+   "url": "https://pdb101.rcsb.org/motm/115",
+   "plain": "Food has to pass two skins and the space between them.",
+   "steps": [
+    {
+     "t": "Through the outer skin",
+     "x": "This three-part pore lets a sugar called maltose drift in.",
+     "n": "^Maltoporin"
+    },
+    {
+     "t": "Catch it",
+     "x": "A binding protein closes around the sugar like a clam and carries it across.",
+     "n": "^Maltodextrin-binding"
+    },
+    {
+     "t": "Pump it inside",
+     "x": "This machine spends ATP to push the sugar through the inner skin.",
+     "n": "^Maltose transporter"
+    }
+   ]
+  },
+  {
+   "id": "infection",
+   "name": "How the virus takes over",
+   "tech": "SARS-CoV-2 life cycle",
+   "url": "https://pdb101.rcsb.org/learn/flyers-posters-and-calendars/flyer/sars-cov-2-genome-and-proteins",
+   "plain": "Follow the virus from landing on the cell to building copies of itself.",
+   "steps": [
+    {
+     "t": "The key",
+     "x": "A spike on the virus drifts toward the cell.",
+     "n": "^Spike trimer"
+    },
+    {
+     "t": "Find the lock",
+     "x": "The spike binds to ACE2, a protein on the surface of airway cells.",
+     "n": "^ACE2"
+    },
+    {
+     "t": "Break in",
+     "x": "The two skins merge and open a hole.",
+     "n": "^Fusion pore",
+     "v": "Membrane fusion"
+    },
+    {
+     "t": "Deliver the plans",
+     "x": "The RNA slips into the cell.",
+     "n": "^Released viral RNA",
+     "v": "Membrane fusion"
+    },
+    {
+     "t": "Hijack the factory",
+     "x": "The ribosomes of the cell read the RNA and build viral proteins.",
+     "n": "^80S ribosome \\(human\\)$"
+    },
+    {
+     "t": "Wrap the copies",
+     "x": "This protein packs new RNA into a tight bundle.",
+     "n": "^Nucleoprotein clusters"
+    },
+    {
+     "t": "Bud off",
+     "x": "New viruses form at a membrane inside the cell and leave in small bubbles.",
+     "n": "^Assembling particle",
+     "v": "Assembly · ERGIC"
+    }
+   ]
+  }
+ ]
+}

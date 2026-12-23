@@ -39,15 +39,18 @@
 
 <div id="hud">
   <h1>Holocyte</h1>
-  <div id="organism"></div>
+  <button id="cellBtn" aria-haspopup="dialog" title="Choose another cell">
+    <img id="cellThumb" alt="" hidden>
+    <span class="cbname"><small>You are looking at</small><b id="organism">Loading</b></span>
+    <span class="cbgo">Change cell</span>
+  </button>
   <details id="aboutCell" hidden><summary>About this cell</summary><div id="aboutCellText"></div></details>
   <div id="stats" hidden></div>
 </div>
 
 <div id="qbar" role="toolbar" aria-label="Quick controls">
-  <select id="qScene" aria-label="Scene" hidden></select>
   <button id="qInfo" aria-haspopup="dialog">Info</button>
-  <button id="qTour" title="Guided tour of this cell">Cell tour</button>
+  <button id="qTour" title="Guided tour of this cell">Guided tour</button>
   <button id="qLabels" class="on" aria-pressed="true" title="Labels on/off (N)">Labels</button>
   <button id="qLegend" class="on" aria-pressed="true" title="Color legend on/off">Legend</button>
 </div>
@@ -57,6 +60,10 @@
 
 <button id="endRecording">Stop recording</button>
 <aside id="panel" aria-label="Viewer controls">
+  <div id="modeRow" role="group" aria-label="How much to show">
+    <button data-mode="normal" aria-pressed="true" title="Everyday words and the main controls">Normal</button>
+    <button data-mode="advanced" aria-pressed="false" title="Technical captions, evidence and every control">Advanced</button>
+  </div>
   <nav id="panelNav" aria-label="Control groups">
     <button aria-controls="paneViews" aria-pressed="true">Views</button>
     <button aria-controls="paneInspect" aria-pressed="false">Inspect</button>
@@ -73,7 +80,7 @@
       <button data-preset="region" id="btnRegion" hidden title="Frame the molecular region">Molecular region</button>
       <button data-preset="membrane">Membrane</button>
     </div>
-    <details id="coverage">
+    <details id="coverage" class="adv">
       <summary>Refinement notes <span id="coverageCount"></span></summary>
       <div id="coverageList"></div>
     </details>
@@ -87,7 +94,7 @@
       <button id="returnCell">Return to cell</button>
     </div>
     <p class="hint" id="contextNote" hidden></p>
-    <div id="bookmarks" hidden>
+    <div id="bookmarks" class="adv" hidden>
       <div class="row">
         <button id="infectionLabels" hidden aria-pressed="false">Infection labels</button>
         <button id="saveView" title="Store camera, cut, labels, style and surroundings in this browser">Save view</button>
@@ -99,26 +106,31 @@
       </div>
     </div>
 
-    <div class="row wrap">
+    <div class="row wrap adv">
       <button id="btnFocusBox" title="Drag to focus on a region at the best available detail (B)">Focus box</button>
       <button id="btnFocusVirus" hidden>Focus virus</button>
       <button id="btnFocusClear" title="Remove the focus box (Esc)">Clear box</button>
     </div>
   </section>
+  <section id="routeSec" hidden>
+    <h3>Follow a pathway</h3>
+    <p class="hint">Cells work in steps, like an assembly line. Pick one and move from protein to protein.</p>
+    <div id="routeList" class="routelist"></div>
+  </section>
   <section>
-    <h3>Cutaway</h3>
+    <h3>Cut the cell open</h3>
     <div class="row wrap">
-      <label class="chk"><input type="checkbox" id="clipOn"> Clip</label>
-      <label class="chk"><input type="checkbox" id="slabOn"> Thin slab</label>
-      <label class="chk" title="Keep molecules at the cut whole (pop-out section); off slices them flat"><input type="checkbox" id="wholeOn" checked> Whole molecules</label>
-      <select id="clipAxis" aria-label="Clip plane normal" class="narrow">
+      <label class="chk"><input type="checkbox" id="clipOn"> Cut</label>
+      <label class="chk adv"><input type="checkbox" id="slabOn"> Thin slab</label>
+      <label class="chk adv" title="Keep molecules at the cut whole (pop-out section); off slices them flat"><input type="checkbox" id="wholeOn" checked> Whole molecules</label>
+      <select id="clipAxis" aria-label="Clip plane normal" class="narrow adv">
         <option value="z">Z plane</option><option value="y">Y plane</option><option value="x">X plane</option>
       </select>
     </div>
     <label class="lbl" for="clipPos">Position <span id="clipPosVal"></span></label>
     <input type="range" id="clipPos" min="-1" max="1" step="0.001" value="0">
-    <label class="lbl" for="slabTh">Slab thickness <span id="slabThVal"></span></label>
-    <input type="range" id="slabTh" min="4" max="120" step="1" value="30">
+    <label class="lbl adv" for="slabTh">Slab thickness <span id="slabThVal"></span></label>
+    <input type="range" class="adv" id="slabTh" min="4" max="120" step="1" value="30">
   </section>
   <section>
     <h3>Scene</h3>
@@ -128,14 +140,14 @@
       <div id="roadList" class="roadlist"></div>
     </div>
     <div class="row wrap">
-      <label class="filebtn">Open files<input type="file" id="fileInput" multiple accept=".json,.bin"></label>
-      <label class="filebtn">Open folder<input type="file" id="dirInput" webkitdirectory multiple></label>
-      <button id="btnTour" title="Show the getting-started tour">Tour</button>
+      <label class="filebtn adv">Open files<input type="file" id="fileInput" multiple accept=".json,.bin"></label>
+      <label class="filebtn adv">Open folder<input type="file" id="dirInput" webkitdirectory multiple></label>
+      <button id="btnTour" title="Show the getting-started steps">How to use this</button>
       <button id="btnHelp" title="Controls (? key)">Help</button>
       <button id="btnSuggest" hidden title="Suggest an organism, cell type, tissue or structure to add">Suggest a cell</button>
       <button id="btnHideUI" title="Hide all UI for recording (H key, or tap the screen corner)">Hide UI</button>
     </div>
-    <p class="hint">Or drop a scene folder (scene.json, shapes.bin, instances.bin) onto the page.
+    <p class="hint"><span class="adv">Or drop a scene folder (scene.json, shapes.bin, instances.bin) onto the page.</span>
       Drag to orbit, right-drag or Shift-drag to pan, wheel or pinch to zoom, click a molecule for details.</p>
     <p class="hint credit">Illustration style inspired by David S. Goodsell's molecular paintings, as seen in the
       <a href="https://pdb101.rcsb.org/motm/motm-by-date" target="_blank" rel="noopener">PDB-101 Molecule of the Month</a>.
@@ -150,10 +162,12 @@
   </section>
   <section id="info" hidden>
     <div class="row between"><h2 id="infoName"></h2><button id="infoClose" class="iconbtn small" title="Clear selection">Clear</button></div>
+    <p id="infoFn" class="fn" hidden></p>
+    <div id="infoRoutes" hidden></div>
     <dl id="infoList"></dl>
     <div class="row">
-      <button id="btnFocus">Focus</button>
-      <button id="btnIsolate">Highlight type</button>
+      <button id="btnFocus">Fly to it</button>
+      <button id="btnIsolate">Show all like this</button>
     </div>
   </section>
   <section id="compSec" hidden>
@@ -162,7 +176,7 @@
     <div id="compList" class="complist"></div>
     <div class="row wrap"><button id="compAll" class="small">Show all</button></div>
   </section>
-  <section>
+  <section class="adv">
     <h3>Structures</h3>
     <label class="chk" id="compareRow" hidden><input id="compare" type="checkbox"> Overlay aligned 6JXR on 7PHR</label>
     <p class="hint" id="alignment" hidden></p>
@@ -188,7 +202,7 @@
       <label class="row">Roll <input type="range" id="guestRoll" min="-180" max="180" value="0"></label>
     </div>
   </section>
-  <section id="pwSec" hidden>
+  <section id="pwSec" class="adv" hidden>
     <h3>Pathways <span class="opt">Reactome</span></h3>
     <div class="row"><select id="pwTop" aria-label="Pathway area" class="narrow"></select></div>
     <input id="pwSearch" type="search" placeholder="Search pathways (glycolysis, TCR, translation)" autocomplete="off" spellcheck="false">
@@ -198,7 +212,8 @@
   </div>
   <div id="paneStyle" hidden>
   <section>
-    <h3>Color</h3>
+    <h3>Look</h3>
+    <div class="adv">
     <select id="colorMode" aria-label="Color mode">
       <option value="type">By type</option>
       <option value="compartment">By compartment</option>
@@ -206,6 +221,7 @@
       <option value="category">By functional class</option>
     </select>
     <div id="legend"></div>
+    </div>
     <label class="lbl" for="styleSel">Style</label>
     <select id="styleSel" aria-label="Art style">
       <option value="goodsell" selected>Goodsell-inspired</option>
@@ -252,7 +268,7 @@
     <div class="row wrap">
       <label class="chk"><input type="checkbox" id="lipidsOn" checked> Lipid bilayer</label>
       <label class="chk" title="Glycan shells on glycoproteins (G)"><input type="checkbox" id="glycansOn" checked> Glycans</label>
-      <select id="lipidDensity" aria-label="Lipid density" class="narrow">
+      <select id="lipidDensity" aria-label="Lipid density" class="narrow adv">
         <option value="auto">Lipids: auto</option>
         <option value="0.05">5% density</option>
         <option value="0.15">15%</option>
@@ -267,7 +283,7 @@
       <option value="ultra">Quality: ultra</option>
       <option value="cinema">Cinema · dedicated GPU ⚠</option>
     </select>
-    <label class="chk"><input type="checkbox" id="statsOn"> Performance</label>
+    <label class="chk adv"><input type="checkbox" id="statsOn"> Performance</label>
   </section>
   </div>
   <div id="paneAnimate" hidden>
@@ -281,20 +297,20 @@
     </div>
     <input id="movieSeek" type="range" min="0" max="1000" value="0" aria-label="Animation position">
     <div id="keyList" class="row wrap"></div>
-    <div class="row wrap">
+    <div class="row wrap adv">
       <label class="lbl" for="keyDur">Seconds per leg</label>
       <input id="keyDur" type="number" min="0.5" max="30" step="0.5" value="10" class="narrow">
       <label class="chk"><input type="checkbox" id="keyLoop"> Loop</label>
     </div>
-    <p class="hint" id="keyCount"></p>
+    <p class="hint adv" id="keyCount"></p>
     <label id="movieHDRow" class="chk" hidden><input type="checkbox" id="movieHD"> Record at 2× resolution</label>
     <p id="movieHDNote" class="hint" hidden>Uses this browser’s GPU, up to 4K. Frame rate may drop.</p>
     <div id="moviePC" hidden>
       <button id="movieRender">Render MP4 on PC</button>
       <p class="hint" id="movieStatus" role="status"></p>
     </div>
-    <button id="btnKey" title="Add the current view to your own sequence (K)">Add custom key</button>
-    <details><summary>Save or load keys</summary>
+    <button id="btnKey" class="adv" title="Add the current view to your own sequence (K)">Add custom key</button>
+    <details class="adv"><summary>Save or load keys</summary>
       <textarea id="keyJson" rows="3" spellcheck="false" aria-label="Keyframes as JSON"></textarea>
       <div class="row wrap"><button id="btnKeysCopy">Copy</button><button id="btnKeysLoad">Load</button><button id="btnKeysClear">Clear keys</button></div>
     </details>
@@ -307,7 +323,7 @@
       <label class="chk" title="Free molecules drift. Linked parts move together and structural anchors stay fixed."><input type="checkbox" id="motion" checked> Brownian motion</label>
     </div>
   </section>
-  <section id="renderSec" hidden>
+  <section id="renderSec" class="adv" hidden>
     <h3>Render on PC</h3>
     <div class="row wrap">
       <select id="rRes" aria-label="Render size" class="narrow">
@@ -325,7 +341,7 @@
     <div class="row wrap"><button id="btnRender">Render this view</button><button id="btnRenders">Show renders</button></div>
     <p class="hint" id="rStatus">Cycles on this PC's GPU. Focus uses atom detail where available, then residue or base geometry.</p>
   </section>
-  <section id="dynSec">
+  <section id="dynSec" class="adv">
     <h3>Membrane dynamics</h3>
     <label class="chk" title="Simulate a patch of the flat membrane around the view center"><input type="checkbox" id="dynOn"> Simulate a membrane patch</label>
     <label class="chk"><input type="checkbox" id="dynRafts" checked> Lipid rafts</label>
@@ -353,12 +369,14 @@
   <small>HOLOCYTE / FIELD GUIDE</small>
   <h2 id="aboutTitle">From a molecule to a cell</h2>
   <p>A microscope shows the shape of a cell. How do we fill it with millions of molecules? Holocyte brings together measurements from many experiments. The result is one possible arrangement.</p>
+  <p id="shapeCredit" hidden></p>
   <div class="sources">
     <article><a href="https://www.rcsb.org/">Protein Data Bank ↗</a><p>Experiments reveal how atoms fit together. Look for a four-character entry such as 7PHR. Missing loops and flexible tails can leave gaps.</p></article>
     <article><a href="https://www.uniprot.org/">UniProt ↗</a><p>Protein names, sequences and annotations help us decide which side of a membrane a domain faces and where sugars attach.</p></article>
     <article><a href="https://alphafold.ebi.ac.uk/">AlphaFold DB ↗</a><p>Predictions fill in missing shapes. An assembly can contain several copies of a protein. The ipTM score estimates confidence in their interface.</p></article>
     <article><a href="https://pax-db.org/">PaxDb ↗</a> · <a href="https://www.proteinatlas.org/">Human Protein Atlas ↗</a><p>Abundance and location data guide the mix of proteins. A copy count can describe a small region of one cell.</p></article>
     <article><a href="https://opm.phar.umich.edu/">OPM ↗</a> · <a href="https://reactome.org/">Reactome ↗</a><p>OPM estimates where a membrane surrounds a protein. Reactome connects individual proteins into pathways.</p></article>
+    <article><a href="https://openorganelle.janelia.org/">OpenOrganelle ↗</a> · <a href="https://neuromorpho.org/">NeuroMorpho.Org ↗</a> · <a href="https://isg.nist.gov/deepzoomweb/data/stemcellmaterialinteractions">NIST ↗</a><p>Three-dimensional microscopy of real cells gives several scenes their outline, nucleus and organelles. Scenes that use one name it above.</p></article>
     <article><strong>Holocyte packing</strong><p>Python and <a href="https://numpy.org/">NumPy</a> reduce structures to spheres, place copies and check for overlaps. WebGL draws them in your browser. Local stills use <a href="https://www.blender.org/">Blender Cycles</a>.</p></article>
   </div>
   <h3>What am I seeing?</h3>
@@ -461,9 +479,25 @@
   <div class="ctstep" id="ctStep"></div>
   <h2 id="ctTitle"></h2>
   <p id="ctText"></p>
+  <div id="ctSize" class="ctsize"></div>
   <div class="ctbar"><i id="ctProg"></i></div>
   <div class="ctbtns"><button id="ctPrev" aria-label="Previous stop">Back</button><button id="ctPlay">Pause</button><button id="ctNext">Next</button><button id="ctExit" class="ghost">End tour</button></div>
 </div>
+<div id="route" hidden role="dialog" aria-label="Pathway walk">
+  <div class="ctstep" id="rtName"></div>
+  <h2 id="rtTitle"></h2>
+  <p id="rtText"></p>
+  <div class="ctsize" id="rtWho"></div>
+  <div id="rtDots" aria-label="Steps"></div>
+  <p class="hint" id="rtGap" hidden></p>
+  <div class="ctbtns"><button id="rtPrev">Back</button><button id="rtNext">Next</button><button id="rtExit" class="ghost">Stop here</button></div>
+</div>
+<div id="glPop" role="tooltip" hidden></div>
+<dialog id="cells" aria-labelledby="cellsTitle">
+  <div class="row between"><h2 id="cellsTitle">Choose a cell</h2><button class="cellclose">Close</button></div>
+  <p>Each one is built from real molecules. Some parts are measured and some are drawn. Info tells you which.</p>
+  <div id="cellGrid"></div>
+</dialog>
 <div id="scaleBar" hidden title="Scale at the orbit center"></div>
 <div id="ver" title="Viewer version and scene build date"></div>
 <pre id="errlog" hidden></pre>

@@ -3,9 +3,9 @@
  "slug": "ecoli",
  "inputs": {
   "config/ecoli.toml": "b5b4903462a73be26f38e1e14fa9cef52eb7fee71af509d2af944141a48ca47a",
-  "config/human_tcell.toml": "d4defaafe26ee6b99f959e2449fb31421a5312ae8c4c542d4b44e622d297f357",
-  "data/build/human_tcell/scene/scene.json": "a895584e57751ac1294597ac2274026ca819c928f82c168fb09b19adc043f5d6",
-  "config/cytosol/ecoli.json": "d1795a50427c6d0341f45daf11f943e0a3650642bf42e6ab3b80a730c023759a"
+  "config/human_tcell.toml": "9ef4a0ac4defa75f47c3558772db5247fd6a78fc40aad52dda89ef1e2f44d7c1",
+  "data/build/human_tcell/scene/scene.json": "4b7192492f9f3ceace438fa725f5ae449ca29cba17e956b5a30f7c8ac1bfea20",
+  "config/cytosol/ecoli.json": "637d9826f2235f77ade3c7f7d7658283e06a545290bf647f90ba79b54054163c"
  },
  "coordinates": {
   "8CXM.cif.gz": "7fc8074210d497d3f96de75df722b0051b4ab97fc778ae2a9b12ce03f4adac17",
@@ -20,6 +20,14 @@
   "1rc2.opm.pdb": "21a86f029e4c5921b0c6f085924db34478642ba60b2828c42cfe0c98561febb5",
   "1fx8.opm.pdb": "708643365f1777965ca5953916459d5de59b520507fb42d69ae1ea5237042a82",
   "1pv7.opm.pdb": "1f70fce1d599f376d67716a746684e9c0836568a7950715dd21205493e7d8c9c",
+  "6oqr.opm.pdb": "fb6454b2b4f0343cd4e25d1c10c3d17c3b5165341c42adb1b1590460cc8cf565",
+  "6wti.opm.pdb": "ec05fd2e78f46785bbad67d5f22eea3e6a28a72719e20f9fbdd944b4e8b5610d",
+  "1nek.opm.pdb": "5795be4d0a95d7f22afb122428f313fc6e76d45fb71b9aa5924d13ab320bc103",
+  "3puz.opm.pdb": "ea3c094c62150f2ea5b52d61e3f50aa1923f6f5026a2b6824b47dd014cca7581",
+  "2oau.opm.pdb": "a06064b6e519cceabdfda45724d0d816c98d1527489b056a60129ef4ba8e8a91",
+  "5d0o.opm.pdb": "8a4678bbb9ab2e50fb9e6c320a0a7a7624f9ae9a9a762390ce44484334f06d1f",
+  "4rhb.opm.pdb": "c8bae67d019c658026ec4cfb7faafa93ea187d954b0a6fa4f868664238eac2da",
+  "5ng5.opm.pdb": "2897adeeb2fcb348d37ae42f2707707c67f2647b78acfe30a883bf661e46434c",
   "2dri.ref.pdb": "4bb0398e05a34fcba530e1afd2696e0f5822c190787fc78d29fdcd5b06c16b35",
   "1dsb.ref.pdb": "4d867b5c12ef5f7cfab858dbfbda962b2b3c434cd692afe839a4c376af30b826",
   "1omp.ref.pdb": "847028850318dae7726ef7e7c8b8100b434ed60efd0ac75063bb563bd6889f94"

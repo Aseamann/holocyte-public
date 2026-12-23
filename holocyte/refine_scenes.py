@@ -42,20 +42,20 @@ ROLES = dict(er='er_membrane', roughER='er_membrane', erFluid='er_lumen',
              tonoplast='tonoplast', lumen='thylakoid_lumen', stroma='stroma',
              chlOuter='chloroplast_envelope', chlInner='chloroplast_envelope',
              chlBridge='chloroplast_envelope', thylakoid='thylakoid', wallFiber='cell_wall',
-             mesh='cell_wall', inner='inner_membrane', outer='outer_membrane', periplasm='periplasm')
+             mesh='cell_wall', inner='inner_membrane', efflux='inner_membrane', thylakoidEnd='thylakoid', outer='outer_membrane', periplasm='periplasm')
 GROUPS = {
-    'cytosol': 'Cytoplasm|Cytosol proteins|Infection illustration|Bouton cytoplasm|Spine cytoplasm|Soma cytoplasm|Axoplasm|Tubulin|70S ribosome|Green fluorescent protein|Messenger RNA|Nascent chain',
-    'plasma_membrane': 'Apical surface|AMPA receptor|Plasma membrane|Sending terminal|Receiving spine|Sending neuron|Receiving neuron|Axon|Dendrite|Cellulose synthase',
-    'cortex': 'Actin network|Active zone|Postsynaptic density|Vesicle connectors|Vesicle tethers',
-    'vesicle': 'Synaptic vesicles|Transport vesicles|Vesicle lining',
+    'cytosol': 'Cytoplasm|Neighbor cytoplasm|Surface cytoplasm|Cytosol proteins|Infection illustration|Bouton cytoplasm|Spine cytoplasm|Soma cytoplasm|Axoplasm|Tubulin|70S ribosome|Green fluorescent protein|Messenger RNA|Nascent chain',
+    'plasma_membrane': 'NMDA receptor|N-type calcium channel|Apical surface|AMPA receptor|Plasma membrane|Doorway membrane|Neighbor membrane|Sending terminal|Receiving spine|Sending neuron|Receiving neuron|Axon|Dendrite|Cellulose synthase',
+    'cortex': 'PSD-95|CaMKII holoenzyme|Actin network|Active zone|Postsynaptic density|Vesicle connectors|Vesicle tethers',
+    'vesicle': 'Synaptobrevin-2|Synaptotagmin-1|Synaptophysin|Vesicular glutamate transporter 1|SV2A|Vesicle V-ATPase|Synaptic vesicles|Transport vesicles|Vesicle lining',
     'synaptic_cleft': 'Cleft bridges|Glutamate',
-    'er_membrane': 'ER-bound ribosomes|Endoplasmic reticulum',
+    'er_membrane': 'ER-bound ribosomes|Endoplasmic reticulum|Cortical ER|Desmotubule',
     'golgi': 'Golgi apparatus', 'ergic': 'ERGIC',
     'mito_outer_membrane': 'Mitochondria', 'mito_inner_membrane': 'Cristae',
     'nucleus': 'Sending neuron nucleus|Receiving neuron nucleus|Nucleus|Nucleolus',
     'chromatin': 'Chromatin|Nucleosome',
-    'cell_wall': 'Cell wall|Cellulose|Exposed cellulose|Lignin|Hemicellulose|Wall microfibrils|Flexible linker|Cel5A catalytic domain|Cellulose-binding module · CBM1|Released sugars',
-    'chloroplast_envelope': 'Chloroplast', 'stroma': 'Chloroplast stroma|Rubisco',
+    'cell_wall': 'Cell wall|Cellulose|Exposed cellulose|Cellulose crystal|Pectin|Callose|Hemicellulose|Wall microfibrils|Flexible linker|Linker sugars|Chain in the tunnel|Cel5A catalytic domain|Cel7A catalytic domain|Beta-glucosidase Cel3A|Cellulose-binding module · CBM1|Released sugars|Glucose',
+    'chloroplast_envelope': 'Chloroplast', 'stroma': 'Chloroplast stroma|Rubisco|Starch grain',
     'thylakoid': 'Grana|Stroma lamellae', 'tonoplast': 'Vacuole', 'vacuole': 'Cell sap',
     'outer_membrane': 'Outer membrane', 'inner_membrane': 'Inner membrane|Flagellar motor',
     'flagellum': 'Flagella|Filament ridges|Flagellin core',
@@ -156,6 +156,23 @@ def pdb_accessions(taxon):
     return {p:next(iter(a)) for p,a in ids.items() if len(a)==1}
 
 
+def machine_ppm(key,t,table):
+    """Assemblies per million protein chains, on the same rule as holocyte/assemblies.py."""
+    if key=='plant':  # human stand-ins have no Arabidopsis measurement
+        return None
+    found=[]
+    for part in t['components']:
+        record=uniprot(TAXON[key]).get(part['accession'])
+        sid=record and next((x for x in record['string'] if x in table and table[x]['ppm']>0),None)
+        if sid:
+            found.append(table[sid]['ppm']/part['n'])
+    if not found:
+        return None
+    share=len(found)/len(t['components'])
+    value=sorted(found)[len(found)//2]*(min(1,share) if len(t['components'])>=10 else 1)
+    return round(value,3),len(found),len(t['components'])
+
+
 def measure(key,j):
     tax,tissue=DATASETS[key]
     dataset=f'{tax}-{tissue}-integrated.txt'
@@ -182,6 +199,13 @@ def measure(key,j):
                 copies_per_cell_range=[item['copies'],item['upper']],source=item['source'],
                 confidence=item['confidence'],method='Published reference range only',note=item['note'])
             reason=item['note']
+        elif t.get('machine') and t.get('source_taxid',TAXON[key])==TAXON[key] and machine_ppm(key,t,table):
+            ppm,seen,total=machine_ppm(key,t,table)
+            t['abundance']=dict(ppm=ppm,ppm_in_compartment=ppm,copies_per_cell=None,source=f'PaxDb {dataset}',
+                string='assembly:'+t['machine'],confidence=0.6,
+                method='Median subunit abundance divided by chains per assembly')
+            t.setdefault('massDa',(t['lod']['residue'][1] if 'lod' in t else 1000)*110.)
+            reason=f'PaxDb {dataset}, median of {seen} of {total} subunits. Population average, not a local measurement.'
         elif len(t.get('components',[]))>1:
             reason='Individual subunits measured. Bound fraction unknown.'
         elif t['compartment'].startswith('viral_'):
@@ -236,7 +260,7 @@ DESCRIPTIONS={
     'plant': (
         'This model combines leaf measurements with examples of plant structures from several species.',
         'Arabidopsis leaf data sets soluble protein shares. Two matching membrane models set the density of surface sites.',
-        'The four surface examples share those sites in an illustrative mix. Human models stand in for several organelles. Wall fibers and cell sap are schematic.',
+        'The four surface examples share those sites in an illustrative mix. Human models stand in for several organelles. Organelle positions, wall fibers, channels to the next cell and cell sap are schematic.',
         '6WLB'),
     'ecoli': (
         'Zoom through an illustrated bacterial envelope into a local sample of K-12 cytosol.',

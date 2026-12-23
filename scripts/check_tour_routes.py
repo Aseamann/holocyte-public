@@ -7,7 +7,7 @@ def walk(browser, cell):
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.add_init_script(INIT)
-    page.goto(f'http://127.0.0.1:8765/?notour=1&q=low#{cell}')
+    page.goto(f'http://127.0.0.1:8765/?notour=1&ui=advanced&q=low#{cell}')
     page.wait_for_function('!!window.cellviewer?.scene?.destinations?.size', timeout=90000)
     result = page.evaluate("""()=>{
       const c=cellviewer, s=c.scene, ct=c.CT;

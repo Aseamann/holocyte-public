@@ -70,6 +70,20 @@ confidence = 0.85
 copies_source = "mean corpuscular hemoglobin about 30 pg / 64.5 kDa"
 note = "About 97% of the cytosolic protein mass; roughly 5 mM in the cell, which is why red cells look the way they do."
 
+# ---------------------------------------------------------------- ankyrin complex
+[[complexes]]
+id = "ankyrin_complex"
+name = "Ankyrin-1 complex"
+pdb = "8CTE"
+assembly = true
+debit_members = true           # its chains come out of the single-protein counts below
+compartment = "plasma_membrane"
+copies = 37500
+scale = "area"
+confidence = 0.4
+copies_source = "upper limit set by aquaporin-1: 150,000 chains, four per complex"
+note = "Purified from human red cell membranes (Vallese 2022). It holds three band 3 chains, the Rh channel, glycophorin A, aquaporin-1 and protein 4.2 on one ankyrin. Several forms exist and their shares are not known, so this count is a ceiling, not a measurement."
+
 # ---------------------------------------------------------------- membrane
 [[proteins]]
 gene = "SLC4A1"
@@ -360,9 +374,12 @@ glycolipid_fraction = 0.04
 seed = 7
 
 [context]
-# a biconcave disc: 7.8 um across, 2.4 um at the rim, about 1 um at the dimple
+# The measured average human red cell: 7.82 um across, 0.81 um thick at the center and 2.57 um near
+# the rim. Integrating the profile gives 94 um3 and 134 um2.
 shape_kind = "biconcave"
-cell_radii = [3900.0, 1200.0, 3900.0]
+cell_radii = [3910.0, 1285.0, 3910.0]
+profile_um = [0.81, 7.83, -4.39]     # C0, C2, C4 of the Evans and Fung thickness equation
+shape_source = { title = "Improved measurements of the erythrocyte geometry, interference microscopy", cite = "Evans and Fung 1972 Microvasc Res 4:335", url = "https://pubmed.ncbi.nlm.nih.gov/4635577/", species = "human" }
 dimple = 0.62
 nucleus_radii = [0.0, 0.0, 0.0]
 mitochondria = 0
@@ -370,7 +387,7 @@ granules = 0
 golgi = false
 er_tubules = 0
 er_sheets = 0
-shape_noise = 0.03
+shape_noise = 0.012
 microvilli = 0
 cytoplasm_color = [0.72, 0.26, 0.26]   # hemoglobin, at cell scale
 
