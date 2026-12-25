@@ -11,7 +11,8 @@
   "cardiomyocyte",
   "beta_cell",
   "colon",
-  "tmaritima"
+  "tmaritima",
+  "platelet"
  ],
  "cells": {
   "colon": {
@@ -31,7 +32,7 @@
    "D7": "2026-12-24. Page of real data looked at. It shows the measured profile drawn over the model, and an electron micrograph."
   },
   "platelet": {
-   "D7": "2026-12-23. Comparison page shows labeled platelet scans beside the model."
+   "D7": "2026-12-25. Real pictures replaced with crops of the paper's own CC BY figure and looked at beside the model."
   },
   "cardiomyocyte": {
    "D5": "2026-12-23. Captions and the notes in the viewer say the lattice spacing is from newborn rats, the shares are from human biopsies, and rows, outlines and the Z-disk weave are drawn.",

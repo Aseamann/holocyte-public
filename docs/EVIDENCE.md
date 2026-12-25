@@ -51,4 +51,5 @@ Text may hold simple HTML such as links. `config/evidence/measured.json` keeps t
 the scans, with how each was done.
 
 The heart, colon and platelet pictures were made before these scripts, by `scripts/measure_heart_em.py`,
-`scripts/measure_colon_em.py` and `scripts/measure_platelet_em.py`, and by hand from the viewer.
+`scripts/measure_colon_em.py` and `scripts/measure_platelet_em.py`, and by hand from the viewer. The platelet's real
+pictures now come from the paper's own figure (`scripts/platelet_pictures.py`), because the scans state no license.

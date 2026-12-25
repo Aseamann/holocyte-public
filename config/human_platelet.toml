@@ -1,0 +1,169 @@
+# Human platelet: a region at the cell edge, inside a whole resting platelet.
+#
+# Abundances come from PaxDb's integrated human platelet dataset. The outline, granule count and sizes,
+# mitochondria and canal volume follow Pokrovskaya et al. 2020, who imaged 30 resting human platelets whole.
+# Where each organelle sits is drawn (holocyte/platelet.py).
+
+[organism]
+name = "Homo sapiens platelet (cell-edge region)"
+slug = "human_platelet"
+taxid = 9606
+kind = "region"
+
+[paths]
+cache = "data/cache"
+build = "data/build"
+
+[abundance]
+paxdb_dataset = "9606-PLATELET-integrated.txt"
+density_g_per_l = { cytosol = 200.0, cortex = 220.0, mito_matrix = 400.0, mito_ims = 120.0, er_lumen = 120.0, extracellular = 15.0 }
+membrane_area_fraction = { plasma_membrane = 0.25, er_membrane = 0.30, mito_outer_membrane = 0.20, mito_inner_membrane = 0.45 }
+
+[selection]
+coverage = 0.92
+coverage_by = { dense = 1.0, granule = 0.998, plasma_membrane = 0.97 }   # a few cargo proteins dominate by count
+max_per_compartment = { cytosol = 260, cortex = 90, plasma_membrane = 140, er_membrane = 60, er_lumen = 30, mito_matrix = 100, mito_inner_membrane = 70, mito_outer_membrane = 25, mito_ims = 20, extracellular = 14, nucleus = 0, granule = 40, golgi = 0 }
+min_ppm = 1.0
+always = ["ITPR1", "ITPR2", "CD55", "CD59", "GP6", "FERMT3", "RAP1B", "PTGS1", "STIM1"]   # named in the clot walk, or markers of the platelet surface
+min_fraction_default = 0.2
+min_fraction = { extracellular = 0.5, cortex = 0.25, nucleus = 0.5, granule = 0.25, golgi = 0.3 }
+exclude_gene_prefixes = ["KRT", "IGHG", "IGHA", "IGHM", "IGKC", "IGLC", "IGKV", "IGHV", "IGLV", "HBA", "HBB", "HBD", "HBG", "APOA", "APOB", "POTE", "TUBA3"]
+# Serum, skin and red cell contaminants, then actins of muscle whose peptides match platelet actin.
+exclude_genes = ["SERPINA1", "TF", "TTR", "DCD", "A2M", "C3", "CA1", "CA2", "SLC4A1", "SPTA1", "SPTB", "ANK1", "ACTC1", "ACTA1", "ACTA2", "ACTG2", "ACTBL2", "LOC112694756"]
+
+[structures]
+prefer_experimental = false
+afdb_homo_oligomers = true
+min_iptm = 0.75
+min_pdb_coverage = 0.8
+low_confidence = 0.6
+plddt_disorder_cut = 50.0
+
+[glycans]
+mode = "generic_per_site"
+
+[names]
+granule = "Alpha granules"
+er = "Dense tubular system"
+er_lumen = "Dense tubular system lumen"
+er_membrane = "Dense tubular system membrane"
+
+# ---------------------------------------------------------------- the two receptors that make a platelet
+[[complexes]]
+id = "integrin_aIIbb3"
+name = "Integrin alphaIIb-beta3 (fibrinogen receptor)"
+pdb = "8T2V"
+compartment = "plasma_membrane"
+members_genes = ["ITGA2B", "ITGB3"]
+bulk_side = "outer"
+membrane_entity_terms = ["Integrin"]
+function = "The platelet's grip. In a resting platelet it is bent over and closed. When the platelet is alarmed it straightens and grabs fibrinogen, which ties neighboring platelets together into a plug."
+
+[[complexes]]
+id = "gpib_ix"
+name = "Glycoprotein Ib-IX (von Willebrand factor receptor)"
+pdb = "8WFS"
+compartment = "plasma_membrane"
+members_genes = ["GP1BA", "GP1BB", "GP9"]
+bulk_side = "outer"
+membrane_entity_terms = ["Platelet glycoprotein"]
+function = "The first contact. It catches von Willebrand factor stuck to a damaged vessel wall and slows a platelet racing past in the blood. Most of its long outer stalk is flexible and is missing from this structure."
+
+[[complexes]]
+id = "fibrinogen"
+name = "Fibrinogen"
+pdb = "3GHG"
+assembly = true
+compartment = "granule"
+members_genes = ["FGA", "FGB", "FGG"]
+function = "A 45 nm rod carried in alpha granules and in the blood. It bridges integrins on neighboring platelets, and thrombin turns it into the fibrin threads of a clot."
+
+[[complexes]]
+id = "ribosome80S"
+name = "80S ribosome (human)"
+pdb = "6QZP"
+compartment = "cytosol"
+members_keyword = "Ribosomal protein"
+members_exclude_location = "Mitochondrion"
+
+[[complexes]]
+id = "proteasome26S"
+name = "26S proteasome (human)"
+pdb = "5GJR"
+compartment = "cytosol"
+members_gene_prefix = ["PSMA", "PSMB", "PSMC", "PSMD"]
+
+[[complexes]]
+id = "atp_synthase"
+name = "ATP synthase (human, monomer)"
+pdb = "8H9S"
+compartment = "mito_inner_membrane"
+members_gene_prefix = ["ATP5"]
+membrane_entity_terms = ["subunit c", "subunit a", "membrane subunit"]
+membrane_orientation = "OPM"
+
+# Fills the dense granule with acid, which its transporters trade for serotonin.
+[[complexes]]
+id = "v_atpase"
+name = "V-ATPase (proton pump)"
+pdb = "9CF8"
+assembly = true
+compartment = "dense"
+members_genes = ["ATP6V0A1", "ATP6V0C", "ATP6V0D1", "ATP6AP1"]
+membrane_entity_terms = ["proteolipid", "116 kDa"]
+function = "Burns ATP to pump protons into the dense granule. The inside turns acidic, and transporters use that to load serotonin."
+
+[region]
+box = [[-250.0, -250.0, -220.0], [250.0, 250.0, 150.0]]
+glycocalyx_top = 150.0
+cortex_depth = 60.0
+mito_center = [-60.0, -60.0, -130.0]
+mito_radii = [170.0, 95.0, 85.0]
+
+[packing]
+seed = 9
+
+[context]
+# Mean of 30 resting human platelets: long axis 3.82 um, short axis 1.47 um, volume 7.7 um3. The width,
+# 2.62 um, is the one that gives an ellipsoid with that volume.
+layout = "platelet"
+shape_kind = "lobed"
+cell_radii = [1910.0, 735.0, 1309.0]
+shape_source = { title = "3D ultrastructural analysis of alpha-granule, dense granule, mitochondria, and canalicular system arrangement in resting human platelets, serial block-face SEM", cite = "Pokrovskaya et al. 2020 Res Pract Thromb Haemost 4:72", url = "https://pmc.ncbi.nlm.nih.gov/articles/PMC6971324/", species = "human", method = "Mean length, thickness and volume of 30 whole platelets, with organelle counts and shares from the same scans. Positions are drawn." }
+shape_noise = 0.0
+nucleus_radii = [0.0, 0.0, 0.0]
+mitochondria = 11
+mitochondria_share = 0.019
+granules = 50
+granules_share = 0.083
+granule_radius = [115.0, 170.0]
+granule_name = "Alpha granules"
+dense_granules = 6              # 5.5 on average
+dense_volume_um3 = 0.009
+canals_share = 0.113            # half open to the outside, half with no opening found
+coil_turns = 9                  # drawn: the count varies between platelets and was not measured there
+er_extend = 700.0
+golgi = false
+er_tubules = 0
+er_sheets = 0
+microvilli = 0
+
+[templates.granule]
+# Alpha granule cargo, by its share in platelet proteomics
+label = "alpha granule"
+tile_nm = 130.0
+protein_g_per_l = 250.0
+genes = ["VWF", "PF4", "PF4V1", "PPBP", "THBS1", "TGFB1", "SERPINE1", "F5", "SPARC", "PDGFA", "PDGFB", "SRGN", "CCL5", "CLU", "MMRN1", "TIMP1", "LTBP1", "FN1", "VTN", "HRG", "ALB", "ANGPT1", "EGF", "CXCL5", "CXCL3", "PROS1", "SELENOP", "TIMP3", "FAM3C", "CTSA", "NUCB2"]
+
+[templates.dense]
+# The core is packed with what a dense granule stores, in proportion to measured amounts. Calcium is drawn
+# with the phosphates that bind it, so it has no share of its own.
+millimolar = { ADP = 653, ATP = 436, serotonin = 65, polyphosphate = 130 }   # polyphosphate counted in phosphates
+source = "Nucleotide and serotonin concentrations as given by de Jong and Dekker 2010, doi 10.3389/fphys.2010.00166; polyphosphate from Ruiz et al. 2004, doi 10.1074/jbc.M406261200"
+clump_spacing_nm = 4.2
+core_share = 0.215              # mean of the six drawn; 25 real granules average 0.22 (scripts/measure_platelet_em.py)
+rim = 0.05                      # drawn: a few clumps loose in the rim
+# Membrane proteins found on dense granules. Shares come from platelet proteomics, the density is drawn.
+genes = ["CD63", "LAMP2", "SLC18A2", "ABCC4", "SLC35D3"]
+shared = ["SELP", "VAMP8", "RAB27B"]
+membrane_per_nm2 = 0.004

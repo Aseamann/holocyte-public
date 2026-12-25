@@ -363,6 +363,18 @@ SCENE_PAGES = [
               "growing at 80 degrees C. Structures come from the <a href=\"https://www.rcsb.org/\">PDB</a> and "
               "<a href=\"https://alphafold.ebi.ac.uk/\">AlphaFold DB</a>. The curve of the flagellum and the tubes "
               "between the cell and its coat are drawn.</p>"},
+    {"slug": "platelet", "scene": "platelet", "name": "Platelet",
+     "title": "Platelet in 3D: the cell that plugs a leaking blood vessel",
+     "desc": "A 3D model of a resting human platelet with its granules, canals and microtubule coil: about 285,000 "
+             "molecules of 869 kinds. Free in your browser.",
+     "about": "<p>A <b>platelet</b> is a small disc without a nucleus that drifts through the blood until a vessel "
+              "leaks. Then it sticks, empties its granules and helps plug the gap. This scene shows one at rest, "
+              "with about 285,000 molecules of 869 kinds and structures from the "
+              "<a href=\"https://www.rcsb.org/\">PDB</a> and "
+              "<a href=\"https://alphafold.ebi.ac.uk/\">AlphaFold DB</a>. Alpha granules hold proteins for repair, and dense granules hold a packed core of ADP, ATP, "
+              "calcium, serotonin and polyphosphate. Canals open to the outside, and one long microtubule wound "
+              "around the rim keeps the disc flat. The number and size of the parts were measured in 30 real "
+              "platelets. Where each one sits is drawn.</p>"},
 ]
 SCENE_BY_SLUG = {s["slug"]: s for s in SCENE_PAGES}
 

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The data behind the Human platelet: Holocyte</title>
+<meta name="description" content="Resting human platelets were sliced and photographed layer by layer, and every part was labeled by hand. The model&#x27;s granules and canals follow those labels.">
+<meta property="og:title" content="The data behind the Human platelet: Holocyte">
+<meta property="og:description" content="Resting human platelets were sliced and photographed layer by layer, and every part was labeled by hand. The model&#x27;s granules and canals follow those labels.">
+<link rel="icon" href="../favicon.svg">
+<style>
+:root { color-scheme:dark; --ink:#eef2fb; --dim:#a7b1c4; --line:rgba(255,255,255,.13); --warm:#f2c94c; --cool:#84d6b8; --bg:#0b0f18; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+main { max-width:1040px; margin:0 auto; padding:22px 20px 80px; }
+nav { display:flex; gap:10px 18px; flex-wrap:wrap; font-size:14.5px; margin-bottom:30px; }
+nav a { display:inline-block; padding:8px 0; }
+nav a.go { background:var(--warm); color:#171300; font-weight:650; text-decoration:none; padding:8px 14px; border-radius:10px; }
+h1 { font-size:clamp(26px,5vw,34px); line-height:1.18; margin:0 0 10px; letter-spacing:-.01em; }
+h2 { font-size:21px; line-height:1.3; margin:48px 0 8px; }
+p { margin:10px 0; max-width:72ch; }
+.lede { color:var(--dim); font-size:18px; }
+.note, figcaption { color:var(--dim); font-size:14px; }
+figure { margin:0; }
+figure img { width:100%; height:auto; border-radius:10px; border:1px solid var(--line); display:block; background:#000; }
+figcaption { margin-top:8px; }
+.pair { display:grid; gap:18px; margin:18px 0; }
+@media (min-width:700px) { .pair { grid-template-columns:1fr 1fr; } }
+.tag { display:inline-block; font-size:12px; font-weight:700; border-radius:6px; padding:1px 8px; margin-right:6px; color:#0b0f18; background:#dfe6f3; }
+.tag.model { background:var(--cool); }
+.stats { display:flex; gap:18px 34px; flex-wrap:wrap; margin:18px 0; }
+.stats div { max-width:280px; }
+.stats b { display:block; font-size:27px; line-height:1.25; font-weight:650; font-variant-numeric:tabular-nums; }
+.stats span { color:var(--dim); font-size:14px; line-height:1.4; display:block; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14.5px; }
+th,td { text-align:left; vertical-align:top; padding:8px 12px 8px 0; border-bottom:1px solid var(--line); }
+th { color:var(--dim); font-weight:600; font-size:13.5px; }
+.differ { border:1px solid var(--line); border-radius:12px; padding:4px 18px 10px; margin:20px 0; background:rgba(255,255,255,.035); }
+.differ h3 { font-size:15.5px; margin:12px 0 0; }
+li { margin:7px 0; max-width:72ch; }
+a { color:var(--warm); }
+a:focus-visible { outline:2px solid var(--warm); outline-offset:3px; }
+.cells { display:grid; gap:20px; grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr)); padding:0; list-style:none; margin:26px 0; }
+.cells li { margin:0; }
+.cells a { display:block; color:inherit; text-decoration:none; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:rgba(255,255,255,.035); }
+.cells a:hover { border-color:var(--warm); }
+.cells .two { display:grid; grid-template-columns:1fr 1fr; gap:2px; background:#000; }
+.cells img { width:100%; aspect-ratio:1; object-fit:cover; display:block; }
+.cells b { display:block; padding:12px 14px 0; font-size:17px; }
+.cells span { display:block; padding:2px 14px 14px; color:var(--dim); font-size:14px; line-height:1.45; }
+</style>
+</head>
+<body>
+<main>
+<nav><a class="go" href="../index.html#platelet">Open this cell in 3D</a><a href="index.html">Data behind every cell</a></nav>
+<h1>The data behind the platelet</h1>
+<p class="lede">Resting human platelets were sliced and photographed layer by layer, and every part was labeled by hand. The model's granules and canals follow those labels.</p>
+
+<h2>A slice through a platelet</h2>
+<p>The clear holes are canals that connect to the outside. The round bodies are granules, which hold what a platelet releases when it plugs a leak.</p>
+<div class="pair">
+<figure><img src="platelet/labels.jpg" width="1200" height="1200" loading="lazy" alt="Slice through several platelets with organelles colored"><figcaption><span class="tag">Real</span>Several platelets with their hand-drawn labels, recolored here to match the model.</figcaption></figure>
+<figure><img src="platelet/model-slice.jpg" width="3088" height="1208" loading="lazy" alt="A colored slice through the model platelet"><figcaption><span class="tag model">Model</span>One slice through the model, sampled and colored the same way. Canals are pale yellow, alpha granules magenta, dense cores orange.</figcaption></figure>
+</div>
+<div class="differ"><h3>Where they differ</h3><p>Granules in this set of scans are larger than the average of 30 platelets measured by the same laboratory. The model follows the average of 30.</p></div>
+
+<h2>Dense granules</h2>
+<p>A dark core takes up about a fifth of each granule, often off center, inside a clear rim.</p>
+<div class="pair">
+<figure><img src="platelet/granules.jpg" width="1000" height="1000" loading="lazy" alt="Two real dense granules, each a dark core inside a pale ring"><figcaption><span class="tag">Real</span>Two dense granules, enlarged. Each is about half a micrometer wide.</figcaption></figure>
+<figure><img src="platelet/model-granule.jpg" width="1000" height="1000" loading="lazy" alt="Model dense granule with an orange and red core"><figcaption><span class="tag model">Model</span>The core is packed with ADP, ATP, calcium, serotonin and polyphosphate in measured proportions.</figcaption></figure>
+</div>
+
+<h2>Canals</h2>
+<p>Each canal is a clear channel with one membrane. The same measurement was made on the real slices and on slices of the model.</p>
+<div class="pair">
+<figure><img src="platelet/canals.jpg" width="1000" height="1000" loading="lazy" alt="Real canals as clear holes"><figcaption><span class="tag">Real</span>Canals cut across, each a clear hole.</figcaption></figure>
+<figure><img src="platelet/model-canal.jpg" width="1000" height="1000" loading="lazy" alt="Model canal opening at the cell surface"><figcaption><span class="tag model">Model</span>A canal cut lengthwise where it opens on the surface.</figcaption></figure>
+</div>
+<div class="scroll"><table>
+<thead><tr><th>Middle value, and the middle half of the range</th><th>Real</th><th>Real, scaled</th><th>Model</th></tr></thead>
+<tbody>
+<tr><td>Canal width in a slice</td><td>153 nm (119 to 195)</td><td>100 nm (78 to 128)</td><td>98 nm (79 to 122)</td></tr>
+<tr><td>Canal length over width in a slice</td><td>1.45</td><td>1.45</td><td>1.49</td></tr>
+<tr><td>Dense core, share of the granule</td><td>19% (14 to 28)</td><td>19%</td><td>20% (15 to 26)</td></tr>
+</tbody></table></div>
+<p class="note">2,554 real canal sections and 1,012 in the model, 25 real granules and 6 in the model. The scaled column allows for the larger granules in this set of scans. Canal width and core share were fitted, so they agree by design.</p>
+
+<h2>What is drawn, not measured</h2>
+<ul>
+<li><strong>Where each part sits.</strong> The number and size of the granules are measured. Their places are drawn.</li>
+<li><strong>The path of each canal.</strong> Canal width is measured. The route and the size of each opening are drawn.</li>
+<li><strong>The loose clumps in the clear rim of a dense granule.</strong> They are drawn.</li>
+<li><strong>The number of turns in the ring of microtubules.</strong> Nine are drawn. The number varies between platelets.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+<li>The three real pictures are cut from figure 1, enlarged, and one is recolored: <a href="https://doi.org/10.1038/s41598-021-81590-0">Guay et al. 2021, Scientific Reports</a>. CC BY 4.0.</li>
+<li>The sizes in the table were measured on the same authors' scans and labels: <a href="https://leapmanlab.github.io/dense-cell/">Leapman laboratory</a>. Numbers only, no picture used.</li>
+<li>Average sizes of 30 platelets: <a href="https://doi.org/10.1002/rth2.12260">Pokrovskaya et al. 2020</a>. Cited, no picture used.</li>
+<li>Protein amounts, human platelets: <a href="https://pax-db.org/">PaxDb</a>. Numbers used with credit.</li>
+</ul>
+<p class="note">Pictures were cropped and adjusted in contrast. Some were averaged over a few slices. Last checked December 25, 2026.</p>
+</main>
+</body>
+</html>

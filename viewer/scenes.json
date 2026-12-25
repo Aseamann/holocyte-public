@@ -31,6 +31,12 @@
       "sub": "Carries oxygen around the body"
     },
     {
+      "id": "platelet",
+      "name": "Human platelet",
+      "path": "scene_platelet/",
+      "sub": "Plugs leaks in blood vessels"
+    },
+    {
       "id": "cardiomyocyte",
       "name": "Human heart muscle cell",
       "path": "scene_cardiomyocyte/",

@@ -1,0 +1,74 @@
+# Evidence page. See docs/EVIDENCE.md for the fields.
+title = "The data behind the platelet"
+short = "Real platelets sliced and labeled, beside the model."
+lede = "Resting human platelets were sliced and photographed layer by layer, and every part was labeled by hand. The model's granules and canals follow those labels."
+checked = "December 25, 2026"
+cover = ["labels.jpg", "model-slice.jpg"]
+not_measured = [
+  ["Where each part sits.", "The number and size of the granules are measured. Their places are drawn."],
+  ["The path of each canal.", "Canal width is measured. The route and the size of each opening are drawn."],
+  ["The loose clumps in the clear rim of a dense granule.", "They are drawn."],
+  ["The number of turns in the ring of microtubules.", "Nine are drawn. The number varies between platelets."],
+]
+
+[[section]]
+heading = "A slice through a platelet"
+text = ["The clear holes are canals that connect to the outside. The round bodies are granules, which hold what a platelet releases when it plugs a leak."]
+differ = ["Granules in this set of scans are larger than the average of 30 platelets measured by the same laboratory. The model follows the average of 30."]
+[[section.pair]]
+real = "labels.jpg"
+real_alt = "Slice through several platelets with organelles colored"
+real_text = "Several platelets with their hand-drawn labels, recolored here to match the model."
+model = "model-slice.jpg"
+model_alt = "A colored slice through the model platelet"
+model_text = "One slice through the model, sampled and colored the same way. Canals are pale yellow, alpha granules magenta, dense cores orange."
+
+[[section]]
+heading = "Dense granules"
+text = ["A dark core takes up about a fifth of each granule, often off center, inside a clear rim."]
+[[section.pair]]
+real = "granules.jpg"
+real_alt = "Two real dense granules, each a dark core inside a pale ring"
+real_text = "Two dense granules, enlarged. Each is about half a micrometer wide."
+model = "model-granule.jpg"
+model_alt = "Model dense granule with an orange and red core"
+model_text = "The core is packed with ADP, ATP, calcium, serotonin and polyphosphate in measured proportions."
+
+[[section]]
+heading = "Canals"
+text = ["Each canal is a clear channel with one membrane. The same measurement was made on the real slices and on slices of the model."]
+head = ["Middle value, and the middle half of the range", "Real", "Real, scaled", "Model"]
+rows = [
+  ["Canal width in a slice", "153 nm (119 to 195)", "100 nm (78 to 128)", "98 nm (79 to 122)"],
+  ["Canal length over width in a slice", "1.45", "1.45", "1.49"],
+  ["Dense core, share of the granule", "19% (14 to 28)", "19%", "20% (15 to 26)"],
+]
+note = ["2,554 real canal sections and 1,012 in the model, 25 real granules and 6 in the model. The scaled column allows for the larger granules in this set of scans. Canal width and core share were fitted, so they agree by design."]
+[[section.pair]]
+real = "canals.jpg"
+real_alt = "Real canals as clear holes"
+real_text = "Canals cut across, each a clear hole."
+model = "model-canal.jpg"
+model_alt = "Model canal opening at the cell surface"
+model_text = "A canal cut lengthwise where it opens on the surface."
+
+[[source]]
+text = "The three real pictures are cut from figure 1, enlarged, and one is recolored:"
+name = "Guay et al. 2021, Scientific Reports"
+url = "https://doi.org/10.1038/s41598-021-81590-0"
+license = "CC BY 4.0"
+[[source]]
+text = "The sizes in the table were measured on the same authors' scans and labels:"
+name = "Leapman laboratory"
+url = "https://leapmanlab.github.io/dense-cell/"
+license = "Numbers only, no picture used"
+[[source]]
+text = "Average sizes of 30 platelets:"
+name = "Pokrovskaya et al. 2020"
+url = "https://doi.org/10.1002/rth2.12260"
+license = "Cited, no picture used"
+[[source]]
+text = "Protein amounts, human platelets:"
+name = "PaxDb"
+url = "https://pax-db.org/"
+license = "Numbers used with credit"
