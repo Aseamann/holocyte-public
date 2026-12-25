@@ -1,0 +1,86 @@
+# Evidence page. See docs/EVIDENCE.md for the fields.
+title = "The data behind the colon cell"
+short = "A patient's tumor grown in gel and imaged slice by slice."
+lede = "What this cell is full of, and how the tumor cells around it are arranged, both come from measurements."
+checked = "December 24, 2026"
+cover = ["em_z650.jpg", "ev_mass.jpg"]
+not_measured = [
+  ["The cell's own outline when healthy.", "A column sized to the 1,400 µm³ the protein study assumed, with a brush border on top."],
+  ["The healthy neighborhood.", "Columns 9 µm wide, as measured for these cells, in an arrangement that is drawn."],
+  ["The outlines of the tumor cells.", "They are worked out from their nuclei."],
+  ["The blood vessel and immune cells.", "Their width is measured. Their paths and places are drawn."],
+  ["Where each protein sits.", "The amounts are measured, and a computer packs them in."],
+]
+
+[[section]]
+heading = "The tumor"
+text = ["Cells from a patient's bowel cancer were grown in gel, then shaved away 20 nm at a time and photographed. Each tumor cell in the scene stands on one of the 44 nuclei found in that block, at its measured position."]
+note = ["The scan is about 49 µm across. The model is shown at a different scale and angle."]
+differ = [
+  "The scan labels nuclei and not cell outlines, so the space between them was divided up by a rule. Larger nuclei claim more of it.",
+  "The scanned tissue grew in gel and has no blood supply. The vessel in the model was added.",
+]
+[[section.pair]]
+real = "em_z300.jpg"
+real_alt = "Electron microscopy slice through tumor tissue with nuclei outlined"
+real_text = "Slice 300 of 1,350. The gold outlines are the authors' own nucleus labels. The dark round object at the lower left is a hollow space."
+model = "ev_mass.jpg"
+model_alt = "The modeled tumor around the cell, cut open at the front"
+model_text = "The tumor. The cream cell is the one you explore."
+[[section.figure]]
+image = "em_z650.jpg"
+kind = "real"
+alt = "A deeper slice through the same tissue"
+text = "Slice 650. The same cells, half a stack deeper."
+[[section.figure]]
+image = "em_z1000.jpg"
+kind = "real"
+alt = "A third slice through the same tissue"
+text = "Slice 1,000. Cells meet along flat shared faces."
+
+[[section]]
+heading = "What was measured from it"
+text = [
+  "Nucleus size separates healthy colon from cancer. In fresh biopsies from seven patients, the widest slice through a nucleus grows from 33 µm² in healthy lining to 59 µm² in cancer. The nuclei in this scan are larger still, at 93 µm².",
+  "The scan is one tumor grown in gel, so the scene takes its nucleus sizes from the biopsies and only the stretched shape from the scan.",
+]
+stats = [["44", "nuclei in the block, 29 of them whole"], ["19.9%", "of the tissue is nucleus"], ["13.4 × 6.5 µm", "middle size of a nucleus"], ["4.4%", "of the tissue is mitochondria"]]
+
+[[section]]
+heading = "What the cell is full of"
+text = [
+  "Healthy lining and the cancer beside it were cut out of the same eight people, and 7,383 proteins were counted in both. The scene uses those counts. Most proteins, 62%, change by less than twofold.",
+]
+head = ["Protein", "Its job", "Healthy", "Cancer", "Change"]
+rows = [
+  ["GLUT1 (SLC2A1)", "sugar in", "44,680", "684,989", "×15"],
+  ["LAT1 (SLC7A5)", "amino acids in", "1,127", "17,104", "×15"],
+  ["Fatty acid synthase", "fat made on site", "339,092", "1,065,665", "×3.1"],
+  ["Complex I (NDUFS1)", "burning with oxygen", "1,596,381", "295,837", "÷5.4"],
+  ["PCNA", "DNA copying", "742,359", "2,069,027", "×2.8"],
+  ["Beta-2 microglobulin", "showing samples", "10,642,212", "2,574,793", "÷4.1"],
+  ["Mucin 2", "the gut gel", "2,415,124", "109,272", "÷22"],
+  ["Carbonic anhydrase 2", "salt and water", "16,543,079", "613,422", "÷27"],
+]
+note = ["The study assumed the same volume for both kinds of cell, so these numbers compare the mix and not the size. Part of the fall in mucin comes from there being fewer mucus-making cells in the tumor samples."]
+
+[[source]]
+text = "The scan, EMPIAR-11380, from D'Imprima et al. 2023, Developmental Cell:"
+name = "EMPIAR"
+url = "https://www.ebi.ac.uk/empiar/EMPIAR-11380/"
+license = "CC0"
+[[source]]
+text = "Protein counts:"
+name = "Wiśniewski et al. 2012, Molecular Systems Biology"
+url = "https://doi.org/10.1038/msb.2012.44"
+license = "Cited, numbers used with credit"
+[[source]]
+text = "Nucleus size in biopsies:"
+name = "Lim et al. 2015, Scientific Reports"
+url = "https://doi.org/10.1038/srep18521"
+license = "Cited, no picture used"
+[[source]]
+text = "Vessel width:"
+name = "Ciocâlteu et al. 2014, PLOS ONE"
+url = "https://doi.org/10.1371/journal.pone.0091084"
+license = "Cited, no picture used"

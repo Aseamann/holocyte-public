@@ -1,7 +1,7 @@
 """Preview each preset and intercept PC movie submissions without queuing jobs."""
 import json
 from unittest.mock import patch
-from check_scene_review import DRAW, INIT, Path, sys, sync_playwright
+from check_scene_review import VIEWER_URL, DRAW, INIT, Path, sys, sync_playwright
 import render_server
 
 
@@ -48,7 +48,7 @@ def check(browser,out,cell):
     page.add_init_script(INIT)
     page.route("**/api/ping",lambda r:r.fulfill(json=dict(ok=True,blender=True,movies=True,snapshot=True)))
     page.route("**/api/render",lambda r:r.fulfill(json=dict(job='test')))
-    page.goto(f'http://127.0.0.1:8765/?notour=1&ui=advanced&q=low&style=realistic#{cell}')
+    page.goto(f'{VIEWER_URL}/?notour=1&ui=advanced&q=low&style=realistic#{cell}')
     page.wait_for_function("window.cellviewer?.scene?.destinations?.size && !!window.reviewFrame",timeout=90000)
     page.evaluate("window.c=cellviewer;panel.classList.add('collapsed');document.body.classList.add('noui');void 0")
     page.wait_for_function("!renderSec.hidden")
@@ -169,6 +169,6 @@ if __name__=='__main__':
     out.mkdir(exist_ok=True,parents=True)
     with sync_playwright() as pw:
         browser=pw.chromium.launch(args=['--enable-unsafe-swiftshader'])
-        for cell in sys.argv[2:] or ['ecoli','plant','neuron','lung','mpneumoniae','rbc','fibroblast','tcell']:
+        for cell in sys.argv[2:] or ['ecoli','plant','neuron','lung','mpneumoniae','tmaritima','rbc','fibroblast','tcell']:
             check(browser,out,cell)
         browser.close()

@@ -1,5 +1,5 @@
 """Check compartment navigation and molecular refinement against the local WebGL viewer."""
-from check_scene_review import INIT, DRAW, Path, sys, sync_playwright
+from check_scene_review import VIEWER_URL, all_cells, INIT, DRAW, Path, sys, sync_playwright
 
 
 def check(browser,cell,out):
@@ -7,13 +7,13 @@ def check(browser,cell,out):
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.add_init_script(INIT)
-    page.goto(f'http://127.0.0.1:8765/?notour=1&ui=advanced&q=low&style=realistic#{cell}')
+    page.goto(f'{VIEWER_URL}/?notour=1&ui=advanced&q=low&style=realistic#{cell}')
     page.wait_for_function('window.cellviewer?.scene?.destinations?.size>0',timeout=60000)
     page.evaluate('window.c=cellviewer;void 0')
     assert page.evaluate("coverageList.children.length>0 && !coverageList.innerText.includes('Experimental structures can have')")
     keys=page.evaluate('Array.from(c.scene.destinations.keys())')
     print(cell,keys,flush=True)
-    assert 'nucleus' in keys if cell in ('neuron','plant','tcell','lung','fibroblast') else 'nucleus' not in keys
+    assert 'nucleus' in keys if cell in ('neuron','plant','tcell','lung','fibroblast','colon','cardiomyocyte','beta_cell') else 'nucleus' not in keys
     assert page.evaluate('''()=>{
       for (const b of goRow.children) {
         if (b.scrollWidth>b.clientWidth+1 || b.scrollHeight>b.clientHeight+1) return false;
@@ -101,6 +101,6 @@ if __name__=='__main__':
     out.mkdir(exist_ok=True,parents=True)
     with sync_playwright() as pw:
         browser=pw.chromium.launch(args=['--enable-unsafe-swiftshader'])
-        for cell in sys.argv[2:] or ['neuron','plant','ecoli','mpneumoniae','rbc','lung','fibroblast','tcell']:
+        for cell in sys.argv[2:] or all_cells():
             check(browser,cell,out)
         browser.close()

@@ -35,6 +35,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 VIEWER = ROOT / "viewer"
+sys.path.insert(0, str(ROOT / "deploy" / "site"))
+from board import Board  # noqa: E402
+
+BOARD = Board(ROOT / "data", VIEWER / "scenes.json")
 OUT = ROOT / "renders" / "jobs"
 BLENDER = os.environ.get("HOLOCYTE_BLENDER", "/mnt/c/Program Files/Blender Foundation/Blender 5.3/blender.exe")
 PORT = int(os.environ.get("PORT", "8765"))
@@ -141,6 +145,7 @@ def validate(v: dict) -> dict:
         "samples": max(8, min(1024, int(v.get("samples", 64)))),
         "lipids": bool(v.get("lipids", True)),
         "style": "goodsell" if v.get("style") == "goodsell" else "realistic",
+        "hidden": [int(t) for t in v["hidden"][:4096]] if isinstance(v.get("hidden"), list) else None,
         "clip": {"enabled": bool(clip.get("enabled")), "normal": vec(clip.get("normal", [0, 0, 1])),
                  "range": vec(clip.get("range", [-1e9, 1e9]), 2), "whole_molecules": bool(clip.get("whole_molecules", True))},
         "focus_box": None,
@@ -243,14 +248,34 @@ class Handler(SimpleHTTPRequestHandler):
             with f.open("rb") as stream:
                 shutil.copyfileobj(stream,self.wfile)
             return
+        if path == "/api/board":
+            return self.json(200, BOARD.public(self.client_address[0]))
+        part = re.fullmatch(r"bytes=(\d+)-(\d+)", self.headers.get("Range") or "")
+        f = Path(self.translate_path(self.path)) if part else None
+        if part and f.is_file() and int(part[1]) <= int(part[2]) and int(part[1]) < f.stat().st_size:
+            size = f.stat().st_size      # one protein's backbone is a small slice of a large file
+            a, b = int(part[1]), min(int(part[2]), size - 1)
+            self.send_response(206)
+            self.send_header("Content-Type", self.guess_type(str(f)))
+            self.send_header("Content-Range", f"bytes {a}-{b}/{size}")
+            self.send_header("Content-Length", str(b - a + 1))
+            self.end_headers()
+            with f.open("rb") as stream:
+                stream.seek(a)
+                self.wfile.write(stream.read(b - a + 1))
+            return
         return super().do_GET()
 
     def do_POST(self):
         path = urllib.parse.urlsplit(self.path).path
         if path == "/api/requests":
             n = min(int(self.headers.get("Content-Length") or 0), 8192)
-            code, msg = store_request(ROOT / "data" / "requests.jsonl", self.client_address[0], self.rfile.read(n))
-            return self.json(code, {"message": msg})
+            ip = self.client_address[0]
+            code, msg = store_request(ROOT / "data" / "requests.jsonl", ip, self.rfile.read(n), BOARD)
+            return self.json(code, {"message": msg, **BOARD.public(ip)})
+        if path == "/api/back":
+            n = min(int(self.headers.get("Content-Length") or 0), 512)
+            return self.json(*BOARD.back(self.client_address[0], self.rfile.read(n)))
         if path == "/api/jobs/clear":  # forget finished jobs and delete their files (PNGs, view JSON) from this PC
             keep = {k for k, v in JOBS.items() if v["status"] in ("queued", "running")}
             for k in [k for k in JOBS if k not in keep]:
@@ -320,7 +345,7 @@ REQ_KINDS = {"organism", "cell type", "tissue", "structure", "feature", "other"}
 REQ_LOG: dict[str, list] = {}
 
 
-def store_request(path, ip: str, raw: bytes):
+def store_request(path, ip: str, raw: bytes, board=None):
     """Validate one suggestion and append it to a JSONL file. Returns (status, message)."""
     now = time.time()
     hits = [t for t in REQ_LOG.get(ip, []) if now - t < 3600]
@@ -341,7 +366,7 @@ def store_request(path, ip: str, raw: bytes):
     rec = {"time": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now)), "kind": kind, "name": name,
            "details": str(d.get("details", ""))[:2000], "use": str(d.get("use", ""))[:600],
            "contact": str(d.get("contact", ""))[:200], "scene": str(d.get("scene", ""))[:80],
-           "viewer": str(d.get("viewer", ""))[:20]}
+           "viewer": str(d.get("viewer", ""))[:20], **({"by": board.key(ip)} if board else {})}
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists() and path.stat().st_size > 5_000_000:
@@ -349,7 +374,7 @@ def store_request(path, ip: str, raw: bytes):
     with path.open("a", encoding="utf-8") as f:
         f.write(json.dumps(rec) + "\n")
     REQ_LOG.setdefault(ip, []).append(now)
-    return 200, "Thanks! Your suggestion was saved."
+    return 200, board.said(name, kind) if board else "Thanks! Your suggestion was saved."
 
 
 def load_past_jobs():

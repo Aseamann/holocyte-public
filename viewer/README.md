@@ -562,6 +562,9 @@ at most 256 samples. Completed jobs return `video` pointing to an H.264 MP4.
  "focus_box": {"center": [x,y,z], "axes": [[right],[up],[forward]], "half": [hx,hy,hz], "detail": "atom"} | null}
 ```
 
+The red cell also sends `hidden`, the ids of the types that are switched off, so the render shows the chosen
+blood type.
+
 World units are nm. The camera looks from `position` to `target` with `up` (the viewer
 is y-up). `fov_deg` is the vertical field of view. The API accepts horizontal and vertical
 lens shifts in NDC units. The viewer sends zero for both. Then poll `GET /api/render/<job>`

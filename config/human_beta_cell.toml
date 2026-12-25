@@ -1,0 +1,394 @@
+# Human pancreatic beta cell: the cell edge with one insulin granule docked at the plasma membrane, inside
+# a whole beta cell whose outline, nucleus, mitochondria and granules were measured in a 3D electron
+# microscopy scan of a mouse islet. Sources and open questions: docs/BETA_CELL_PLAN.md.
+
+[organism]
+name = "Homo sapiens pancreatic beta cell (cell-edge region)"
+slug = "human_beta_cell"
+taxid = 9606
+kind = "region"
+
+[paths]
+cache = "data/cache"
+build = "data/build"
+
+[abundance]
+# Two human sets combined by scripts/measure_beta_proteome.py: laser-cut beta cells and whole islets.
+# PaxDb's pancreas sets are not used: enzyme-making tissue and blood fill them.
+state = "human"
+density_g_per_l = { cytosol = 200.0, cortex = 220.0, mito_matrix = 400.0, mito_ims = 120.0, er_lumen = 120.0, extracellular = 15.0 }
+membrane_area_fraction = { plasma_membrane = 0.25, er_membrane = 0.35, mito_outer_membrane = 0.20, mito_inner_membrane = 0.45 }
+cell_volume_fl = 889.0          # the measured cell, with its drawn end cap
+cell_area_um2 = 770.0           # mean of whole mouse beta cells, Pfeifer et al. 2015, doi 10.1016/j.jsb.2014.10.013
+
+[abundance.copies_table]
+human = "config/abundance/beta_cell.tsv"
+
+[selection]
+coverage = 0.92
+coverage_by = { granule = 1.0, granule_membrane = 1.0 }
+max_per_compartment = { cytosol = 320, cortex = 80, plasma_membrane = 140, er_membrane = 90, er_lumen = 50, mito_matrix = 130, mito_inner_membrane = 80, mito_outer_membrane = 25, mito_ims = 20, extracellular = 14, nucleus = 90, golgi = 40, granule = 30, granule_membrane = 30 }
+min_ppm = 1.0
+min_fraction_default = 0.2
+min_fraction = { extracellular = 0.5, cortex = 0.25, nucleus = 0.5, golgi = 0.3 }
+# What the tour and the pathway from glucose to insulin point at. Kept at measured abundance.
+always = ["GCK", "SLC2A1", "SLC2A2", "STX1A", "SNAP25", "STXBP1", "RAB3A", "RAB27A", "SYT7", "VAMP2", "CACNA2D1", "ATP1A1", "ATP1B1",
+  "PC", "GLUD1", "PDHA1", "SLC25A4", "SLC25A5", "VDAC1", "PRKACA", "PRKAR1A", "GNAS", "HSPA5", "PDIA4", "ERO1B", "ATP2A2", "ATP2A3", "SLC25A12",
+  "GAPDH", "PKM", "TPI1", "ENO1", "ALDOA", "PDX1", "NKX6-1", "NKX2-2", "INSR", "G6PC2", "ENTPD3", "KIF5B", "CALM1", "CAMK2B", "CADM1", "GJD2", "NCAM1"]
+exclude_gene_prefixes = ["KRT", "IGHG", "IGHA", "IGHM", "IGKC", "IGLC", "IGKV", "IGHV", "IGLV", "HBA", "HBB", "HBD", "HBG", "HBE", "HBZ", "APOA", "APOB", "APOC",
+  "COL", "POTE", "DEFA", "PRH", "PRB", "SMR3", "CELA", "CTRB", "REG1", "REG3", "S100A8", "S100A9", "S100A7", "LAMA", "LAMB", "LAMC", "HLA-D"]
+exclude_genes = [
+  # Hormones of the other islet cells
+  "GCG", "SST", "PPY", "GHRL", "TTR", "PYY",
+  # Digestive enzymes of the tissue around the islets
+  "PRSS1", "PRSS2", "PRSS3", "CPA1", "CPA2", "CPB1", "CTRC", "CTRL", "PNLIP", "PNLIPRP1", "PNLIPRP2", "CLPS", "CEL", "AMY1A", "AMY2A", "AMY2B",
+  "PLA2G1B", "SPINK1", "GP2", "SYCN", "CUZD1", "RNASE1", "KLK1", "PRSS8", "SERPINI2",
+  # Blood, skin, saliva and sweat
+  "ALB", "SERPINA1", "SERPINA3", "SERPINC1", "TF", "FGA", "FGB", "FGG", "HP", "HPX", "A2M", "C3", "C4A", "C4B", "ORM1", "ORM2", "AHSG", "GC", "CP",
+  "ITIH1", "ITIH2", "ITIH4", "VTN", "FN1", "JCHAIN", "CA1", "SLC4A1", "SPTA1", "SPTB", "ANK1", "EPB42", "LTF", "LYZ", "MPO", "DCD", "PIP", "STATH", "LCN1",
+  "DSC1", "DSG1", "CALML5", "FLG", "FLG2", "HRNR", "CSTA", "SBSN", "ARG1", "LACRT", "TGM3", "CASP14", "JUP", "DSP",
+  # Vessel and connective tissue cells
+  "VIM", "LUM", "DCN", "BGN", "OGN", "PRELP", "FBN1", "POSTN", "TAGLN", "ACTA2", "ACTG2", "MYH11", "CNN1", "DES", "PECAM1", "VWF", "HSPG2", "NID1", "NID2", "CAV1", "CAVIN1", "LGALS1", "TGFBI", "LCP1", "MYLK", "MYL9", "CALD1", "AOC3",
+  "TPSB2", "TPSAB1", "CDSN", "A2ML1", "LGALS3BP", "RBP4", "GPX3", "HSPB6",
+  # Actins and tubulins of other tissues, which share peptides with this cell's own
+  "ACTA1", "ACTC1", "ACTBL2", "TUBA3C", "TUBA3E", "PDHA2", "H3-4", "H3-5", "H3-7", "ATP1A4", "TUBB8", "PGAM4", "LDHAL6B"]
+
+[selection.places]       # annotated in several places; drawn in the one that holds most of it
+STX1A = "plasma_membrane"
+SNAP25 = "plasma_membrane"
+SLC2A1 = "plasma_membrane"
+SLC2A2 = "plasma_membrane"
+GNAS = "plasma_membrane"
+GCK = "cytosol"
+STXBP1 = "cytosol"
+VDAC1 = "mito_outer_membrane"
+VDAC2 = "mito_outer_membrane"
+VDAC3 = "mito_outer_membrane"
+SLC25A4 = "mito_inner_membrane"
+SLC25A5 = "mito_inner_membrane"
+SLC25A6 = "mito_inner_membrane"
+GOT2 = "mito_matrix"
+HADH = "mito_matrix"
+PHB1 = "mito_inner_membrane"
+PHB2 = "mito_inner_membrane"
+CYCS = "mito_ims"
+AIFM1 = "mito_inner_membrane"
+HSPA9 = "mito_matrix"
+PRDX5 = "mito_matrix"
+HSPA5 = "er_lumen"
+HSP90B1 = "er_lumen"
+P4HB = "er_lumen"
+CALR = "er_lumen"
+PDIA3 = "er_lumen"
+PDIA4 = "er_lumen"
+PDIA6 = "er_lumen"
+ERO1B = "er_lumen"
+PPIB = "er_lumen"
+PPIA = "cytosol"
+MIF = "cytosol"
+PEBP1 = "cytosol"
+PGK1 = "cytosol"
+PRDX1 = "cytosol"
+PRDX2 = "cytosol"
+PRDX6 = "cytosol"
+UCHL1 = "cytosol"
+EEF1A2 = "cytosol"
+EIF5A = "cytosol"
+HSP90AB1 = "cytosol"
+ENO1 = "cytosol"
+ENO2 = "cytosol"
+EEF2 = "cytosol"
+GSTO1 = "cytosol"
+GLO1 = "cytosol"
+CUTA = "cytosol"
+PHGDH = "cytosol"
+FASN = "cytosol"
+CKB = "cytosol"
+GSTP1 = "cytosol"
+AHCY = "cytosol"
+VARS1 = "cytosol"
+PFKM = "cytosol"
+GET3 = "cytosol"
+TMT1A = "cytosol"
+EIF4A1 = "cytosol"
+USP14 = "cytosol"
+GDI2 = "cytosol"
+AKR1A1 = "cytosol"
+CAP1 = "cytosol"
+DCXR = "cytosol"
+LDHB = "cytosol"
+YWHAG = "cytosol"
+ALDH1A1 = "cytosol"
+TPI1 = "cytosol"
+GSR = "cytosol"
+AKR7A2 = "cytosol"
+HSPB1 = "cytosol"
+COPB2 = "cytosol"
+COPB1 = "cytosol"
+DBI = "cytosol"
+EIF4B = "cytosol"
+CAPN1 = "cytosol"
+CAPNS1 = "cytosol"
+EEF1G = "cytosol"
+MAT2B = "cytosol"
+UBE2D3 = "cytosol"
+GLOD4 = "cytosol"
+ABHD14B = "cytosol"
+QDPR = "cytosol"
+MSN = "cortex"
+EZR = "cortex"
+IQGAP1 = "cortex"
+GSN = "cortex"
+CFL1 = "cortex"
+MYH10 = "cortex"
+MYL12B = "cortex"
+VCL = "cortex"
+SPTBN1 = "cortex"
+SPTAN1 = "cortex"
+MYH9 = "cortex"
+CTNNA1 = "cortex"
+HSPD1 = "mito_matrix"
+GLUD1 = "mito_matrix"
+PRDX3 = "mito_matrix"
+MDH2 = "mito_matrix"
+DLST = "mito_matrix"
+AK2 = "mito_matrix"
+SDHA = "mito_inner_membrane"
+SDHB = "mito_inner_membrane"
+UQCRC1 = "mito_inner_membrane"
+UQCRC2 = "mito_inner_membrane"
+NDUFS1 = "mito_inner_membrane"
+STOML2 = "mito_inner_membrane"
+OPA1 = "mito_inner_membrane"
+TRAP1 = "mito_inner_membrane"
+NDUFV1 = "mito_inner_membrane"
+HNRNPK = "nucleus"
+EWSR1 = "nucleus"
+SET = "nucleus"
+ANP32A = "nucleus"
+ANP32B = "nucleus"
+HNRNPA2B1 = "nucleus"
+HNRNPA1 = "nucleus"
+HNRNPD = "nucleus"
+NCL = "nucleus"
+PTBP1 = "nucleus"
+PCBP2 = "nucleus"
+MGST2 = "er_membrane"
+EPHX1 = "er_membrane"
+RTN4 = "er_membrane"
+FKBP11 = "er_membrane"
+PGRMC2 = "er_membrane"
+HM13 = "er_membrane"
+MPDU1 = "er_membrane"
+CDIPT = "er_membrane"
+FKBP2 = "er_membrane"
+ASAH1 = "elsewhere"
+RNASET2 = "elsewhere"
+PCYOX1L = "elsewhere"
+PSMF1 = "cytosol"
+SEC23IP = "cytosol"
+MTX2 = "mito_outer_membrane"
+CDC23 = "nucleus"
+ADRM1 = "cytosol"
+LAMP1 = "elsewhere"
+LAMP2 = "elsewhere"
+CD63 = "elsewhere"
+SCARB2 = "elsewhere"
+TM9SF4 = "elsewhere"
+TM9SF3 = "elsewhere"
+TM9SF2 = "elsewhere"
+GOLM2 = "elsewhere"
+ACSL1 = "elsewhere"
+ARL6IP5 = "elsewhere"
+HMGB1 = "nucleus"
+
+[structures]
+prefer_experimental = false
+afdb_homo_oligomers = true
+min_iptm = 0.75
+min_pdb_coverage = 0.8
+low_confidence = 0.6
+plddt_disorder_cut = 50.0
+
+[assemblies]
+shared = true           # protein machines of several chains, where this cell has the parts
+
+[glycans]
+mode = "generic_per_site"
+
+[names]
+granule = "Insulin granule halo"
+granule_membrane = "Insulin granule membrane"
+granule_core = "Insulin crystal"
+
+[colors]
+insulin_hexamer = [0.99, 0.79, 0.31]
+c_peptide = [0.98, 0.93, 0.72]
+katp = [0.36, 0.78, 0.86]
+cav13 = [0.95, 0.44, 0.36]
+GLP1R = [0.70, 0.55, 0.95]
+SLC2A1 = [0.98, 0.62, 0.24]     # the proteins the tour stops at, so they can be found in a crowd
+GCK = [0.98, 0.62, 0.24]
+STX1A = [0.93, 0.36, 0.40]
+SNAP25 = [0.52, 0.88, 0.36]
+VAMP2 = [0.36, 0.62, 0.98]
+SYT7 = [0.98, 0.60, 0.84]
+TUBA1B = [0.60, 0.92, 0.50]
+TUBB = [0.50, 0.82, 0.44]
+
+# ---------------------------------------------------------------- the insulin granule
+[[complexes]]
+id = "insulin_hexamer"
+name = "Insulin hexamer (six insulins around two zinc ions)"
+pdb = "1MSO"
+assembly = true
+compartment = "granule_core"
+members_genes = ["INS"]
+
+[[complexes]]
+id = "c_peptide"
+name = "C-peptide (cut from proinsulin)"
+pdb = "1T0C"
+compartment = "granule"
+members_genes = []
+note = "One C-peptide is cut out for every insulin made, so a granule holds as many of them as insulins. One in twenty is drawn."
+
+# Fills the granule with acid, which the converting enzymes and the crystal need.
+[[complexes]]
+id = "v_atpase"
+name = "V-ATPase (proton pump)"
+pdb = "9CF8"
+assembly = true
+compartment = "granule_membrane"
+members_genes = ["ATP6V0A1", "ATP6V0C", "ATP6V0D1", "ATP6AP1", "ATP6AP2", "ATP6V1A", "ATP6V1B2", "ATP6V1C1", "ATP6V1D", "ATP6V1E1", "ATP6V1F", "ATP6V1G1", "ATP6V1H"]
+membrane_entity_terms = ["proteolipid", "116 kDa"]
+per_granule = 10                # drawn: the pumps on one granule have not been counted here
+note = "Ten are drawn on each granule. How many a real one carries was not found."
+
+# ---------------------------------------------------------------- the channels that turn glucose into release
+[[complexes]]
+id = "katp"
+name = "KATP channel (Kir6.2 with SUR1)"
+pdb = "6C3O"
+compartment = "plasma_membrane"
+members_genes = ["KCNJ11", "ABCC8"]
+copies = 12000
+scale = "area"
+copies_source = "at least 12,000 per cell, estimated from its conductance (Rorsman and Ashcroft 2018, doi 10.1152/physrev.00008.2017)"
+note = "An estimate from electrical recordings, mostly on mouse cells. Human cells may hold fewer."
+membrane_entity_terms = ["inward rectifier", "ATP-binding cassette"]
+bulk_side = "inner"
+
+[[complexes]]
+id = "cav13"
+name = "L-type calcium channel Cav1.3"
+pdb = "7UHG"
+compartment = "plasma_membrane"
+members_genes = ["CACNA1D", "CACNB3", "CACNA2D1"]
+copies = 770
+scale = "area"
+region_min = 1
+copies_source = "about 1 calcium channel per square micrometer of membrane, from electrical recordings (Rorsman and Ashcroft 2018, doi 10.1152/physrev.00008.2017)"
+note = "Too scarce for the protein measurements used here. One is drawn because this patch is a release site, where these channels gather."
+membrane_entity_terms = ["alpha-1D"]
+bulk_side = "outer"
+
+[[proteins]]
+gene = "GLP1R"
+compartment = "plasma_membrane"
+copies = 770
+region_min = 1
+source = "not counted: one is drawn as an assumption"
+note = "Not found by the protein measurements used here, so its number is an assumption. One is drawn."
+confidence = 0.3
+
+# ---------------------------------------------------------------- shared by most cells
+[[complexes]]
+id = "nucleosome"
+name = "Nucleosome (147 bp DNA on a histone octamer)"
+pdb = "1KX5"
+compartment = "chromatin"
+members_gene_prefix = ["H2AC", "H2BC", "H3C", "H4C", "H2AZ", "H2AX", "H3-3", "H2AJ", "H2BU"]
+
+[[complexes]]
+id = "ribosome80S"
+name = "80S ribosome (human)"
+pdb = "6QZP"
+compartment = "cytosol"
+members_keyword = "Ribosomal protein"
+members_exclude_location = "Mitochondrion"
+
+[[complexes]]
+id = "proteasome26S"
+name = "26S proteasome (human)"
+pdb = "5GJR"
+compartment = "cytosol"
+members_gene_prefix = ["PSMA", "PSMB", "PSMC", "PSMD"]
+
+[[complexes]]
+id = "atp_synthase"
+name = "ATP synthase (human, monomer)"
+pdb = "8H9S"
+compartment = "mito_inner_membrane"
+members_gene_prefix = ["ATP5"]
+membrane_entity_terms = ["subunit c", "subunit a", "membrane subunit"]
+membrane_orientation = "OPM"
+
+[templates.insulin]
+# The granule core is a crystal: hexamers on the lattice of PDB 1MSO (R3, hexagonal cell). Asai et al. 2022
+# (doi 10.1098/rsob.220322) measured a = 8.4 nm and c = 3.5 nm in one core and a larger cell in 19 others.
+cell_a_nm = 8.1286
+cell_c_nm = 3.3714
+hexamer_radius_nm = 2.6
+source = "Lattice of human insulin crystals, PDB 1MSO, doi 10.1107/S0907444902023685. Core and granule sizes from the scan jrc_mus-pancreas-1."
+c_peptide_shown = 0.05          # drawn: all of them would hide the halo
+tile_nm = 130.0
+lumen = ["IAPP", "PCSK1", "PCSK2", "PCSK1N", "CPE", "CHGA", "CHGB", "SCG2", "SCG3", "SCG5", "VGF", "NUCB2"]
+membrane = ["SLC30A8", "VAMP2", "PTPRN", "PTPRN2", "SYT7", "SYT5", "CYB561", "TMEM163", "SV2A", "SLC18A2", "PAM", "RAB3A", "RAB27A"]
+
+[templates.nucleus]
+tile_nm = 160.0
+chromatin_fraction = 0.55
+protein_g_per_l = 90.0
+
+[templates.golgi]
+membrane_per_nm2 = 0.004
+lumen_g_per_l = 120.0
+
+[region]
+# nm; the plasma membrane is the plane z = 100 with the outside at +z. The front face is y = -250.
+box = [[-300.0, -250.0, -300.0], [300.0, 250.0, 150.0]]
+pm_z = 100.0
+glycocalyx_top = 150.0
+cortex_depth = 60.0
+actin_filaments = 90
+microtubule_yz = [-24.0, -42.0]     # against the granule: a third of granules touch one
+mito_center = [-150.0, 120.0, -190.0]
+mito_radii = [300.0, 130.0, 130.0]
+er = [[[-190.0, 0.0, 22.0], [0.0, 1.0, 0.0], 25.0], [[0.0, -62.0, -258.0], [1.0, 0.0, 0.0], 25.0]]
+
+[region.granule]
+# One docked granule of average measured size, cut by the front face. The gap to the plasma membrane is drawn.
+center = [90.0, -215.0, -86.5]
+radius = 176.5
+core_offset = [-10.0, 0.0, -8.0]
+core_radius = 101.0
+
+[packing]
+seed = 5
+
+[context]
+measured = "beta_cell"
+arrangement = "beta_islet"      # where the neighbors stand
+cell_radii = [7000.0, 5000.0, 6000.0]       # replaced by the measured outline
+nucleus_radii = [3000.0, 3000.0, 3000.0]
+mitochondria = 0
+granules = 0
+granule_name = "Insulin granules"
+golgi = true
+er_tubules = 70
+er_sheets = 1
+er_extend = 700.0
+shape_noise = 0.0
+microvilli = 0
+cytoplasm_color = [0.40, 0.52, 0.80]

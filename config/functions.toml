@@ -3,6 +3,15 @@
 # [model] is keyed by PDB entry, [name] by the exact name in the scene. A name wins over a model.
 
 [model]
+# Pancreatic beta cell
+"1MSO" = "How insulin is stored. Six insulin molecules close around two zinc ions, and the hexamers stack into a crystal that fills the middle of the granule. In the blood the hexamer falls apart and single insulins do the work."
+"1T0C" = "The piece cut out of proinsulin when insulin is made. It leaves the cell together with insulin in equal numbers, so doctors measure it in blood to see how much insulin a person still makes."
+"9CF8" = "Burns ATP to pump protons into the insulin granule. The acid switches on the enzymes that cut proinsulin and helps insulin crystallize."
+"6C3O" = "The cell's fuel gauge. Open, it lets potassium leak out and keeps the cell quiet. When glucose is burned and ATP rises, ATP closes it and the cell fires. Sulfonylurea diabetes drugs close it directly."
+"7UHG" = "Opens when the cell's voltage jumps and lets calcium in beside a waiting granule. That calcium is the signal to release insulin."
+8T2V = "Integrin alphaIIb beta3, the receptor that lets platelets hold on to each other. When a platelet is switched on, its head opens and grips fibrinogen, which bridges to the next platelet."
+8WFS = "Part of the GPIb-IX receptor, which carries the long stalk a platelet uses to catch von Willebrand factor on a damaged vessel wall. It brakes a platelet that is still moving with the blood."
+3GHG = "Fibrinogen, a rod with a knob at each end. It links platelets by their integrins, and thrombin turns it into the fibrin threads of a clot."
 6QZP = "Reads messenger RNA three letters at a time and links amino acids into a protein. The small subunit reads, the large subunit builds."
 5GJR = "Unfolds proteins tagged with ubiquitin and cuts them into short peptides. The cap checks the tag, and the barrel does the cutting."
 6JXR = "The T cell's sensor. The two TCR chains touch the peptide held up by another cell, and six CD3 and zeta chains carry the signal inside."
@@ -74,6 +83,10 @@ AF-0000000211014854 = "Two 14-3-3 proteins clasped together. They grip phosphory
 1I8L = "Appears on cells that present antigens and engages CD28 on the T cell to give it the go-ahead."
 
 [name]
+"Band 3 sugar chain" = "The sugar chain that band 3 carries on the outside of the cell. It splits into branches, and the sugars at the ends of the branches set the ABO blood type. Its length and bends are modeled."
+"Fucose (H sugar)" = "The last sugar on every end in type O. It marks the H antigen, which types A and B build on."
+"GalNAc (A sugar)" = "The sugar that makes a cell type A. It is galactose with one extra N-acetyl group. People without it usually carry antibodies against it."
+"Galactose (B sugar)" = "The sugar that makes a cell type B. It lacks the N-acetyl group of the A sugar. People without it usually carry antibodies against it."
 "26S proteasome and illustrative fragments" = "Cuts viral proteins into short peptides, some of which end up displayed on the cell surface. The loose fragments are drawn."
 "6JXR comparison" = "The unbound T cell receptor complex, overlaid to compare its shape with the bound one."
 "TCR α" = "One of the two chains that recognize antigen. Its tip varies from one T cell to the next."
@@ -189,3 +202,7 @@ AF-0000000211014854 = "Two 14-3-3 proteins clasped together. They grip phosphory
 "Plasmid" = "A small extra circle of DNA. Bacteria trade them, and biologists use them to carry genes."
 "Plasmid insert" = "A gene added to the plasmid, so that the cell copies it and makes its protein."
 "Messenger RNA" = "A working copy of a gene. Ribosomes read it as it is being made."
+"ADP with calcium (4.6 nm clump)" = "A platelet's main alarm signal. Released at a wound, ADP binds receptors on passing platelets and switches them on."
+"ATP with calcium (4.6 nm clump)" = "Stored beside ADP. Once released it opens a calcium channel on nearby platelets, which adds to the alarm."
+"Serotonin (4.6 nm clump)" = "Taken up from the blood and stored here. Once released it tightens blood vessels and boosts the platelet response."
+"Polyphosphate (4.6 nm clump)" = "Chains of about 70 phosphates. Released into the blood, they speed up clotting."

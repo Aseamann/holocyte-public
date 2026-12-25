@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The data behind the Plant leaf cell: Holocyte</title>
+<meta name="description" content="Plants catch sunlight on stacks of flat membranes inside their chloroplasts. The model&#x27;s stacks use a spacing measured in spinach, and this page shows one of the scans it came from.">
+<meta property="og:title" content="The data behind the Plant leaf cell: Holocyte">
+<meta property="og:description" content="Plants catch sunlight on stacks of flat membranes inside their chloroplasts. The model&#x27;s stacks use a spacing measured in spinach, and this page shows one of the scans it came from.">
+<link rel="icon" href="../favicon.svg">
+<style>
+:root { color-scheme:dark; --ink:#eef2fb; --dim:#a7b1c4; --line:rgba(255,255,255,.13); --warm:#f2c94c; --cool:#84d6b8; --bg:#0b0f18; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+main { max-width:1040px; margin:0 auto; padding:22px 20px 80px; }
+nav { display:flex; gap:10px 18px; flex-wrap:wrap; font-size:14.5px; margin-bottom:30px; }
+nav a { display:inline-block; padding:8px 0; }
+nav a.go { background:var(--warm); color:#171300; font-weight:650; text-decoration:none; padding:8px 14px; border-radius:10px; }
+h1 { font-size:clamp(26px,5vw,34px); line-height:1.18; margin:0 0 10px; letter-spacing:-.01em; }
+h2 { font-size:21px; line-height:1.3; margin:48px 0 8px; }
+p { margin:10px 0; max-width:72ch; }
+.lede { color:var(--dim); font-size:18px; }
+.note, figcaption { color:var(--dim); font-size:14px; }
+figure { margin:0; }
+figure img { width:100%; height:auto; border-radius:10px; border:1px solid var(--line); display:block; background:#000; }
+figcaption { margin-top:8px; }
+.pair { display:grid; gap:18px; margin:18px 0; }
+@media (min-width:700px) { .pair { grid-template-columns:1fr 1fr; } }
+.tag { display:inline-block; font-size:12px; font-weight:700; border-radius:6px; padding:1px 8px; margin-right:6px; color:#0b0f18; background:#dfe6f3; }
+.tag.model { background:var(--cool); }
+.stats { display:flex; gap:18px 34px; flex-wrap:wrap; margin:18px 0; }
+.stats div { max-width:280px; }
+.stats b { display:block; font-size:27px; line-height:1.25; font-weight:650; font-variant-numeric:tabular-nums; }
+.stats span { color:var(--dim); font-size:14px; line-height:1.4; display:block; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14.5px; }
+th,td { text-align:left; vertical-align:top; padding:8px 12px 8px 0; border-bottom:1px solid var(--line); }
+th { color:var(--dim); font-weight:600; font-size:13.5px; }
+.differ { border:1px solid var(--line); border-radius:12px; padding:4px 18px 10px; margin:20px 0; background:rgba(255,255,255,.035); }
+.differ h3 { font-size:15.5px; margin:12px 0 0; }
+li { margin:7px 0; max-width:72ch; }
+a { color:var(--warm); }
+a:focus-visible { outline:2px solid var(--warm); outline-offset:3px; }
+.cells { display:grid; gap:20px; grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr)); padding:0; list-style:none; margin:26px 0; }
+.cells li { margin:0; }
+.cells a { display:block; color:inherit; text-decoration:none; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:rgba(255,255,255,.035); }
+.cells a:hover { border-color:var(--warm); }
+.cells .two { display:grid; grid-template-columns:1fr 1fr; gap:2px; background:#000; }
+.cells img { width:100%; aspect-ratio:1; object-fit:cover; display:block; }
+.cells b { display:block; padding:12px 14px 0; font-size:17px; }
+.cells span { display:block; padding:2px 14px 14px; color:var(--dim); font-size:14px; line-height:1.45; }
+</style>
+</head>
+<body>
+<main>
+<nav><a class="go" href="../index.html#plant">Open this cell in 3D</a><a href="index.html">Data behind every cell</a></nav>
+<h1>The data behind the plant cell</h1>
+<p class="lede">Plants catch sunlight on stacks of flat membranes inside their chloroplasts. The model's stacks use a spacing measured in spinach, and this page shows one of the scans it came from.</p>
+
+<h2>Inside a chloroplast</h2>
+<p>The lines are membranes seen edge on. Each stack is called a granum, and single sheets run between the stacks to connect them. The dots filling the space around them are proteins, many of them Rubisco, the enzyme that captures carbon from the air.</p>
+<div class="pair">
+<figure><img src="plant/scan.jpg" width="1000" height="1000" loading="lazy" alt="Gray scan of a chloroplast with stacks of dark parallel lines among many dots"><figcaption><span class="tag">Real</span>Inside an isolated spinach chloroplast.</figcaption></figure>
+<figure><img src="plant/model.jpg" width="1000" height="1000" loading="lazy" alt="Model chloroplast cut open, with light green membrane stacks linked by thin sheets"><figcaption><span class="tag model">Model</span>The cut chloroplast in the model. Stacks are light green.</figcaption></figure>
+</div>
+<p class="note">Both pictures are 1.3 µm across.</p>
+<div class="differ"><h3>Where they differ</h3><p>In the scan the stacks blend into long sheets that bend and split. The model has tidy blocks joined by thin bridges.</p><p>The scan is full of proteins between the membranes. From this distance the model draws them as fewer, larger spheres, and it adds the proteins when you zoom in.</p></div>
+
+<h2>One stack, close up</h2>
+<p>A stack is a pile of flat sacs called thylakoids. In the scan each sac is a pair of dark lines, and the thin bright line is the narrow gap where two sacs press together. The spacing was measured again for Holocyte at five places in this scan.</p>
+<div class="pair">
+<figure><img src="plant/scan_stack.jpg" width="1000" height="1000" loading="lazy" alt="Close view of dark parallel membrane lines in pairs"><figcaption><span class="tag">Real</span>One stack in the same scan.</figcaption></figure>
+<figure><img src="plant/model_stack.jpg" width="1000" height="1000" loading="lazy" alt="Close view of a light green stack of flat layers"><figcaption><span class="tag model">Model</span>One stack in the model.</figcaption></figure>
+</div>
+<div class="scroll"><table>
+<thead><tr><th></th><th>Real scan</th><th>Model</th></tr></thead>
+<tbody>
+<tr><td>One flat sac to the next</td><td>25 nm (24 to 26)</td><td>24.3 nm</td></tr>
+</tbody></table></div>
+<p class="note">Both pictures are 400 nm across, and the scan was turned so its layers run the same way. The published value is 24.3 nm, and the model uses it.</p>
+<div class="differ"><h3>Where they differ</h3><p>The model draws each sac as one layer of large spheres. Its two membranes are not drawn separately at this distance.</p></div>
+
+<h2>The proteins</h2>
+<p>The mix of dissolved proteins follows measurements of Arabidopsis leaves, at an assumed 200 grams of protein per liter.</p>
+
+<h2>What is drawn, not measured</h2>
+<ul>
+<li><strong>The whole cell.</strong> A rounded box with typical proportions, with chloroplasts, mitochondria and a nucleus placed by hand around the vacuole.</li>
+<li><strong>The cell wall.</strong> Its crossed layers follow published scans of onion. The spacing is opened up so the layers can be seen.</li>
+<li><strong>The channels between cells.</strong> Their widths were measured in Arabidopsis. Real groups of them are larger and more branched.</li>
+<li><strong>Which species.</strong> The parts come from spinach, Arabidopsis, poplar, algae and others, and some organelles reuse human proteins.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+<li>The scan, EMD-52544, from Wietrzynski et al. 2025, eLife: <a href="https://www.ebi.ac.uk/emdb/EMD-52544">Electron Microscopy Data Bank</a>. Free to reuse with credit.</li>
+<li>The paper with the published spacing: <a href="https://doi.org/10.7554/eLife.105496">Wietrzynski et al. 2025, eLife</a>. CC BY 4.0.</li>
+<li>Protein amounts, Arabidopsis leaf: <a href="https://pax-db.org/">PaxDb</a>. Numbers used with credit.</li>
+</ul>
+<p class="note">Pictures were cropped and adjusted in contrast. Some were averaged over a few slices. Last checked December 24, 2026.</p>
+</main>
+</body>
+</html>

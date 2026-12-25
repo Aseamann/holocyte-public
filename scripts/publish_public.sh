@@ -19,6 +19,28 @@ cd "$ROOT"
 # Tracked files only: a gitignored secret can never reach the staging copy.
 git ls-files -z | grep -zvE "$EXCLUDE" | tar --null -T - -cf - | (cd "$STAGE" && tar xf -)
 
+# A cell marked "local" in viewer/scenes.json is not approved for the public: leave out its settings, scene,
+# pictures and page. The code that can build it stays.
+python3 - "$STAGE" <<'PY'
+import json, re, shutil, sys
+from pathlib import Path
+stage = Path(sys.argv[1])
+f = stage / "viewer/scenes.json"
+cat = json.loads(f.read_text())
+local = [s for s in cat["scenes"] if s.get("local")]
+cat["scenes"] = [s for s in cat["scenes"] if not s.get("local")]
+f.write_text(json.dumps(cat, indent=2, ensure_ascii=False) + "\n")
+for s in local:
+    names = {s["id"], *(Path(x["path"]).name.removeprefix("scene_") for x in [s, *s.get("states", [])])}
+    pat = re.compile(r"(human_)?(" + "|".join(map(re.escape, names)) + r")(\.\w+)?$")
+    for p in sorted(stage.rglob("*"), reverse=True):
+        if p.exists() and p.suffix != ".py" and pat.fullmatch(p.name):
+            shutil.rmtree(p) if p.is_dir() else p.unlink()
+    index = stage / "viewer/evidence/index.html"
+    index.write_text("".join(ln for ln in index.read_text().splitlines(True) if f'href="{s["id"]}.html"' not in ln))
+    print("left out, still local:", s["name"])
+PY
+
 if grep -rIlE -f "$LIST" "$STAGE"; then
   echo "Refusing to publish: the files above still name private infrastructure." >&2
   exit 1

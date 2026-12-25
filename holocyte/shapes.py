@@ -33,7 +33,7 @@ RES_VOL_NM3 = 0.135
 NUC_VOL_NM3 = 0.30
 MEMBRANE_COMPARTMENTS = ("membrane", "attachment_organelle_membrane", "plasma_membrane", "er_membrane",
                          "mito_inner_membrane", "mito_outer_membrane", "golgi_membrane")
-MEMBRANE_COMPARTMENTS = MEMBRANE_COMPARTMENTS + ("golgi",)  # Golgi enzymes: oriented by TM spans and topology
+MEMBRANE_COMPARTMENTS = MEMBRANE_COMPARTMENTS + ("golgi", "dense", "granule_membrane")  # Golgi enzymes: oriented by TM spans and topology
 
 
 def _atoms_for(client: CachedClient, st: dict) -> tuple[list[dict], str]:
@@ -161,6 +161,27 @@ def shade_chains(lv: dict) -> None:
     lv["chain_count"] = len(order)
 
 
+# Kyte and Doolittle hydropathy
+HYDROPATHY = dict(ALA=1.8, ARG=-4.5, ASN=-3.5, ASP=-3.5, CYS=2.5, GLN=-3.5, GLU=-3.5, GLY=-.4, HIS=-3.2, ILE=4.5,
+                  LEU=3.8, LYS=-3.9, MET=1.9, PHE=2.8, PRO=-1.6, SER=-.8, THR=-.7, TRP=-.9, TYR=-1.3, VAL=4.2)
+
+
+def tm_helices(atoms: list[dict], chains: list[str]) -> list[tuple]:
+    """Ends of the greasiest 19-residue helix in each chain: mean hydropathy above 1.6 and a rise of
+    at least 20 of the ideal 27 Angstrom."""
+    out = []
+    for ch in chains:
+        ca = [a for a in atoms if a["chain"] == ch and a["atom"] == "CA"]
+        if len(ca) < 19:
+            continue
+        h = np.convolve([HYDROPATHY.get(a["resn"], 0.) for a in ca], np.ones(19) / 19, "valid")
+        i = int(h.argmax())
+        a, b = (np.mean([[q["x"], q["y"], q["z"]] for q in ca[j:j + 4]], 0) for j in (i, i + 15))
+        if h[i] > 1.6 and np.linalg.norm(b - a) > 16:
+            out.append((a, b))
+    return out
+
+
 def orient_complex(atoms: list[dict], membrane_chains: list[str], bulk_outer: bool = False) -> dict | None:
     """Membrane complex: normal = long axis, midplane at the membrane chains' centroid, soluble
     bulk on the -Z (inner) side."""
@@ -169,6 +190,18 @@ def orient_complex(atoms: list[dict], membrane_chains: list[str], bulk_outer: bo
     if len(M) < 20:
         return None
     c = P.mean(0)
+    if bulk_outer:
+        # A receptor is mostly outside, so neither its centroid nor its long axis marks the
+        # membrane. Its transmembrane helices do.
+        spans = tm_helices(atoms, membrane_chains)
+        if spans:
+            mc = np.mean([(a + b) / 2 for a, b in spans], 0)
+            axes = [(b - a) / np.linalg.norm(b - a) for a, b in spans]
+            axes = [x if np.dot(x, c - mc) > 0 else -x for x in axes]
+            n = np.mean(axes, 0)
+            n /= np.linalg.norm(n)
+            return {"R": S.rotation_to_z(tuple(float(x) for x in n)), "center": tuple(float(x) for x in mc),
+                    "method": f"axis of {len(spans)} transmembrane helices"}
     _, v = np.linalg.eigh(np.cov((P - c).T))
     n = v[:, -1]
     mc = M.mean(0)
@@ -199,11 +232,12 @@ def build_one(args) -> dict:
         d = json.loads(out.read_text())
         cached_opm = (d.get("orientation") or {}).get("method") == "OPM"
         if (d.get("shape_version") == SHAPE_VERSION and d.get("compartment") == comp
-                and d.get("structure_id") == st.get("id") and bool(d.get("graft")) == bool(st.get("graft")) and (assembly or use_opm == cached_opm)):
+                and d.get("structure_id") == st.get("id") and bool(d.get("graft")) == bool(st.get("graft"))
+                and d.get("assembly", assembly) == assembly and (assembly or use_opm == cached_opm)):
             return d
     client = CachedClient(cache_dir, offline=cfg.get("offline", False))
     rec = {"id": eid, "shape_version": SHAPE_VERSION, "frame": "centroid", "orientation": None,
-           "compartment": comp, "structure_id": st.get("id"), "graft": (st.get("graft") or {}).get("pdb")}
+           "compartment": comp, "structure_id": st.get("id"), "assembly": assembly, "graft": (st.get("graft") or {}).get("pdb")}
     try:
         atoms, kind = _atoms_for(client, st)
     except Exception as e:  # missing file or parse failure
@@ -333,7 +367,8 @@ def build_library(manifest: dict, cfg: dict, root: Path, workers: int = 12, log=
         if st.get("url"):
             try:
                 client.get_bytes(st["url"], allow_404=True, timeout=300)
-                if st.get("assembly") and e["localization"]["compartment"] in MEMBRANE_COMPARTMENTS:
+                comp = (e.get("localization") or {}).get("compartment") or e.get("compartment", "")
+                if st.get("assembly") and comp in MEMBRANE_COMPARTMENTS:
                     opm.oriented_pdb(client, st["id"])
                 if st.get("graft"):
                     client.get_bytes(assemblies.URL.format(st["graft"]["pdb"]))

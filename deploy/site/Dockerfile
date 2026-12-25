@@ -1,7 +1,7 @@
 FROM python:3.12-slim
 RUN useradd --create-home --uid 10001 holocyte && mkdir /data && chown holocyte /data
 WORKDIR /app
-COPY gate.py /app/gate.py
+COPY gate.py board.py /app/
 COPY public /app/public
 USER holocyte
 ENV PUBLIC_DIR=/app/public PORT=8790 REQUESTS_FILE=/data/requests.jsonl

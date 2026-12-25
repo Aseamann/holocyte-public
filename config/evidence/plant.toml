@@ -1,0 +1,98 @@
+# Evidence page. See docs/EVIDENCE.md for the fields.
+title = "The data behind the plant cell"
+short = "Real spinach chloroplasts, frozen and scanned."
+lede = "Plants catch sunlight on stacks of flat membranes inside their chloroplasts. The model's stacks use a spacing measured in spinach, and this page shows one of the scans it came from."
+checked = "December 24, 2026"
+cover = ["scan_stack.jpg", "model_stack.jpg"]
+not_measured = [
+  ["The whole cell.", "A rounded box with typical proportions, with chloroplasts, mitochondria and a nucleus placed by hand around the vacuole."],
+  ["The cell wall.", "Its crossed layers follow published scans of onion. The spacing is opened up so the layers can be seen."],
+  ["The channels between cells.", "Their widths were measured in Arabidopsis. Real groups of them are larger and more branched."],
+  ["Which species.", "The parts come from spinach, Arabidopsis, poplar, algae and others, and some organelles reuse human proteins."],
+]
+
+[[section]]
+heading = "Inside a chloroplast"
+text = ["The lines are membranes seen edge on. Each stack is called a granum, and single sheets run between the stacks to connect them. The dots filling the space around them are proteins, many of them Rubisco, the enzyme that captures carbon from the air."]
+note = ["Both pictures are 1.3 µm across."]
+differ = [
+  "In the scan the stacks blend into long sheets that bend and split. The model has tidy blocks joined by thin bridges.",
+  "The scan is full of proteins between the membranes. From this distance the model draws them as fewer, larger spheres, and it adds the proteins when you zoom in.",
+]
+[[section.pair]]
+real = "scan.jpg"
+real_alt = "Gray scan of a chloroplast with stacks of dark parallel lines among many dots"
+real_text = "Inside an isolated spinach chloroplast."
+model = "model.jpg"
+model_alt = "Model chloroplast cut open, with light green membrane stacks linked by thin sheets"
+model_text = "The cut chloroplast in the model. Stacks are light green."
+
+[[section]]
+heading = "One stack, close up"
+text = ["A stack is a pile of flat sacs called thylakoids. In the scan each sac is a pair of dark lines, and the thin bright line is the narrow gap where two sacs press together. The spacing was measured again for Holocyte at five places in this scan."]
+head = ["", "Real scan", "Model"]
+rows = [["One flat sac to the next", "25 nm (24 to 26)", "24.3 nm"]]
+note = ["Both pictures are 400 nm across, and the scan was turned so its layers run the same way. The published value is 24.3 nm, and the model uses it."]
+differ = ["The model draws each sac as one layer of large spheres. Its two membranes are not drawn separately at this distance."]
+[[section.pair]]
+real = "scan_stack.jpg"
+real_alt = "Close view of dark parallel membrane lines in pairs"
+real_text = "One stack in the same scan."
+model = "model_stack.jpg"
+model_alt = "Close view of a light green stack of flat layers"
+model_text = "One stack in the model."
+
+[[section]]
+heading = "The proteins"
+text = ["The mix of dissolved proteins follows measurements of Arabidopsis leaves, at an assumed 200 grams of protein per liter."]
+
+[[source]]
+text = "The scan, EMD-52544, from Wietrzynski et al. 2025, eLife:"
+name = "Electron Microscopy Data Bank"
+url = "https://www.ebi.ac.uk/emdb/EMD-52544"
+license = "Free to reuse with credit"
+[[source]]
+text = "The paper with the published spacing:"
+name = "Wietrzynski et al. 2025, eLife"
+url = "https://doi.org/10.7554/eLife.105496"
+license = "CC BY 4.0"
+[[source]]
+text = "Protein amounts, Arabidopsis leaf:"
+name = "PaxDb"
+url = "https://pax-db.org/"
+license = "Numbers used with credit"
+
+# How the pictures are made
+[[scan]]
+kind = "emdb"
+out = "scan.jpg"
+entry = 52544
+voxel_nm = 1.408
+slices = 5
+level_out = true
+bar = [100, "100 nm"]
+
+[[scan]]
+kind = "emdb"
+out = "scan_stack.jpg"
+entry = 52544
+voxel_nm = 1.408
+slices = 5
+level_out = true
+angle = 52
+crop = [0.238, 0.511, 0.306]
+bar = [50, "50 nm"]
+
+[[view]]
+out = "model.jpg"
+target = [0, -1390, 0]
+field = 1307
+cut = ["z", 0]
+bar = [100, "100 nm"]
+
+[[view]]
+out = "model_stack.jpg"
+target = [274, -940, 0]
+field = 400
+cut = ["z", 0]
+bar = [50, "50 nm"]

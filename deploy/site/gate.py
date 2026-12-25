@@ -42,6 +42,9 @@ import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from board import Board  # noqa: E402
+
 PUBLIC = Path(os.environ.get("PUBLIC_DIR", Path(__file__).with_name("public"))).resolve()
 PORT = int(os.environ.get("PORT", "8790"))
 IP_HEADER = os.environ.get("TRUSTED_IP_HEADER", "").strip()
@@ -176,7 +179,7 @@ REQ_KINDS = {"organism", "cell type", "tissue", "structure", "feature", "other"}
 REQ_LOG: dict[str, list] = {}
 
 
-def store_request(path, ip: str, raw: bytes):
+def store_request(path, ip: str, raw: bytes, board=None):
     """Validate one suggestion and append it to a JSONL file. Returns (status, message)."""
     now = time.time()
     hits = [t for t in REQ_LOG.get(ip, []) if now - t < 3600]
@@ -197,7 +200,7 @@ def store_request(path, ip: str, raw: bytes):
     rec = {"time": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now)), "kind": kind, "name": name,
            "details": str(d.get("details", ""))[:2000], "use": str(d.get("use", ""))[:600],
            "contact": str(d.get("contact", ""))[:200], "scene": str(d.get("scene", ""))[:80],
-           "viewer": str(d.get("viewer", ""))[:20]}
+           "viewer": str(d.get("viewer", ""))[:20], **({"by": board.key(ip)} if board else {})}
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists() and path.stat().st_size > 5_000_000:
@@ -205,7 +208,7 @@ def store_request(path, ip: str, raw: bytes):
     with path.open("a", encoding="utf-8") as f:
         f.write(json.dumps(rec) + "\n")
     REQ_LOG.setdefault(ip, []).append(now)
-    return 200, "Thanks! Your suggestion was saved."
+    return 200, board.said(name, kind) if board else "Thanks! Your suggestion was saved."
 
 # ---------------------------------------------------------------- indexable pages
 # Each scene gets a real URL a crawler can follow, with its own title, description, canonical
@@ -218,10 +221,10 @@ SITE_URL = os.environ.get("SITE_URL", "https://holocyte.austinseamann.com")
 SCENE_PAGES = [
     {"slug": "mycoplasma-pneumoniae", "scene": "mpneumoniae", "name": "Mycoplasma pneumoniae",
      "title": "Mycoplasma pneumoniae in 3D: a whole bacterial cell, molecule by molecule",
-     "desc": "A complete 3D model of a Mycoplasma pneumoniae cell: about 148,000 molecules of 624 kinds, "
+     "desc": "A complete 3D model of a Mycoplasma pneumoniae cell: about 127,000 molecules of 624 kinds, "
              "built from PDB and AlphaFold structures at abundances measured by proteomics. Free in your browser.",
      "about": "<p><b>Mycoplasma pneumoniae</b> is one of the smallest free-living bacteria, and small enough "
-              "that a whole cell can be modelled molecule by molecule. This scene holds about 148,000 molecules "
+              "that a whole cell can be modeled molecule by molecule. This scene holds about 127,000 molecules "
               "of 624 kinds inside a cell roughly 700 nm across. Every protein is a real structure from the "
               "<a href=\"https://www.rcsb.org/\">PDB</a> or <a href=\"https://alphafold.ebi.ac.uk/\">AlphaFold DB</a>, "
               "present in the numbers that proteomics (<a href=\"https://pax-db.org/\">PaxDb</a>) measured, and "
@@ -236,7 +239,7 @@ SCENE_PAGES = [
               "inside is so crowded. The cytosol is populated from measured protein abundances "
               "(<a href=\"https://pax-db.org/\">PaxDb</a>) using structures from the "
               "<a href=\"https://www.rcsb.org/\">PDB</a> and <a href=\"https://alphafold.ebi.ac.uk/\">AlphaFold DB</a>, "
-              "across 262 kinds of molecule. Follow the coral ribosomes along the edge of the violet chromosome: "
+              "across 271 kinds of molecule. Follow the coral ribosomes along the edge of the violet chromosome: "
               "in a growing cell, transcription and translation happen at the same time, so ribosomes work on "
               "messenger RNA while it is still being made. The smaller gold loop is a plasmid, the circle of DNA "
               "that carries the genes used in cloning and antibiotic resistance.</p>"},
@@ -254,10 +257,10 @@ SCENE_PAGES = [
               "with the surrounding cytosol populated from measured abundances.</p>"},
     {"slug": "t-cell", "scene": "tcell", "name": "T cell",
      "title": "T cell in 3D: receptors at the cell surface",
-     "desc": "A 3D model of the edge of a human CD8 T cell: about 219,000 molecules of 1,092 kinds, including the "
+     "desc": "A 3D model of the edge of a human CD8 T cell: about 167,000 molecules of 1,153 kinds, including the "
              "T cell receptor, built from real structures at measured abundances. Free in your browser.",
-     "about": "<p>A <b>cytotoxic (CD8) T cell</b> is the cell that recognises and kills infected cells, and it does "
-              "so through contact. This scene models the edge of one: about 219,000 molecules of 1,092 kinds, "
+     "about": "<p>A <b>cytotoxic (CD8) T cell</b> is the cell that recognizes and kills infected cells, and it does "
+              "so through contact. This scene models the edge of one: about 167,000 molecules of 1,153 kinds, "
               "including the T cell receptor itself and the coreceptors and adhesion proteins around it. Structures "
               "come from the <a href=\"https://www.rcsb.org/\">PDB</a> and "
               "<a href=\"https://alphafold.ebi.ac.uk/\">AlphaFold DB</a>, identified through "
@@ -279,23 +282,23 @@ SCENE_PAGES = [
               "structures at realistic sizes.</p>"},
     {"slug": "fibroblast", "scene": "fibroblast", "name": "Fibroblast",
      "title": "Fibroblast in 3D: a cell in its extracellular matrix",
-     "desc": "A 3D model of a human dermal fibroblast at its edge, in the collagen matrix it builds: about 302,000 "
-             "molecules of 1,064 kinds from real structures. Free in your browser.",
+     "desc": "A 3D model of a human dermal fibroblast at its edge, in the collagen matrix it builds: about 251,000 "
+             "molecules of 1,131 kinds from real structures. Free in your browser.",
      "about": "<p>A <b>fibroblast</b> is the cell that builds and maintains connective tissue, which means much of "
               "the interesting material is outside it. This scene models the edge of a human dermal fibroblast "
-              "together with the <b>extracellular matrix</b> it secretes: about 302,000 molecules of 1,064 kinds. "
+              "together with the <b>extracellular matrix</b> it secretes: about 251,000 molecules of 1,131 kinds. "
               "Structures come from the <a href=\"https://www.rcsb.org/\">PDB</a> and "
               "<a href=\"https://alphafold.ebi.ac.uk/\">AlphaFold DB</a> at abundances measured by proteomics. "
               "Fibroblasts are also the usual starting cell for reprogramming into stem cells, and the cell type "
               "most often grown in culture, so this crowded boundary is one of the most studied in biology.</p>"},
     {"slug": "red-blood-cell", "scene": "rbc", "name": "Red blood cell",
-     "title": "Red blood cell in 3D: haemoglobin and the membrane skeleton",
-     "desc": "A 3D red blood cell at its edge: haemoglobin packed at its real concentration, with band 3 and the "
+     "title": "Red blood cell in 3D: hemoglobin and the membrane skeleton",
+     "desc": "A 3D red blood cell at its edge: hemoglobin packed at its real concentration, with band 3 and the "
              "spectrin skeleton. Built from real structures, free in your browser.",
      "about": "<p>The <b>red blood cell</b> is the simplest human cell to model and the most extreme: it has no "
               "nucleus and no mitochondria, and roughly a third of its weight is a single protein. This scene "
-              "models its edge with about 248,000 molecules of just 40 kinds, dominated by "
-              "<b>haemoglobin</b> at the concentration it genuinely reaches inside the cell, which is why the "
+              "models its edge with about 264,000 molecules of just 61 kinds, dominated by "
+              "<b>hemoglobin</b> at the concentration it genuinely reaches inside the cell, which is why the "
               "interior looks solid rather than sparse. At the membrane sit band 3, the transporter that lets "
               "carbon dioxide be carried as bicarbonate, and the spectrin skeleton that lets the cell fold through "
               "capillaries narrower than itself and spring back. Structures come from the "
@@ -312,7 +315,54 @@ SCENE_PAGES = [
               "industrially to turn plant material into fuel. Behind the wall, the cytosol is populated from "
               "measured protein abundances using structures from the "
               "<a href=\"https://www.rcsb.org/\">PDB</a> and "
-              "<a href=\"https://alphafold.ebi.ac.uk/\">AlphaFold DB</a>, across 419 kinds of molecule.</p>"},
+              "<a href=\"https://alphafold.ebi.ac.uk/\">AlphaFold DB</a>, across 445 kinds of molecule.</p>"},
+    {"slug": "heart-muscle-cell", "scene": "cardiomyocyte", "name": "Heart muscle cell",
+     "title": "Heart muscle cell in 3D: the filaments behind every heartbeat",
+     "desc": "A 3D model of a human heart muscle cell: thick and thin filaments at their measured spacing, "
+             "mitochondria, and about 308,000 molecules of 1,191 kinds. Free in your browser.",
+     "about": "<p>A <b>heart muscle cell</b> (cardiomyocyte) shortens and relaxes with every beat. Inside, thick "
+              "filaments of myosin stand in a honeycomb with thin filaments of actin between them, and the two "
+              "slide past each other. About half of the cell is this machinery and a fifth is mitochondria, which "
+              "supply the energy. The scene holds about 308,000 molecules of 1,191 kinds, with structures from the "
+              "<a href=\"https://www.rcsb.org/\">PDB</a> and "
+              "<a href=\"https://alphafold.ebi.ac.uk/\">AlphaFold DB</a>, and filament spacing measured by electron microscopy. Small tunnels called T-tubules carry the "
+              "signal to contract deep into the cell, and droplets hold fat to burn, drawn molecule by molecule "
+              "when you zoom in. The outline of the cell and the path of each part are drawn.</p>"},
+    {"slug": "beta-cell", "scene": "beta_cell", "name": "Beta cell",
+     "title": "Beta cell in 3D: thousands of insulin granules in one cell",
+     "desc": "A 3D model of an insulin-making beta cell with 7,712 granules, placed from an electron microscopy "
+             "scan. About 239,000 molecules of 1,163 kinds. Free in your browser.",
+     "about": "<p>A <b>beta cell</b> of the pancreas makes insulin, stores it and releases it when sugar in the "
+              "blood rises. The outline, nucleus, mitochondria and insulin granules of this one come from a real "
+              "beta cell, scanned in 3D inside a mouse islet, because no open scan of a whole human one was found. "
+              "The proteins are human, in amounts measured in human beta cells and islets. The scene holds 7,712 "
+              "granules, each with a solid core of insulin crystal, and about 239,000 molecules of 1,163 kinds "
+              "with structures from the <a href=\"https://www.rcsb.org/\">PDB</a> and "
+              "<a href=\"https://alphafold.ebi.ac.uk/\">AlphaFold DB</a>. Follow the path from sugar coming in to a granule opening at the "
+              "surface.</p>"},
+    {"slug": "colon-cancer-cell", "scene": "colon", "name": "Colon cell, healthy and cancerous",
+     "title": "Healthy and cancerous colon cell in 3D, side by side",
+     "desc": "Switch a human colon cell between healthy and cancerous in 3D. Protein amounts come from both "
+             "tissues of the same eight patients. Free in your browser.",
+     "about": "<p>This scene shows one <b>colon cell</b> in two states: healthy lining, and cancer. The protein "
+              "amounts were measured in both tissues, cut out of the same eight patients, so switching between them "
+              "shows what cancer really changes. Color the cell by change to see which proteins go up and which go "
+              "down. Around the healthy cell stands the lining of the gut. Around the cancer cell stands a solid "
+              "tumor, with cells placed on nuclei from a 3D scan of a patient's tumor grown in gel. Each state "
+              "holds more than 130,000 molecules of 1,221 kinds, with structures from the "
+              "<a href=\"https://www.rcsb.org/\">PDB</a> and "
+              "<a href=\"https://alphafold.ebi.ac.uk/\">AlphaFold DB</a>. The blood vessel and immune cells are drawn.</p>"},
+    {"slug": "thermotoga-maritima", "scene": "tmaritima", "name": "Thermotoga maritima",
+     "title": "Thermotoga maritima in 3D: a microbe that thrives at 80 degrees C",
+     "desc": "A whole Thermotoga maritima cell in 3D, a heat-loving bacterium in a loose coat: about 572,000 "
+             "molecules of 1,772 kinds. Free in your browser.",
+     "about": "<p><b>Thermotoga maritima</b> grows best at about 80 degrees C, and its proteins keep their shape at "
+              "heat that would ruin most others. It is named for its toga, a loose outer coat that balloons out at "
+              "both ends. This scene is a whole cell with about 572,000 molecules of 1,772 kinds. The size of the "
+              "cell and its coat come from cells frozen whole and scanned in 3D, and the protein amounts from cells "
+              "growing at 80 degrees C. Structures come from the <a href=\"https://www.rcsb.org/\">PDB</a> and "
+              "<a href=\"https://alphafold.ebi.ac.uk/\">AlphaFold DB</a>. The curve of the flagellum and the tubes "
+              "between the cell and its coat are drawn.</p>"},
 ]
 SCENE_BY_SLUG = {s["slug"]: s for s in SCENE_PAGES}
 
@@ -384,9 +434,11 @@ def scene_page(slug: str) -> bytes | None:
     )
     page = page[:start] + head + page[end + len("<!--/SEO-->"):]
     # Fill the visible panel. It is ordinary markup, shown to everyone, not crawler-only text.
+    data = f'evidence/{s["scene"]}.html'
+    data = f'<p><a href="/{data}">See the real data behind this cell</a></p>' if (PUBLIC / data).is_file() else ""
     page = page.replace(
         '<details id="aboutCell" hidden><summary>About this cell</summary><div id="aboutCellText"></div></details>',
-        f'<details id="aboutCell"><summary>About this cell</summary><div id="aboutCellText">{s["about"]}{cell_nav(slug)}</div></details>',
+        f'<details id="aboutCell"><summary>About this cell</summary><div id="aboutCellText">{s["about"]}{data}{cell_nav(slug)}</div></details>',
         1)
     return page.encode("utf-8")
 
@@ -414,6 +466,7 @@ def sitemap_xml() -> bytes:
     except OSError:
         stamp = time.strftime("%Y-%m-%d", time.gmtime())
     urls = [(SITE_URL + "/", "1.0")] + [(f"{SITE_URL}/cell/{s['slug']}", "0.8") for s in SCENE_PAGES]
+    urls += [(f"{SITE_URL}/evidence/{f.name}", "0.6") for f in sorted((PUBLIC / "evidence").glob("*.html"))]
     body = "".join(
         f"  <url><loc>{u}</loc><lastmod>{stamp}</lastmod><priority>{pr}</priority></url>\n"
         for u, pr in urls)
@@ -510,10 +563,12 @@ def metrics_text() -> bytes:
         for k, v in sorted(STATS["scenes"].items()):
             safe = k.replace('"', "")
             out.append(f'holocyte_scene_views_total{{scene="{safe}"}} {v}')
+    out += BOARD.metrics()
     return ("\n".join(out) + "\n").encode()
 
 
 REQUESTS_FILE = os.environ.get("REQUESTS_FILE", "/data/requests.jsonl")
+BOARD = Board(Path(REQUESTS_FILE).parent, PUBLIC / "scenes.json")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -576,6 +631,9 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, metrics_text(), "text/plain; version=0.0.4")
         if not OPEN and path not in PUBLIC_ASSETS and not valid_session(self.cookie()):
             return self.landing()
+        if path == "/api/board":    # cells people want next, with how many are behind each
+            return self.send(200, json.dumps(BOARD.public(self.client_ip())).encode(), "application/json",
+                             extra={"Cache-Control": "no-store"})
         if path in ("/", "/index.html"):
             body = home_page()
             if body is not None:
@@ -598,6 +656,15 @@ class Handler(BaseHTTPRequestHandler):
         hdr = {"Cache-Control": "private, no-cache", "ETag": etag}
         if self.headers.get("If-None-Match") == etag:
             return self.send(304, b"", ctype, extra=hdr)
+        # one protein's backbone or residue model is a small slice of a large file
+        hdr["Accept-Ranges"] = "bytes"
+        part = re.fullmatch(r"bytes=(\d+)-(\d+)", self.headers.get("Range") or "")
+        if part and int(part[1]) <= int(part[2]) and int(part[1]) < st.st_size:
+            a, b = int(part[1]), min(int(part[2]), st.st_size - 1)
+            with f.open("rb") as fh:
+                fh.seek(a)
+                body = fh.read(b - a + 1)
+            return self.send(206, body, ctype, extra={**hdr, "Content-Range": f"bytes {a}-{b}/{st.st_size}"})
         self.send(200, f.read_bytes(), ctype, extra=hdr)
 
     def do_POST(self):
@@ -614,8 +681,17 @@ class Handler(BaseHTTPRequestHandler):
             if not (self.headers.get("Content-Type") or "").startswith("application/json"):
                 return self.send(415, b'{"message": "JSON only."}', "application/json")
             n = min(int(self.headers.get("Content-Length") or 0), 8192)
-            code, msg = store_request(REQUESTS_FILE, self.client_ip(), self.rfile.read(n))
-            return self.send(code, json.dumps({"message": msg}).encode(), "application/json")
+            ip = self.client_ip()
+            code, msg = store_request(REQUESTS_FILE, ip, self.rfile.read(n), BOARD)
+            return self.send(code, json.dumps({"message": msg, **BOARD.public(ip)}).encode(), "application/json")
+        if path == "/api/back":     # one voice per visitor and cell, taken back with on: false
+            if not OPEN and not valid_session(self.cookie()):
+                return self.send(401, b'{"message": "Please sign in again."}', "application/json")
+            if not (self.headers.get("Content-Type") or "").startswith("application/json"):
+                return self.send(415, b'{"message": "JSON only."}', "application/json")
+            n = min(int(self.headers.get("Content-Length") or 0), 512)
+            code, out = BOARD.back(self.client_ip(), self.rfile.read(n))
+            return self.send(code, json.dumps(out).encode(), "application/json")
         if path != "/login":
             return self.send(404, b"not found", "text/plain")
         ip = self.client_ip()

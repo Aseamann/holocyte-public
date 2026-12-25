@@ -1,0 +1,136 @@
+{
+ "n": 1852,
+ "tot_copies": 715296.3,
+ "rows": [
+  [
+   "Copy number (detected in Latif et al. 2013)",
+   1051,
+   713694.3
+  ],
+  [
+   "Any structure",
+   1847,
+   714030.8
+  ],
+  [
+   "  experimental (PDB)",
+   349,
+   202851.6
+  ],
+  [
+   "  AlphaFold DB",
+   1349,
+   366627.2
+  ],
+  [
+   "Structure confidence >= threshold",
+   1803,
+   713745.9
+  ],
+  [
+   "Membrane-associated",
+   383,
+   37637.5
+  ],
+  [
+   "  with an orientation",
+   383,
+   37637.5
+  ],
+  [
+   "  oriented by OPM",
+   10,
+   129.7
+  ]
+ ],
+ "compartments": [
+  [
+   "cytoplasm",
+   1205,
+   520845.29999999964
+  ],
+  [
+   "membrane",
+   324,
+   21430.000000000004
+  ],
+  [
+   "nucleoid",
+   108,
+   31612.200000000004
+  ],
+  [
+   "periplasm",
+   88,
+   15731.400000000003
+  ],
+  [
+   "ribosome",
+   52,
+   100163.70000000001
+  ],
+  [
+   "membrane_peripheral",
+   43,
+   15255.399999999998
+  ],
+  [
+   "lipoprotein",
+   16,
+   952.0999999999999
+  ],
+  [
+   "toga",
+   12,
+   2635.2
+  ],
+  [
+   "spacer",
+   3,
+   6021.5
+  ],
+  [
+   "flagellum",
+   1,
+   649.5
+  ]
+ ],
+ "loc_sources": [
+  [
+   "predicted from sequence",
+   799
+  ],
+  [
+   "UniProt transmembrane features",
+   324
+  ],
+  [
+   "UniProt subcellular location",
+   273
+  ],
+  [
+   "no signal peptide or membrane span in UniProt",
+   176
+  ],
+  [
+   "UniProt keywords",
+   108
+  ],
+  [
+   "UniProt signal peptide, no membrane span",
+   88
+  ],
+  [
+   "UniProt keyword 'Ribosomal protein'",
+   52
+  ],
+  [
+   "Sexton et al. 2023, cryo-electron tomography of 35 cells",
+   16
+  ],
+  [
+   "UniProt lipidation / Lipid-anchor topology",
+   16
+  ]
+ ]
+}

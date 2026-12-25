@@ -1,0 +1,72 @@
+{
+ "approved_public": [
+  "mpneumoniae",
+  "tcell",
+  "fibroblast",
+  "rbc",
+  "lung",
+  "ecoli",
+  "neuron",
+  "plant",
+  "cardiomyocyte",
+  "beta_cell",
+  "colon",
+  "tmaritima"
+ ],
+ "cells": {
+  "colon": {
+   "D5": "2026-12-23. The captions about the tissue, the nucleus and the vessel say what is measured, inferred and drawn.",
+   "D7": "2026-12-23. Evidence page shows the raw scan slices beside the model, with the scan's authors corrected.",
+   "D8": "2026-12-23. Shares are now over the 71% of the block that was imaged, and sizes over the 29 whole nuclei.",
+   "D9": "2026-12-23. The claim that scan and biopsies agree on nucleus size was false and is gone.",
+   "V5": "2026-12-23. Tumor and lining seen from the front and side. No cell crosses the vessel or this cell. Looked at again after the cancer cell took its own share of the block.",
+   "V7": "2026-12-23. Vessel 9.5 um in the tumor and 7.6 um in the lining, from Ciocalteu et al. 2014. Columns 9 um wide."
+  },
+  "tcell": {
+   "V5": "2026-12-23. Platelets and red cells had been drawn outside the venule. Fixed and looked at again.",
+   "D7": "2026-12-24. Page of real data looked at. It shows the segmented cell's own scan cut on the same plane as the model."
+  },
+  "rbc": {
+   "V5": "2026-12-23. Venule, artery and capillary looked at after the platelet fix.",
+   "D7": "2026-12-24. Page of real data looked at. It shows the measured profile drawn over the model, and an electron micrograph."
+  },
+  "platelet": {
+   "D7": "2026-12-23. Comparison page shows labeled platelet scans beside the model."
+  },
+  "cardiomyocyte": {
+   "D5": "2026-12-23. Captions and the notes in the viewer say the lattice spacing is from newborn rats, the shares are from human biopsies, and rows, outlines and the Z-disk weave are drawn.",
+   "V3": "2026-12-23. Every compartment button opened: matrix, membrane, cortex, cytosol, myofibril, Z-disk, reticulum, Golgi, chromatin, mitochondrion. Each holds its own proteins. The amount between the filaments is assumed.",
+   "D7": "2026-12-24. Evidence page shows the raw tomogram and a block-face slice beside the model at the same scale. It says the model is tidier than the real cell.",
+   "D9": "2026-12-24. The evidence page marks which numbers were set to match. Only the T-tubule spacing and straightness were left free."
+  },
+  "mpneumoniae": {
+   "D7": "2026-12-24. Page of real data looked at. It shows a frozen whole cell from a tomogram, beside the model at the same scale."
+  },
+  "fibroblast": {
+   "D7": "2026-12-24. Page of real data looked at. It shows the NIST surface beside the model."
+  },
+  "lung": {
+   "D7": "2026-12-24. Page of real data looked at. It shows the airway scan, a virus tomogram and the model."
+  },
+  "ecoli": {
+   "D7": "2026-12-24. Page of real data looked at. It shows a frozen cell and a close-up of its two membranes, measured again."
+  },
+  "neuron": {
+   "D7": "2026-12-24. Page of real data looked at. It shows two frozen nerve endings and the traced cells."
+  },
+  "plant": {
+   "D7": "2026-12-24. Page of real data looked at. It shows a spinach chloroplast and one stack, measured again."
+  },
+  "beta_cell": {
+   "D1": "2026-12-25. Traced outline and labeled nucleus drawn over the raw scan at four depths, and they follow it. The nearest neighbors stand on nuclei from the scan.",
+   "D5": "2026-12-25. Page of real data and docs/BETA_CELL_PLAN.md say what is drawn and which parts are mouse or human.",
+   "D7": "2026-12-25. Page of real data looked at. It shows the same slice of the same scanned cell, whole and close up.",
+   "D9": "2026-12-25. The page says the match with the scan is built in. Granule counts are compared with three other studies."
+  },
+  "tmaritima": {
+   "D5": "2026-12-25. Page of real data and docs/TMARITIMA_PLAN.md say what is measured here, in a relative, or drawn.",
+   "D7": "2026-12-25. Page of real data looked at. It shows a relative's micrograph and this species' encapsulin map. No reusable scan of the cell itself was found.",
+   "D9": "2026-12-25. The page says the coat's sizes were set to match."
+  }
+ }
+}

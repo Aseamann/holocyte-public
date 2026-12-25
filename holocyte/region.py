@@ -71,6 +71,22 @@ class Region:
             (np.array([150.0, 0.0, -20.0]), np.array([0.0, 1.0, 0.0]), 25.0, self.hi[1] - self.lo[1]),
             (np.array([0.0, 170.0, -150.0]), np.array([1.0, 0.0, 0.0]), 25.0, self.hi[0] - self.lo[0]),
         ] if r.get("er_tubules", True) else []
+        if r.get("er"):
+            self.er = [(np.array(c, float), np.array(a, float), float(rad), float(np.abs(np.array(a)) @ (self.hi - self.lo)))
+                       for c, a, rad in r["er"]]
+        self.mt_yz = r.get("microtubule_yz", [-180.0, 25.0])
+        # A myofibril is a cylinder of ordered filaments. Nothing packed at random may enter it.
+        self.fibril = None
+        if r.get("myofibril"):
+            f = r["myofibril"]
+            self.fibril = (np.array(f["center"], float), float(f["radius"]))
+        # A secretory granule: a sphere of membrane around a solid core that is built elsewhere.
+        self.granule = None
+        if r.get("granule"):
+            g = r["granule"]
+            c = np.array(g["center"], float)
+            self.granule = {"c": c, "r": float(g["radius"]), "core": c + np.array(g.get("core_offset", [0, 0, 0]), float),
+                            "core_r": float(g["core_radius"])}
 
     # signed "ellipsoid level": < 1 inside (always outside when the cell has no mitochondrion)
     def ell(self, p, shrink=0.0):
@@ -85,6 +101,27 @@ class Region:
         along = d @ a
         radial = np.linalg.norm(d - np.outer(along, a) if d.ndim > 1 else d - along * a, axis=-1)
         return radial
+
+    def fibril_clear(self, p, r):
+        """Is a sphere outside the myofibril, which runs along x?"""
+        if self.fibril is None:
+            return np.ones(np.shape(p)[:-1], bool)
+        c, rad = self.fibril
+        return np.hypot(p[..., 1] - c[1], p[..., 2] - c[2]) - r > rad + 2.0
+
+    def granule_clear(self, p, r):
+        """Is a sphere outside the granule and its membrane?"""
+        if self.granule is None:
+            return np.ones(np.shape(p)[:-1], bool)
+        return np.linalg.norm(p - self.granule["c"], axis=-1) - r > self.granule["r"] + self.t / 2 + 0.5
+
+    def in_halo(self, p, r):
+        """Is a sphere between the granule's membrane and its core?"""
+        g = self.granule
+        if g is None:
+            return np.zeros(np.shape(p)[:-1], bool)
+        return ((np.linalg.norm(p - g["c"], axis=-1) + r < g["r"] - self.t / 2 - 0.5)
+                & (np.linalg.norm(p - g["core"], axis=-1) - r > g["core_r"] + 0.5))
 
     def in_box(self, p, margin=0.0):
         return np.all((p >= self.lo + margin) & (p <= self.hi - margin), axis=-1)
@@ -107,9 +144,11 @@ class Region:
                 return False
             if comp == "cytosol" and z + r > self.pm_z - self.cortex_depth * 0.5:
                 return False
-            if e_out < 1.0:
+            if e_out < 1.0 or not self.fibril_clear(p, r) or not self.granule_clear(p, r):
                 return False
             return all(d - r > c[2] + t2 + 0.5 for d, c in zip(cyl, self.er))
+        if comp == "granule":
+            return bool(self.in_halo(p, r))
         if comp == "mito_matrix":
             return e_in_inner < 1.0
         if comp == "mito_ims":  # between the inner and outer membranes
@@ -139,12 +178,14 @@ class Region:
         if comp == "extracellular":
             return inb & (z - r > self.pm_z + t2 + 0.5) & (z + r < self.top)
         if comp in ("cytosol", "cortex"):
-            ok = inb & (z + r < self.pm_z - t2 - 0.5) & (ell(-r) >= 1.0) & cyl_ok
+            ok = inb & (z + r < self.pm_z - t2 - 0.5) & (ell(-r) >= 1.0) & cyl_ok & self.fibril_clear(P, r) & self.granule_clear(P, r)
             if comp == "cortex":
                 ok &= z - r >= self.pm_z - self.cortex_depth
             else:
                 ok &= z + r <= self.pm_z - self.cortex_depth * 0.5
             return ok
+        if comp == "granule":
+            return inb & self.in_halo(P, r)
         if comp == "mito_matrix":
             return inb & (ell(self.ims + self.t + r) < 1.0)
         if comp == "mito_ims":
@@ -183,6 +224,10 @@ class Region:
                 rad = math.cos(th) * b1 + math.sin(th) * b2
                 p = c + a * rng.uniform(-L / 2, L / 2) + rad * r
                 n = -rad  # ER: topological outside is the lumen (inward)
+            elif comp == "granule_membrane":
+                u = rng.normal(size=3)
+                u /= np.linalg.norm(u)
+                p, n = self.granule["c"] + u * self.granule["r"], -u    # topological outside is the granule's inside
             else:
                 raise ValueError(comp)
             if self.in_box(p[None])[0]:
@@ -207,6 +252,11 @@ class Region:
             out.append({"id": f"er{i + 1}", "name": "Endoplasmic reticulum membrane", "compartment": "er_membrane",
                         "shape": "cylinder", "center": c.tolist(), "axis": a.tolist(), "radius": r, "length": float(Ln),
                         "thickness": self.t, "lipid_colors": [[0.88, 0.90, 0.78]], "lipid_weights": [1.0],
+                        "outer_sign": -1})
+        if self.granule:
+            out.append({"id": "granule", "name": "Granule membrane", "compartment": "granule_membrane", "shape": "ellipsoid",
+                        "center": self.granule["c"].tolist(), "axis": [1.0, 0.0, 0.0], "radii": [self.granule["r"]] * 3,
+                        "thickness": self.t, "lipid_colors": [[0.92, 0.74, 0.80], [0.93, 0.87, 0.74]], "lipid_weights": [0.6, 0.4],
                         "outer_sign": -1})
         return out
 
@@ -265,7 +315,7 @@ def microtubule_poses(reg: "Region", mt: dict, rng):
         return allsph[o:o + t["sphere_count"]]
     A, B = mt["alpha"], mt["beta"]
     axis = np.array([1.0, 0.0, 0.0])
-    center = np.array([0.0, -180.0, 25.0])  # cytosol under the cortex, clear of the ER and mitochondrion
+    center = np.array([0.0, *reg.mt_yz])  # cytosol under the cortex, clear of the ER and mitochondrion
     out = []
     Ral = {}
     for t in (A, B):
@@ -323,7 +373,7 @@ def pack_region(types: list[dict], reg: Region, rng, log=print, actin: dict | No
             for Ri, pi in poses:
                 pos = start + W @ (pi - p0)
                 if not reg.in_box(pos[None], 2.0)[0] or pos[2] > reg.pm_z - reg.t - 3 or \
-                        pos[2] < reg.pm_z - reg.cortex_depth - 10:
+                        pos[2] < reg.pm_z - reg.cortex_depth - 10 or not reg.granule_clear(pos, rad * 0.8):
                     break
                 if not grid.free(tuple(pos), rad * 0.8):
                     break
@@ -446,7 +496,7 @@ def pack_region(types: list[dict], reg: Region, rng, log=print, actin: dict | No
 
     # 2. membrane proteins (largest first)
     memb = [t for t in types if t["compartment"] in ("plasma_membrane", "gpi_anchored", "pm_inner", "er_membrane",
-                                                     "mito_outer_membrane", "mito_inner_membrane")]
+                                                     "mito_outer_membrane", "mito_inner_membrane", "granule_membrane")]
     memb.sort(key=lambda t: -t["r_eff"])
     todo = expand(memb)
     log(f"  membrane molecules: {len(todo)}")
@@ -470,6 +520,12 @@ def pack_region(types: list[dict], reg: Region, rng, log=print, actin: dict | No
             cpos = origin + Rm @ np.array(t["centroid"])
             if not reg.in_box(cpos[None])[0]:
                 continue
+            if reg.granule:     # a docked granule is 10 nm away: nothing long may reach through the other membrane
+                tip = origin + Rm @ np.array(t["centroid"]) * 2.2
+                if comp in ("plasma_membrane", "pm_inner") and not (reg.granule_clear(cpos, t["r_eff"] * 0.6) and reg.granule_clear(tip, 0.0)):
+                    continue
+                if comp == "granule_membrane" and tip[2] > reg.pm_z - reg.t / 2 - 1.0:
+                    continue
             if grid.free(tuple(cpos), t["r_eff"], slack=0.5):
                 grid.add(tuple(cpos), t["r_eff"])
                 inst.append((*origin, *quat_from_matrix(Rm), t["id"]))
@@ -494,7 +550,7 @@ def pack_region(types: list[dict], reg: Region, rng, log=print, actin: dict | No
 
     # 3. soluble compartments (largest first)
     vol = [t for t in types if t["compartment"] in ("cytosol", "cortex", "extracellular", "mito_matrix",
-                                                    "mito_ims", "er_lumen")]
+                                                    "mito_ims", "er_lumen", *(("granule",) if reg.granule else ()))]
     vol.sort(key=lambda t: -t["r_eff"])
     todo = expand(vol)
     log(f"  soluble molecules: {len(todo)}")
@@ -505,6 +561,7 @@ def pack_region(types: list[dict], reg: Region, rng, log=print, actin: dict | No
         "mito_matrix": (np.maximum(reg.lo, reg.mito_c - reg.mito_r), np.minimum(reg.hi, reg.mito_c + reg.mito_r)),
         "mito_ims": (np.maximum(reg.lo, reg.mito_c - reg.mito_r), np.minimum(reg.hi, reg.mito_c + reg.mito_r)),
         "er_lumen": None,
+        **({"granule": (np.maximum(reg.lo, reg.granule["c"] - reg.granule["r"]), np.minimum(reg.hi, reg.granule["c"] + reg.granule["r"]))} if reg.granule else {}),
     }
     for k, t in enumerate(todo):
         comp = t["compartment"]
@@ -546,7 +603,7 @@ def relax_fill(inst, types, reg, rng, stats, vol_types, log, iters: int = 40, co
     """Top up crowded soluble compartments to their target counts and relax overlaps."""
     from scipy.spatial import cKDTree
     if comps is None:  # only the compartments this cell has
-        comps = ["cortex", "cytosol"] + (["mito_matrix"] if reg.has_mito else []) + (["er_lumen"] if reg.er else [])
+        comps = ["cortex", "cytosol"] + (["mito_matrix"] if reg.has_mito else []) + (["er_lumen"] if reg.er else []) + (["granule"] if reg.granule else [])
     tmap = {t["id"]: t for t in types}
     I = np.array(inst, float)
     tid = I[:, 7].astype(int)

@@ -2,7 +2,7 @@
 
 Run with the local viewer on port 8765 and Playwright Chromium installed.
 """
-from check_scene_review import DRAW, INIT, sync_playwright
+from check_scene_review import VIEWER_URL, DRAW, INIT, sync_playwright
 
 # Retain the actual vertex sources in this test page only.
 CAPTURE = """
@@ -96,7 +96,7 @@ def review(browser, name):
     page.add_init_script(INIT + CAPTURE)
     errors = []
     page.on('pageerror', lambda exc: errors.append(str(exc)))
-    page.goto(f'http://127.0.0.1:8765/?notour=1&ui=advanced&q=low#{name}')
+    page.goto(f'{VIEWER_URL}/?notour=1&ui=advanced&q=low#{name}')
     page.wait_for_function('!!window.cellviewer?.scene?.destinations?.size', timeout=90000)
     page.evaluate("window.c=cellviewer;panel.classList.add('collapsed');void 0")
     if name in ('plant','neuron'):
@@ -137,6 +137,6 @@ if __name__=='__main__':
     import sys
     with sync_playwright() as pw:
         browser=pw.chromium.launch(args=['--enable-unsafe-swiftshader'])
-        for name in sys.argv[1:] or ['ecoli','neuron','plant','rbc','mpneumoniae','fibroblast','tcell','lung']:
+        for name in sys.argv[1:] or ['ecoli','neuron','plant','rbc','mpneumoniae','tmaritima','fibroblast','tcell','lung']:
             review(browser,name)
         browser.close()

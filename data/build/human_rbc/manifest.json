@@ -2,7 +2,7 @@
  "schema": "holocyte-manifest",
  "schema_version": 1,
  "kind": "region",
- "built": "2026-12-22T07:58:10Z",
+ "built": "2026-12-23T02:14:22Z",
  "organism": {
   "name": "Homo sapiens red blood cell (cell-edge region)",
   "slug": "human_rbc",
@@ -4154,14 +4154,14 @@
    "members": [],
    "components": [
     {
-     "accession": "P68871",
-     "n": 1,
-     "gene": "HBB"
-    },
-    {
      "accession": "P69905",
      "n": 1,
      "gene": "HBA1"
+    },
+    {
+     "accession": "P68871",
+     "n": 1,
+     "gene": "HBB"
     }
    ],
    "membrane_chains": [],
@@ -4179,10 +4179,11 @@
     "source": "PDB",
     "id": "1HHO",
     "chain": "*",
+    "assembly": 1,
     "method": "X-RAY DIFFRACTION",
     "resolution_A": 2.1,
     "title": "STRUCTURE OF HUMAN OXYHAEMOGLOBIN AT 2.1 ANGSTROMS RESOLUTION",
-    "url": "https://files.rcsb.org/download/1HHO.cif.gz",
+    "url": "https://files.rcsb.org/download/1HHO-assembly1.cif.gz",
     "confidence": 0.9,
     "needs_attention": false
    },
@@ -4215,14 +4216,14 @@
      "gene": "SLC4A1"
     },
     {
-     "accession": "Q02094",
-     "n": 2,
-     "gene": "RHAG"
-    },
-    {
      "accession": "P02724",
      "n": 2,
      "gene": "GYPA"
+    },
+    {
+     "accession": "Q02094",
+     "n": 2,
+     "gene": "RHAG"
     },
     {
      "accession": "P16452",

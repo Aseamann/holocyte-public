@@ -1,6 +1,6 @@
 # Coverage report: Homo sapiens red blood cell (cell-edge region)
 
-Built 2026-12-22T07:58:10Z. 37 protein entries (37 distinct proteins) and 2 complexes.
+Built 2026-12-23T02:14:22Z. 37 protein entries (37 distinct proteins) and 2 complexes.
 
 | Compartment | Proteins kept | Candidates | Share of compartment abundance | AlphaFold mean confidence |
 | --- | ---: | ---: | ---: | ---: |

@@ -21,7 +21,8 @@
      "x": "Hexokinase adds a phosphate tag to glucose. The tagged sugar cannot leave the cell. This costs one ATP.",
      "g": [
       "HK1",
-      "HK2"
+      "HK2",
+      "GCK"
      ],
      "n": "^(Glucokinase|PTS system.*(glucose|fructose)|Phosphoenolpyruvate-protein phosphotransferase)"
     },
@@ -362,6 +363,321 @@
       "CCT2"
      ],
      "n": "TRiC|GroEL|chaperonin"
+    }
+   ]
+  },
+  {
+   "id": "clot",
+   "name": "Plugging a leak",
+   "tech": "Platelet adhesion, activation and aggregation",
+   "url": "https://reactome.org/content/detail/R-HSA-76002",
+   "plain": "A vessel tears. Follow how a platelet catches on, raises the alarm and ties itself to its neighbors.",
+   "steps": [
+    {
+     "t": "Catch the wall",
+     "x": "This receptor snags a sticky protein on the torn vessel wall. It slows the platelet down as it rushes past.",
+     "g": [
+      "GP1BA",
+      "GP1BB"
+     ],
+     "n": "^Glycoprotein Ib-IX"
+    },
+    {
+     "t": "Feel the collagen",
+     "x": "Collagen is normally hidden behind the vessel lining. Touching it tells this receptor that the wall is open.",
+     "g": [
+      "GP6"
+     ]
+    },
+    {
+     "t": "Release calcium",
+     "x": "This channel lets calcium flood out of its store. Calcium is the alarm inside the platelet.",
+     "g": [
+      "ITPR1",
+      "ITPR2",
+      "STIM1"
+     ]
+    },
+    {
+     "t": "Pass the signal",
+     "x": "This small switch turns on and carries the message to the grip.",
+     "g": [
+      "RAP1B"
+     ]
+    },
+    {
+     "t": "Switch on the grip",
+     "x": "Kindlin and talin push on the tail of the grip from the inside.",
+     "g": [
+      "FERMT3"
+     ]
+    },
+    {
+     "t": "Open the grip",
+     "x": "The integrin unfolds and can now hold on. A resting platelet carries it closed, as drawn here.",
+     "g": [
+      "ITGA2B"
+     ],
+     "n": "^Integrin alphaIIb"
+    },
+    {
+     "t": "Tie together",
+     "x": "Fibrinogen is a rope with a handle at each end. It links the grips of two platelets.",
+     "g": [
+      "FGB"
+     ],
+     "n": "^Fibrinogen"
+    },
+    {
+     "t": "Call for more",
+     "x": "This enzyme starts making thromboxane, a signal that wakes up other platelets. Aspirin blocks it.",
+     "g": [
+      "PTGS1"
+     ]
+    },
+    {
+     "t": "Pull tight",
+     "x": "Myosin pulls on actin and squeezes the plug.",
+     "g": [
+      "MYH9"
+     ],
+     "n": "^Nonmuscle myosin"
+    }
+   ]
+  },
+  {
+   "id": "heartbeat",
+   "only": [
+    "cardiomyocyte"
+   ],
+   "name": "One heartbeat",
+   "tech": "Excitation-contraction coupling",
+   "url": "https://reactome.org/content/detail/R-HSA-390522",
+   "plain": "An electric signal arrives and the cell squeezes. Follow the calcium in, and back out again.",
+   "steps": [
+    {
+     "t": "The signal comes in",
+     "x": "The electric signal opens this gate in the cell skin, and a little calcium enters.",
+     "g": [
+      "CACNA1C"
+     ],
+     "n": "^L-type calcium channel"
+    },
+    {
+     "t": "Open the floodgates",
+     "x": "That little calcium opens this much larger gate on the calcium store. Far more pours out.",
+     "g": [
+      "RYR2"
+     ],
+     "n": "^Ryanodine receptor"
+    },
+    {
+     "t": "Uncover the track",
+     "x": "Calcium lands on troponin, which rolls a long protein aside. Now the thin thread can be grabbed. Here it is drawn at rest, still covered.",
+     "n": "^Thin filament"
+    },
+    {
+     "t": "Pull",
+     "x": "Myosin arms on the thick thread reach out, grab and pull. Each pull uses one ATP.",
+     "n": "^Thick filament"
+    },
+    {
+     "t": "Hold the ends",
+     "x": "These ties anchor the thin threads, so the pull is passed along the whole cell.",
+     "g": [
+      "ACTN2"
+     ],
+     "n": "^Alpha-actinin"
+    },
+    {
+     "t": "Spring back",
+     "x": "Titin was squeezed like a spring. It helps the cell lengthen again.",
+     "g": [
+      "TTN"
+     ],
+     "n": "^Titin"
+    },
+    {
+     "t": "Refill the store",
+     "x": "This pump puts the calcium back into its store. That ends the squeeze.",
+     "g": [
+      "ATP2A2"
+     ]
+    },
+    {
+     "t": "The pump brake",
+     "x": "Phospholamban slows that pump down. Adrenaline releases the brake, so the heart can beat faster.",
+     "g": [
+      "PLN"
+     ]
+    },
+    {
+     "t": "Send the rest out",
+     "x": "This exchanger pushes the calcium that came in back out of the cell.",
+     "g": [
+      "SLC8A1"
+     ]
+    },
+    {
+     "t": "Recharge",
+     "x": "Creatine kinase tops up ATP right where it is used, in time for the next beat.",
+     "g": [
+      "CKM",
+      "CKMT2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "insulin",
+   "only": [
+    "beta_cell"
+   ],
+   "name": "From sugar to insulin",
+   "tech": "Glucose-stimulated insulin secretion",
+   "url": "https://reactome.org/content/detail/R-HSA-422356",
+   "plain": "Sugar rises after a meal. Follow how this cell notices, and how insulin gets out.",
+   "steps": [
+    {
+     "t": "Sugar comes in",
+     "x": "Glucose slips from the blood into the cell through this gate.",
+     "g": [
+      "SLC2A1",
+      "SLC2A2"
+     ]
+    },
+    {
+     "t": "Taste the sugar",
+     "x": "Glucokinase tags glucose with a phosphate. The more sugar there is, the faster it works, so this step is how the cell measures sugar.",
+     "g": [
+      "GCK"
+     ]
+    },
+    {
+     "t": "Burn it",
+     "x": "This large machine sends what is left of the sugar into the energy wheel inside a mitochondrion.",
+     "g": [
+      "PDHA1",
+      "PDHB"
+     ]
+    },
+    {
+     "t": "Make ATP",
+     "x": "The turbine turns that energy into ATP. More sugar means more ATP.",
+     "g": [
+      "ATP5F1A"
+     ],
+     "n": "^ATP synthase"
+    },
+    {
+     "t": "Close the gauge",
+     "x": "ATP shuts this potassium channel. Charge builds up and the voltage across the skin jumps.",
+     "g": [
+      "KCNJ11"
+     ],
+     "n": "^KATP channel"
+    },
+    {
+     "t": "Let calcium in",
+     "x": "The jump in voltage opens this gate, and calcium rushes in next to the waiting granules.",
+     "g": [
+      "CACNA1D"
+     ],
+     "n": "^L-type calcium channel"
+    },
+    {
+     "t": "Feel the calcium",
+     "x": "This protein on the granule senses calcium and starts the release.",
+     "g": [
+      "SYT7",
+      "SYT5"
+     ]
+    },
+    {
+     "t": "Zip up",
+     "x": "VAMP2 on the granule winds together with two partners in the outer skin, syntaxin and SNAP25. That pulls the two membranes into one.",
+     "g": [
+      "VAMP2",
+      "STX1A",
+      "SNAP25"
+     ]
+    },
+    {
+     "t": "Release insulin",
+     "x": "The crystal meets the blood and falls apart. Single insulin molecules travel through the body and tell it to take sugar in.",
+     "n": "^Insulin hexamer"
+    }
+   ]
+  },
+  {
+   "id": "hydrogen",
+   "only": [
+    "tmaritima"
+   ],
+   "name": "From sugar to hydrogen gas",
+   "tech": "Sugar fermentation to H2 in Thermotoga maritima",
+   "url": "https://www.genome.jp/pathway/tma00010",
+   "plain": "This cell breathes no oxygen. It takes sugar apart and dumps the leftover electrons as hydrogen gas, which bubbles away.",
+   "steps": [
+    {
+     "t": "Catch the sugar",
+     "x": "Sugar from plant matter is caught outside the cell and handed to a gate in the membrane. These catchers are used as the sensing part of laboratory sugar detectors.",
+     "n": "^Maltose ABC transporter, periplasmic"
+    },
+    {
+     "t": "Cut up the chain",
+     "x": "Enzymes carried on the sheath and inside the cell cut long plant sugars into single units.",
+     "n": "^(Endo-1,4-beta-xylanase|Alpha-glucosidase$)"
+    },
+    {
+     "t": "Trap it inside",
+     "x": "A phosphate tag is added so the sugar cannot leave again.",
+     "n": "^Glucose-6-phosphate isomerase"
+    },
+    {
+     "t": "Commit",
+     "x": "A second phosphate is added. From here the sugar is going to be split, whatever else happens.",
+     "n": "^ATP-dependent 6-phosphofructokinase"
+    },
+    {
+     "t": "Split it in two",
+     "x": "Aldolase cuts the six-carbon sugar into two three-carbon pieces.",
+     "n": "^Fructose-bisphosphate aldolase"
+    },
+    {
+     "t": "Take the electrons",
+     "x": "This enzyme, the most common protein in the cell, strips high-energy electrons off and loads them onto a carrier.",
+     "n": "^Glyceraldehyde-3-phosphate dehydrogenase"
+    },
+    {
+     "t": "Collect the ATP",
+     "x": "One protein does two jobs here: it collects the energy as ATP and rearranges the other piece so it can follow.",
+     "n": "^Bifunctional PGK"
+    },
+    {
+     "t": "Last squeeze",
+     "x": "Removing water loads the remaining phosphate like a spring, and the next step spends it on ATP.",
+     "n": "[Ee]nolase"
+    },
+    {
+     "t": "Hand over to ferredoxin",
+     "x": "This large machine takes the last carbon dioxide off and passes the electrons to ferredoxin, a tiny iron-sulfur carrier.",
+     "n": "^Pyruvate synthase subunit"
+    },
+    {
+     "t": "The carrier",
+     "x": "Ferredoxin is one of the smallest proteins in the cell and carries electrons from one enzyme to the next.",
+     "n": "^Ferredoxin$"
+    },
+    {
+     "t": "Make hydrogen",
+     "x": "This hydrogenase takes electrons from ferredoxin and from the other carrier at the same time, and puts them on protons. Hydrogen gas leaves the cell.",
+     "n": "[Hh]ydrogenase"
+    },
+    {
+     "t": "Or dump it as lactate",
+     "x": "When hydrogen builds up, the cell empties its carriers by making lactate instead.",
+     "n": "^L-lactate dehydrogenase"
     }
    ]
   },

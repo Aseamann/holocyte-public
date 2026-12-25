@@ -1,0 +1,115 @@
+# Evidence page. See docs/EVIDENCE.md for the fields.
+title = "The data behind the neuron"
+short = "Real nerve endings full of vesicles, and traced human neurons."
+lede = "Two kinds of data shape this scene. Frozen nerve endings show the small vesicles that carry each message, and traced human neurons give the branches."
+checked = "December 24, 2026"
+cover = ["scan.jpg", "model.jpg"]
+not_measured = [
+  ["The axon and the dendrite that meet.", "They are drawn. Only the branches near the cell bodies were traced."],
+  ["Where each vesicle and receptor sits.", "Their numbers come from published averages."],
+  ["Organelles in the cell body.", "They are simplified."],
+  ["Protein amounts.", "They come from pieces of cortex, which mix several kinds of cell."],
+]
+
+[[section]]
+heading = "Inside a nerve ending"
+text = ["The small rings are synaptic vesicles, bubbles that hold a chemical message. When a signal arrives, some of them open into the gap between two cells."]
+note = ["All three pictures are 631 nm across. These nerve endings are from rat brain and were separated from their cells before freezing."]
+stats = [["38 nm", "middle width of 9 small vesicles in these scans (25 to 44)"], ["37 to 48 nm", "vesicles in the model"]]
+[[section.pair]]
+real = "scan.jpg"
+real_alt = "Gray scan of a nerve ending, a pointed bag holding several small rings"
+real_text = "A nerve ending with a cluster of vesicles. The black edge on the right is the support film."
+model = "model.jpg"
+model_alt = "Model nerve ending cut open, with orange vesicles, a mitochondrion and the receiving cell below"
+model_text = "The model cut open. Vesicles are orange, and the receiving cell is purple."
+[[section.figure]]
+image = "scan2.jpg"
+kind = "real"
+alt = "Gray scan of a larger rounded nerve ending with small rings inside"
+text = "A second nerve ending, with vesicles near its edges."
+
+[[section]]
+heading = "How those widths were measured"
+text = [
+  "Widths run from the middle of the membrane on one side to the middle on the other, at the depth where each ring is widest. The scans were measured again for Holocyte.",
+  "The model's vesicles are a little larger. They follow a study of neurons grown in a dish, where vesicles averaged 48.7 nm to their outer edge. The 24 nm gap and the 94 vesicles in the model come from the same study.",
+]
+differ = [
+  "These two real endings hold fewer vesicles in this slice than the model does. Endings vary a lot.",
+  "The scans show nerve endings on their own. The gap and the receiving side in the model are not checked by these pictures.",
+]
+
+[[section]]
+heading = "The branches"
+text = ["The dendrites follow two human neurons from the hippocampus, a part of the brain used for memory. They were filled with dye and traced under a microscope, with the thickness of each branch."]
+note = ["The two pictures are at different scales, 900 µm and 110 µm across. The model draws cell bodies and branches at about half their real size, so that two cells and their synapse fit in one scene."]
+[[section.pair]]
+real = "trace.jpg"
+real_alt = "Line drawing of a neuron with long branches going up and shorter ones around the base"
+real_text = "One of the two traced neurons. The green part, within 75 µm of the cell body, is the part used in the model."
+model = "model_cell.jpg"
+model_alt = "Model of a green and a purple neuron among darker neighbors"
+model_text = "The same branches on the green cell. The neighbors reuse the two tracings, turned."
+
+[[source]]
+text = "The nerve endings, dataset 10443, by Mallak Ali and colleagues:"
+name = "CryoET Data Portal"
+url = "https://cryoetdataportal.czscience.com/datasets/10443"
+license = "CC0"
+[[source]]
+text = "The traced neurons, from Benavides-Piccione et al. 2020, Cerebral Cortex:"
+name = "NeuroMorpho.Org"
+url = "https://neuromorpho.org/"
+license = "Free to reuse with credit to the archive and the authors"
+[[source]]
+text = "Vesicle size and number and the width of the gap, Held et al. 2024:"
+name = "PNAS"
+url = "https://doi.org/10.1073/pnas.2403136121"
+license = "Cited, no picture used"
+[[source]]
+text = "Protein amounts, human cerebral cortex:"
+name = "PaxDb"
+url = "https://pax-db.org/"
+license = "Numbers used with credit"
+
+# How the pictures are made
+[[scan]]
+kind = "tomogram"
+out = "scan.jpg"
+file = "10443/24sep24a_Position_116_3/Reconstructions/VoxelSpacing4.990/Tomograms/100/24sep24a_Position_116_3.mrc"
+voxel_nm = 0.499
+slices = 9
+smooth = 0.8
+bar = [100, "100 nm"]
+
+[[scan]]
+kind = "tomogram"
+out = "scan2.jpg"
+file = "10443/24sep24a_Position_108/Reconstructions/VoxelSpacing4.990/Tomograms/100/24sep24a_Position_108.mrc"
+voxel_nm = 0.499
+slices = 9
+smooth = 0.8
+bar = [100, "100 nm"]
+
+[[view]]
+out = "model.jpg"
+target = [0, 180, 0]
+field = 631
+cut = ["z", 4]
+bar = [100, "100 nm"]
+
+[[scan]]
+kind = "trace"
+out = "trace.jpg"
+file = "5-human-hcca1-idab1-porta5-cel11-soma-corr1-7z.swc"
+near_um = 75
+field = 900000
+bar = [100000, "100 µm"]
+
+[[view]]
+out = "model_cell.jpg"
+target = [-14500, 11100, 0]
+field = 110000
+bar = [10000, "10 µm"]
+wait = 8

@@ -1,5 +1,5 @@
 """Walk all tours in both directions with the local Chromium viewer, including interrupted flights."""
-from check_scene_review import INIT, sync_playwright
+from check_scene_review import VIEWER_URL, all_cells, INIT, sync_playwright
 
 
 def walk(browser, cell):
@@ -7,7 +7,7 @@ def walk(browser, cell):
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.add_init_script(INIT)
-    page.goto(f'http://127.0.0.1:8765/?notour=1&ui=advanced&q=low#{cell}')
+    page.goto(f'{VIEWER_URL}/?notour=1&ui=advanced&q=low#{cell}')
     page.wait_for_function('!!window.cellviewer?.scene?.destinations?.size', timeout=90000)
     result = page.evaluate("""()=>{
       const c=cellviewer, s=c.scene, ct=c.CT;
@@ -39,6 +39,6 @@ def walk(browser, cell):
 if __name__ == '__main__':
     with sync_playwright() as pw:
         browser = pw.chromium.launch(args=['--enable-unsafe-swiftshader'])
-        for key in ('ecoli','neuron','plant','lung','tcell','fibroblast','rbc','mpneumoniae'):
+        for key in all_cells():
             walk(browser, key)
         browser.close()

@@ -54,6 +54,8 @@ def expand(sc, shp, ins, keep):
     types = sc["types"]
     tid = ins[:, 7].astype(int)
     for t in types:
+        if unworn(t):
+            continue
         sel = ins[(tid == t["id"])]
         if not len(sel):
             continue
@@ -74,6 +76,11 @@ def expand(sc, shp, ins, keep):
         C.append(c)
         M.append(np.full(n * m, is_membrane_type(t)))
     return np.concatenate(P), np.concatenate(R), np.concatenate(C), np.concatenate(M)
+
+
+def unworn(t):
+    """The red cell holds the sugars of every blood type. Without a choice it is drawn as type O."""
+    return (t.get("bloodtype") or {}).get("part") in ("A", "B")
 
 
 def chain_tone(c, flag):
@@ -190,6 +197,8 @@ def expand_job(sc, shp, ins, job, d: Path):
     tid = ins[:, 7].astype(int)
     for t in sc["types"]:
         if bool(t.get("overview")) != overview:
+            continue
+        if t["id"] in job["hidden"] if job.get("hidden") is not None else unworn(t):
             continue
         sel = ins[tid == t["id"]]
         if not len(sel):

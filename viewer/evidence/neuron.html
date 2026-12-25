@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The data behind the Neuron: Holocyte</title>
+<meta name="description" content="Two kinds of data shape this scene. Frozen nerve endings show the small vesicles that carry each message, and traced human neurons give the branches.">
+<meta property="og:title" content="The data behind the Neuron: Holocyte">
+<meta property="og:description" content="Two kinds of data shape this scene. Frozen nerve endings show the small vesicles that carry each message, and traced human neurons give the branches.">
+<link rel="icon" href="../favicon.svg">
+<style>
+:root { color-scheme:dark; --ink:#eef2fb; --dim:#a7b1c4; --line:rgba(255,255,255,.13); --warm:#f2c94c; --cool:#84d6b8; --bg:#0b0f18; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+main { max-width:1040px; margin:0 auto; padding:22px 20px 80px; }
+nav { display:flex; gap:10px 18px; flex-wrap:wrap; font-size:14.5px; margin-bottom:30px; }
+nav a { display:inline-block; padding:8px 0; }
+nav a.go { background:var(--warm); color:#171300; font-weight:650; text-decoration:none; padding:8px 14px; border-radius:10px; }
+h1 { font-size:clamp(26px,5vw,34px); line-height:1.18; margin:0 0 10px; letter-spacing:-.01em; }
+h2 { font-size:21px; line-height:1.3; margin:48px 0 8px; }
+p { margin:10px 0; max-width:72ch; }
+.lede { color:var(--dim); font-size:18px; }
+.note, figcaption { color:var(--dim); font-size:14px; }
+figure { margin:0; }
+figure img { width:100%; height:auto; border-radius:10px; border:1px solid var(--line); display:block; background:#000; }
+figcaption { margin-top:8px; }
+.pair { display:grid; gap:18px; margin:18px 0; }
+@media (min-width:700px) { .pair { grid-template-columns:1fr 1fr; } }
+.tag { display:inline-block; font-size:12px; font-weight:700; border-radius:6px; padding:1px 8px; margin-right:6px; color:#0b0f18; background:#dfe6f3; }
+.tag.model { background:var(--cool); }
+.stats { display:flex; gap:18px 34px; flex-wrap:wrap; margin:18px 0; }
+.stats div { max-width:280px; }
+.stats b { display:block; font-size:27px; line-height:1.25; font-weight:650; font-variant-numeric:tabular-nums; }
+.stats span { color:var(--dim); font-size:14px; line-height:1.4; display:block; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14.5px; }
+th,td { text-align:left; vertical-align:top; padding:8px 12px 8px 0; border-bottom:1px solid var(--line); }
+th { color:var(--dim); font-weight:600; font-size:13.5px; }
+.differ { border:1px solid var(--line); border-radius:12px; padding:4px 18px 10px; margin:20px 0; background:rgba(255,255,255,.035); }
+.differ h3 { font-size:15.5px; margin:12px 0 0; }
+li { margin:7px 0; max-width:72ch; }
+a { color:var(--warm); }
+a:focus-visible { outline:2px solid var(--warm); outline-offset:3px; }
+.cells { display:grid; gap:20px; grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr)); padding:0; list-style:none; margin:26px 0; }
+.cells li { margin:0; }
+.cells a { display:block; color:inherit; text-decoration:none; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:rgba(255,255,255,.035); }
+.cells a:hover { border-color:var(--warm); }
+.cells .two { display:grid; grid-template-columns:1fr 1fr; gap:2px; background:#000; }
+.cells img { width:100%; aspect-ratio:1; object-fit:cover; display:block; }
+.cells b { display:block; padding:12px 14px 0; font-size:17px; }
+.cells span { display:block; padding:2px 14px 14px; color:var(--dim); font-size:14px; line-height:1.45; }
+</style>
+</head>
+<body>
+<main>
+<nav><a class="go" href="../index.html#neuron">Open this cell in 3D</a><a href="index.html">Data behind every cell</a></nav>
+<h1>The data behind the neuron</h1>
+<p class="lede">Two kinds of data shape this scene. Frozen nerve endings show the small vesicles that carry each message, and traced human neurons give the branches.</p>
+
+<h2>Inside a nerve ending</h2>
+<p>The small rings are synaptic vesicles, bubbles that hold a chemical message. When a signal arrives, some of them open into the gap between two cells.</p>
+<div class="pair">
+<figure><img src="neuron/scan.jpg" width="1000" height="1000" loading="lazy" alt="Gray scan of a nerve ending, a pointed bag holding several small rings"><figcaption><span class="tag">Real</span>A nerve ending with a cluster of vesicles. The black edge on the right is the support film.</figcaption></figure>
+<figure><img src="neuron/model.jpg" width="1000" height="1000" loading="lazy" alt="Model nerve ending cut open, with orange vesicles, a mitochondrion and the receiving cell below"><figcaption><span class="tag model">Model</span>The model cut open. Vesicles are orange, and the receiving cell is purple.</figcaption></figure>
+</div>
+<div>
+<figure><img src="neuron/scan2.jpg" width="1000" height="1000" loading="lazy" alt="Gray scan of a larger rounded nerve ending with small rings inside"><figcaption><span class="tag">Real</span>A second nerve ending, with vesicles near its edges.</figcaption></figure>
+</div>
+<p class="note">All three pictures are 631 nm across. These nerve endings are from rat brain and were separated from their cells before freezing.</p>
+<div class="stats">
+<div><b>38 nm</b><span>middle width of 9 small vesicles in these scans (25 to 44)</span></div>
+<div><b>37 to 48 nm</b><span>vesicles in the model</span></div>
+</div>
+
+<h2>How those widths were measured</h2>
+<p>Widths run from the middle of the membrane on one side to the middle on the other, at the depth where each ring is widest. The scans were measured again for Holocyte.</p>
+<p>The model's vesicles are a little larger. They follow a study of neurons grown in a dish, where vesicles averaged 48.7 nm to their outer edge. The 24 nm gap and the 94 vesicles in the model come from the same study.</p>
+<div class="differ"><h3>Where they differ</h3><p>These two real endings hold fewer vesicles in this slice than the model does. Endings vary a lot.</p><p>The scans show nerve endings on their own. The gap and the receiving side in the model are not checked by these pictures.</p></div>
+
+<h2>The branches</h2>
+<p>The dendrites follow two human neurons from the hippocampus, a part of the brain used for memory. They were filled with dye and traced under a microscope, with the thickness of each branch.</p>
+<div class="pair">
+<figure><img src="neuron/trace.jpg" width="1000" height="1000" loading="lazy" alt="Line drawing of a neuron with long branches going up and shorter ones around the base"><figcaption><span class="tag">Real</span>One of the two traced neurons. The green part, within 75 µm of the cell body, is the part used in the model.</figcaption></figure>
+<figure><img src="neuron/model_cell.jpg" width="1000" height="1000" loading="lazy" alt="Model of a green and a purple neuron among darker neighbors"><figcaption><span class="tag model">Model</span>The same branches on the green cell. The neighbors reuse the two tracings, turned.</figcaption></figure>
+</div>
+<p class="note">The two pictures are at different scales, 900 µm and 110 µm across. The model draws cell bodies and branches at about half their real size, so that two cells and their synapse fit in one scene.</p>
+
+<h2>What is drawn, not measured</h2>
+<ul>
+<li><strong>The axon and the dendrite that meet.</strong> They are drawn. Only the branches near the cell bodies were traced.</li>
+<li><strong>Where each vesicle and receptor sits.</strong> Their numbers come from published averages.</li>
+<li><strong>Organelles in the cell body.</strong> They are simplified.</li>
+<li><strong>Protein amounts.</strong> They come from pieces of cortex, which mix several kinds of cell.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+<li>The nerve endings, dataset 10443, by Mallak Ali and colleagues: <a href="https://cryoetdataportal.czscience.com/datasets/10443">CryoET Data Portal</a>. CC0.</li>
+<li>The traced neurons, from Benavides-Piccione et al. 2020, Cerebral Cortex: <a href="https://neuromorpho.org/">NeuroMorpho.Org</a>. Free to reuse with credit to the archive and the authors.</li>
+<li>Vesicle size and number and the width of the gap, Held et al. 2024: <a href="https://doi.org/10.1073/pnas.2403136121">PNAS</a>. Cited, no picture used.</li>
+<li>Protein amounts, human cerebral cortex: <a href="https://pax-db.org/">PaxDb</a>. Numbers used with credit.</li>
+</ul>
+<p class="note">Pictures were cropped and adjusted in contrast. Some were averaged over a few slices. Last checked December 24, 2026.</p>
+</main>
+</body>
+</html>

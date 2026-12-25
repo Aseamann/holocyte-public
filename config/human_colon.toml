@@ -1,0 +1,181 @@
+# Human colon epithelial cell, built twice from the same patients: healthy mucosa and the primary
+# carcinoma beside it. One build per state (--state normal | tumor); everything else is shared, so the
+# two scenes differ only where the measurements differ.
+#
+# Abundances are copies per cell from Wisniewski et al. 2012 (Mol Syst Biol 8:611,
+# doi 10.1038/msb.2012.44), who laser-microdissected both tissues from the same eight patients.
+# scripts/measure_colon_proteome.py turns their Supplementary Table 7 into config/abundance/*.tsv.
+# They assumed one cell volume and one protein content for both states, so these are differences in
+# composition. A tumor cell is not the same size as a healthy one.
+#
+# What the samples are: microdissected tissue, not single cells. Normal colon epithelium also holds
+# goblet and hormone-making cells, so some of what falls in the tumor (mucus, chromogranin) is partly
+# those cells missing from the tumor sample rather than one cell changing its mind.
+
+[organism]
+name = "Homo sapiens colon epithelial cell (cell-edge region)"
+slug = "human_colon"
+taxid = 9606
+kind = "region"
+
+[paths]
+cache = "data/cache"
+build = "data/build"
+
+[abundance]
+state = "normal"                 # build_manifest.py --state picks the other
+[abundance.copies_table]
+normal = "config/abundance/colon_normal.tsv"
+tumor = "config/abundance/colon_tumor.tsv"
+
+[abundance.density_g_per_l]
+# protein mass density per compartment (g/L) sets total molecules; relative amounts come from the table
+cytosol = 200.0
+cortex = 220.0
+mito_matrix = 400.0
+mito_ims = 120.0
+er_lumen = 120.0
+extracellular = 25.0
+
+[abundance.membrane_area_fraction]
+plasma_membrane = 0.25
+er_membrane = 0.30
+mito_outer_membrane = 0.20
+mito_inner_membrane = 0.45
+
+[selection]
+coverage = 0.92
+max_per_compartment = { cytosol = 320, cortex = 80, plasma_membrane = 160, er_membrane = 80, er_lumen = 40, mito_matrix = 120, mito_inner_membrane = 80, mito_outer_membrane = 25, mito_ims = 20, extracellular = 60, nucleus = 90, golgi = 40 }
+min_ppm = 1.0
+# Proteins the story of this cell needs, kept at whatever the measurements say even when they are too
+# scarce to make the cut: the ones drugs are aimed at, the ones a tumor's growth signal runs through,
+# and the hallmark markers named in the tour.
+always = ["KRAS", "NRAS", "BRAF", "EGFR", "ERBB2", "TP53", "CTNNB1", "APC", "MYC", "TYMS", "SRC",
+          "SLC2A1", "SLC7A5", "SLC3A2", "SLC1A5", "MKI67", "PCNA", "MCM2", "B2M", "HLA-A", "TAP1",
+          "MUC2", "CA2", "CDH1", "VEGFA", "CD274", "MLH1", "MSH2", "MSH6", "PMS2", "RB1", "CDKN2A"]
+min_fraction_default = 0.2
+min_fraction = { extracellular = 0.5, cortex = 0.25, nucleus = 0.5, golgi = 0.3 }
+# Blood, skin and other cells' proteins ride along with any piece of tissue. Keratins 8, 18, 19 and 20
+# are this cell's own and stay. Gene names here are current UniProt symbols; the source table's own
+# names are 2012 aliases and are not used.
+exclude_gene_prefixes = ["IGHG", "IGKC", "IGLC", "IGHA", "IGHM", "HBA", "HBB", "HBD", "HBG", "KRTAP"]
+exclude_genes = ["ALB", "SERPINA1", "TF", "TTR", "FGA", "FGB", "FGG", "DCD", "HP", "HPX", "A2M",
+                 "APOA1", "APOA2", "APOB", "C3", "C4A", "C4B", "ORM1", "AHSG", "ITIH4", "JCHAIN",
+                 "KRT1", "KRT2", "KRT3", "KRT4", "KRT5", "KRT6A", "KRT6B", "KRT6C", "KRT9", "KRT10",
+                 "KRT13", "KRT14", "KRT15", "KRT16", "KRT17",
+                 "PRSS1", "PRSS2", "PRSS3", "CELA3A", "CPA1", "CPB1", "CTRB1", "CTRB2", "PNLIP", "AMY2A",
+                 "RNASE3", "CLC", "TPSAB1", "TPSB2", "PRTN3", "ELANE", "MPO", "LTF", "DEFA1", "DEFA3"]
+
+[structures]
+prefer_experimental = false
+afdb_homo_oligomers = true
+min_iptm = 0.75
+min_pdb_coverage = 0.8
+low_confidence = 0.6
+plddt_disorder_cut = 50.0
+
+[glycans]
+mode = "generic_per_site"
+
+[[complexes]]
+id = "nucleosome"
+name = "Nucleosome (147 bp DNA on a histone octamer)"
+pdb = "1KX5"
+compartment = "chromatin"
+members_gene_prefix = ["H2AC", "H2BC", "H3C", "H4C", "H2AZ", "H2AX", "H3-3", "H2AJ", "H2BU"]
+
+[[complexes]]
+id = "ribosome80S"
+name = "80S ribosome (human)"
+pdb = "6QZP"
+compartment = "cytosol"
+members_keyword = "Ribosomal protein"
+members_exclude_location = "Mitochondrion"
+
+[[complexes]]
+id = "proteasome26S"
+name = "26S proteasome (human)"
+pdb = "5GJR"
+compartment = "cytosol"
+members_gene_prefix = ["PSMA", "PSMB", "PSMC", "PSMD"]
+
+[[complexes]]
+id = "atp_synthase"
+name = "ATP synthase (human, monomer)"
+pdb = "8H9S"
+compartment = "mito_inner_membrane"
+members_gene_prefix = ["ATP5"]
+membrane_entity_terms = ["subunit c", "subunit a", "membrane subunit"]
+membrane_orientation = "OPM"
+
+[templates.nucleus]
+# molecular tile streamed anywhere in the nucleus (holocyte/templates.py)
+tile_nm = 160.0
+chromatin_fraction = 0.55      # share of genome-average nucleosome density; the rest is interchromatin space
+protein_g_per_l = 90.0         # non-histone nuclear protein density
+
+[templates.golgi]
+# Golgi stack proteins docked on the cisternae in the viewer
+membrane_per_nm2 = 0.004       # ~4000 per um2 of cisternal membrane
+lumen_g_per_l = 120.0
+
+[region]
+# nm; the plasma membrane is the plane z = 100 with the outside at +z. This face is the apical
+# surface, which in the gut carries microvilli.
+box = [[-250.0, -250.0, -220.0], [250.0, 250.0, 180.0]]
+glycocalyx_top = 180.0
+cortex_depth = 60.0
+
+[packing]
+seed = 3
+
+[context]
+# A columnar epithelial cell of the colon lining, drawn around the molecular region. The region sits
+# at the apical surface, the face toward the gut lumen.
+#
+# Size follows the proteomics this cell is built from: Wisniewski et al. 2012 took the enterocyte to
+# be 1400 um3, from three earlier measurements, and used the same volume for the cancer cell, so the
+# copies per cell compare composition rather than size. The height and width below are set to that
+# volume at the 3 to 5 aspect ratio reported for human colonocytes in vivo (Wang et al. 2018,
+# doi 10.1016/j.jcmgh.2017.10.007, give 35 um by 9 um for cells grown as crypts). Real colon cancer
+# cells are not this shape; the organoid scans in config/shapes/colon_tumor.json measure their nuclei
+# and mitochondria instead.
+shape_kind = "columnar"
+taper = 0.35                   # narrows toward the base, as a crypt cell does
+cell_radii = [4200.0, 13000.0, 4200.0]
+nucleus_offset = [0.0, -6500.0, 0.0]    # near the base, away from the lumen
+mitochondria = 180
+granules = 0
+golgi = true
+shape_noise = 0.07
+microvilli = 420               # the apical brush border
+apical_microvilli = 0.22       # only the top fifth of the cell carries them, as a gut cell does
+microvillus_length = [600.0, 1100.0]
+nucleus_noise = 0.05
+cytoplasm_color = [0.35, 0.52, 0.72]
+
+# The nucleus grows in colon cancer, and that was measured in the same people: the widest slices through
+# nuclei go from 33.3 +/- 3.5 um2 in normal mucosa to 59.2 +/- 5.3 um2 in adenocarcinoma, in seven
+# patients, with the adenoma in between (Lim et al. 2015, Sci Rep 5:18521, doi 10.1038/srep18521,
+# two-photon imaging of fresh biopsies). The radii below give exactly those areas. How stretched they
+# are comes from the organoid scan, whose nuclei are 1.73 times as long as they are wide
+# (config/shapes/colon_tumor.json). That scan's own nuclei are larger, 93 um2, so it is used for shape
+# and not for size: it is one organoid grown in gel.
+#
+# The outline differs too. The healthy cell is a column in a sheet. The cancer cell has the outline its
+# own nucleus claims among the 44 nuclei of the scan, by the rule that draws its neighbors
+# (scripts/shape_tumor_cell.py). Both hold the 1400 um3 the proteomics assumed, so counts still match.
+[context.states.normal]
+nucleus_radii = [2475.0, 4282.0, 2475.0]
+
+[context.states.tumor]
+nucleus_radii = [3300.0, 5709.0, 3300.0]
+# Neighbors stand where real colon cancer cells stood: 44 nuclei labeled in a 49 by 45 by 54 um block
+# of a patient tumor organoid (config/shapes/colon_tumor.json, from EMPIAR-11380), 29 of them whole.
+# Cell outlines were not labeled there, so the viewer divides the space between the nuclei.
+arrangement = "colon_tumor"
+measured = "colon_tumor_cell"
+# No brush border is drawn: an even fringe on one face belongs to a cell in a lining. The study did not
+# detect villin, espin or myosin-1a in either state, so it cannot say how many microvilli are left.
+microvilli = 0
+apical_microvilli = 0

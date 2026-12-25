@@ -1,0 +1,62 @@
+# Evidence page. See docs/EVIDENCE.md for the fields.
+title = "The data behind the skin cell"
+short = "The outline of a real cell stretched along collagen."
+lede = "This long, thin shape belongs to one real cell. It was grown on collagen, the tough fiber that holds skin together, and scanned with a light microscope."
+checked = "December 24, 2026"
+cover = ["scan.jpg", "model.jpg"]
+not_measured = [
+  ["The collagen around the cell.", "The fibers are real structures, but their arrangement is drawn."],
+  ["Organelles.", "Mitochondria, ER and Golgi have approximate shapes and places."],
+  ["Where each protein sits.", "The amounts are measured, and a computer packs them in."],
+  ["The crowding away from the detailed region.", "It repeats a smaller packed sample."],
+]
+
+[[section]]
+heading = "The same cell, seen from above"
+text = ["The upper surface of the scan was drawn by software at NIST, the US standards laboratory, from the light of a dye that marks the cell's skeleton. The model takes its outline and nucleus from that surface."]
+stats = [["191 × 46 × 12 µm", "length, width and height of the cell"], ["19,641 µm³", "volume"], ["87%", "overlap between the scan and the model's outline"]]
+note = ["Both pictures are 205 µm across. The left picture is NIST's 3D outline, shaded for this page. The two match because the model was built from this scan."]
+differ = [
+  "The real cell has holes and small side branches. The model keeps one smooth outline.",
+  "Light microscopes blur along the viewing direction, so the scan and the model are both somewhat too thick.",
+  "This is a stromal cell from human bone marrow, a close relative of the skin fibroblast. It was used because its 3D scan is public.",
+]
+[[section.pair]]
+real = "scan.jpg"
+real_alt = "Shaded 3D outline of a long thin cell with short branches and an oval nucleus"
+real_text = "The real cell, with its nucleus in blue."
+model = "model.jpg"
+model_alt = "Model cell with the same long outline, crossed by thin collagen fibers"
+model_text = "The model from the same side. The thin lines are collagen fibers, which are drawn."
+
+[[section]]
+heading = "The proteins"
+text = ["The amount of each protein follows measurements of human skin fibroblasts, so the contents do match the cell's name."]
+
+[[source]]
+text = "The cell outline, NIST 3D cell shapes, from Florczyk et al. 2017, Biomedical Materials:"
+name = "NIST"
+url = "https://isg.nist.gov/deepzoomweb/data/stemcellmaterialinteractions"
+license = "Work of the US government"
+[[source]]
+text = "Protein amounts, human skin fibroblasts:"
+name = "PaxDb"
+url = "https://pax-db.org/"
+license = "Numbers used with credit"
+
+# How the pictures are made
+[[scan]]
+kind = "skin"
+out = "scan.jpg"
+field = 205000
+height = 82000
+bar = [20000, "20 µm"]
+
+[[view]]
+out = "model.jpg"
+target = [-1000, -2700, 0]
+field = 205000
+turn = [0, 1.5]
+trim = [0.3, 0.7]
+bar = [20000, "20 µm"]
+wait = 8

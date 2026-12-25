@@ -1,0 +1,135 @@
+# Evidence page. See docs/EVIDENCE.md for the fields.
+title = "The data behind the beta cell"
+short = "One insulin-making cell, scanned with every granule in place."
+lede = "The outline, nucleus, mitochondria and insulin granules of this cell come from one real beta cell, scanned in 3D inside a mouse islet. Both pictures below are cut at the same place."
+checked = "December 25, 2026"
+cover = ["scan_granules.jpg", "model_granules.jpg"]
+not_measured = [
+  ["The left end.", "It lies outside the scan. The model closes it with a plain rounded cap and mirrors 730 granules into it."],
+  ["The membrane network and the Golgi.", "The ER is generated. The Golgi sits where the scan has it, with a drawn shape."],
+  ["The proteins on each granule.", "The number of pumps and the amount of C-peptide are drawn."],
+  ["The granule ready to open.", "It was placed by hand at the bottom of the cell, where the detailed region is."],
+  ["The neighbors.", "26 stand on nuclei from the scan. The rest, their shapes, their kinds and the blood vessel are drawn."],
+]
+
+[[section]]
+heading = "One cell, cut at the same place"
+text = ["An electron microscope shaved the islet away layer by layer and photographed each new face. The slice on the left was taken out of that scan at the angle and depth where the model is cut."]
+note = ["Both pictures are 18 µm across. The scan is of a mouse islet kept in high sugar. No open scan of a whole human beta cell was found. Black is outside the scan."]
+differ = [
+  "The outline was traced by eye on 12 slices and smoothed, so the small folds of the real surface are missing.",
+  "The nucleus in the scan has a dark rim and dark patches where DNA is packed tightly. The model colors these regions at random.",
+]
+[[section.pair]]
+real = "scan.jpg"
+real_alt = "Electron microscope slice of a beta cell with a large oval nucleus and many black dots, surrounded by similar cells"
+real_text = "The cell lies across the middle with its nucleus right of center. Each black dot is a packet of insulin."
+model = "model.jpg"
+model_alt = "Model beta cell cut open, with the same outline and nucleus, and many round granules"
+model_text = "The same cut through the model. The neighbors are hidden."
+
+[[section]]
+heading = "The insulin granules, close up"
+text = ["Each granule is a small sac with a solid core of insulin and a pale gap around it. In rat cells, part of that gap was found to come from how the sample is prepared, so the real one may be narrower."]
+note = ["Both pictures are 4 µm across and show the same spot in the same cell."]
+differ = [
+  "Real cores have uneven shapes, and some sacs look empty. Every sac in the model holds one round, solid crystal, and the empty ones are missing.",
+  "Only the cores were found one by one. The model puts each sac's membrane 82 nm outside its core, where the pale gap ends on average, or closer where space is tight.",
+  "The mitochondria sit where the scan has them, built from simple rods. Their folded insides are plain to see in the scan.",
+]
+[[section.pair]]
+real = "scan_granules.jpg"
+real_alt = "Close-up of black round cores, each inside a pale ring"
+real_text = "Black insulin cores in their pale rings. The larger gray shapes are mitochondria."
+model = "model_granules.jpg"
+model_alt = "The same spot in the model, with round granules cut open"
+model_text = "The same spot in the model. Insulin is gold, its sacs are pink, and mitochondria are orange. The blue shapes stand for the packed space between."
+
+[[section]]
+heading = "What was taken from the scan"
+stats = [["889 µm³", "volume of the cell, with the drawn end"], ["114 µm³", "nucleus"], ["7,424", "granules counted in the scan"], ["202 nm", "width of an average insulin core"]]
+text = [
+  "The model holds 7,712 granules, because some were mirrored into the drawn end. They fill 21% of the cell. The model's outline covers the same space as the traced cell with an overlap of 96%.",
+  "They match because the model was built from this scan. The match is not a test of it.",
+]
+
+[[section]]
+heading = "Compared with other studies"
+text = ["These studies were not used to build the cell, so they are a fairer check. Counts differ a lot between cells, animals and studies."]
+head = ["Granules in one beta cell", "", "Source"]
+rows = [
+  ["<strong>Model</strong>", "7,712", "Counted in this scan"],
+  ["Mouse", "4,073 to 13,812", '<a href="https://doi.org/10.1083/jcb.202010039">Müller et al. 2021</a>'],
+  ["Mouse, one cell", "11,700", '<a href="https://doi.org/10.1016/j.jsb.2014.10.013">Pfeifer et al. 2015</a>'],
+  ["Rat", "5,000 to 6,000", '<a href="https://doi.org/10.1007/s00125-011-2438-4">Fava et al. 2012</a>'],
+]
+
+[[section]]
+heading = "The proteins"
+text = ["The shape is from a mouse cell and the contents are from human cells, because no single cell has both measured. How much of each protein there is comes from two studies of human islets that agree fairly well. Insulin is far too low in both, so its amount comes from the crystal instead: a measured structure of human insulin, repeated to fill each core."]
+
+[[source]]
+text = "The scan, dataset jrc_mus-pancreas-1:"
+name = "Janelia OpenOrganelle"
+url = "https://openorganelle.janelia.org/datasets/jrc_mus-pancreas-1"
+license = "CC BY 4.0. Xu et al. 2021, Nature"
+[[source]]
+text = "The insulin crystal:"
+name = "Protein Data Bank, 1MSO"
+url = "https://www.rcsb.org/structure/1MSO"
+license = "CC0"
+[[source]]
+text = "Protein amounts, human beta cells cut out with a laser:"
+name = "Mardamshina et al. 2026, Nature Communications"
+url = "https://doi.org/10.1038/s41467-026-77890-6"
+license = "CC BY 4.0"
+[[source]]
+text = "Protein amounts, whole human islets:"
+name = "Kolic et al. 2024, Cell Metabolism"
+url = "https://doi.org/10.1016/j.cmet.2024.06.001"
+license = "CC BY, through HumanIslets.com. This work includes data and/or analyses from HumanIslets.com funded by the Canadian Institutes of Health Research, JDRF Canada, and Diabetes Canada (5-SRA-2021-1149-S-B/TG 179092) with data from islets isolated by the Alberta Diabetes Institute IsletCore with the support of the Human Organ Procurement and Exchange program, Trillium Gift of Life Network, BC Transplant, Quebec Transplant, and other Canadian organ procurement organizations with written informed donor consent as approved by the Human Research Ethics Board at the University of Alberta (Pro00013094)"
+[[source]]
+text = "The pale gap in rat granules:"
+name = "Fava et al. 2012, Diabetologia"
+url = "https://doi.org/10.1007/s00125-011-2438-4"
+license = "Cited, no picture used"
+
+# How the pictures are made. The middle of the model cell is at y = -5152.5.
+[[scan]]
+kind = "beta_plane"
+out = "scan.jpg"
+center = [0, 0, 0]
+field = 18000
+step = 16
+level = 2
+invert = true
+contrast = [0.3, 99.8]
+bar = [2000, "2 µm"]
+
+[[scan]]
+kind = "beta_plane"
+out = "scan_granules.jpg"
+center = [-3700, 1700, 0]
+field = 4000
+step = 4
+level = 1
+invert = true
+contrast = [0.3, 99.8]
+smooth = 8
+bar = [500, "500 nm"]
+
+[[view]]
+out = "model.jpg"
+target = [0, -5152.5, 0]
+field = 18000
+cut = ["z", 0]
+bar = [2000, "2 µm"]
+wait = 8
+
+[[view]]
+out = "model_granules.jpg"
+target = [-3700, -3452.5, 0]
+field = 4000
+cut = ["z", 0]
+bar = [500, "500 nm"]
+wait = 8

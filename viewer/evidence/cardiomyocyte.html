@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The data behind the Human heart muscle cell: Holocyte</title>
+<meta name="description" content="The filament pattern, the share of the cell each part takes and the size of its tunnels come from measurements. The cell&#x27;s outline and the path of each part are drawn.">
+<meta property="og:title" content="The data behind the Human heart muscle cell: Holocyte">
+<meta property="og:description" content="The filament pattern, the share of the cell each part takes and the size of its tunnels come from measurements. The cell&#x27;s outline and the path of each part are drawn.">
+<link rel="icon" href="../favicon.svg">
+<style>
+:root { color-scheme:dark; --ink:#eef2fb; --dim:#a7b1c4; --line:rgba(255,255,255,.13); --warm:#f2c94c; --cool:#84d6b8; --bg:#0b0f18; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+main { max-width:1040px; margin:0 auto; padding:22px 20px 80px; }
+nav { display:flex; gap:10px 18px; flex-wrap:wrap; font-size:14.5px; margin-bottom:30px; }
+nav a { display:inline-block; padding:8px 0; }
+nav a.go { background:var(--warm); color:#171300; font-weight:650; text-decoration:none; padding:8px 14px; border-radius:10px; }
+h1 { font-size:clamp(26px,5vw,34px); line-height:1.18; margin:0 0 10px; letter-spacing:-.01em; }
+h2 { font-size:21px; line-height:1.3; margin:48px 0 8px; }
+p { margin:10px 0; max-width:72ch; }
+.lede { color:var(--dim); font-size:18px; }
+.note, figcaption { color:var(--dim); font-size:14px; }
+figure { margin:0; }
+figure img { width:100%; height:auto; border-radius:10px; border:1px solid var(--line); display:block; background:#000; }
+figcaption { margin-top:8px; }
+.pair { display:grid; gap:18px; margin:18px 0; }
+@media (min-width:700px) { .pair { grid-template-columns:1fr 1fr; } }
+.tag { display:inline-block; font-size:12px; font-weight:700; border-radius:6px; padding:1px 8px; margin-right:6px; color:#0b0f18; background:#dfe6f3; }
+.tag.model { background:var(--cool); }
+.stats { display:flex; gap:18px 34px; flex-wrap:wrap; margin:18px 0; }
+.stats div { max-width:280px; }
+.stats b { display:block; font-size:27px; line-height:1.25; font-weight:650; font-variant-numeric:tabular-nums; }
+.stats span { color:var(--dim); font-size:14px; line-height:1.4; display:block; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14.5px; }
+th,td { text-align:left; vertical-align:top; padding:8px 12px 8px 0; border-bottom:1px solid var(--line); }
+th { color:var(--dim); font-weight:600; font-size:13.5px; }
+.differ { border:1px solid var(--line); border-radius:12px; padding:4px 18px 10px; margin:20px 0; background:rgba(255,255,255,.035); }
+.differ h3 { font-size:15.5px; margin:12px 0 0; }
+li { margin:7px 0; max-width:72ch; }
+a { color:var(--warm); }
+a:focus-visible { outline:2px solid var(--warm); outline-offset:3px; }
+.cells { display:grid; gap:20px; grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr)); padding:0; list-style:none; margin:26px 0; }
+.cells li { margin:0; }
+.cells a { display:block; color:inherit; text-decoration:none; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:rgba(255,255,255,.035); }
+.cells a:hover { border-color:var(--warm); }
+.cells .two { display:grid; grid-template-columns:1fr 1fr; gap:2px; background:#000; }
+.cells img { width:100%; aspect-ratio:1; object-fit:cover; display:block; }
+.cells b { display:block; padding:12px 14px 0; font-size:17px; }
+.cells span { display:block; padding:2px 14px 14px; color:var(--dim); font-size:14px; line-height:1.45; }
+</style>
+</head>
+<body>
+<main>
+<nav><a class="go" href="../index.html#cardiomyocyte">Open this cell in 3D</a><a href="index.html">Data behind every cell</a></nav>
+<h1>The data behind the heart muscle cell</h1>
+<p class="lede">The filament pattern, the share of the cell each part takes and the size of its tunnels come from measurements. The cell's outline and the path of each part are drawn.</p>
+
+<h2>Inside the muscle</h2>
+<p>Heart muscle pulls with two kinds of filament. Seen end on, thick ones stand in a honeycomb pattern with thin ones between them.</p>
+<div class="pair">
+<figure><img src="cardiomyocyte/em_lattice.jpg" width="1000" height="1000" loading="lazy" alt="Gray microscopy image with dark dots in a honeycomb pattern"><figcaption><span class="tag">Real</span>A frozen heart cell, looking down the filaments. The large dark dots are thick filaments.</figcaption></figure>
+<figure><img src="cardiomyocyte/model_lattice.jpg" width="1000" height="1000" loading="lazy" alt="Model with red thick filaments and gold thin filaments in the same pattern"><figcaption><span class="tag model">Model</span>Thick filaments in red, thin ones in gold. Blue and purple proteins fill the space between them.</figcaption></figure>
+</div>
+<p class="note">Both pictures are 178 nm across. The scan is of heart cells from newborn rats, averaged over 241 nm of filament length.</p>
+
+<h2>The spacing, measured again</h2>
+<p>The distance between thick filaments was measured again for Holocyte from the raw scan behind the published paper.</p>
+<div class="pair">
+<figure><img src="cardiomyocyte/em_unit.jpg" width="700" height="700" loading="lazy" alt="Average of 54 triangles: three black dots with a gray spot in the middle"><figcaption><span class="tag">Real</span>54 triangles of thick filaments laid on top of each other. The faint gray spot in the middle is where the model puts its thin filament. The average was made symmetric, so its evenness is not a finding.</figcaption></figure>
+<figure><img src="cardiomyocyte/em_slice.jpg" width="1000" height="1000" loading="lazy" alt="Slice along the filaments with a mitochondrion at the upper left"><figcaption><span class="tag">Real</span>The same scan from the side, 1.27 µm across. Filaments run top to bottom, and a mitochondrion with its double membrane sits at the upper left.</figcaption></figure>
+</div>
+<p class="note">Single pairs vary by 4.4 nm. Only pairs 34 to 58 nm apart were counted, and some filaments appear in more than one of the stretches measured.</p>
+<div class="stats">
+<div><b>44.0 nm</b><span>measured again, averaged over 119 neighboring pairs</span></div>
+<div><b>45.1 nm</b><span>in the paper, and in the model</span></div>
+</div>
+
+<h2>Across the cell</h2>
+<p>From farther out, the filaments become bundles with mitochondria in the corners between them.</p>
+<div class="pair">
+<figure><img src="cardiomyocyte/em_cell.jpg" width="1000" height="1000" loading="lazy" alt="Electron microscopy of heart muscle, gray bundles with dark mitochondria"><figcaption><span class="tag">Real</span>Gray areas are muscle bundles, dark shapes are mitochondria, and a nucleus runs down the right side.</figcaption></figure>
+<figure><img src="cardiomyocyte/model_cell.jpg" width="1000" height="1000" loading="lazy" alt="Cut through the model with red bundles, pink mitochondria and yellow fat droplets"><figcaption><span class="tag model">Model</span>Muscle in red, mitochondria in pink, fat droplets in yellow, and the open space at the end of the nucleus in blue.</figcaption></figure>
+</div>
+<p class="note">Both pictures are about 10.8 µm across. The scan is one slice of the left ventricle of an adult guinea pig. The model was not built from it.</p>
+<div class="differ"><h3>Where they differ</h3><p>The model is too tidy. Real bundles vary in size and run together, and real mitochondria are squeezed into odd shapes and crowd in groups.</p></div>
+
+<h2>The tunnels and the fat</h2>
+<p>The outer membrane dives into the cell as T-tubules, which carry each heartbeat's signal inward. Their size comes from a 3D scan of one human heart that was not failing.</p>
+<p>Most numbers in this table were set to match, so their agreement proves nothing. The spacing of the tunnels was left free and landed within a tenth of the measured value.</p>
+<div class="pair">
+<figure><img src="cardiomyocyte/model_mouth.jpg" width="1000" height="1000" loading="lazy" alt="Model of a T-tubule opening at the cell surface, cut in half"><figcaption><span class="tag model">Model</span>One T-tubule, cut in half where it opens at the surface. The picture is 900 nm across.</figcaption></figure>
+<figure><img src="cardiomyocyte/model_drop.jpg" width="1000" height="1000" loading="lazy" alt="Model of a yellow lipid droplet beside a mitochondrion"><figcaption><span class="tag model">Model</span>A fat droplet beside a mitochondrion, the place where its fuel is burned.</figcaption></figure>
+<figure><img src="cardiomyocyte/model_fat.jpg" width="1000" height="1000" loading="lazy" alt="Model of gold fat molecules packed inside a droplet, with its thin coat at the right"><figcaption><span class="tag model">Model</span>The edge of the same droplet, about 25 nm across. The gold chains are fat molecules, with oxygen in red.</figcaption></figure>
+</div>
+<div class="scroll"><table>
+<thead><tr><th></th><th>Human heart</th><th>Model</th><th>How the model got it</th></tr></thead>
+<tbody>
+<tr><td>T-tubule width</td><td>317 ± 24 nm</td><td>317 nm</td><td>Set to match</td></tr>
+<tr><td>T-tubules, share of the cell</td><td>1.8%</td><td>1.8%</td><td>Set to match</td></tr>
+<tr><td>Fat droplets, share of the cell</td><td>1.9%</td><td>1.9%</td><td>Set to match</td></tr>
+<tr><td><strong>Halfway between two T-tubules</strong></td><td>1.25 µm</td><td>1.35 µm</td><td>Left free</td></tr>
+<tr><td>T-tubule path over straight distance</td><td>1.04</td><td>1.01</td><td>Left free. A little too straight</td></tr>
+<tr><td>Muscle, share of the cell</td><td>59%</td><td>50%</td><td>Too low in the model</td></tr>
+<tr><td>Mitochondria, share of the cell</td><td>23% to 28%</td><td>20%</td><td>Too low in the model</td></tr>
+</tbody></table></div>
+
+<h2>The proteins</h2>
+<p>Protein amounts combine published measurements of human heart tissue. A piece of heart also holds blood, vessels, fat and nerves, so proteins of those tissues were taken out by name. The heart's calcium channel is too rare for those methods, and its number comes from drug binding on rabbit heart cells.</p>
+
+<h2>What is drawn, not measured</h2>
+<ul>
+<li><strong>The outline.</strong> A plain rod 100 µm long, a typical size. Real heart cells are stepped and branched.</li>
+<li><strong>Where things run.</strong> The rows of muscle, the path of each T-tubule, its openings and the place of each droplet are drawn.</li>
+<li><strong>The fat in the droplets.</strong> Every molecule is triolein, a common fat, at the density of the liquid. The real mix in a heart cell is not known here, and how the tails bend is modeled.</li>
+<li><strong>T-tubules along the cell.</strong> The human scan saw some. The model has only the ones that run across.</li>
+<li><strong>The calcium stores beside the T-tubules.</strong> These sacs trigger each beat. They are not built yet.</li>
+<li><strong>The folds inside the most detailed mitochondrion.</strong> Real ones are folded inside. This one is not yet.</li>
+<li><strong>The ends of the cell.</strong> The joints to its neighbors are missing, and so is the second nucleus that some adult heart cells have.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+<li>The filaments, EMD-12572, from Burbaum et al. 2021, Nature Communications: <a href="https://www.ebi.ac.uk/emdb/EMD-12572">Electron Microscopy Data Bank</a>. Free to reuse with credit.</li>
+<li>The slice across the muscle, EMPIAR-10150: <a href="https://www.ebi.ac.uk/empiar/EMPIAR-10150/">EMPIAR</a>. CC0.</li>
+<li>T-tubules, droplets and 28% mitochondria: <a href="https://doi.org/10.1016/j.jsb.2014.08.005">Sulkin et al. 2014</a>. Cited, no picture used.</li>
+<li>The density and formula of the fat, triolein: <a href="https://en.wikipedia.org/wiki/Triolein">Wikipedia</a>. Cited, no picture used.</li>
+<li>Muscle and 23% mitochondria, from biopsies: <a href="https://doi.org/10.1161/01.res.56.3.377">Schaper et al. 1985</a>. Cited, no picture used.</li>
+<li>The calcium channel: <a href="https://doi.org/10.1161/01.res.69.4.1139">Lew et al. 1991</a>. Cited, no picture used.</li>
+<li>Protein amounts, human heart: <a href="https://pax-db.org/">PaxDb</a>. Numbers used with credit.</li>
+</ul>
+<p class="note">Pictures were cropped and adjusted in contrast. Some were averaged over a few slices. Last checked December 24, 2026.</p>
+</main>
+</body>
+</html>

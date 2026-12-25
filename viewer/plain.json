@@ -1,150 +1,682 @@
 {
-"about": "Everyday wording for the Normal view. Tour captions are keyed by the scene and the original stop title. Advanced shows the technical captions instead.",
-"tours": {
- "shared": {
-  "Glycocalyx and plasma membrane": ["The cell's coat and skin", "The skin of a cell is only two molecules of fat thick. This is the plasma membrane. Proteins poke through it, and green sugar chains cover the outside like a fuzzy coat."],
-  "Inside: the cytoplasm": ["It is crowded in here", "There is very little empty space inside a cell. The large pink particles are ribosomes, which build new proteins. The smaller shapes are proteins doing thousands of different jobs."],
-  "A mitochondrion": ["A power station", "This is a mitochondrion. It turns the energy in food into ATP, the small molecule cells spend like cash. The folded inner membrane makes room for more of the machines that do it."],
-  "Rough endoplasmic reticulum": ["The protein workshop", "These green sheets are the endoplasmic reticulum, or ER. Pink ribosomes sit on the outside and thread new proteins into the space within, where they fold into shape."],
-  "Golgi apparatus": ["The mail room", "This flat sac belongs to the Golgi. New proteins arrive from the ER, get their finishing touches here, and are sorted for delivery to the right part of the cell."],
-  "The nuclear envelope": ["The wall around the DNA", "A double membrane surrounds the nucleus, where the DNA is kept. Large round gates called nuclear pores control what goes in and out."],
-  "Chromatin": ["DNA on spools", "A human cell holds about two meters of DNA. To fit, it wraps around protein spools, seen here as small round beads. Together the DNA and spools are called chromatin."]
+ "about": "Everyday wording for the Normal view. Tour captions are keyed by the scene and the original stop title. Advanced shows the technical captions instead.",
+ "tours": {
+  "shared": {
+   "Glycocalyx and plasma membrane": [
+    "The cell's coat and skin",
+    "The skin of a cell is only two molecules of fat thick. This is the plasma membrane. Proteins poke through it, and green sugar chains cover the outside like a fuzzy coat."
+   ],
+   "Inside: the cytoplasm": [
+    "It is crowded in here",
+    "There is very little empty space inside a cell. The large pink particles are ribosomes, which build new proteins. The smaller shapes are proteins doing thousands of different jobs."
+   ],
+   "A mitochondrion": [
+    "A power station",
+    "This is a mitochondrion. It turns the energy in food into ATP, the small molecule cells spend like cash. The folded inner membrane makes room for more of the machines that do it."
+   ],
+   "Rough endoplasmic reticulum": [
+    "The protein workshop",
+    "These green sheets are the endoplasmic reticulum, or ER. Pink ribosomes sit on the outside and thread new proteins into the space within, where they fold into shape."
+   ],
+   "Golgi apparatus": [
+    "The mail room",
+    "This flat sac belongs to the Golgi. New proteins arrive from the ER, get their finishing touches here, and are sorted for delivery to the right part of the cell."
+   ],
+   "The nuclear envelope": [
+    "The wall around the DNA",
+    "A double membrane surrounds the nucleus, where the DNA is kept. Large round gates called nuclear pores control what goes in and out."
+   ],
+   "Chromatin": [
+    "DNA on spools",
+    "A human cell holds about two meters of DNA. To fit, it wraps around protein spools, seen here as small round beads. Together the DNA and spools are called chromatin."
+   ],
+   "Your turn": [
+    "Your turn",
+    "Now look around on your own. Double-tap or double-click anything to fly closer to it, drag to turn the cell, and pinch or scroll to zoom."
+   ]
+  },
+  "mpneumoniae": {
+   "A bacterium without a cell wall": [
+    "One of the smallest living cells",
+    "This whole bacterium is about a thousandth of a millimeter long. It can cause a mild lung infection called walking pneumonia. Everything it needs to live is in this one small bag."
+   ],
+   "Cut open": [
+    "Look inside",
+    "The cell is packed nearly full. Large ribosomes build proteins, and many smaller proteins fill the gaps between them."
+   ],
+   "The membrane": [
+    "A soft skin",
+    "Two rows of fat molecules keep the inside in. Proteins stick through this skin. Some of them help the bacterium hold on to the lining of your airway."
+   ],
+   "Back out": [
+    "The whole cell again",
+    "Unlike your cells, this one has no nucleus. Its DNA sits right among the machines that read it. Now it is your turn to look around."
+   ]
+  },
+  "tcell": {
+   "Homo sapiens CD8 T cell": [
+    "Meet a T cell",
+    "T cells are part of your immune system. This kind moves through the body and touches other cells, checking each one for signs of infection or cancer. It is cut open so you can see inside."
+   ],
+   "The cell surface": [
+    "Feeling its way",
+    "The surface is covered in tiny fingers. They give the T cell more places to touch the cells it is checking."
+   ],
+   "Immune synapse · both cells": [
+    "Two cells meet",
+    "The T cell is below, in cream. The blue cell above is the one being checked. Where they press together, the T cell reads what the other cell is showing on its surface."
+   ],
+   "TCR–CD3 + peptide–MHC I": [
+    "The moment of recognition",
+    "Every cell displays small scraps of the proteins it is making. Here the T cell's receptor, in orange, grips a holder with one of those scraps. If the scrap looks wrong, the T cell can attack."
+   ],
+   "Receptor contacts": [
+    "The gap between two cells",
+    "The two cell skins run side by side. The recognition proteins are short, so the gap is narrow where they touch and wider around the edges."
+   ],
+   "Infected target": [
+    "How the evidence is made",
+    "Inside the other cell, a barrel-shaped shredder chops old proteins into scraps. Some of the scraps are carried to the surface for T cells to inspect."
+   ],
+   "Adhesion interface": [
+    "Holding on",
+    "Before it can read anything, the T cell needs a firm grip. These two proteins, one from each cell, lock together like hook and loop tape."
+   ],
+   "6JXR + CD8α": [
+    "The alarm wiring",
+    "Eight protein chains make up the T cell's receptor. Two of them do the recognizing. The others pass the alarm through the membrane into the cell."
+   ],
+   "A lectin reads the sugar code": [
+    "Reading sugar tags",
+    "Many proteins carry sugar chains. This small protein, galectin-1, has two hands that each hold a sugar. By linking neighbors together it helps tune how easily the T cell responds."
+   ],
+   "Your turn": [
+    "Your turn",
+    "Double-click or double-tap anything to fly closer. Click a molecule to read what it does. Use Change cell at the top to visit another cell."
+   ]
+  },
+  "fibroblast": {
+   "Homo sapiens dermal fibroblast in extracellular matrix": [
+    "Meet a fibroblast",
+    "Fibroblasts live in your skin and hold it together. They spin the tough fibers around them, and they help close a wound. Follow the long arms out to the striped fibers."
+   ],
+   "Extracellular matrix": [
+    "The ropes that hold skin together",
+    "These striped ropes are collagen, the most common protein in your body. The cell made them and now clings to them."
+   ],
+   "The cell surface": [
+    "The edge of the cell",
+    "The surface folds and bends as the cell pulls on the fibers around it. Most of what you see poking out is protein and sugar."
+   ],
+   "Your turn": [
+    "Your turn",
+    "Double-click or double-tap anything to fly closer. Click a molecule to read what it does. Use Change cell at the top to visit another cell."
+   ]
+  },
+  "rbc": {
+   "A red blood cell": [
+    "Meet a red blood cell",
+    "This disc carries oxygen from your lungs to the rest of your body. Its thin middle lets it bend and squeeze through vessels narrower than it is."
+   ],
+   "Inside the disc": [
+    "A bag of oxygen carriers",
+    "The inside is packed with one protein, hemoglobin. Each one can carry four oxygen molecules, and its iron is what makes blood red. The cell gave up its nucleus to make more room."
+   ],
+   "At the membrane": [
+    "A tough, springy skin",
+    "Under the thin outer skin lies a net of long, flexible proteins. The net springs back every time the cell is squashed."
+   ],
+   "Four blood types": [
+    "Blood types: O, A, B and AB",
+    "Your blood type is a sugar. Every chain here ends in a red one. Type A adds a gold sugar, type B adds a blue one, type AB has both and type O adds nothing. You have one type. All four are side by side here. Pick one at the top to see it alone. Your body attacks the sugars it does not know, so the wrong blood can be dangerous."
+   ],
+   "One small group apart": [
+    "A handful of atoms",
+    "The gold A sugar and the blue B sugar are almost the same. The A sugar carries one small extra group of atoms. That is all it takes for your body to tell them apart."
+   ]
+  },
+  "cardiomyocyte": {
+   "A heart muscle cell": [
+    "Meet a heart muscle cell",
+    "Your heart is built from billions of these. Each one squeezes with every beat, all day and all night, for your whole life."
+   ],
+   "Side by side, end to end": [
+    "A team that pulls together",
+    "The cells lie in rows and hold on to each other at their ends. When one squeezes, the next one squeezes too. The red tubes bring blood."
+   ],
+   "Full of stripes": [
+    "Packed with tiny engines",
+    "The striped ropes do the pulling. The round shapes between them are power plants that keep them running."
+   ],
+   "A tank of fat": [
+    "A drop of fuel",
+    "Hearts run mostly on fat. This drop waits next to a power plant until it is needed."
+   ],
+   "Fat, molecule by molecule": [
+    "Inside a drop of fat",
+    "Each gold squiggle is one molecule of fat: three long, oily tails joined at one end. The red dots are oxygen. They slide past each other like cooking oil. The gray beads at the edge are the thin skin of the drop."
+   ],
+   "Tunnels into the cell": [
+    "Tunnels from the surface",
+    "The cell's skin folds inward here and makes a deep tunnel. The signal for each heartbeat runs down it, so the middle of the cell hears it as soon as the edge does."
+   ],
+   "A net around every Z-disk": [
+    "A net of tunnels",
+    "This is every tunnel in the cell, with all the rest hidden. No part of the cell is far from one."
+   ],
+   "Cut across": [
+    "Like the end of a thick rope",
+    "Slice the cell across and you see the ropes end on, packed tight. The round shapes tucked between them are the power plants."
+   ],
+   "One sarcomere": [
+    "One tiny engine",
+    "Two sets of threads overlap here, like the fingers of two hands. They slide past each other to pull the ends closer. Millions doing this at once make a heartbeat."
+   ],
+   "Where the pull happens": [
+    "Rowing in place",
+    "The thick threads are covered in little arms. During a beat the arms reach out, grab the thin threads and pull, like rowers with oars. Right now they are resting."
+   ],
+   "Six around one": [
+    "A perfect pattern",
+    "Looked at end on, every thick thread has six thin threads around it, spaced as evenly as cells in a honeycomb. That order lets them all pull together."
+   ],
+   "The Z-disk": [
+    "The anchor",
+    "This wall holds the threads in place on both sides. A long, springy protein stretches from here and helps the cell snap back into shape."
+   ],
+   "Fuel for every beat": [
+    "The power plants",
+    "The heart never rests, so about a quarter of this cell is power plants. They sit right beside the engines they feed."
+   ],
+   "The signal comes in": [
+    "The doorbell",
+    "With each heartbeat, an electric signal opens these little gates, and a pinch of calcium comes in."
+   ],
+   "Calcium floods out": [
+    "The floodgates",
+    "The pinch of calcium opens these big gates, and much more calcium pours out of storage. That is the signal to squeeze."
+   ],
+   "The outer membrane": [
+    "Skin that keeps moving",
+    "Pumps in this thin skin push calcium and salt back out after every beat, ready for the next one."
+   ]
+  },
+  "beta_cell": {
+   "A beta cell": [
+    "Meet a beta cell",
+    "After you eat, sugar rises in your blood. This cell notices, and answers with insulin, the message that tells your body to take the sugar in."
+   ],
+   "In the islet": [
+    "A tiny island",
+    "Beta cells live in small clusters in the pancreas, called islets. Their neighbors release other hormones, and the red tube brings the blood they all listen to."
+   ],
+   "Thousands of granules": [
+    "Packed and waiting",
+    "Each gold dot is a parcel of insulin. The cell keeps thousands ready and sends out only a few at a time."
+   ],
+   "Ready at the door": [
+    "A parcel by the door",
+    "This parcel is parked just under the skin of the cell. When sugar rises, it opens to the outside and its insulin drifts into the blood."
+   ],
+   "Insulin, stored as a crystal": [
+    "Stacked like oranges",
+    "Insulin is packed in neat rows, held together by zinc. Packed this way, a huge amount fits into a tiny space."
+   ],
+   "On the tracks": [
+    "Tracks for the parcels",
+    "This green ring is the end of a long, hollow tube. Tubes like it run through the cell like train tracks, and parcels of insulin ride along them."
+   ],
+   "Sugar comes in": [
+    "The sugar door",
+    "Sugar from the blood slips into the cell through this orange gate."
+   ],
+   "The sugar sensor": [
+    "The taste test",
+    "The orange protein grabs sugar and starts to break it down. More sugar makes it work faster, so the cell can tell how much there is."
+   ],
+   "Sugar becomes ATP": [
+    "Fuel for the signal",
+    "These power stations burn the sugar and make ATP, the energy a cell spends. Plenty of ATP means there is plenty of sugar."
+   ],
+   "The fuel gauge": [
+    "A gate that watches the fuel",
+    "When there is plenty of ATP, this gate shuts. That flips an electric switch. Some diabetes pills shut it by hand."
+   ],
+   "Calcium gives the order": [
+    "The go signal",
+    "The electric switch opens this gate, and calcium rushes in. Calcium is the order to let insulin go."
+   ],
+   "Zipping the membranes together": [
+    "The zipper",
+    "These proteins work like the two halves of a zipper, one on the parcel and one on the skin of the cell. Zipping up pulls the parcel open."
+   ],
+   "The booster": [
+    "A helper from the gut",
+    "After a meal, your gut sends a hormone that lands here and helps the cell release more insulin. Some newer diabetes and weight loss medicines work on this protein."
+   ]
+  },
+  "platelet": {
+   "A platelet at rest": [
+    "Meet a platelet",
+    "Platelets plug leaks in your blood vessels. Each one is a small piece broken off a giant cell in the bone marrow, so it has no nucleus of its own. It lasts a week or so."
+   ],
+   "Packed for an emergency": [
+    "A tiny first-aid kit",
+    "Cut open, it is full of small sacs. When a vessel tears, the platelet empties them in seconds."
+   ],
+   "The grip": [
+    "Hands that stay closed",
+    "These proteins grab a rope-like protein in the blood and tie platelets together. They stay folded shut until there is an injury. Otherwise clots would form everywhere."
+   ],
+   "Alpha granule": [
+    "The repair kit",
+    "This sac holds the glue for a clot, plus signals that call in the cells that repair the wound."
+   ],
+   "Dense granule": [
+    "The alarm bell",
+    "The center is packed solid with small molecules and calcium. Released into the blood, they wake up other platelets nearby."
+   ],
+   "Surface canals": [
+    "Tunnels to the inside",
+    "These tunnels lead in from the surface. They hold spare skin, so the platelet can flatten and spread over a cut."
+   ],
+   "The hoop": [
+    "A spring around the rim",
+    "One long, stiff fiber winds around the edge and keeps the platelet flat, like the hoop in a pop-up tent."
+   ]
+  },
+  "lung": {
+   "Lung epithelium": [
+    "Meet an airway cell",
+    "Cells like this line the tubes of your lungs. The hairs on top sweep mucus and dust away. This one is being infected by SARS-CoV-2, the virus that causes COVID-19."
+   ],
+   "Infection site": [
+    "Where the virus gets in",
+    "This close-up shows several steps of an infection side by side. In a real cell they would happen one after another, over several hours."
+   ],
+   "Surface spikes": [
+    "The virus's keys",
+    "The knobs on the virus are spike proteins. Each spike is a key that fits one particular lock on human cells."
+   ],
+   "Spike and ACE2": [
+    "Key meets lock",
+    "The lock is a protein called ACE2, shown in teal and blue. It normally helps control blood pressure. The spike grabs it to get hold of the cell."
+   ],
+   "Inside virus": [
+    "A tiny parcel",
+    "A virus is not a living cell. It is a set of instructions wrapped in protein and fat. The gold thread is RNA, which holds the plans for making more viruses."
+   ],
+   "Membrane fusion": [
+    "Breaking in",
+    "The skin of the virus melts into the skin of the cell. This opens a hole, and the virus's instructions slip inside."
+   ],
+   "Translation": [
+    "Tricking the factory",
+    "Your ribosomes, the cell's protein builders, cannot tell the virus's instructions from their own. They read the gold thread and build viral proteins."
+   ],
+   "Assembly · ERGIC": [
+    "New viruses",
+    "The new parts collect at a membrane inside the cell and pinch off as fresh virus particles. These leave to infect other cells."
+   ]
+  },
+  "ecoli": {
+   "A bundle in motion": [
+    "Meet E. coli",
+    "This bacterium lives in your gut, and most kinds are harmless. The long corkscrews are propellers called flagella. When they spin together, the cell swims."
+   ],
+   "Inside a flagellum": [
+    "A hollow propeller",
+    "Each propeller is a tube built from thousands of copies of one protein. New copies travel up the hollow middle and are added at the tip."
+   ],
+   "Where rotation starts": [
+    "A real rotary motor",
+    "These gold rings are a motor, set into the cell's skin. It can turn hundreds of times a second and it can run in reverse."
+   ],
+   "Two envelopes, one cell": [
+    "Inside the bacterium",
+    "The violet thread is the cell's DNA. Around it, coral ribosomes build proteins. The small gold loop is an extra piece of DNA called a plasmid."
+   ],
+   "A pore through the outer membrane": [
+    "A doorway for small things",
+    "E. coli has two skins. This protein makes three holes in the outer one, so food molecules can drift in while larger harmful ones stay out."
+   ],
+   "Nucleoid DNA": [
+    "The cell's DNA",
+    "The violet strands are DNA. Small proteins bend and fold it so that it fits. A bacterium has no nucleus, so its DNA floats among everything else."
+   ],
+   "A borrowed gene": [
+    "Giving a cell a new skill",
+    "The coral section of this loop is a gene that a scientist added. The cell copies the loop and follows its instructions. This is how bacteria can be made to produce insulin."
+   ],
+   "Three readers, one message": [
+    "Building proteins",
+    "The strand is a message copied from DNA. Three ribosomes read it at once. The green chains growing out of them are new proteins, at three stages of completion."
+   ],
+   "The ribosome up close": [
+    "The machine that builds proteins",
+    "Every living thing makes its proteins with ribosomes. This one is built from RNA, in gold, and more than 50 proteins."
+   ],
+   "Which molecule would you keep?": [
+    "A protein that glows",
+    "The green barrel is a glowing protein that first came from a jellyfish. Scientists attach it to other proteins to see where they go under a microscope."
+   ],
+   "A folding chamber": [
+    "A quiet room for folding",
+    "A new protein is a floppy chain that must fold up to work. This barrel gives it a private space to fold, away from the crowd. The gold cap is the lid."
+   ]
+  },
+  "neuron": {
+   "Connected neurons": [
+    "Two brain cells, one connection",
+    "Brain cells are called neurons. The turquoise one is sending a signal and the lavender one is receiving it. They almost touch at a single small spot in the middle, called a synapse."
+   ],
+   "At the sending cell": [
+    "The control center",
+    "This is the main body of the sending cell. The purple ball inside is its nucleus, which holds the DNA. Supplies made here travel down the long wire to the synapse."
+   ],
+   "The dendritic side": [
+    "The mail room",
+    "These gold sacs are the Golgi. Proteins stop here to be finished, sorted and sent to the right part of the cell."
+   ],
+   "Rough ER by the nucleus": [
+    "The protein workshop",
+    "The green sheets are the endoplasmic reticulum, or ER. Pink ribosomes on the outside build new proteins and thread them into the space within."
+   ],
+   "From axon to spine": [
+    "Where the wire ends",
+    "The sending cell's wire, its axon, ends in a small swelling. Just below, a mushroom-shaped bump reaches up from the receiving cell to listen."
+   ],
+   "A chemical synapse": [
+    "The gap between two brain cells",
+    "The two cells do not touch. The orange balls above the gap are full of a chemical message. When a signal arrives, some of them empty into the gap."
+   ],
+   "The vesicle reserve": [
+    "Packets of message",
+    "Each orange ball is a tiny bubble holding thousands of molecules of the messenger glutamate. This synapse keeps about 94 bubbles ready."
+   ],
+   "Looking down on release": [
+    "Looking down on the listening side",
+    "The coral shapes are receptors, the parts that catch the message. They gather in small groups, right across from where the message is released."
+   ],
+   "Across the cleft": [
+    "Sending the message",
+    "The gold dots are glutamate, crossing the gap. It is about 24 nanometers wide, so the trip takes less than a thousandth of a second."
+   ],
+   "Aligned protein clusters": [
+    "Lined up to listen",
+    "Pink and violet proteins hold the receptors in place under the release spot. When you learn something, some synapses add receptors here and become stronger."
+   ],
+   "A glutamate receptor": [
+    "The catcher",
+    "This receptor is a gate made of four matching parts. When glutamate lands on it, the gate opens and charged particles rush in. That starts a signal in the second cell."
+   ],
+   "A pair of 14-3-3 proteins": [
+    "A helper in two halves",
+    "Many proteins work in pairs. This one clamps onto other proteins to switch them on, turn them off or hold them in place. It is very common in the brain."
+   ]
+  },
+  "plant": {
+   "A living plant cell": [
+    "Meet a leaf cell",
+    "This is one cell from inside a leaf. The big blue space is a water tank called the vacuole. It pushes everything else into a thin layer around the edge, including the green chloroplasts and the purple nucleus."
+   ],
+   "A chloroplast in section": [
+    "A solar panel",
+    "Chloroplasts catch sunlight. The green stacks inside are piles of flat, light-catching sacs. The fluid around them is where the plant turns air into sugar."
+   ],
+   "Fixing carbon": [
+    "Turning air into sugar",
+    "This is Rubisco. It grabs carbon dioxide from the air so the plant can build sugar from it. Almost all the food on Earth starts with this step."
+   ],
+   "Doorways between cells": [
+    "Doorways to the cell next door",
+    "Plant cells are boxed in by walls, but they are not alone. Narrow tunnels run straight through the wall from one cell to the next. Water, sugar and signals pass through them."
+   ],
+   "Where the wall begins": [
+    "The edge of the cell",
+    "The turquoise layer is the cell's thin skin. Outside it is the wall, which is much thicker and stiffer. It lets a plant stand up without bones."
+   ],
+   "A leaf enzyme in pairs": [
+    "A small helper",
+    "Look for the two matching halves of this protein. It helps the leaf clean up harmful chemicals by attaching a tag that marks them for removal."
+   ],
+   "Traffic at the cell surface": [
+    "Gates in the skin",
+    "The cell's skin is dotted with gates and pumps. Gold ones let water through. Pink ones push out acid, which helps the cell pull in food and loosen its wall to grow."
+   ],
+   "Six-lobed rosette": [
+    "The machine that spins the wall",
+    "This flower-shaped machine sits in the cell's skin. It joins sugar units into long chains and pushes them out through the top. Eighteen chains come out side by side and stick together as one fiber."
+   ],
+   "A plant cell wall": [
+    "A wall made of fiber",
+    "Each machine slides along under the wall and lays its gold fiber down behind it, a little like a spider. Layer after layer builds up in crossing directions. Wood, cotton and paper are mostly this fiber."
+   ],
+   "A woven composite": [
+    "Woven like fiberglass",
+    "The gold fibers are strong when pulled. Blue branching chains tie them together, and a soft gel fills the space between. Together they are tough and light."
+   ],
+   "From fiber to fuel": [
+    "From fiber to fuel",
+    "A fungus can eat wood by using a team of proteins. One cuts the fiber in the middle, one pulls chains off the end, and one splits the pieces into simple sugar. Yeast can then turn that sugar into fuel."
+   ],
+   "The chain cutter up close": [
+    "Eating a fiber, one bite at a time",
+    "This protein slides along the fiber on a small foot. It pulls a single sugar chain up into a tunnel and snips off two sugar units at each step, without letting go."
+   ]
+  },
+  "colon": {
+   "A cell from the lining of the gut": [
+    "Meet a gut cell",
+    "The lining of your gut is a sheet of tall cells packed side by side. They take in what you have eaten, and they are replaced every few days. The same cell, turned cancerous, is one click away."
+   ],
+   "A colon cancer cell": [
+    "A cell gone wrong",
+    "This is a cell from a bowel tumor, measured in the same people as the healthy cell next to it. It has lost its neat shape, and what it is full of has changed too."
+   ],
+   "The brush border": [
+    "The fuzzy top",
+    "The top of the cell is covered in tiny fingers, like a brush. They give it far more surface to soak things up through."
+   ],
+   "The nucleus": [
+    "The control room",
+    "The nucleus holds the DNA. Doctors looking down a microscope judge cancer partly by how big and how odd it looks. Its widest slice grew from 33 to 59 square micrometers in the people who were measured."
+   ],
+   "The sugar gate": [
+    "The sugar door",
+    "Cancer cells are hungry for sugar. GLUT1 is the door in the cell skin that lets sugar in, and the cancer cell has about {times} times as many. Swap cells to compare."
+   ],
+   "Building blocks": [
+    "The parts door",
+    "Cells need amino acids to build new protein. This pair, LAT1 and CD98, is the door that lets them in. The cancer cell has about {times} times as many."
+   ],
+   "Copying DNA": [
+    "The copying clamp",
+    "Before a cell splits, it copies all its DNA. PCNA is a ring that slides along the strand and holds the copying machine on. The cancer cell has about {times} times as many."
+   ],
+   "Where breathing happens": [
+    "Burning food with oxygen",
+    "Mitochondria burn food with oxygen to make energy. This is three of the machines that do it, joined into one. The healthy cell has about {times} times as many as the cancer cell."
+   ],
+   "Showing what is inside": [
+    "The sample tray",
+    "Every cell holds up bits of what it is making, so passing immune cells can check that nothing is wrong. HLA-A is the tray that holds them. The healthy cell has about {times} times as many as the cancer cell."
+   ],
+   "The day job": [
+    "The job it forgets",
+    "MUC2 makes the slippery gel that protects your insides. The healthy sample has about {times} times as much, partly because it includes cells whose whole job is making gel. It is too long and floppy to have one shape, so it is drawn as a ball."
+   ],
+   "Your turn": [
+    "Have a look",
+    "Use the two buttons at the top left to swap between the healthy cell and the cancer one. You land in the same place, so you can see what changed."
+   ],
+   "A sheet of cells": [
+    "Side by side",
+    "Cells like this one stand in a row, packed together like pencils in a box, all facing the inside of the gut. That order is what makes a lining work."
+   ],
+   "Shaped by its neighbors": [
+    "Squeezed into shape",
+    "The healthy cell is a neat column with a fuzzy top. This one is a lump, pressed into shape by the cells around it. Nobody traced its edge: we worked it out from where the nuclei sat."
+   ],
+   "A solid tumor": [
+    "A pile, not a sheet",
+    "In a tumor the neat row is gone. Cells sit at every angle, in a lump, with a blood vessel the tumor pulled in to feed it."
+   ],
+   "The switch that stuck": [
+    "The stuck switch",
+    "KRAS is a switch that says grow. It sits just under the cell skin, flicks on, then turns itself off. In about four in ten bowel tumors one letter of its gene is misspelled and the switch stays on. Both cells hold about the same amount. The normal form is drawn."
+   ]
+  },
+  "tmaritima": {
+   "A bacterium in a loose coat": [
+    "A cell that likes it hot",
+    "This bacterium lives in heated sea floor and grows best at 80 degrees C, far hotter than water you could put a hand in. Around it hangs a loose bag, called the toga, that puffs out at both ends."
+   ],
+   "The sheath is a sheet of proteins": [
+    "The loose coat, close up",
+    "The coat is not skin. It is a single layer of barrel-shaped proteins standing in groups of three, laid out in a neat honeycomb, with small islands of fat between them."
+   ],
+   "Guy ropes 50 nm long": [
+    "Ropes holding the coat out",
+    "Long thin rods hang down from the coat and grip a thin wall on the cell below. They are what keeps the coat from lying flat against the cell."
+   ],
+   "The inner membrane": [
+    "The real skin",
+    "Under the wall is the cell's own skin. Its fat molecules are long enough to reach right across it, which helps it stay together in the heat."
+   ],
+   "Room at the ends": [
+    "Baggy at the ends",
+    "At each end the coat lifts far off the cell, leaving a space about as wide as the cell itself. Most of the fatty islands float out here."
+   ],
+   "A tube across the gap": [
+    "A tube nobody has named",
+    "Short tubes run from the skin out to the coat. Scientists can see them in frozen cells but do not yet know which proteins build them."
+   ],
+   "Enzymes carried on the outside": [
+    "Scissors on the outside",
+    "The cell carries sugar-cutting enzymes on its coat, so it can chop up plant matter before taking it in. They keep working in heat that would ruin most enzymes, which is why engineers study them."
+   ],
+   "Inside, nearly solid": [
+    "Packed solid",
+    "There is almost no free space in here. The big particles build proteins, the long yellow thread is the DNA, and everything else is enzymes at work."
+   ],
+   "The barrel engineers borrow": [
+    "A favorite building block",
+    "This protein is a barrel of eight strands wrapped in eight coils. It is so sturdy that engineers have taken it apart and rebuilt it from two copies of one half."
+   ],
+   "A hollow shell to fill": [
+    "A tiny hollow ball",
+    "Sixty copies of one protein lock together into a hollow ball. Scientists fill balls like this one with things of their own, such as tiny grains of silver."
+   ],
+   "One propeller": [
+    "Its propeller",
+    "One long thread sticks out near the end of the cell and drives it along. The real one can be more than three times as long as the cell in its coat, so it is cut short here."
+   ],
+   "Your turn": [
+    "Your turn",
+    "Now look around on your own. Double-tap or double-click anything to fly to it, drag to turn the cell, and pinch or scroll to zoom."
+   ]
+  }
  },
- "mpneumoniae": {
-  "A bacterium without a cell wall": ["One of the smallest living cells", "This whole bacterium is about a thousandth of a millimeter long. It can cause a mild lung infection called walking pneumonia. Everything it needs to live is in this one small bag."],
-  "Cut open": ["Look inside", "The cell is packed nearly full. Large ribosomes build proteins, and many smaller proteins fill the gaps between them."],
-  "The membrane": ["A soft skin", "Two rows of fat molecules keep the inside in. Proteins stick through this skin. Some of them help the bacterium hold on to the lining of your airway."],
-  "Back out": ["The whole cell again", "Unlike your cells, this one has no nucleus. Its DNA sits right among the machines that read it. Now it is your turn to look around."]
+ "places": {
+  "canal": "a tunnel in from the cell's surface",
+  "droplet": "a drop of stored fat",
+  "dense": "a small sac of alarm signals",
+  "coil": "the stiff hoop around the edge",
+  "plasma_membrane": "the cell's outer skin",
+  "pm_inner": "the inside face of the cell's skin",
+  "membrane": "the cell's skin",
+  "membrane_peripheral": "resting against the cell's skin",
+  "lipoprotein": "anchored in the cell's skin by a fatty tail",
+  "surface": "the outside of the cell",
+  "attachment_organelle": "the tip the bacterium uses to hold on",
+  "attachment_organelle_membrane": "the skin over the tip that holds on",
+  "cytosol": "the fluid that fills the cell",
+  "cytoplasm": "the fluid that fills the cell",
+  "nucleoid": "the area that holds the bacterium's DNA",
+  "cortex": "the net of fibers just under the cell's skin",
+  "extracellular": "outside the cell",
+  "glycolipid": "a sugar-tipped fat in the outer skin",
+  "gpi_anchored": "tied to the outside of the skin by a fatty tail",
+  "nucleus": "the nucleus, where the DNA is kept",
+  "chromatin": "the DNA and its spools",
+  "er_membrane": "the skin of the ER, the protein workshop",
+  "er_lumen": "inside the ER, the protein workshop",
+  "golgi": "the Golgi, which sorts and ships proteins",
+  "ergic": "between the protein workshop and the mail room",
+  "granule": "a storage packet the cell can release",
+  "vesicle": "a small bubble that carries cargo",
+  "mito_matrix": "the center of a mitochondrion, the power station",
+  "mito_inner_membrane": "the folded inner skin of a mitochondrion, where most ATP is made",
+  "mito_outer_membrane": "the outer skin of a mitochondrion",
+  "mito_ims": "between the two skins of a mitochondrion",
+  "myofibril": "one of the threads that do the pulling",
+  "z_disk": "the wall that anchors the threads at each end",
+  "m_band": "the middle of the engine, where the thick threads are tied together",
+  "granule_membrane": "the skin of an insulin parcel",
+  "granule_core": "the packed insulin in the middle of a parcel",
+  "beta_cell:granule": "inside an insulin parcel, around its packed middle",
+  "cardiomyocyte:er_membrane": "the skin of the calcium store that wraps the threads",
+  "cardiomyocyte:er_lumen": "inside the calcium store that wraps the threads",
+  "synaptic_cleft": "the gap between the two brain cells",
+  "viral_envelope": "the skin of the virus",
+  "viral_interior": "inside the virus",
+  "cell_wall": "the stiff wall around the cell",
+  "outer_membrane": "the bacterium's outer skin",
+  "inner_membrane": "the bacterium's inner skin",
+  "periplasm": "between the bacterium's two skins",
+  "flagellum": "the propeller the cell swims with",
+  "chloroplast_envelope": "the skin of a chloroplast",
+  "stroma": "the fluid inside a chloroplast",
+  "thylakoid": "the light-catching sacs of a chloroplast",
+  "thylakoid_lumen": "inside the light-catching sacs",
+  "tonoplast": "the skin of the water tank",
+  "vacuole": "the plant's water tank",
+  "toga": "the loose coat around the cell",
+  "tmaritima:cell_wall": "the thin wall over the cell's skin",
+  "tmaritima:periplasm": "the space between the coat and the cell's skin",
+  "spacer": "a rope holding the coat away from the cell"
  },
- "tcell": {
-  "Homo sapiens CD8 T cell": ["Meet a T cell", "T cells are part of your immune system. This kind moves through the body and touches other cells, checking each one for signs of infection or cancer. It is cut open so you can see inside."],
-  "The cell surface": ["Feeling its way", "The surface is covered in tiny fingers. They give the T cell more places to touch the cells it is checking."],
-  "Immune synapse · both cells": ["Two cells meet", "The T cell is below, in cream. The blue cell above is the one being checked. Where they press together, the T cell reads what the other cell is showing on its surface."],
-  "TCR–CD3 + peptide–MHC I": ["The moment of recognition", "Every cell displays small scraps of the proteins it is making. Here the T cell's receptor, in orange, grips a holder with one of those scraps. If the scrap looks wrong, the T cell can attack."],
-  "Receptor contacts": ["The gap between two cells", "The two cell skins run side by side. The recognition proteins are short, so the gap is narrow where they touch and wider around the edges."],
-  "Infected target": ["How the evidence is made", "Inside the other cell, a barrel-shaped shredder chops old proteins into scraps. Some of the scraps are carried to the surface for T cells to inspect."],
-  "Adhesion interface": ["Holding on", "Before it can read anything, the T cell needs a firm grip. These two proteins, one from each cell, lock together like hook and loop tape."],
-  "6JXR + CD8α": ["The alarm wiring", "Eight protein chains make up the T cell's receptor. Two of them do the recognizing. The others pass the alarm through the membrane into the cell."],
-  "A lectin reads the sugar code": ["Reading sugar tags", "Many proteins carry sugar chains. This small protein, galectin-1, has two hands that each hold a sugar. By linking neighbors together it helps tune how easily the T cell responds."],
-  "Your turn": ["Your turn", "Double-click or double-tap anything to fly closer. Click a molecule to read what it does. Use Change cell at the top to visit another cell."]
- },
- "fibroblast": {
-  "Homo sapiens dermal fibroblast in extracellular matrix": ["Meet a fibroblast", "Fibroblasts live in your skin and hold it together. They spin the tough fibers around them, and they help close a wound. Follow the long arms out to the striped fibers."],
-  "Extracellular matrix": ["The ropes that hold skin together", "These striped ropes are collagen, the most common protein in your body. The cell made them and now clings to them."],
-  "The cell surface": ["The edge of the cell", "The surface folds and bends as the cell pulls on the fibers around it. Most of what you see poking out is protein and sugar."],
-  "Your turn": ["Your turn", "Double-click or double-tap anything to fly closer. Click a molecule to read what it does. Use Change cell at the top to visit another cell."]
- },
- "rbc": {
-  "A red blood cell": ["Meet a red blood cell", "This disc carries oxygen from your lungs to the rest of your body. Its thin middle lets it bend and squeeze through vessels narrower than it is."],
-  "Inside the disc": ["A bag of oxygen carriers", "The inside is packed with one protein, hemoglobin. Each one can carry four oxygen molecules, and its iron is what makes blood red. The cell gave up its nucleus to make more room."],
-  "At the membrane": ["A tough, springy skin", "Under the thin outer skin lies a net of long, flexible proteins. The net springs back every time the cell is squashed."]
- },
- "lung": {
-  "Lung epithelium": ["Meet an airway cell", "Cells like this line the tubes of your lungs. The hairs on top sweep mucus and dust away. This one is being infected by SARS-CoV-2, the virus that causes COVID-19."],
-  "Infection site": ["Where the virus gets in", "This close-up shows several steps of an infection side by side. In a real cell they would happen one after another, over several hours."],
-  "Surface spikes": ["The virus's keys", "The knobs on the virus are spike proteins. Each spike is a key that fits one particular lock on human cells."],
-  "Spike and ACE2": ["Key meets lock", "The lock is a protein called ACE2, shown in teal and blue. It normally helps control blood pressure. The spike grabs it to get hold of the cell."],
-  "Inside virus": ["A tiny parcel", "A virus is not a living cell. It is a set of instructions wrapped in protein and fat. The gold thread is RNA, which holds the plans for making more viruses."],
-  "Membrane fusion": ["Breaking in", "The skin of the virus melts into the skin of the cell. This opens a hole, and the virus's instructions slip inside."],
-  "Translation": ["Tricking the factory", "Your ribosomes, the cell's protein builders, cannot tell the virus's instructions from their own. They read the gold thread and build viral proteins."],
-  "Assembly · ERGIC": ["New viruses", "The new parts collect at a membrane inside the cell and pinch off as fresh virus particles. These leave to infect other cells."]
- },
- "ecoli": {
-  "A bundle in motion": ["Meet E. coli", "This bacterium lives in your gut, and most kinds are harmless. The long corkscrews are propellers called flagella. When they spin together, the cell swims."],
-  "Inside a flagellum": ["A hollow propeller", "Each propeller is a tube built from thousands of copies of one protein. New copies travel up the hollow middle and are added at the tip."],
-  "Where rotation starts": ["A real rotary motor", "These gold rings are a motor, set into the cell's skin. It can turn hundreds of times a second and it can run in reverse."],
-  "Two envelopes, one cell": ["Inside the bacterium", "The violet thread is the cell's DNA. Around it, coral ribosomes build proteins. The small gold loop is an extra piece of DNA called a plasmid."],
-  "A pore through the outer membrane": ["A doorway for small things", "E. coli has two skins. This protein makes three holes in the outer one, so food molecules can drift in while larger harmful ones stay out."],
-  "Nucleoid DNA": ["The cell's DNA", "The violet strands are DNA. Small proteins bend and fold it so that it fits. A bacterium has no nucleus, so its DNA floats among everything else."],
-  "A borrowed gene": ["Giving a cell a new skill", "The coral section of this loop is a gene that a scientist added. The cell copies the loop and follows its instructions. This is how bacteria can be made to produce insulin."],
-  "Three readers, one message": ["Building proteins", "The strand is a message copied from DNA. Three ribosomes read it at once. The green chains growing out of them are new proteins, at three stages of completion."],
-  "The ribosome up close": ["The machine that builds proteins", "Every living thing makes its proteins with ribosomes. This one is built from RNA, in gold, and more than 50 proteins."],
-  "Which molecule would you keep?": ["A protein that glows", "The green barrel is a glowing protein that first came from a jellyfish. Scientists attach it to other proteins to see where they go under a microscope."],
-  "A folding chamber": ["A quiet room for folding", "A new protein is a floppy chain that must fold up to work. This barrel gives it a private space to fold, away from the crowd. The gold cap is the lid."]
- },
- "neuron": {
-  "Connected neurons": ["Two brain cells, one connection", "Brain cells are called neurons. The turquoise one is sending a signal and the lavender one is receiving it. They almost touch at a single small spot in the middle, called a synapse."],
-  "At the sending cell": ["The control center", "This is the main body of the sending cell. The purple ball inside is its nucleus, which holds the DNA. Supplies made here travel down the long wire to the synapse."],
-  "The dendritic side": ["The mail room", "These gold sacs are the Golgi. Proteins stop here to be finished, sorted and sent to the right part of the cell."],
-  "Rough ER by the nucleus": ["The protein workshop", "The green sheets are the endoplasmic reticulum, or ER. Pink ribosomes on the outside build new proteins and thread them into the space within."],
-  "From axon to spine": ["Where the wire ends", "The sending cell's wire, its axon, ends in a small swelling. Just below, a mushroom-shaped bump reaches up from the receiving cell to listen."],
-  "A chemical synapse": ["The gap between two brain cells", "The two cells do not touch. The orange balls above the gap are full of a chemical message. When a signal arrives, some of them empty into the gap."],
-  "The vesicle reserve": ["Packets of message", "Each orange ball is a tiny bubble holding thousands of molecules of the messenger glutamate. This synapse keeps about 94 bubbles ready."],
-  "Looking down on release": ["Looking down on the listening side", "The coral shapes are receptors, the parts that catch the message. They gather in small groups, right across from where the message is released."],
-  "Across the cleft": ["Sending the message", "The gold dots are glutamate, crossing the gap. It is about 24 nanometers wide, so the trip takes less than a thousandth of a second."],
-  "Aligned protein clusters": ["Lined up to listen", "Pink and violet proteins hold the receptors in place under the release spot. When you learn something, some synapses add receptors here and become stronger."],
-  "A glutamate receptor": ["The catcher", "This receptor is a gate made of four matching parts. When glutamate lands on it, the gate opens and charged particles rush in. That starts a signal in the second cell."],
-  "A pair of 14-3-3 proteins": ["A helper in two halves", "Many proteins work in pairs. This one clamps onto other proteins to switch them on, turn them off or hold them in place. It is very common in the brain."]
- },
- "plant": {
-  "A living plant cell": ["Meet a leaf cell", "This is one cell from inside a leaf. The big blue space is a water tank called the vacuole. It pushes everything else into a thin layer around the edge, including the green chloroplasts and the purple nucleus."],
-  "A chloroplast in section": ["A solar panel", "Chloroplasts catch sunlight. The green stacks inside are piles of flat, light-catching sacs. The fluid around them is where the plant turns air into sugar."],
-  "Fixing carbon": ["Turning air into sugar", "This is Rubisco. It grabs carbon dioxide from the air so the plant can build sugar from it. Almost all the food on Earth starts with this step."],
-  "Doorways between cells": ["Doorways to the cell next door", "Plant cells are boxed in by walls, but they are not alone. Narrow tunnels run straight through the wall from one cell to the next. Water, sugar and signals pass through them."],
-  "Where the wall begins": ["The edge of the cell", "The turquoise layer is the cell's thin skin. Outside it is the wall, which is much thicker and stiffer. It lets a plant stand up without bones."],
-  "A leaf enzyme in pairs": ["A small helper", "Look for the two matching halves of this protein. It helps the leaf clean up harmful chemicals by attaching a tag that marks them for removal."],
-  "Traffic at the cell surface": ["Gates in the skin", "The cell's skin is dotted with gates and pumps. Gold ones let water through. Pink ones push out acid, which helps the cell pull in food and loosen its wall to grow."],
-  "Six-lobed rosette": ["The machine that spins the wall", "This flower-shaped machine sits in the cell's skin. It joins sugar units into long chains and pushes them out through the top. Eighteen chains come out side by side and stick together as one fiber."],
-  "A plant cell wall": ["A wall made of fiber", "Each machine slides along under the wall and lays its gold fiber down behind it, a little like a spider. Layer after layer builds up in crossing directions. Wood, cotton and paper are mostly this fiber."],
-  "A woven composite": ["Woven like fiberglass", "The gold fibers are strong when pulled. Blue branching chains tie them together, and a soft gel fills the space between. Together they are tough and light."],
-  "From fiber to fuel": ["From fiber to fuel", "A fungus can eat wood by using a team of proteins. One cuts the fiber in the middle, one pulls chains off the end, and one splits the pieces into simple sugar. Yeast can then turn that sugar into fuel."],
-  "The chain cutter up close": ["Eating a fiber, one bite at a time", "This protein slides along the fiber on a small foot. It pulls a single sugar chain up into a tunnel and snips off two sugar units at each step, without letting go."]
+ "glossary": {
+  "protein": "A tiny machine or building block made from a folded chain. Cells use thousands of kinds.",
+  "ribosome": "The machine that reads genetic instructions and builds proteins.",
+  "membrane": "A thin, flexible skin made of two layers of fat molecules.",
+  "enzyme": "A protein that speeds up one particular chemical reaction.",
+  "receptor": "A protein that recognizes one kind of signal, a bit like a lock that fits one key.",
+  "nucleus": "The compartment that holds the cell's DNA.",
+  "DNA": "The long molecule that stores a cell's instructions.",
+  "RNA": "A working copy of a stretch of DNA. Ribosomes read it to build proteins.",
+  "ATP": "The small molecule cells spend to power almost everything they do.",
+  "mitochondrion": "The part of the cell that turns food into usable energy.",
+  "chloroplast": "The green part of a plant cell that turns sunlight into sugar.",
+  "vacuole": "A large water-filled tank that keeps a plant cell firm.",
+  "cytoplasm": "Everything inside the cell's skin, apart from the nucleus.",
+  "cytosol": "The crowded fluid inside a cell.",
+  "ER": "Short for endoplasmic reticulum, a set of folded sheets where many proteins are made.",
+  "Golgi": "A stack of flat sacs that finishes, sorts and ships proteins.",
+  "synapse": "The small gap where one nerve cell passes a message to the next.",
+  "glutamate": "The brain's most common chemical messenger.",
+  "cellulose": "Long chains of sugar packed into strong fibers. It makes up most of paper and cotton.",
+  "collagen": "The rope-like protein that gives skin, bone and tendon their strength.",
+  "hemoglobin": "The red protein that carries oxygen in blood.",
+  "plasmid": "A small loop of extra DNA that bacteria can share.",
+  "virus": "A packet of genetic instructions that needs a living cell to make copies of itself.",
+  "chromatin": "DNA together with the protein spools it is wrapped around.",
+  "antigen": "Anything the immune system can recognize, such as a scrap of a virus.",
+  "peptide": "A short piece of protein.",
+  "kinase": "A protein that switches other proteins on or off by adding a phosphate tag.",
+  "phosphorylation": "Adding a phosphate tag to a molecule, often to switch it on or off.",
+  "hydrolysis": "Splitting a molecule by using water.",
+  "cytoskeleton": "The fibers that give a cell its shape and let it move.",
+  "actin": "The protein that forms thin fibers for shape and movement.",
+  "ubiquitin": "A small tag that marks a protein, often for recycling.",
+  "proteasome": "A barrel that chops up worn-out proteins.",
+  "chaperone": "A protein that helps other proteins fold into shape.",
+  "glycolysis": "The steps that split sugar to release energy.",
+  "apoptosis": "The orderly way a cell takes itself apart.",
+  "transcription": "Copying a stretch of DNA into RNA.",
+  "translation": "Reading RNA to build a protein.",
+  "lipid": "A fat or oil molecule. Two layers of them make a membrane.",
+  "nanometer": "One millionth of a millimeter. A human hair is about 80,000 nanometers wide."
  }
-},
-"places": {
- "plasma_membrane": "the cell's outer skin", "pm_inner": "the inside face of the cell's skin", "membrane": "the cell's skin",
- "membrane_peripheral": "resting against the cell's skin", "lipoprotein": "anchored in the cell's skin by a fatty tail", "surface": "the outside of the cell",
- "attachment_organelle": "the tip the bacterium uses to hold on", "attachment_organelle_membrane": "the skin over the tip that holds on",
- "cytosol": "the fluid that fills the cell", "cytoplasm": "the fluid that fills the cell", "nucleoid": "the area that holds the bacterium's DNA",
- "cortex": "the net of fibers just under the cell's skin", "extracellular": "outside the cell", "glycolipid": "a sugar-tipped fat in the outer skin", "gpi_anchored": "tied to the outside of the skin by a fatty tail",
- "nucleus": "the nucleus, where the DNA is kept", "chromatin": "the DNA and its spools", "er_membrane": "the skin of the ER, the protein workshop", "er_lumen": "inside the ER, the protein workshop",
- "golgi": "the Golgi, which sorts and ships proteins", "ergic": "between the protein workshop and the mail room", "granule": "a storage packet the cell can release",
- "vesicle": "a small bubble that carries cargo", "mito_matrix": "the center of a mitochondrion, the power station", "mito_inner_membrane": "the folded inner skin of a mitochondrion, where most ATP is made",
- "mito_outer_membrane": "the outer skin of a mitochondrion", "mito_ims": "between the two skins of a mitochondrion", "synaptic_cleft": "the gap between the two brain cells",
- "viral_envelope": "the skin of the virus", "viral_interior": "inside the virus", "cell_wall": "the stiff wall around the cell", "outer_membrane": "the bacterium's outer skin",
- "inner_membrane": "the bacterium's inner skin", "periplasm": "between the bacterium's two skins", "flagellum": "the propeller the cell swims with", "chloroplast_envelope": "the skin of a chloroplast",
- "stroma": "the fluid inside a chloroplast", "thylakoid": "the light-catching sacs of a chloroplast", "thylakoid_lumen": "inside the light-catching sacs", "tonoplast": "the skin of the water tank", "vacuole": "the plant's water tank"
-},
-"glossary": {
- "protein": "A tiny machine or building block made from a folded chain. Cells use thousands of kinds.",
- "ribosome": "The machine that reads genetic instructions and builds proteins.",
- "membrane": "A thin, flexible skin made of two layers of fat molecules.",
- "enzyme": "A protein that speeds up one particular chemical reaction.",
- "receptor": "A protein that recognizes one kind of signal, a bit like a lock that fits one key.",
- "nucleus": "The compartment that holds the cell's DNA.",
- "DNA": "The long molecule that stores a cell's instructions.",
- "RNA": "A working copy of a stretch of DNA. Ribosomes read it to build proteins.",
- "ATP": "The small molecule cells spend to power almost everything they do.",
- "mitochondrion": "The part of the cell that turns food into usable energy.",
- "chloroplast": "The green part of a plant cell that turns sunlight into sugar.",
- "vacuole": "A large water-filled tank that keeps a plant cell firm.",
- "cytoplasm": "Everything inside the cell's skin, apart from the nucleus.",
- "cytosol": "The crowded fluid inside a cell.",
- "ER": "Short for endoplasmic reticulum, a set of folded sheets where many proteins are made.",
- "Golgi": "A stack of flat sacs that finishes, sorts and ships proteins.",
- "synapse": "The small gap where one nerve cell passes a message to the next.",
- "glutamate": "The brain's most common chemical messenger.",
- "cellulose": "Long chains of sugar packed into strong fibers. It makes up most of paper and cotton.",
- "collagen": "The rope-like protein that gives skin, bone and tendon their strength.",
- "hemoglobin": "The red protein that carries oxygen in blood.",
- "plasmid": "A small loop of extra DNA that bacteria can share.",
- "virus": "A packet of genetic instructions that needs a living cell to make copies of itself.",
- "chromatin": "DNA together with the protein spools it is wrapped around.",
- "antigen": "Anything the immune system can recognize, such as a scrap of a virus.",
- "peptide": "A short piece of protein.",
- "kinase": "A protein that switches other proteins on or off by adding a phosphate tag.",
- "phosphorylation": "Adding a phosphate tag to a molecule, often to switch it on or off.",
- "hydrolysis": "Splitting a molecule by using water.",
- "cytoskeleton": "The fibers that give a cell its shape and let it move.",
- "actin": "The protein that forms thin fibers for shape and movement.",
- "ubiquitin": "A small tag that marks a protein, often for recycling.",
- "proteasome": "A barrel that chops up worn-out proteins.",
- "chaperone": "A protein that helps other proteins fold into shape.",
- "glycolysis": "The steps that split sugar to release energy.",
- "apoptosis": "The orderly way a cell takes itself apart.",
- "transcription": "Copying a stretch of DNA into RNA.",
- "translation": "Reading RNA to build a protein.",
- "lipid": "A fat or oil molecule. Two layers of them make a membrane.",
- "nanometer": "One millionth of a millimeter. A human hair is about 80,000 nanometers wide."
-}
 }

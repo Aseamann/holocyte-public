@@ -4,9 +4,10 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$ROOT/deploy/site/public"
+python3 "$ROOT/scripts/check_quality.py" || { echo "docs/QUALITY.md is not met, so nothing was packaged" >&2; exit 1; }
 rm -rf "$OUT" && mkdir -p "$OUT"
 cp "$ROOT/viewer/index.html" "$ROOT/viewer/viewer.js" "$ROOT/viewer/style.css" "$ROOT/viewer/favicon.svg" "$ROOT/viewer/og.png" "$OUT/"
-cp "$ROOT/viewer/scenes.json" "$ROOT/viewer/functions.json" "$ROOT/viewer/plain.json" "$ROOT/viewer/routes.json" "$OUT/"
+cp "$ROOT/viewer/scenes.json" "$ROOT/viewer/functions.json" "$ROOT/viewer/plain.json" "$ROOT/viewer/routes.json" "$ROOT/viewer/triolein.json" "$OUT/"
 cp -r "$ROOT/viewer/thumbs" "$OUT/"
 # every scene in scenes.json; public edition: residue detail only (atom detail is for host renders)
 python3 - "$ROOT/viewer" "$OUT" <<'PY'
@@ -14,10 +15,17 @@ import json, shutil, sys
 from pathlib import Path
 src, out = Path(sys.argv[1]), Path(sys.argv[2])
 catalog = json.load(open(src / "scenes.json"))
-scenes = catalog["scenes"] if isinstance(catalog, dict) else catalog
+# A scene marked "local" stays on the PC until it is approved for the public site.
+for sc in catalog["scenes"]:
+    if sc.get("local"):
+        (out / "thumbs" / f"{sc['id']}.webp").unlink(missing_ok=True)
+catalog["scenes"] = scenes = [sc for sc in catalog["scenes"] if not sc.get("local")]
+json.dump(catalog, open(out / "scenes.json", "w"), indent=2)
 # Receptor components are loaded inside the T cell, outside the scene selector.
 if any(sc["id"] == "tcell" for sc in scenes):
     scenes = scenes + [{"path": name} for name in ("tcr", "tcr6", "contact")]
+# A cell measured in more than one state (the colon cell) keeps one folder per state.
+scenes = scenes + [{"path": st["path"]} for sc in scenes for st in sc.get("states", []) if st["path"] != sc["path"]]
 for sc in scenes:
     a, b = src / sc["path"], out / sc["path"]
     b.mkdir(parents=True, exist_ok=True)
@@ -28,9 +36,14 @@ for sc in scenes:
     json.dump(d, open(b / "scene.json", "w"), separators=(",", ":"))
     for f in [d["files"]["shapes"], d["files"]["instances"]] + [l["file"] for l in d["lods"]] + [t["file"] for t in (d.get("templates") or {}).values() if t.get("file")]:
         shutil.copy(a / f, b / f)
+    for name in ("backbone.json", "backbone.bin"):  # ribbons and tubes (scripts/build_backbones.py)
+        if (a / name).exists():
+            shutil.copy(a / name, b / name)
     if (a / "pathways.json").exists():  # Reactome pathway map (optional)
         shutil.copy(a / "pathways.json", b / "pathways.json")
 PY
+# the page of real data behind each cell, public cells only
+python3 "$ROOT/scripts/build_evidence.py" --public "$OUT"
 # mark the public edition before viewer.js loads
 python3 - "$OUT/index.html" <<'PY'
 import sys

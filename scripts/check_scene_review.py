@@ -1,9 +1,15 @@
 """Save visual review frames against a running local viewer. Requires Playwright Chromium."""
 from pathlib import Path
+import json
+import os
 import sys
 from playwright.sync_api import sync_playwright
 
 # Step WebGL explicitly to capture settled views without waiting for animated flights.
+# The viewer under test. HOLOCYTE_PORT lets a second working copy be checked on its own port,
+# against its own files: start that copy's server with PORT=<n> python3 scripts/render_server.py.
+VIEWER_URL = f"http://127.0.0.1:{os.environ.get('HOLOCYTE_PORT', '8765')}"
+
 INIT = """const raf = window.requestAnimationFrame.bind(window);
 window.requestAnimationFrame = f => {
   if (f.name !== 'frame') return raf(f);
@@ -22,13 +28,19 @@ DRAW = """() => {
 }"""
 
 
+def all_cells():
+    """Every cell that is built, so a new one is checked without editing each script."""
+    viewer = Path(__file__).resolve().parents[1] / 'viewer'
+    return [s['id'] for s in json.loads((viewer / 'scenes.json').read_text())['scenes'] if (viewer / s['path'] / 'scene.json').is_file()]
+
+
 def review(browser, out, cell, size):
     width, height = size
     page = browser.new_page(viewport=dict(width=width, height=height))
     errors = []
     page.on('pageerror', lambda e: (print(e,flush=True), errors.append(str(e))))
     page.add_init_script(INIT)
-    page.goto(f'http://127.0.0.1:8765/?notour=1&ui=advanced&q=low&style=realistic#{cell}')
+    page.goto(f'{VIEWER_URL}/?notour=1&ui=advanced&q=low&style=realistic#{cell}')
     page.wait_for_function('!!window.cellviewer?.sceneObj && !!window.reviewFrame', timeout=90000)
     page.evaluate('window.c=cellviewer; void 0')
 
@@ -75,9 +87,13 @@ def review(browser, out, cell, size):
         assert not errors and page.evaluate("c.S.colorMode==='compartment'"),errors
         page.close()
         return
+    # An authored scene names the surroundings it was drawn in. A cell packed from measurements
+    # (the T cell, the colon cell) has a whole-cell context instead and may have no neighbors drawn.
+    authored = page.evaluate('!c.scene.ctx')
     if cell != 'tcell':
         assert page.evaluate('!c.scene.resTex && !btnFocusBox.disabled')
-        assert page.evaluate('!!c.scene.json.environment && surroundings.options.length>1')
+        if authored:
+            assert page.evaluate('!!c.scene.json.environment && surroundings.options.length>1')
         page.evaluate("c.preset('whole',true)")
     capture('whole' if cell != 'tcell' else 'split')
     assert page.evaluate("""()=>{
@@ -100,7 +116,15 @@ def review(browser, out, cell, size):
         assert page.evaluate("c.scene.types.filter(t=>t.compartment==='Target cell').length>20")
         assert page.evaluate("c.scene.json.membranes.some(m=>m.targetAnchor)")
     else:
-        assert page.evaluate('c.scene.neighbors?.count>0 && !c.S.clip')
+        # A cell that offers surroundings must build them. An authored scene opens on its own; a
+        # packed cell opens alone, so the first real choice is asked for here.
+        if page.evaluate('surroundings.options.length>1'):
+            page.evaluate('''()=>{ if (surroundings.value === 'none') {
+              surroundings.selectedIndex = 1; surroundings.dispatchEvent(new Event('change')); } }''')
+            page.evaluate(DRAW)
+            assert page.evaluate('c.scene.neighbors?.count>0'), (cell, 'no neighbors drawn')
+            page.evaluate('''()=>{ surroundings.value='none'; surroundings.dispatchEvent(new Event('change')); }''')
+        assert page.evaluate('!c.S.clip')
         # Check actual branch and filament extents, including lens shift.
         assert page.evaluate("""()=>{
             const {F,cam,scene:s}=c, ty=Math.tan(cam.fov/2)*(1-Math.abs(F.shiftY));
@@ -136,7 +160,12 @@ def review(browser, out, cell, size):
           c.ctStart();c.CT.paused=true;
         }""")
         n=page.evaluate('c.CT.stops.length')
-        assert n==page.evaluate('c.scene.json.views.length')
+        # An authored scene lists its stops in the file. A packed cell builds them from its own
+        # geometry, so there is nothing to compare against; the cameras below are still checked.
+        if page.evaluate('!!c.scene.json.views'):
+            assert n==page.evaluate('c.scene.json.views.length')
+        else:
+            assert n>2, n
         for i in range(n):
             page.evaluate("""i=>{
               c.ctGo(i);
@@ -162,7 +191,14 @@ def review(browser, out, cell, size):
         }""")
         capture('focus')
         assert page.evaluate('c.FB.ready && c.FB.spheres>0'), (cell, size, 'empty focus')
-        target={'ecoli':[185,158,0],'neuron':[-14500,14500,0],'plant':[12720,-4300,0]}[cell]
+        # The cytosol tile and its assembly controls belong to the authored cells. A packed cell
+        # carries its own molecules everywhere, so there is no tile to filter.
+        target={'ecoli':[185,158,0],'neuron':[-14500,14500,0],'plant':[12720,-4300,0]}.get(cell)
+        if target is None:
+            assert not errors, errors
+            print(cell, width, 'passed', flush=True)
+            page.close()
+            return
         page.evaluate('p=>{c.clearFocusBox();Object.assign(c.cam,{target:p,dist:165,anim:null});}',target)
         capture('cytoplasm')
         assert page.evaluate('c.scene.n > c.scene.json.counts.instances + 500'), (cell, 'no local detail')

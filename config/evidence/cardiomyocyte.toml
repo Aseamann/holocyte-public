@@ -1,0 +1,136 @@
+# Evidence page. See docs/EVIDENCE.md for the fields.
+title = "The data behind the heart muscle cell"
+short = "Muscle filaments in a honeycomb, at the measured spacing."
+lede = "The filament pattern, the share of the cell each part takes and the size of its tunnels come from measurements. The cell's outline and the path of each part are drawn."
+checked = "December 24, 2026"
+cover = ["em_lattice.jpg", "model_lattice.jpg"]
+not_measured = [
+  ["The outline.", "A plain rod 100 µm long, a typical size. Real heart cells are stepped and branched."],
+  ["Where things run.", "The rows of muscle, the path of each T-tubule, its openings and the place of each droplet are drawn."],
+  ["The fat in the droplets.", "Every molecule is triolein, a common fat, at the density of the liquid. The real mix in a heart cell is not known here, and how the tails bend is modeled."],
+  ["T-tubules along the cell.", "The human scan saw some. The model has only the ones that run across."],
+  ["The calcium stores beside the T-tubules.", "These sacs trigger each beat. They are not built yet."],
+  ["The folds inside the most detailed mitochondrion.", "Real ones are folded inside. This one is not yet."],
+  ["The ends of the cell.", "The joints to its neighbors are missing, and so is the second nucleus that some adult heart cells have."],
+]
+
+[[section]]
+heading = "Inside the muscle"
+text = ["Heart muscle pulls with two kinds of filament. Seen end on, thick ones stand in a honeycomb pattern with thin ones between them."]
+note = ["Both pictures are 178 nm across. The scan is of heart cells from newborn rats, averaged over 241 nm of filament length."]
+[[section.pair]]
+real = "em_lattice.jpg"
+real_alt = "Gray microscopy image with dark dots in a honeycomb pattern"
+real_text = "A frozen heart cell, looking down the filaments. The large dark dots are thick filaments."
+model = "model_lattice.jpg"
+model_alt = "Model with red thick filaments and gold thin filaments in the same pattern"
+model_text = "Thick filaments in red, thin ones in gold. Blue and purple proteins fill the space between them."
+
+[[section]]
+heading = "The spacing, measured again"
+text = ["The distance between thick filaments was measured again for Holocyte from the raw scan behind the published paper."]
+stats = [["44.0 nm", "measured again, averaged over 119 neighboring pairs"], ["45.1 nm", "in the paper, and in the model"]]
+note = ["Single pairs vary by 4.4 nm. Only pairs 34 to 58 nm apart were counted, and some filaments appear in more than one of the stretches measured."]
+[[section.figure]]
+image = "em_unit.jpg"
+kind = "real"
+alt = "Average of 54 triangles: three black dots with a gray spot in the middle"
+text = "54 triangles of thick filaments laid on top of each other. The faint gray spot in the middle is where the model puts its thin filament. The average was made symmetric, so its evenness is not a finding."
+[[section.figure]]
+image = "em_slice.jpg"
+kind = "real"
+alt = "Slice along the filaments with a mitochondrion at the upper left"
+text = "The same scan from the side, 1.27 µm across. Filaments run top to bottom, and a mitochondrion with its double membrane sits at the upper left."
+
+[[section]]
+heading = "Across the cell"
+text = ["From farther out, the filaments become bundles with mitochondria in the corners between them."]
+note = ["Both pictures are about 10.8 µm across. The scan is one slice of the left ventricle of an adult guinea pig. The model was not built from it."]
+differ = ["The model is too tidy. Real bundles vary in size and run together, and real mitochondria are squeezed into odd shapes and crowd in groups."]
+[[section.pair]]
+real = "em_cell.jpg"
+real_alt = "Electron microscopy of heart muscle, gray bundles with dark mitochondria"
+real_text = "Gray areas are muscle bundles, dark shapes are mitochondria, and a nucleus runs down the right side."
+model = "model_cell.jpg"
+model_alt = "Cut through the model with red bundles, pink mitochondria and yellow fat droplets"
+model_text = "Muscle in red, mitochondria in pink, fat droplets in yellow, and the open space at the end of the nucleus in blue."
+
+[[section]]
+heading = "The tunnels and the fat"
+text = [
+  "The outer membrane dives into the cell as T-tubules, which carry each heartbeat's signal inward. Their size comes from a 3D scan of one human heart that was not failing.",
+  "Most numbers in this table were set to match, so their agreement proves nothing. The spacing of the tunnels was left free and landed within a tenth of the measured value.",
+]
+head = ["", "Human heart", "Model", "How the model got it"]
+rows = [
+  ["T-tubule width", "317 ± 24 nm", "317 nm", "Set to match"],
+  ["T-tubules, share of the cell", "1.8%", "1.8%", "Set to match"],
+  ["Fat droplets, share of the cell", "1.9%", "1.9%", "Set to match"],
+  ["<strong>Halfway between two T-tubules</strong>", "1.25 µm", "1.35 µm", "Left free"],
+  ["T-tubule path over straight distance", "1.04", "1.01", "Left free. A little too straight"],
+  ["Muscle, share of the cell", "59%", "50%", "Too low in the model"],
+  ["Mitochondria, share of the cell", "23% to 28%", "20%", "Too low in the model"],
+]
+[[section.figure]]
+image = "model_mouth.jpg"
+kind = "model"
+alt = "Model of a T-tubule opening at the cell surface, cut in half"
+text = "One T-tubule, cut in half where it opens at the surface. The picture is 900 nm across."
+[[section.figure]]
+image = "model_drop.jpg"
+kind = "model"
+alt = "Model of a yellow lipid droplet beside a mitochondrion"
+text = "A fat droplet beside a mitochondrion, the place where its fuel is burned."
+[[section.figure]]
+image = "model_fat.jpg"
+kind = "model"
+alt = "Model of gold fat molecules packed inside a droplet, with its thin coat at the right"
+text = "The edge of the same droplet, about 25 nm across. The gold chains are fat molecules, with oxygen in red."
+
+[[section]]
+heading = "The proteins"
+text = ["Protein amounts combine published measurements of human heart tissue. A piece of heart also holds blood, vessels, fat and nerves, so proteins of those tissues were taken out by name. The heart's calcium channel is too rare for those methods, and its number comes from drug binding on rabbit heart cells."]
+
+[[source]]
+text = "The filaments, EMD-12572, from Burbaum et al. 2021, Nature Communications:"
+name = "Electron Microscopy Data Bank"
+url = "https://www.ebi.ac.uk/emdb/EMD-12572"
+license = "Free to reuse with credit"
+[[source]]
+text = "The slice across the muscle, EMPIAR-10150:"
+name = "EMPIAR"
+url = "https://www.ebi.ac.uk/empiar/EMPIAR-10150/"
+license = "CC0"
+[[source]]
+text = "T-tubules, droplets and 28% mitochondria:"
+name = "Sulkin et al. 2014"
+url = "https://doi.org/10.1016/j.jsb.2014.08.005"
+license = "Cited, no picture used"
+[[source]]
+text = "The density and formula of the fat, triolein:"
+name = "Wikipedia"
+url = "https://en.wikipedia.org/wiki/Triolein"
+license = "Cited, no picture used"
+[[source]]
+text = "Muscle and 23% mitochondria, from biopsies:"
+name = "Schaper et al. 1985"
+url = "https://doi.org/10.1161/01.res.56.3.377"
+license = "Cited, no picture used"
+[[source]]
+text = "The calcium channel:"
+name = "Lew et al. 1991"
+url = "https://doi.org/10.1161/01.res.69.4.1139"
+license = "Cited, no picture used"
+[[source]]
+text = "Protein amounts, human heart:"
+name = "PaxDb"
+url = "https://pax-db.org/"
+license = "Numbers used with credit"
+
+[[view]]
+out = "model_drop.jpg"
+js = "document.querySelector('[data-stop=fat]').click(); setTimeout(() => { cellviewer.cam.dist = 560; }, 3000)"
+
+[[view]]
+out = "model_fat.jpg"
+js = "document.querySelector('[data-stop=fatmol]').click()"

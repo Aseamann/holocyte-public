@@ -1,4 +1,5 @@
 # Human red blood cell (erythrocyte): a region at the cell edge.
+# After build_scene.py, run scripts/build_bloodtypes.py: it adds the sugar chains that carry the blood type.
 #
 # The red cell is the one human cell we can hope to model essentially completely: no nucleus, no
 # mitochondria, no ER or Golgi, and one protein (hemoglobin) at about 97% of the cytosolic protein mass.
@@ -62,6 +63,7 @@ mode = "generic_per_site"
 id = "hemoglobin"
 name = "Hemoglobin A (alpha2 beta2)"
 pdb = "1HHO"
+assembly = true               # the entry stores one alpha-beta pair; symmetry gives the other
 compartment = "cytosol"
 members_genes = ["HBA1", "HBA2", "HBB"]
 copies = 280000000

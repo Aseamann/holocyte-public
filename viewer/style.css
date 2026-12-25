@@ -95,7 +95,7 @@ body.noui #hud, body.noui #panel, body.noui #panelToggle, body.noui #ver { displ
 @media (max-width: 700px) {
   #hud { max-width: calc(100vw - 110px); }
   #stats { font-size: 12px; }
-  #panel { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 58vh; border-radius: 14px 14px 0 0;
+  #panel { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 46vh; max-height: calc(var(--sheet,.46)*100dvh); border-radius: 14px 14px 0 0;
     padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
 }
 
@@ -127,6 +127,34 @@ button.on { outline: 2px solid #f2c94c; outline-offset: 1px; }
 #renderView .rvbar a { color: #f2c94c; }
 #renderView img { flex: 1; min-height: 0; object-fit: contain; width: 100%; }
 #renderSec[hidden] { display: none; }
+#treatList button { display: block; width: 100%; text-align: left; background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.09); border-radius: 8px; padding: 7px 9px; margin-bottom: 5px;
+  color: inherit; font: inherit; cursor: pointer; }
+#treatList button:hover { background: rgba(255,255,255,.1); }
+#treatList button[disabled] { opacity: .6; cursor: default; }
+#treatList .d { font-weight: 650; }
+#treatList .t { float: right; color: #f2c94c; font-size: 11.5px; }
+#treatList small { display: block; color: #9fa9bb; font-size: 11.5px; margin-top: 2px; }
+#changedList { max-height: 320px; overflow: auto; margin-top: 8px; }
+#changedList button { display: block; width: 100%; text-align: left; background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.09); border-radius: 8px; padding: 6px 8px; margin-bottom: 4px;
+  color: inherit; font: inherit; cursor: pointer; }
+#changedList button:hover { background: rgba(255,255,255,.1); }
+#changedList .g { font-weight: 650; }
+#changedList .n { float: right; font-variant-numeric: tabular-nums; }
+#changedList .up { color: #f2a94c; }
+#changedList .down { color: #7fb5f0; }
+#changedList small { display: block; color: #9fa9bb; font-size: 11.5px; }
+/* The HUD above is click-through, so this row has to take its clicks back. */
+#stateRow { display: flex; gap: 4px; margin-top: 6px; pointer-events: auto; background: rgba(8, 12, 24, .72); border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 999px; padding: 3px; width: fit-content; }
+#stateRow[hidden] { display:none; }
+#stateRow button { font: 600 12.5px/1 system-ui, -apple-system, Segoe UI, sans-serif; color: #cfd7e6; background: none;
+  border: 0; border-radius: 999px; padding: 6px 12px; cursor: pointer; white-space: nowrap; }
+#stateRow span { align-self: center; padding: 0 4px 0 10px; font: 600 12px/1 system-ui, -apple-system, Segoe UI, sans-serif; color: #9fa9bb; white-space: nowrap; }
+#stateRow button:hover { color: #fff; }
+#stateRow button[aria-pressed="true"] { background: #f2c94c; color: #11141c; }
+#stateRow button:disabled { opacity: .55; cursor: progress; }
 #labels { position: fixed; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; }
 #labels .tag3d { position: absolute; left: 0; top: 0; pointer-events: auto; cursor: pointer; white-space: nowrap;
   font: 500 12.5px/1 system-ui, -apple-system, Segoe UI, sans-serif; color: #eef2fb; padding: 5px 8px;
@@ -136,6 +164,7 @@ button.on { outline: 2px solid #f2c94c; outline-offset: 1px; }
 #labels .tag3d.sel { border-color: #f2c94c; color: #fff; }
 #lblSvg { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
 #lblSvg line { stroke: rgba(238, 242, 251, .7); stroke-width: 1; }
+#lblSvg line.strip { stroke: rgba(255, 255, 255, .85); stroke-width: 1.6; stroke-dasharray: 7 6; }
 #lblSvg circle { fill: #f2c94c; }
 body.noui #labels, body.noui #lblSvg { display: none; }
 @media (prefers-reduced-motion: reduce) { #labels .tag3d { transition: none; } }
@@ -331,6 +360,8 @@ body.noui #streamBar { display: none; }
 .viewGroup button[aria-pressed="true"] { background: #204442; border-color: var(--accent); color: #e5fffa; }
 #infectionLabels[aria-pressed="true"], #landmarks button[aria-pressed="true"] { background: #204442; border-color: var(--accent); color: #e5fffa; }
 #landmarkNote { line-height: 1.45; margin: 8px 0; }
+.fact, #ctour p.fact { font-size: 12px; line-height: 1.45; margin: 0 0 8px; padding-left: 9px; border-left: 2px solid rgba(244,197,74,.6); color: rgba(232,236,246,.72); }
+.fact a, #landmarkNote a, #ctText a { color: #9fd0ff; }
 
 .row[hidden] { display: none; }
 #savedViews { min-width: 0; text-overflow: ellipsis; }
@@ -439,8 +470,6 @@ body:has(#panel.collapsed) #rtray.min { left:auto; right:12px; }
 #moviePC, #btnKey, #animSec details { margin-top: 10px; }
 #animSec summary { cursor: pointer; color: var(--accent); }
 @media (max-width:700px) {
-  body:has(#panel:not(.collapsed) #paneAnimate:not([hidden])) :is(#qbar,#organism) { display:none; }
-  #panel:has(#paneAnimate:not([hidden])) { max-height: 44vh; }
 }
 #endRecording { display:none; position:fixed; z-index:6; right:12px; top:10px;
   background:#572a32; border-color:#f39c94; color:#fff; }
@@ -475,7 +504,7 @@ body.simple .adv { display:none !important; }
 #cellBtn .cbname { min-width:0; flex:1; }
 #cellBtn small { display:block; color:#aebbd4; font-size:11.5px; line-height:1.2; }
 #hud #cellBtn #organism { display:block; padding:0; background:none; color:#fff; font-size:15.5px; font-weight:650; line-height:1.25;
-  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; width:auto; max-width:none; }
+  overflow:hidden; white-space:normal; width:auto; max-width:none; }
 #cellBtn .cbgo { flex:none; padding:9px 12px; border-radius:10px; background:#f2c94c; color:#171300; font-weight:650; font-size:13px; }
 #cellBtn .cbgo::after { content:''; display:inline-block; margin-left:7px; border:4.5px solid transparent; border-top-color:currentColor; transform:translateY(2.5px); }
 body.newhere #cellBtn { animation:cellHint 2.2s ease-in-out 5; }
@@ -538,6 +567,7 @@ body.walking #flegend, body.noui #route { display:none; }
 @media (max-width:700px) {
   #hud { max-width:none; right:10px; left:10px; }
   #cellBtn { width:calc(100vw - 20px); max-width:none; margin-top:12px; }
+  #hud #cellBtn #organism { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; }    /* a third line would reach the toolbar */
   #qbar { top:112px !important; right:10px !important; left:10px !important; justify-content:flex-start; flex-wrap:nowrap !important; }
   #flegend { top:156px; } #streamBar { top:106px; }
   body:not(.touring) #hud #stats { top:160px; }
@@ -547,6 +577,160 @@ body.walking #flegend, body.noui #route { display:none; }
 
 /* Toggles say on or off quietly, so the cell button is the one bright control. */
 #qbar button.on { outline:0; border-color:rgba(143,211,200,.65); background:rgba(24,52,60,.85); }
-#qbar #qTour, #qbar #qInfo { color:#fff; background:#1d4a4c; border-color:#4f9a93; font-weight:600; }
-#qbar #qTour:hover, #qbar #qInfo:hover { background:#28605f; }
+#qbar #qTour, #qbar #qInfo, #qbar #qData { color:#fff; background:#1d4a4c; border-color:#4f9a93; font-weight:600; }
+#qbar #qTour:hover, #qbar #qInfo:hover, #qbar #qData:hover { background:#28605f; }
 #qbar button[aria-pressed=false] { opacity:.75; }
+
+/* ---- shape controls, a molecule on its own, and pictures ---- */
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.seg { display:flex; margin:4px 0 8px; border:1px solid var(--line); border-radius:9px; overflow:hidden; }
+.seg button { flex:1; min-width:0; border:0; border-radius:0; background:transparent; padding:0 6px; font-size:12.5px; white-space:nowrap; }
+.seg button + button { border-left:1px solid var(--line); }
+.seg button[aria-pressed=true] { background:#1d4a4c; color:#fff; font-weight:600; }
+.seg button:disabled { opacity:.4; }
+#shapeBox { margin:10px 0 4px; padding:10px 10px 6px; border:1px solid var(--line); border-radius:11px; background:rgba(255,255,255,.025); }
+#shapeBox .row { flex-wrap:wrap; }
+#shapeBox .row .lbl { margin:0; }
+#shapeBox #shapeTint { flex:1; min-width:120px; }
+#shapeCol { width:40px; height:32px; padding:2px; }
+#qbar #qPhoto { display:inline-grid; place-items:center; width:42px; padding:0; color:#fff; }
+#shot { position:fixed; right:12px; top:56px; z-index:20; width:292px; padding:14px 14px 10px; background:var(--panel);
+  border:1px solid var(--line); border-radius:14px; backdrop-filter:blur(14px); box-shadow:0 14px 40px rgba(0,0,0,.45); }
+#shot[hidden], #picView[hidden] { display:none; }
+#shot h2 { margin:0; font-size:15px; }
+#shot .primary { background:#1d4a4c; border-color:#4f9a93; color:#fff; font-weight:600; }
+#shot #shotNote { margin:0; }
+#shotFrame { display:none; position:fixed; z-index:3; pointer-events:none; border:1.5px solid rgba(255,255,255,.75); box-shadow:0 0 0 100vmax rgba(2,5,12,.5); }
+body.framing #shotFrame { display:block; }
+#shotCover { position:fixed; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; }
+#picView { position:fixed; inset:0; z-index:60; background:rgba(3,6,14,.94); display:flex; flex-direction:column; }
+#picView .rvbar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:10px 14px; font-size:14px; }
+#picView .rvbar span { flex:1; color:rgba(220,228,245,.8); }
+#picView .btnlink { min-height:var(--tap); display:inline-flex; align-items:center; padding:0 16px; border-radius:9px; background:#1d4a4c; border:1px solid #4f9a93; color:#fff; font-weight:600; text-decoration:none; }
+#picView img { flex:1; min-height:0; object-fit:contain; width:100%; padding:0 14px 14px; box-sizing:border-box;
+  background:conic-gradient(#141b2b 25%,#0d1322 0 50%,#141b2b 0 75%,#0d1322 0) 0 0/28px 28px content-box; }
+#soloBar { display:none; position:fixed; left:50%; bottom:calc(18px + env(safe-area-inset-bottom)); translate:-50% 0; z-index:7; gap:12px; align-items:center; max-width:calc(100vw - 24px);
+  padding:8px 10px 8px 16px; background:var(--panel); border:1px solid var(--line); border-radius:14px; backdrop-filter:blur(14px); font-size:13.5px; }
+#soloBar b { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#soloBar label { display:flex; gap:7px; align-items:center; color:var(--muted); white-space:nowrap; }
+#soloBar button { white-space:nowrap; }
+body.solo #soloBar { display:flex; }
+body.solo :is(#labels,#lblSvg,#flegend,#scaleBar,#fbSvg) { display:none; }
+body.noui :is(#soloBar,#shot,#shotFrame), body.touring #shapeBox { display:none; }
+@media (max-width:700px) {
+  #shot { left:10px; right:10px; top:auto; bottom:calc(10px + env(safe-area-inset-bottom)); width:auto; }
+  #shot > .hint { display:none; }
+  #soloBar { flex-wrap:wrap; justify-content:space-between; width:calc(100vw - 24px); box-sizing:border-box; }
+  #soloBar b { flex-basis:100%; }
+  body.framing #soloBar { display:none; }
+  #qbar #qPhoto { width:40px; }
+}
+#cells #roadSec { margin-top:22px; padding-top:18px; border-top:1px solid #263a58; }
+#cells #roadSec h3 { margin:0; font:600 19px/1.3 Georgia,'Times New Roman',serif; color:#fff; }
+#cells .roadlist { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr)); gap:8px; }
+#cells .roadrow { padding:10px 12px; }
+#cells .roadrow button[aria-pressed=true] { background:#1d4a4c; border-color:#4f9a93; color:#fff; }
+#cells #roadMsg { color:#a9bad3; font-size:13px; }
+.tag { display:inline-block; margin:3px 5px 2px 0; padding:1px 8px; border-radius:99px; background:rgba(143,211,200,.13); color:#8fd3c8; font:600 11px/1.6 system-ui,sans-serif; }
+.tag.now { background:rgba(242,201,76,.16); color:#f2c94c; }
+/* Phones stack the controls: title and Panel, cell name, state switch when there is one, toolbar. */
+@media (max-width:700px) {
+  #cellBtn { margin-top:26px; }
+  #qbar { top:126px !important; }
+  #flegend { top:172px; } #streamBar { top:120px; }
+  body:not(.touring) #hud #stats { top:176px; }
+  #stateRow { width:auto; }
+  #stateRow button { flex:1; min-height:38px; }
+  #stateRow span { display:none; } #stateRow [data-blood] { padding:6px 8px; }
+  body.states #qbar { top:180px !important; }
+  body.states #flegend { top:226px; } body.states #streamBar { top:174px; }
+  body.states:not(.touring) #hud #stats { top:230px; }
+  body.touring #stateRow { display:none; }
+  body.touring #qbar { top:10px !important; }   /* the cell name is hidden then, so nothing is above it */
+}
+@media (max-width:1000px) { body.touring #stateRow:has([data-blood]) { display:none; } }   /* the longer row would meet the toolbar */
+/* Captions scroll. The buttons under them stay in reach. */
+#ctour .ctbtns, #route .ctbtns { position:sticky; bottom:0; }
+/* A phone on its side is too short to stack the legend under the cell name. */
+@media (max-height:500px) and (min-width:701px) {
+  #flegend { left:auto; right:12px; top:62px; bottom:auto; max-height:calc(100vh - 130px); }
+  body:has(#panel:not(.collapsed)) #flegend { right:332px; top:108px; max-height:calc(100vh - 176px); }   /* clear of the cell name */
+  #ctour, #route { bottom:8px; padding:10px 14px; max-height:56dvh; width:min(640px,calc(100vw - 24px)); }
+  #ctour h2, #route h2 { font-size:16px; margin:3px 0; } #ctour p { font-size:13px; margin-bottom:6px; }
+  body.touring #scaleBar { top:62px; }
+  body.touring #stateRow { display:none; }
+}
+
+/* On phones the panel is a sheet: drag its handle to any height, down to the tabs alone. */
+#panelGrip { display:none; }
+@media (max-width:700px) {
+  #panelGrip { display:grid; place-items:center; position:sticky; top:-4px; z-index:3; height:26px; margin:-4px -14px 0;
+    background:#101a2d; cursor:ns-resize; touch-action:none; }
+  #panelGrip::before { content:''; width:46px; height:5px; border-radius:3px; background:#8494b3; }
+  #panelGrip::after { content:''; position:absolute; inset:-4px 0 -8px; }   /* a taller place to grab */
+  #panelGrip:focus-visible { outline-offset:-3px; }
+  #panel.sizing { user-select:none; -webkit-user-select:none; }
+  #panel.sizing #panelGrip::before { background:var(--accent); }
+  #panelNav { top:22px; }
+  #panel { scroll-padding-top:calc(var(--tap) + 44px); overscroll-behavior:contain; }
+  #panel.peek { overflow:hidden; }
+  #panel.low #modeRow { display:none; }   /* a small sheet keeps its room for buttons */
+}
+/* A long cell name reaches under the toolbar on a tablet, so it starts below it. */
+@media (min-width:701px) and (max-width:950px) and (min-height:501px) { #cellBtn { margin-top:16px; } }
+/* Six quick buttons in one line on the narrowest phones. */
+@media (max-width:385px) {
+  #qbar { gap:3px; }
+  #qbar button { padding:0 5px; font-size:11.5px; white-space:nowrap; }
+  #qbar #qPhoto { width:32px; }
+}
+
+/* The key of a coloring that runs in two directions: the ramp with its ratios. */
+.ramp { width: 210px; max-width: 100%; margin: 2px 0 4px; }
+.ramp .ends { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; }
+.ramp .bar { height: 12px; margin: 3px 0 2px; border-radius: 3px; }
+.ramp .ticks { position: relative; height: 15px; margin: 0 12px; font-size: 11px; color: rgba(232,236,246,.8); }
+.ramp .bar { margin-left: 12px; margin-right: 12px; }
+.ramp .ticks em { position: absolute; transform: translateX(-50%); font-style: normal; white-space: nowrap; }
+
+/* Zoom bar: up is closer. The thumb says how much of the world the view shows. */
+#zoomBar { position: fixed; z-index: 3; width: 44px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  border-radius: 22px; background: rgba(10,16,30,.62); border: 1px solid rgba(255,255,255,.12); padding: 2px 0; touch-action: none; user-select: none; -webkit-user-select: none; }
+#zoomBar[hidden] { display: none; }
+#zoomBar button { flex: none; width: 40px; height: 40px; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; font: 400 22px/1 system-ui, sans-serif; color: #dfe7f5; touch-action: none; -webkit-touch-callout: none; }
+#zoomBar button:hover { background: rgba(255,255,255,.12); }
+#zoomTrack { position: relative; flex: 1; width: 44px; margin: 9px 0; cursor: ns-resize; touch-action: none; }
+#zoomTrack::before { content: ''; position: absolute; inset: -9px 0; }
+#zoomTrack i { position: absolute; left: 20px; top: 0; bottom: 0; width: 4px; border-radius: 2px; background: linear-gradient(rgba(143,211,200,.85), rgba(143,211,200,.2)); }
+#zoomThumb { position: absolute; left: 11px; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; background: #f4f7fd; box-shadow: 0 1px 6px rgba(0,0,0,.6); pointer-events: none; }
+#zoomBar.drag #zoomThumb { background: #f2c94c; }
+#zoomSay { position: absolute; right: 38px; top: 0; font: 600 12px/22px system-ui, sans-serif; color: #fff; white-space: nowrap; padding: 0 9px; border-radius: 11px; background: rgba(6,10,20,.86); opacity: 0; transition: opacity .15s; }
+#zoomBar.left #zoomSay { right: auto; left: 38px; }
+#zoomBar.drag #zoomSay, #zoomBar:hover #zoomSay, #zoomTrack:focus-visible #zoomSay { opacity: 1; }
+#zoomTrack:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 12px; }
+
+/* More picture options than a small window holds: they scroll, and the button stays in reach. */
+#shot { max-height: calc(100dvh - 76px); overflow-y: auto; box-sizing: border-box; }
+#shot > .row:last-child { position: sticky; bottom: -10px; margin: 6px -14px -10px; padding: 8px 14px 10px; background: #101a2d; }
+#shotOnly { width: 100%; margin-top: 6px; }
+#picImg.clear { background: repeating-conic-gradient(#c4c9d2 0 25%, #eef0f4 0 50%) 0 0 / 26px 26px; }
+@media (max-width:700px) { #shot { max-height: 58dvh; } #shot > .hint.keep:not([hidden]) { display: block; } }
+#flegend:has(.ramp) { max-width: 236px; }   /* the key needs its full width to be read, on a phone too */
+body:is(.noui,.touring,.walking,.framing,.fbdraw) #zoomBar { display: none; }
+/* The blood types come up with their view, so the row draws the eye once. */
+#stateRow:has([data-blood]):not([hidden]) { animation: rowIn .45s cubic-bezier(.2,1.3,.4,1), rowGlow 1.6s .3s ease-out; }
+@keyframes rowIn { from { opacity:0; transform:translateY(-10px) scale(.94); } }
+@keyframes rowGlow { 30% { box-shadow:0 0 0 4px rgba(242,201,76,.45); } }
+@media (prefers-reduced-motion:reduce) { #stateRow:has([data-blood]) { animation:none !important; } }
+@media (min-width:701px) and (max-width:1000px) { body.touring #scaleBar { top:62px; } }   /* below the toolbar, which reaches the corner here */
+/* Public site: the line that opens the cell's description. Small screens have no room for it under the cell name, so it
+   sits beside the title and opens over the rest. */
+#aboutCell > summary { padding:3px 0; }
+body.touring #aboutCell { display:none; }
+#hud:has(#aboutCell[open]) { z-index:9; }
+#aboutCell[open] { background:rgba(5,12,24,.97); max-height:calc(100dvh - 190px); overflow:auto; }
+@media (max-width:700px), (max-height:500px) {
+  #aboutCell { position:fixed; left:98px; top:8px; margin:0; max-width:none; }
+  #aboutCell[open] { left:10px; right:10px; top:8px; max-width:60ch; max-height:calc(100dvh - 16px); padding:8px 14px; font-size:14px; }
+  #aboutCell[open] > summary { position:sticky; top:-8px; padding:8px 0; background:#050c18; font-size:14px; }
+}

@@ -44,22 +44,31 @@
     <span class="cbname"><small>You are looking at</small><b id="organism">Loading</b></span>
     <span class="cbgo">Change cell</span>
   </button>
+  <div id="stateRow" role="group" aria-label="Which cell to show" hidden></div>
   <details id="aboutCell" hidden><summary>About this cell</summary><div id="aboutCellText"></div></details>
   <div id="stats" hidden></div>
 </div>
 
 <div id="qbar" role="toolbar" aria-label="Quick controls">
   <button id="qInfo" aria-haspopup="dialog">Info</button>
+  <button id="qData" title="Real scans of this cell beside the model (opens a page)">Real data</button>
   <button id="qTour" title="Guided tour of this cell">Guided tour</button>
   <button id="qLabels" class="on" aria-pressed="true" title="Labels on/off (N)">Labels</button>
+  <button id="qPhoto" aria-expanded="false" aria-controls="shot" title="Take a high-quality picture of this view (I)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.5h6.8L17 8h3a1.2 1.2 0 0 1 1.2 1.2v8.6A1.2 1.2 0 0 1 20 19H4a1.2 1.2 0 0 1-1.2-1.2V9.2A1.2 1.2 0 0 1 4 8z"/><circle cx="12" cy="13.2" r="3.6"/></svg><span class="sr">Take a picture</span></button>
   <button id="qLegend" class="on" aria-pressed="true" title="Color legend on/off">Legend</button>
 </div>
 <div id="flegend" aria-label="Color legend"></div>
+<div id="zoomBar" hidden role="group" aria-label="Zoom">
+  <button id="zoomIn" aria-label="Zoom in" title="Zoom in (hold to keep going)">+</button>
+  <div id="zoomTrack" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Zoom" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Drag to zoom in or out"><i></i><b id="zoomThumb"><span id="zoomSay"></span></b></div>
+  <button id="zoomOut" aria-label="Zoom out" title="Zoom out (hold to keep going)">&minus;</button>
+</div>
 <div id="streamBar" role="progressbar" aria-label="Preparing view" aria-hidden="true"><i></i></div>
 <button id="panelToggle" class="iconbtn" aria-expanded="true" aria-controls="panel" title="Show or hide the panel">Panel</button>
 
 <button id="endRecording">Stop recording</button>
 <aside id="panel" aria-label="Viewer controls">
+  <div id="panelGrip" role="slider" tabindex="0" aria-label="Panel height" aria-orientation="vertical" aria-valuemin="10" aria-valuemax="80" aria-valuenow="46" title="Drag to resize the panel. Tap for the next size."></div>
   <div id="modeRow" role="group" aria-label="How much to show">
     <button data-mode="normal" aria-pressed="true" title="Everyday words and the main controls">Normal</button>
     <button data-mode="advanced" aria-pressed="false" title="Technical captions, evidence and every control">Advanced</button>
@@ -87,6 +96,7 @@
     <div class="row wrap viewGroup" id="goRow" aria-label="Cellular compartments" hidden></div>
     <div class="row wrap viewGroup" id="landmarks" aria-label="Featured views"></div>
     <p class="hint" id="landmarkNote" hidden></p>
+    <p class="hint fact" id="landmarkFact" hidden></p>
     <label class="lbl" for="surroundings">3D surroundings</label>
     <select id="surroundings"><option value="none">Cell alone</option></select>
     <div class="row wrap" id="vesselTools" hidden>
@@ -135,10 +145,6 @@
   <section>
     <h3>Scene</h3>
     <select id="sceneSel" aria-label="Scene" hidden></select>
-    <div id="roadSec" hidden>
-      <p class="hint">Being built next. Tell us which you want and it moves up the queue.</p>
-      <div id="roadList" class="roadlist"></div>
-    </div>
     <div class="row wrap">
       <label class="filebtn adv">Open files<input type="file" id="fileInput" multiple accept=".json,.bin"></label>
       <label class="filebtn adv">Open folder<input type="file" id="dirInput" webkitdirectory multiple></label>
@@ -160,9 +166,53 @@
     <input id="search" type="search" placeholder="Name, gene or UniProt" autocomplete="off" spellcheck="false">
     <div id="results" role="listbox"></div>
   </section>
+  <section id="changed" hidden>
+    <h3>What changed</h3>
+    <p id="changedNote" class="hint"></p>
+    <div class="row wrap" id="changedSort" role="group" aria-label="Sort the list">
+      <button data-sort="up" aria-pressed="true">Most gained</button>
+      <button data-sort="down" aria-pressed="false">Most lost</button>
+      <button data-sort="big" aria-pressed="false">Most copies</button>
+    </div>
+    <div id="changedList" role="listbox"></div>
+  </section>
+  <section id="treatment" hidden>
+    <h3>What treatment aims at</h3>
+    <p id="treatNote" class="hint"></p>
+    <div id="treatList"></div>
+  </section>
   <section id="info" hidden>
     <div class="row between"><h2 id="infoName"></h2><button id="infoClose" class="iconbtn small" title="Clear selection">Clear</button></div>
     <p id="infoFn" class="fn" hidden></p>
+    <div id="shapeBox" hidden>
+      <div class="lbl">Shape</div>
+      <div class="seg" role="group" aria-label="Shape of this molecule">
+        <button data-shape="beads" title="One ball per residue">Beads</button>
+        <button data-shape="cartoon" title="Helices as ribbons, strands as arrows">Cartoon</button>
+        <button data-shape="tube" title="A tube along the backbone">Tube</button>
+        <button data-shape="surface" title="A smooth skin over the residues">Surface</button>
+      </div>
+      <div class="row">
+        <label class="lbl" for="shapeTint">Color</label>
+        <select id="shapeTint">
+          <option value="scene">As in the scene</option>
+          <option value="chain">Each chain</option>
+          <option value="along">Start to end of the chain</option>
+          <option value="fold">Helices and strands</option>
+          <option value="pick">One color</option>
+        </select>
+        <input type="color" id="shapeCol" value="#f2a65a" aria-label="Pick a color" hidden>
+      </div>
+      <div class="seg" id="shapeScope" role="group" aria-label="Which copies change">
+        <button data-scope="one">Only this one</button>
+        <button data-scope="all">Every copy</button>
+      </div>
+      <div class="row">
+        <button id="btnAlone" title="Hide everything else and turn this molecule in your hand">Show it alone</button>
+        <button id="btnPicture">Take a picture</button>
+        <button id="shapeReset">Undo changes</button>
+      </div>
+    </div>
     <div id="infoRoutes" hidden></div>
     <dl id="infoList"></dl>
     <div class="row">
@@ -219,9 +269,16 @@
       <option value="compartment">By compartment</option>
       <option value="confidence">By structure confidence</option>
       <option value="category">By functional class</option>
+      <option value="change" hidden>By change, healthy to cancer</option>
     </select>
     <div id="legend"></div>
     </div>
+    <label class="lbl" for="allShape">Protein shape</label>
+    <select id="allShape">
+      <option value="beads" selected>Beads, one per residue</option>
+      <option value="cartoon">Cartoon ribbons</option>
+      <option value="tube">Backbone tubes</option>
+    </select>
     <label class="lbl" for="styleSel">Style</label>
     <select id="styleSel" aria-label="Art style">
       <option value="goodsell" selected>Goodsell-inspired</option>
@@ -277,7 +334,7 @@
       </select>
     </div>
     <select id="quality" aria-label="Quality">
-      <option value="low">Quality: low (mobile)</option>
+      <option value="low">Quality: low</option>
       <option value="medium">Quality: medium</option>
       <option value="high">Quality: high</option>
       <option value="ultra">Quality: ultra</option>
@@ -370,6 +427,7 @@
   <h2 id="aboutTitle">From a molecule to a cell</h2>
   <p>A microscope shows the shape of a cell. How do we fill it with millions of molecules? Holocyte brings together measurements from many experiments. The result is one possible arrangement.</p>
   <p id="shapeCredit" hidden></p>
+  <p id="dataRow"><a id="dataLink" target="_blank" rel="noopener" href="evidence/index.html">See the real data behind this cell</a> · <a href="evidence/index.html">Data behind every cell</a></p>
   <div class="sources">
     <article><a href="https://www.rcsb.org/">Protein Data Bank ↗</a><p>Experiments reveal how atoms fit together. Look for a four-character entry such as 7PHR. Missing loops and flexible tails can leave gaps.</p></article>
     <article><a href="https://www.uniprot.org/">UniProt ↗</a><p>Protein names, sequences and annotations help us decide which side of a membrane a domain faces and where sugars attach.</p></article>
@@ -415,6 +473,7 @@
       <tr><th>Brownian motion</th><td>M</td><td>Free molecules drift, linked parts move together and anchors stay fixed.</td></tr>
       <tr><th>Hide interface</th><td>H</td><td>Hide UI, then tap the top-left corner</td></tr>
       <tr><th>Focus box</th><td>B, then drag a rectangle; Esc clears</td><td>Focus box button, then drag</td></tr>
+      <tr><th>Take a picture</th><td>I, or the camera button</td><td>Camera button</td></tr>
       <tr><th>Labels</th><td>N on/off, L cycles label modes</td><td>Labels menu</td></tr>
       <tr><th>Animation</th><td>P plays a journey, K adds a custom key</td><td>Animate → Record</td></tr>
       <tr><th>Glycans on/off</th><td>G</td><td>Glycans checkbox</td></tr>
@@ -427,6 +486,43 @@
 <div id="renderView" hidden>
   <div class="rvbar"><span id="rvInfo"></span><a id="rvOpen" target="_blank" rel="noopener">Open full size</a><button id="rvClose" class="iconbtn small">Close</button></div>
   <img id="rvImg" alt="Rendered view">
+</div>
+<div id="soloBar" role="toolbar" aria-label="Molecule shown alone">
+  <b id="soloName"></b>
+  <label>Background <select id="soloBg"><option value="scene">Dark</option><option value="white">White</option><option value="clear">None (transparent picture)</option></select></label>
+  <button id="soloBack">Back to the cell</button>
+</div>
+<div id="shotFrame" aria-hidden="true"></div>
+<div id="shot" hidden role="dialog" aria-labelledby="shotTitle">
+  <div class="row between"><h2 id="shotTitle">Take a picture</h2><button id="shotClose" class="iconbtn small">Close</button></div>
+  <p class="hint">Move the view until it looks right. The picture is drawn on this device at full detail.</p>
+  <div class="lbl">Frame</div>
+  <div class="seg" role="group" aria-label="Picture frame">
+    <button data-ratio="view">Screen</button><button data-ratio="square">Square</button><button data-ratio="wide">Wide</button><button data-ratio="tall">Tall</button>
+  </div>
+  <div class="lbl">Size <span id="shotSize" class="opt"></span></div>
+  <div class="seg" role="group" aria-label="Picture size">
+    <button data-long="1920">HD</button><button data-long="2560">Large</button><button data-long="3840">4K</button><button data-long="7680">8K</button>
+  </div>
+  <div class="lbl">Background</div>
+  <div class="seg three" role="group" aria-label="Picture background">
+    <button data-bg="scene">Dark</button><button data-bg="white">White</button><button data-bg="clear">Transparent</button>
+  </div>
+  <p class="hint keep" id="shotBgNote" hidden>The checkerboard will be see-through. Zoom out or cut away until some of it shows.</p>
+  <div class="lbl">File</div>
+  <div class="seg two" role="group" aria-label="Picture file type">
+    <button data-type="png">PNG, best quality</button><button data-type="jpeg">JPEG, smaller</button>
+  </div>
+  <label class="chk" title="Draws far more proteins in detail instead of as simple balls, and cuts none in half. Takes longer."><input type="checkbox" id="shotFull"> Full proteins, none cut or simplified (slower)</label>
+  <label class="chk"><input type="checkbox" id="shotFog" checked> Haze in the distance</label>
+  <label class="chk"><input type="checkbox" id="shotLabels"> Labels</label>
+  <label class="chk"><input type="checkbox" id="shotScale" checked> Name and scale bar</label>
+  <button id="shotOnly" hidden>Only the selected molecule</button>
+  <div class="row"><button id="shotGo" class="primary">Take the picture</button><span id="shotNote" class="hint" role="status"></span></div>
+</div>
+<div id="picView" hidden role="dialog" aria-modal="true" aria-label="Your picture">
+  <div class="rvbar"><span id="picInfo"></span><button id="picShare" class="small" hidden>Share</button><button id="picCopy" class="small">Copy</button><a id="picSave" class="btnlink">Save</a><button id="picClose" class="iconbtn small">Close</button></div>
+  <img id="picImg" alt="The picture you just took">
 </div>
 <div id="labels" aria-live="off"></div>
 <svg id="lblSvg" aria-hidden="true"></svg>
@@ -479,6 +575,7 @@
   <div class="ctstep" id="ctStep"></div>
   <h2 id="ctTitle"></h2>
   <p id="ctText"></p>
+  <p id="ctFact" class="fact" hidden></p>
   <div id="ctSize" class="ctsize"></div>
   <div class="ctbar"><i id="ctProg"></i></div>
   <div class="ctbtns"><button id="ctPrev" aria-label="Previous stop">Back</button><button id="ctPlay">Pause</button><button id="ctNext">Next</button><button id="ctExit" class="ghost">End tour</button></div>
@@ -497,6 +594,12 @@
   <div class="row between"><h2 id="cellsTitle">Choose a cell</h2><button class="cellclose">Close</button></div>
   <p>Each one is built from real molecules. Some parts are measured and some are drawn. Info tells you which.</p>
   <div id="cellGrid"></div>
+  <section id="roadSec" hidden>
+    <h3>What should we build next?</h3>
+    <p>Back the ones you want. Each visitor counts once, and the busiest move up the queue.</p>
+    <div id="roadList" class="roadlist"></div>
+    <div class="row"><button id="roadAdd" hidden>Suggest another cell</button><span id="roadMsg" role="status"></span></div>
+  </section>
 </dialog>
 <div id="scaleBar" hidden title="Scale at the orbit center"></div>
 <div id="ver" title="Viewer version and scene build date"></div>

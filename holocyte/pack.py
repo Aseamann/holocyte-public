@@ -207,11 +207,13 @@ def pack_dna(cap: Capsule, n_seg: int, seg_len: float, rnd: random.Random, grid:
 
 # ---------------------------------------------------------------- main packing
 def pack(types: list[dict], cell: dict, seed: int = 1, dna_segments: int = 0,
-         dna_seg_len: float = 10.2, dna_type: int | None = None, log=print) -> tuple[list[tuple], dict]:
+         dna_seg_len: float = 10.2, dna_type: int | None = None, log=print, envelope=None) -> tuple[list[tuple], dict]:
     """types: [{"id", "compartment", "copies", "r_eff", "radius", "frame"}].
 
     Returns (instances [(x, y, z, qx, qy, qz, qw, type_id)], stats).
     """
+    outside = envelope.compartments if envelope else ()     # packed by the envelope, not here
+    types, every = [t for t in types if t["compartment"] not in outside], types
     rnd = random.Random(seed)
     cap = Capsule(cell["radius"], cell["length"])
     thick = cell["membrane_thickness"]
@@ -311,5 +313,7 @@ def pack(types: list[dict], cell: dict, seed: int = 1, dna_segments: int = 0,
                 break
         if (k + 1) % 20000 == 0:
             log(f"  {k + 1}/{len(todo)}")
+    if envelope:
+        envelope.pack(every, inst, grid, rnd, stats)
     inst.sort(key=lambda i: i[7])
     return inst, {k: {"placed": v[0], "requested": v[1]} for k, v in stats.items()}

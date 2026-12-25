@@ -22,13 +22,37 @@ from . import predict
 from .http import CachedClient
 from .sources import alphafold, paxdb, pdb
 
+
+def read_copies_table(path: Path) -> tuple[dict, dict]:
+    """Copies per cell measured for one cell state, keyed by every accession a row names.
+
+    The file is written by scripts/measure_colon_proteome.py: gene, accessions, share of protein
+    mass in ppm, copies per cell. Its gene names are the source's own and may be old aliases, so
+    only the accessions are used to match; the build takes the gene name from UniProt.
+    """
+    rows, head = {}, {"source": "", "method": "", "file": path.name, "order": []}
+    for line in path.read_text().splitlines():
+        if line.startswith("#"):
+            k, _, v = line[1:].partition(":")
+            head[k.strip()] = v.strip()
+            continue
+        f = line.split("\t")
+        if len(f) < 4 or f[0] == "gene":
+            continue
+        accs = [a.strip() for a in f[1].split(";") if a.strip()]
+        rec = {"ppm": float(f[2]), "copies": float(f[3]), "gene": f[0], "accessions": accs}
+        head["order"].append(accs)
+        for acc in accs:
+            rows.setdefault(acc, rec)
+    return rows, head
+
 UNIPROT_FIELDS = ("accession,id,gene_primary,protein_name,length,mass,sequence,cc_subcellular_location,"
                   "ft_transmem,ft_topo_dom,ft_signal,ft_lipid,ft_carbohyd,ft_transit,keyword,xref_string,"
                   "xref_pdb,reviewed")
 REGION_COMPARTMENTS = ("extracellular", "plasma_membrane", "cortex", "cytosol", "er_membrane", "er_lumen",
                        "mito_outer_membrane", "mito_ims", "mito_inner_membrane", "mito_matrix", "nucleus",
-                       "granule", "golgi")
-MEMBRANES = ("plasma_membrane", "er_membrane", "mito_outer_membrane", "mito_inner_membrane")
+                       "granule", "golgi", "dense", "z_disk", "m_band", "granule_membrane")
+MEMBRANES = ("plasma_membrane", "er_membrane", "mito_outer_membrane", "mito_inner_membrane", "dense", "granule_membrane")
 
 
 # ---------------------------------------------------------------- UniProt TSV
@@ -57,7 +81,9 @@ def _spans(text: str, tag: str) -> list[list]:
 def parse_row(r: dict) -> dict:
     g = lambda k: r.get(k, "")  # noqa: E731
     loc_text = g("Subcellular location [CC]")
-    locs = re.findall(r"(?:SUBCELLULAR LOCATION: |\. )([A-Z][^.;{]*)", loc_text)
+    # Free-text notes name places a protein only visits, and "[Isoform 2]: " may stand before a place.
+    places = re.sub(r"Note=.*?(?=SUBCELLULAR LOCATION: |$)", "", loc_text, flags=re.S)
+    locs = re.findall(r"(?:SUBCELLULAR LOCATION: |\. )(?:\[[^\]]*\]: )?([A-Z][^.;{]*)", places)
     return {
         "accession": g("Entry"), "entry_name": g("Entry Name"), "gene": g("Gene Names (primary)").split(";")[0].strip(),
         "name": g("Protein names").split(" (")[0], "length": int(g("Length") or 0), "mass_da": int(g("Mass") or 0),
@@ -99,7 +125,7 @@ def location_to_compartment(text: str, has_tm: bool) -> str:
         if "intermembrane" in t:
             return "mito_ims"
         return "mito_inner_membrane" if has_tm else "mito_matrix"
-    if "endoplasmic reticulum" in t:
+    if "endoplasmic reticulum" in t or "sarcoplasmic reticulum" in t:
         if "lumen" in t:
             return "er_lumen"
         return "er_membrane" if has_tm or "membrane" in t else "er_lumen"
@@ -153,6 +179,17 @@ def compartment_distribution(p: dict, hpa: dict | None) -> tuple[dict, str, floa
                "er_membrane": "er_membrane", "mito_matrix": "mito_matrix", "mito_inner_membrane": "mito_inner_membrane",
                "cytosol": "cytosol", "nucleus": "nucleus", "peroxisome": "elsewhere"}.get(pr["label"], "cytosol")
         return {lab: 1.0}, "predicted from sequence: " + "; ".join(pr["evidence"]), pr["confidence"]
+    # "Mitochondria" alone does not say which membrane. A named one decides, and a protein that UniProt
+    # puts in another membrane (the ER calcium channels sit beside mitochondria) stays there.
+    if has_tm:
+        said = p["locations"] + (hpa["main"] + hpa["additional"] if hpa else [])
+        vague = [l for l in said if "mitochondri" in l.lower() and not re.search("inner|outer|inter", l.lower())]
+        named = {location_to_compartment(l, True) for l in p["locations"] if l not in vague}
+        side = [c for c in ("mito_inner_membrane", "mito_outer_membrane") if c in named]
+        if vague and "mito_inner_membrane" not in named and (side or named & {"er_membrane", "plasma_membrane", "golgi"}):
+            moved = w.pop("mito_inner_membrane", 0.0)
+            if side:
+                w[side[0]] += moved
     tot = sum(w.values())
     conf = 0.8 if "UniProt" in srcs and len(srcs) > 1 else 0.7
     return {k: v / tot for k, v in w.items()}, " + ".join(srcs), conf
@@ -182,12 +219,37 @@ def build(cfg: dict, root: Path, log=print) -> dict:
     if cfg["abundance"].get("paxdb_dataset"):  # a cell may instead give copies per cell (config [[proteins]])
         pax, pax_hdr = paxdb.fetch_dataset(client, 9606, cfg["abundance"]["paxdb_dataset"])
         log(f"PaxDb {cfg['abundance']['paxdb_dataset']}: {len(pax)} proteins")
+    states, state_hdr = {}, {}
+    for name, fn in (cfg["abundance"].get("copies_table") or {}).items():
+        states[name], state_hdr[name] = read_copies_table(root / fn)
+        log(f"copies per cell, {name}: {len(states[name])} accessions from {fn}")
+    state = cfg["abundance"].get("state")
+    if states and state not in states:
+        raise ValueError(f"abundance.state must be one of {sorted(states)}")
+    # A measured row is one protein group: its peptides could belong to any member, so the copies are
+    # one protein's, not each member's. The first member this proteome has takes them and the rest are
+    # named beside it. Without this, an actin row would be counted once as ACTB and again as ACTA1.
+    owner = {}
+    if states:
+        known = {p["accession"] for p in prots}
+        for accs in state_hdr[state].get("order", []):
+            first = next((a for a in accs if a in known), None)
+            if first:
+                owner[first] = [a for a in accs if a in known and a != first]
+        log(f"copies per cell: {len(owner)} protein groups, "
+            f"{sum(len(v) for v in owner.values())} further members named but not counted")
     ecm, ecm_hdr = ({}, None)
     if cfg["abundance"].get("ecm_dataset"):  # matrix proteins: tissue proteomics, not cultured cells
         ecm, ecm_hdr = paxdb.fetch_dataset(client, 9606, cfg["abundance"]["ecm_dataset"])
         log(f"PaxDb {cfg['abundance']['ecm_dataset']} (extracellular matrix): {len(ecm)} proteins")
 
     sel = cfg["selection"]
+    # Proteins the cell's story needs. The filters below are written to keep a compartment from being
+    # crowded by proteins that only visit it; these are kept anyway, in the one place most of each is.
+    # Without this a protein that lives in four places at once, as beta-catenin and EGFR do, is thrown
+    # out of all of them, and so is any protein too scarce to clear the abundance floor.
+    always = set(sel.get("always", []))
+    mcopies: dict[str, dict] = {}
     rows_by_comp = collections.defaultdict(list)
     info = {}
     by_gene = {}
@@ -195,8 +257,20 @@ def build(cfg: dict, root: Path, log=print) -> dict:
         by_gene.setdefault(p["gene"], p)
     for p in prots:
         ppm = next((pax[s]["ppm"] for s in p["string"] if s in pax), None)
+        measured = states.get(state, {}).get(p["accession"]) if p["accession"] in owner else None
+        if states:
+            # Selection ranks proteins by this state's own share, so a protein that matters in one
+            # state is not dropped because the other state is quiet. Both states are carried along.
+            other = max((states[k][p["accession"]]["ppm"] for k in states if p["accession"] in states[k]),
+                        default=0.0) if measured else 0.0
+            ppm = max(measured["ppm"] if measured else 0.0, other) or None
+            if measured:
+                # Counts come from this state's copies per cell; selection above used the larger of
+                # the states, so both builds hold the same proteins and can be compared copy for copy.
+                mcopies[p["accession"]] = measured
         ppm_ecm = next((ecm[s]["ppm"] for s in p["string"] if s in ecm), None)
-        if (ppm is None or ppm < sel["min_ppm"]) and (ppm_ecm is None or ppm_ecm < sel["min_ppm"]):
+        if (ppm is None or ppm < sel["min_ppm"]) and (ppm_ecm is None or ppm_ecm < sel["min_ppm"]) \
+                and p["gene"] not in always:
             continue
         if p["gene"] in sel.get("exclude_genes", []) or \
                 any(p["gene"].startswith(x) for x in sel.get("exclude_gene_prefixes", [])):
@@ -205,7 +279,21 @@ def build(cfg: dict, root: Path, log=print) -> dict:
         gcfg = (cfg.get("templates") or {}).get("granule") or {}
         if p["gene"] in gcfg.get("genes", []):  # known granule cargo (literature), e.g. granulysin, whose
             dist, src, conf = {"granule": 1.0}, "config templates.granule.genes", 0.9  # UniProt note is free text
+        if p["gene"] in ((cfg.get("templates") or {}).get("dense") or {}).get("genes", []):
+            dist, src, conf = {"dense": 1.0}, "config templates.dense.genes", 0.8
+        for part, comp in (("lumen", "granule"), ("membrane", "granule_membrane")):     # a beta cell's insulin granule
+            if p["gene"] in ((cfg.get("templates") or {}).get("insulin") or {}).get(part, []):
+                dist, src, conf = {comp: 1.0}, f"config templates.insulin.{part}", 0.8
+        if (cfg.get("templates") or {}).get("insulin") and "granule" in dist and "config" not in src:
+            dist = dict(dist)                   # lysosomes and other granules are not insulin granules
+            dist["elsewhere"] = dist.get("elsewhere", 0.0) + dist.pop("granule")
+        for part in ("z_disk", "m_band"):       # structural proteins of the sarcomere, built into its lattice
+            if p["gene"] in ((cfg.get("templates") or {}).get("sarcomere") or {}).get(part, []):
+                dist, src, conf = {part: 1.0}, f"config templates.sarcomere.{part}", 0.8
+        if p["gene"] in sel.get("places", {}):   # one known place, where the annotations spread it over several
+            dist, src, conf = {sel["places"][p["gene"]]: 1.0}, "config selection.places", 0.8
         info[p["accession"]] = (p, ppm or ppm_ecm, dist, src, conf)
+        put = []
         for c, f in dist.items():
             base = (ppm_ecm if (ecm and c == "extracellular") else ppm) or 0.0
             # a protein joins a compartment only if a real share of it lives there, so very
@@ -213,6 +301,12 @@ def build(cfg: dict, root: Path, log=print) -> dict:
             if c in REGION_COMPARTMENTS and f >= sel.get("min_fraction", {}).get(c, sel.get("min_fraction_default", 0.2)):
                 if base > 0:
                     rows_by_comp[c].append((base * f, p["accession"]))
+                    put.append(c)
+        if p["gene"] in always and not put:
+            here = [c for c in dist if c in REGION_COMPARTMENTS]
+            if here and (ppm or 0) > 0:
+                c = max(here, key=lambda k: dist[k])
+                rows_by_comp[c].append((ppm * dist[c], p["accession"]))
     # Explicit copies per cell (config [[proteins]]). Some cells have no proteomics dataset but a
     # composition published as copies per cell; the red cell is the clearest case. These entries bypass
     # the PaxDb filters entirely and carry their own citation.
@@ -229,7 +323,7 @@ def build(cfg: dict, root: Path, log=print) -> dict:
         # a count scales with membrane area for anything in or on the bilayer, with volume otherwise
         scale = pc.get("scale") or ("area" if comp in MEMBRANES or comp in ("cortex", "gpi_anchored", "pm_inner") else "volume")
         forced[p["accession"]] = {"comp": comp, "copies": float(pc["copies"]), "source": pc.get("source", "literature"),
-                                  "note": pc.get("note", ""), "confidence": conf, "scale": scale}
+                                  "note": pc.get("note", ""), "confidence": conf, "scale": scale, "region_min": pc.get("region_min", 0)}
     if forced:
         log(f"copies per cell from config: {len(forced)} proteins")
     # A published complex uses up part of each member's published copies.
@@ -261,6 +355,20 @@ def build(cfg: dict, root: Path, log=print) -> dict:
         taken = {c["id"] for c in cfg.get("complexes", [])}
         shared, absorbed = assemblies.select(client, detected, skip=taken, log=log)
         lattice = {a for c in shared for a in c["lattice"]}
+        for c in shared:
+            mem = [states[k].get(a) for k in states for a in c.get("members", [])]
+            if not any(mem) or len(states) < 2:
+                continue
+            # the smallest member sets the count: a complex needs one of each
+            per = {k: min((states[k][a]["copies"] for a in c["members"] if a in states[k] and a in owner),
+                          default=0.0) for k in states}
+            if not all(per.values()):
+                continue
+            c["abundance"] = dict(c["abundance"], copies_by_state=per, state=state,
+                                  measured_copies_per_cell=per[state],
+                                  measured_with=[a for a in c["members"]],
+                                  source=state_hdr[state].get("source", ""),
+                                  method="smallest measured subunit, which sets how many complexes there can be")
         member_set |= absorbed
         log(f"shared assemblies: {len(shared)} complexes stand in for {len(absorbed)} single chains")
 
@@ -275,11 +383,16 @@ def build(cfg: dict, root: Path, log=print) -> dict:
         for x, a in lst:
             if a in member_set:
                 continue
-            if n >= cap or acc_sum >= sel["coverage"] * total:
+            if n >= cap or acc_sum >= sel.get("coverage_by", {}).get(c, sel["coverage"]) * total:
                 break
             keep.setdefault(a, set()).add(c)
             acc_sum += x
             n += 1
+        for x, a in lst[n:]:  # known players the cell is explained with, kept at their measured abundance
+            if info[a][0]["gene"] in sel.get("always", []) and a not in member_set and c not in keep.get(a, ()):
+                keep.setdefault(a, set()).add(c)
+                acc_sum += x
+                n += 1
         coverage[c] = {"kept": n, "candidates": len(lst), "abundance_share": round(acc_sum / total, 3) if total else 0}
         log(f"  {c:20s} kept {n:4d} of {len(lst):5d} ({coverage[c]['abundance_share']:.0%} of its abundance)")
 
@@ -339,8 +452,21 @@ def build(cfg: dict, root: Path, log=print) -> dict:
                                "source": f"copies per cell: {forced[acc]['source']}",
                                "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
                                "note": forced[acc]["note"], "confidence": forced[acc]["confidence"],
-                               "scale": forced[acc]["scale"]}
+                               "scale": forced[acc]["scale"], "region_min": forced[acc]["region_min"]}
                               if acc in forced else
+                              {"ppm": round(mcopies[acc]["ppm"], 3), "ppm_in_compartment": round(mcopies[acc]["ppm"] * dist[c], 3),
+                               # Counts follow this state's share of its compartment, as in any other cell. The
+                               # measured copies per cell ride along for the panel and the comparison; the source
+                               # assumed one cell volume for both states, so they compare composition, not size.
+                               "copies_per_cell": None, "measured_copies_per_cell": mcopies[acc]["copies"],
+                               "state": state,
+                               **({"copies_by_state": {k: states[k][acc]["copies"] for k in states if acc in states[k]}} if len(states) > 1 else {}),
+                               "measured_with": owner.get(acc, []),
+                               "ppm_by_state": {k: states[k][acc]["ppm"] for k in states if acc in states[k]},
+                               "source": state_hdr[state].get("source", ""),
+                               "method": state_hdr[state].get("method", "") + "; region counts from this state's share of the compartment",
+                               "confidence": 0.7}
+                              if acc in mcopies else
                               {"ppm": ppm, "ppm_in_compartment": 0.0 if acc in lattice else round(comp_ppm[(acc, c)], 3),
                               "copies_per_cell": None,
                               "source": f"PaxDb {cfg['abundance']['ecm_dataset'] if (ecm and c == 'extracellular') else cfg['abundance']['paxdb_dataset']}",
@@ -374,11 +500,12 @@ def build(cfg: dict, root: Path, log=print) -> dict:
             "id": cx["id"], "name": cx["name"], "kind": "complex", "compartment": cx["compartment"],
             "localization": {"compartment": cx["compartment"], "region_compartment": cx["compartment"],
                              "source": "config complexes[]", "confidence": 0.9},
-            "members": mem, "components": complex_parts(client, cx, by_gene), "membrane_chains": mchains, "bulk_side": cx.get("bulk_side", "inner"),
+            "members": mem, **({"member_ppm": {info[a][0]["gene"]: info[a][1] for a in mem}} if cx["compartment"] == "myofibril" else {}),
+            "components": complex_parts(client, cx, by_gene), "membrane_chains": mchains, "bulk_side": cx.get("bulk_side", "inner"),
             "abundance": ({"ppm_in_compartment": None, "copies_per_cell": float(cx["copies"]),
                            "source": f"copies per cell: {cx.get('copies_source', 'literature')}",
                            "method": "published copies per cell; region counts from the region's share of cell volume or membrane area",
-                           "scale": cx.get("scale", "volume"), "note": cx.get("note", ""),
+                           "scale": cx.get("scale", "volume"), "note": cx.get("note", ""), "region_min": cx.get("region_min", 0),
                            "confidence": float(cx.get("confidence", 0.7))} if cx.get("copies") else
                           {"ppm_in_compartment": med, "copies_per_cell": None,
                            "source": f"median of {len(ppms)} member ppm (PaxDb)", "confidence": 0.6}),
@@ -412,7 +539,7 @@ def complex_parts(client: CachedClient, cx: dict, by_gene: dict) -> list[dict]:
     genes = {p["accession"]: g for g, p in by_gene.items()}
     ent = assemblies.entities(client, cx["pdb"])
     n = assemblies.chain_counts(client, {"url": f"https://files.rcsb.org/download/{cx['pdb']}.cif.gz"}, ent)
-    return [{"accession": u, "n": k, "gene": genes.get(u, "")} for u, k in sorted(n.items(), key=lambda x: -x[1]) if u != "?"]
+    return [{"accession": u, "n": k, "gene": genes.get(u, "")} for u, k in sorted(n.items(), key=lambda x: (-x[1], x[0])) if u != "?"]
 
 
 def membrane_chains(client: CachedClient, cx: dict) -> list[str]:

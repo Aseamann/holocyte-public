@@ -1,0 +1,94 @@
+# Evidence page. See docs/EVIDENCE.md for the fields.
+title = "The data behind E. coli"
+short = "Two membranes, measured again in a frozen cell."
+lede = "The model's outline is drawn, so this page checks it against a real frozen cell. The distance between its two membranes comes close. The model is narrower."
+checked = "December 24, 2026"
+cover = ["scan.jpg", "model.jpg"]
+not_measured = [
+  ["The outline.", "A capsule with typical proportions."],
+  ["The paths of the DNA.", "The chromosome and the plasmid are drawn."],
+  ["Flagella.", "Only the filament's core comes from a measured structure. The motors and the curves are drawn."],
+  ["The outer surface.", "The spacing of its pores is drawn, and its sugar chains are left out."],
+  ["Where each protein sits.", "The dissolved proteins are a sample packed by a computer, repeated around the cell."],
+]
+
+[[section]]
+heading = "The end of a cell"
+text = ["Both pictures show one rounded end at the same scale."]
+note = ["Both pictures are 1.9 µm across. The scan is one slice of the 3D picture of a cell frozen whole."]
+[[section.pair]]
+real = "scan.jpg"
+real_alt = "Gray scan of a rod-shaped bacterium with two thin outlines"
+real_text = "A real E. coli. The two thin lines around it are its outer and inner membranes."
+model = "model.jpg"
+model_alt = "Model bacterium cut lengthwise, with a layered envelope and flagella, among other cells"
+model_text = "The model cut lengthwise. The cells and flagella around it are drawn."
+
+[[section]]
+heading = "The wall, close up"
+text = ["The scan was measured again for Holocyte at 11 places along both sides of this one cell."]
+head = ["", "Real cell", "Model"]
+rows = [["Outer to inner membrane, middle to middle", "27.9 nm (26.5 to 30.5)", "30 nm"], ["Width of the cell", "927 nm (912 to 944)", "760 nm"]]
+note = ["Both pictures are 307 nm across, and the scan was turned so the wall lies flat. The ranges are the lowest and highest places measured. The model's numbers were chosen before this scan was looked at."]
+differ = [
+  "The model is about a fifth narrower than this cell. E. coli changes its width with how well it is fed, and this is one cell of one strain.",
+  "The thin wall between the membranes is drawn as a solid band so it can be seen. In the scan it is too faint to make out.",
+]
+[[section.pair]]
+real = "scan_envelope.jpg"
+real_alt = "Two dark parallel lines with grainy cell contents below"
+real_text = "The outer membrane is the upper dark line, the inner one is below it, and the cell's contents fill the rest."
+model = "model_envelope.jpg"
+model_alt = "Three colored bands above tightly packed colored spheres"
+model_text = "Outer membrane, cell wall in tan, inner membrane, and the proteins inside."
+
+[[section]]
+heading = "The proteins"
+text = ["The mix of proteins inside follows measurements of E. coli K-12, at an assumed 200 grams of protein per liter."]
+
+[[source]]
+text = "The scan, dataset 10189, from Swulius and Jensen 2012, Journal of Bacteriology:"
+name = "CryoET Data Portal"
+url = "https://cryoetdataportal.czscience.com/datasets/10189"
+license = "CC0"
+[[source]]
+text = "Protein amounts, whole E. coli, several studies combined:"
+name = "PaxDb"
+url = "https://pax-db.org/"
+license = "Numbers used with credit"
+
+# How the pictures are made
+[[scan]]
+kind = "tomogram"
+out = "scan.jpg"
+file = "10189/mst2012-05-07-13/Reconstructions/VoxelSpacing18.920/Tomograms/100/mst2012-05-07-13.mrc"
+voxel_nm = 1.892
+slices = 15
+smooth = 2.5
+bar = [200, "200 nm"]
+
+[[scan]]
+kind = "tomogram"
+out = "scan_envelope.jpg"
+file = "10189/mst2012-05-07-13/Reconstructions/VoxelSpacing18.920/Tomograms/100/mst2012-05-07-13.mrc"
+voxel_nm = 1.892
+slices = 15
+smooth = 2.5
+angle = 43
+crop = [0.51, 0.325, 0.16]
+bar = [50, "50 nm"]
+
+[[view]]
+out = "model.jpg"
+target = [-250, 0, 0]
+field = 1922
+turn = [0, 0]
+cut = ["z", 0]
+bar = [200, "200 nm"]
+
+[[view]]
+out = "model_envelope.jpg"
+target = [0, 330, 0]
+field = 307
+cut = ["z", 0]
+bar = [50, "50 nm"]

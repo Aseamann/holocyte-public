@@ -1,0 +1,131 @@
+# Evidence page. See docs/EVIDENCE.md for the fields.
+title = "The data behind the lung cell"
+short = "Human airway tissue, and real SARS-CoV-2 particles."
+lede = "The nucleus of this cell, and how deep it sits, come from a 3D scan of human airway. The virus can be checked against real particles that were frozen and scanned."
+checked = "December 24, 2026"
+cover = ["virus_scan.jpg", "virus_model.jpg"]
+not_measured = [
+  ["The side walls and the taper of the cell.", "The scan does not label them."],
+  ["The steps of the infection.", "Where each virus sits, how it enters and where new ones form are staged for the tour."],
+  ["The spikes and packed RNA of each particle.", "Their shapes are measured. Their number and places are drawn."],
+  ["Organelles.", "ER, Golgi and mitochondria borrow their membranes from the T cell model."],
+  ["Protein amounts.", "They come from whole lung, which mixes many kinds of cell."],
+]
+
+[[section]]
+heading = "The cell lining the airway"
+text = ["The slice goes through the middle of one nucleus. That nucleus, its outline and its depth, is the one in the model. Air is at the top in both pictures."]
+stats = [["16.3 µm", "from the middle of the nucleus to the airway surface"], ["344 µm³", "volume of the nucleus"], ["9.7 × 9.7 × 8.6 µm", "size of the nucleus"]]
+note = ["Both pictures are 30 µm across."]
+differ = [
+  "Real cells here interlock with their neighbors like puzzle pieces. The scan does not label where each one ends, so the model has straight walls that are drawn.",
+  "The real cell is crowded with granules, folded membranes and long mitochondria near the top. The model has far fewer.",
+]
+[[section.pair]]
+real = "scan.jpg"
+real_alt = "Electron microscope slice of airway tissue, with cilia at the top and a large pale nucleus in the middle"
+real_text = "Human airway. The large pale nucleus left of the middle is the one that was measured. Cilia reach into the air at the top."
+model = "model.jpg"
+model_alt = "Model airway cell cut open, with an orange and purple nucleus of the same outline and cilia at the top"
+model_text = "The cell cut through the same nucleus. Only this cell is shown."
+
+[[section]]
+heading = "The virus"
+text = ["These real particles were collected from infected cells, frozen in a thin layer of ice and scanned. In both pictures the body of the particle is about 90 nm across."]
+note = ["Both pictures are 200 nm across. The dark patch at the lower right of the scan is debris in the ice."]
+differ = ["Real spikes lean in every direction, and their number varies a lot between particles. The model's spikes stand up more evenly."]
+[[section.pair]]
+real = "virus_scan.jpg"
+real_alt = "Round virus particle with a double rim, a granular inside and faint spikes around it"
+real_text = "One SARS-CoV-2 particle. The double rim is its membrane, the grains inside are its packed RNA, and the faint marks around it are spikes."
+model = "virus_model.jpg"
+model_alt = "Model virus cut in half with orange spikes, landing on a cell surface"
+model_text = "The model cut in half: spikes in orange, membrane proteins in blue and the packed RNA in teal. It is landing on the cell."
+
+[[section]]
+heading = "Breaking in"
+text = ["A virus gets in by merging its membrane with the membrane of a cell. This scan caught one in the act, in human airway tissue."]
+note = ["Both pictures are 400 nm across. The model was drawn before this scan was looked at."]
+differ = [
+  "The opening in the scan is wide, with the virus already stretched toward the cell. The model shows an earlier moment with a narrow neck.",
+  "The virus particles in this scan are smaller, about 70 to 75 nm. It was stained and set in plastic, which shrinks tissue. The frozen particle above was not.",
+]
+[[section.pair]]
+real = "fusion_scan.jpg"
+real_alt = "Scan of a virus whose membrane has joined the dark double line of a cell's surface, with two other particles beside it"
+real_text = "The particle in the middle has joined the cell below. Its membrane runs on into the cell's own."
+model = "fusion_model.jpg"
+model_alt = "Model virus joined to the cell surface by a short neck, with a gold RNA strand passing through"
+model_text = "The same step in the model, with the virus's RNA in gold."
+
+[[source]]
+text = "The airway scan, dataset jrc_hum-airway-14953vc:"
+name = "Janelia OpenOrganelle"
+url = "https://openorganelle.janelia.org/"
+license = "CC BY 4.0"
+[[source]]
+text = "The virus scan, dataset 10006, from Ke et al. 2020, Nature:"
+name = "CryoET Data Portal"
+url = "https://cryoetdataportal.czscience.com/datasets/10006"
+license = "CC0"
+[[source]]
+text = "The virus joining an airway cell, EMD-14366, from Pinto et al. 2022, Nature Communications:"
+name = "Electron Microscopy Data Bank"
+url = "https://www.ebi.ac.uk/emdb/EMD-14366"
+license = "Free to reuse with credit"
+[[source]]
+text = "Protein amounts, whole human lung:"
+name = "PaxDb"
+url = "https://pax-db.org/"
+license = "Numbers used with credit"
+
+# How the pictures are made
+[[scan]]
+kind = "airway"
+out = "scan.jpg"
+nucleus = [486.42, 394.19, 1311.87]
+center = [774, 3272]
+field = 30000
+step = 30
+bar = [5000, "5 µm"]
+
+[[view]]
+out = "model.jpg"
+target = [0, -13000, 0]
+field = 30000
+cut = ["z", 0]
+bar = [5000, "5 µm"]
+
+[[scan]]
+kind = "tomogram"
+out = "virus_scan.jpg"
+file = "10006/TS_167/Reconstructions/VoxelSpacing6.128/Tomograms/100/TS_167.mrc"
+voxel_nm = 0.6128
+slices = 5
+smooth = 0.8
+crop = [0.725, 0.36, 0.34]
+bar = [50, "50 nm"]
+
+[[view]]
+out = "virus_model.jpg"
+target = [0, 75, 0]
+field = 200
+cut = ["z", 0]
+bar = [50, "50 nm"]
+
+[[view]]
+out = "fusion_model.jpg"
+target = [174, 38, 0]
+field = 400
+cut = ["z", 0]
+bar = [100, "100 nm"]
+
+[[scan]]
+kind = "emdb"
+out = "fusion_scan.jpg"
+entry = 14366
+voxel_nm = 0.3454
+slices = 5
+smooth = 1
+crop = [0.5, 0.52, 0.4334]
+bar = [100, "100 nm"]

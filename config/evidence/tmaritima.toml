@@ -1,0 +1,123 @@
+# Evidence page. See docs/EVIDENCE.md for the fields.
+title = "The data behind Thermotoga maritima"
+short = "A heat-loving bacterium in a loose coat, checked against a close relative."
+lede = "The sizes of this cell and its loose coat come from published measurements. The best scan of it may not be copied here, so this page shows a close relative and one of the cell's own protein shells."
+checked = "December 25, 2026"
+cover = ["sem.jpg", "model.jpg"]
+not_measured = [
+  ["The outline.", "A smooth rod in a smooth coat. The lengths and gaps are measured, the roundness of the ends is drawn."],
+  ["Which barrel protein sits where in the coat.", "Their shares are measured. Their places are random."],
+  ["The tubes across the gap.", "Scans show many of them. Nobody knows which proteins they are made of, so they are plain tubes, and their number is drawn."],
+  ["The cell wall.", "A thin one was seen. Every strand of it is drawn."],
+  ["The flagellum.", "One is known to be there. Its curve is drawn, and it is cut short."],
+  ["How many proteins the cell holds.", "The mix is measured. The total assumes 200 grams of protein per liter."],
+]
+
+[[section]]
+heading = "Whole cells"
+text = ["Thermotoga means a heat-loving cell in a toga. The toga is a loose coat that balloons out at both ends. The cells on the left are a close relative, called RQ7, dried and photographed with a scanning electron microscope."]
+note = ["Both pictures are about 4.6 µm across. The relative was not used to build the model."]
+differ = [
+  "Drying shrinks cells and can make a loose coat cling and wrinkle. The model shows the coat as frozen cells have it, still full of water.",
+  "RQ7 cells are 0.4 to 0.5 µm wide. The model is 0.6 µm wide, as measured in Thermotoga maritima itself.",
+  "The model is the shortest cell measured, so that all of it fits on a screen. Most are longer, 5 µm on average.",
+]
+[[section.pair]]
+real = "sem.jpg"
+real_alt = "Gray electron micrograph of eight plump rods with tapered ends, lying on a filter with round holes"
+real_text = "Relatives of the model cell on a filter with small holes. Some have thin threads, and one looks like it is dividing. The bar is 500 nm."
+model = "model.jpg"
+model_alt = "The model cell from the side, a rod inside a longer coat, with one flagellum"
+model_text = "The model from the side at the same scale, with its one flagellum."
+
+[[section]]
+heading = "A protein shell from this species"
+text = ["Encapsulin is a hollow shell made of 60 copies of one protein. Protein engineers fill it with cargo of their own. Here one is cut through the middle."]
+note = ["Both pictures are 32 nm across. The left one is a density map, averaged from many frozen shells. The model uses an earlier structure of the same protein, from another lab."]
+[[section.pair]]
+real = "map_shell.jpg"
+real_alt = "Bright ring of density with a dark hollow middle"
+real_text = "A thin slice through the measured map. Bright means protein."
+model = "model_shell.jpg"
+model_alt = "The same shell in the model, cut open among packed proteins, with the same hollow middle"
+model_text = "One shell in the model, cut the same way and surrounded by the rest of the cell. It is turned differently, so the outline is not the same shape."
+
+[[section]]
+heading = "The coat, in numbers"
+text = ["These come from 35 cells frozen whole and scanned in 3D. The model was set to match them, so their agreement proves nothing. The scans can be seen in the paper, which does not allow copies of its pictures."]
+head = ["", "Measured", "Model"]
+rows = [
+  ["Gap between cell and coat, along the sides", "70 ± 10 nm", "70 nm"],
+  ["Gap at the ends", "450 ± 100 nm", "450 nm"],
+  ["Thickness of the coat", "4 nm", "4 nm"],
+  ["Barrel threes in the coat, middle to middle", "9.8 nm", "9.8 nm"],
+  ["Islands of fat in the coat", "25 to 50 in each cell", "40"],
+  ["Width of the cell with its coat", "about 0.6 µm", "0.6 µm"],
+]
+note = ["The islands were counted as bright spots under a light microscope. The width is from the 1986 paper that named the species."]
+
+[[section]]
+heading = "The proteins"
+text = ["How much of each protein there is comes from a study of Thermotoga maritima growing at 80 °C, which found 1,057 kinds. The 795 it did not find are drawn at two copies each. What sits in the coat comes from a study that peeled the coat off and measured it."]
+
+[[source]]
+text = "The photograph of strain RQ7, Figure 2:"
+name = "Xu et al. 2017, Standards in Genomic Sciences"
+url = "https://doi.org/10.1186/s40793-017-0271-1"
+license = "CC BY 4.0. Resized"
+[[source]]
+text = "The encapsulin map, EMD-72682, from Torres et al.:"
+name = "Electron Microscopy Data Bank"
+url = "https://www.ebi.ac.uk/emdb/EMD-72682"
+license = "Free to reuse with credit"
+[[source]]
+text = "The encapsulin structure in the model:"
+name = "Protein Data Bank, 7KQ5"
+url = "https://www.rcsb.org/structure/7KQ5"
+license = "CC0"
+[[source]]
+text = "The scans of frozen cells, and the proteins of the coat:"
+name = "Sexton et al. 2023, PNAS"
+url = "https://doi.org/10.1073/pnas.2303275120"
+license = "CC BY-NC-ND. Numbers cited, no picture used"
+[[source]]
+text = "The paper that named the species, with its size:"
+name = "Huber et al. 1986, Archives of Microbiology"
+url = "https://doi.org/10.1007/BF00409880"
+license = "Numbers cited, no picture used"
+[[source]]
+text = "Protein amounts at 80 °C:"
+name = "Latif et al. 2013, PLoS Genetics"
+url = "https://doi.org/10.1371/journal.pgen.1003485"
+license = "CC BY"
+
+# How the pictures are made. The 500 nm bar of the photograph is 39 of its 358 pixels.
+[[scan]]
+kind = "photo"
+out = "sem.jpg"
+url = "https://media.springernature.com/full/springer-static/image/art%3A10.1186%2Fs40793-017-0271-1/MediaObjects/40793_2017_271_Fig2_HTML.gif"
+box = [2, 2, 356, 295]
+
+[[scan]]
+kind = "emdb"
+out = "map_shell.jpg"
+entry = 72682
+voxel_nm = 0.1107
+slices = 9
+crop = [0.5, 0.5, 0.556]
+contrast = [1, 99.7]
+bar = [10, "10 nm"]
+
+[[view]]
+out = "model.jpg"
+target = [0, 0, 0]
+field = 4540
+trim = [0.086, 0.914]
+bar = [500, "500 nm"]
+
+[[view]]
+out = "model_shell.jpg"
+stop = "shell"
+field = 32
+wait = 20
+bar = [10, "10 nm"]

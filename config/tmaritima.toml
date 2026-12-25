@@ -1,0 +1,308 @@
+# Thermotoga maritima MSB8: a bacterium that grows best near 80 degrees C, wrapped in a loose sheath, the toga.
+# Sources, numbers and what is drawn: docs/TMARITIMA_PLAN.md.
+
+[organism]
+name = "Thermotoga maritima MSB8"
+slug = "tmaritima"
+taxid = 243274
+proteome = "UP000008183"
+
+[paths]
+cache = "data/cache"
+build = "data/build"
+
+[cell]
+# The outer face of the inner membrane: a cylinder with round ends (nm). Cells are 1.5 to 11 um long and 0.6 um
+# wide with their sheath (Huber et al. 1986, doi 10.1007/BF00409880). The inner membrane here is
+# 1.5 um long, the shortest cell reported there. The radius is 300 nm minus the sheet and the side gap below.
+shape = "capsule"
+radius = 226.0
+length = 1048.0
+membrane_thickness = 4.0        # Sexton et al. 2023, doi 10.1073/pnas.2303275120
+axis = [1.0, 0.0, 0.0]
+
+[abundance]
+# Latif et al. 2013, doi 10.1371/journal.pgen.1003485, Table S9, scaled to one million by
+# scripts/measure_tmaritima_proteome.py. PaxDb has only 340 proteins for this species, this table 1,057.
+table = "config/abundance/tmaritima_ppm.csv"
+table_source = "Latif et al. 2013, Table S9 (log phase, 80 degrees C)"
+protein_g_per_l = 200.0         # assumed, the same as for the other small cell. Not measured for this species.
+mean_protein_mass_da = 36505.0  # mean of UP000008183 weighted by the table
+total_proteins_per_cell = 0
+missing_copies = 2              # proteins the study did not detect
+
+[structures]
+prefer_experimental = true
+min_pdb_coverage = 0.7
+low_confidence = 0.6
+plddt_disorder_cut = 50.0
+homo_oligomers = true
+min_iptm = 0.75
+assemblies = "tmaritima"        # config/assemblies_local.toml
+
+[glycans]
+query_glygen = false
+
+[[complexes]]
+id = "ribosome70S"
+name = "70S ribosome (Thermus thermophilus)"
+pdb = "4Y4P"
+assembly = true
+compartment = "cytoplasm"
+member_compartment = "ribosome"
+note = "No ribosome of this species has been solved. This one is from another heat-loving bacterium, with three tRNAs and a piece of messenger RNA in place."
+
+[packing]
+seed = 7
+max_instances = 0
+dna_bp = 1860725                # UP000008183, genome AE000512
+dna_segment_bp = 30
+
+[membrane]
+target_embedded_area_fraction = 0.22   # assumed, within the 20 to 30% measured for other membranes
+
+[toga]
+source = "Sexton et al. 2023, cryo-electron tomography of 35 cells"
+side_gap = 70.0                 # inner membrane to sheet along the sides, 70 +- 10 nm (Sexton et al. 2023)
+pole_gap = 450.0                # and at the poles, 450 +- 100 nm
+thickness = 4.0                 # one layer of barrel proteins
+lattice = 9.8                   # hexagonal array of threes
+end_shape = 2.4                 # roundness of the balloon, drawn
+patches = 40                    # 25 to 50 bright lipid spots per cell, mostly at the poles
+patches_at_poles = 0.75
+patch_diameter = [100.0, 200.0]
+tile = 10.0                     # one hexagonal piece of patch, drawn
+wall_gap = 18.0                 # height of the cell wall over the membrane: what the 50 nm anchors leave of the 70 nm gap
+strand = 20.6
+strand_gap = 4.5                # drawn
+tubes = 40                      # drawn, "many" in the study
+tube_length = 80.0
+tube_width = 10.0
+flagellin = "TM_0758"
+filament_pdb = "6T17"
+filament_step = 21.5          # 44 chains, 0.49 nm each
+flagellum_length = 1100.0       # up to 8 um in life (Huber et al. 1986), cut short here
+flagellum_angle = 62.0
+spacers = ["TM_0477", "TM_1729", "TM_0711"]
+barrels = ["TM_1274", "TM_0639", "TM_1562", "TM_0642", "TM_1843", "TM_0476"]
+fraction_source = "shares in the isolated toga (Sexton et al. 2023, Dataset S2, mean normalized emPAI of two samples, cells fed xylose)"
+
+# Mean normalized emPAI in the toga fraction.
+[toga.fraction]
+TM_0477 = 183.1                 # Ompalpha1
+TM_1729 = 210.7                 # Ompalpha2
+TM_0711 = 52.7                  # Ompalpha3
+TM_1274 = 12.6
+TM_0639 = 10.9
+TM_1562 = 4.2
+TM_0642 = 3.2
+TM_1843 = 2.8
+TM_0476 = 0.73                  # Ompbeta
+TM_0061 = 240.0                 # xylanase A
+TM_0568 = 7.4
+TM_0062 = 5.6
+TM_1652 = 5.2
+TM_0354 = 5.1
+TM_0638 = 7.5
+
+[toga.places]
+toga = ["TM_1274", "TM_0639", "TM_1562", "TM_0642", "TM_1843", "TM_0476", "TM_0061", "TM_1840"]
+toga_inside = ["TM_0568", "TM_0062", "TM_1652", "TM_0354"]
+spacer = ["TM_0477", "TM_1729", "TM_0711"]
+flagellum = ["TM_0758"]
+
+# Tour stops, compartment buttons and journeys. "find" puts the stop on the nearest copy of that protein
+# or drawn part to the target given, so a close-up always lands on something real.
+[toga.show]
+journeys = [
+  { name = "Through the coat", stops = ["cell", "toga", "anchors", "membrane"] },
+  { name = "Why the ends balloon", stops = ["balloon", "tube", "cell"] },
+  { name = "Proteins engineers borrow", stops = ["barrel", "shell", "sugar", "inside"] },
+]
+
+[[toga.show.guide]]
+id = "cell"
+title = "A bacterium in a loose coat"
+text = "This cell grows best at 80 degrees C, in heated sea floor. Around it hangs the toga, a loose sheath that balloons out at both ends. Only this order of bacteria is known to have one."
+target = [0.0, 0.0, 0.0]
+dist = 3100.0
+yaw = 0.5
+pitch = 0.3
+
+[[toga.show.guide]]
+id = "toga"
+title = "The sheath is a sheet of proteins"
+text = "The toga is not a membrane. It is one layer of barrel-shaped proteins, standing in threes on a hexagonal grid 9.8 nm wide, with islands of lipid between them. Both were measured in frozen cells."
+find = "TM_0639"
+target = [0.0, 300.0, 0.0]
+dist = 90.0
+cut = true
+yaw = 0.25
+pitch = 0.18
+
+[[toga.show.guide]]
+id = "anchors"
+title = "Guy ropes 50 nm long"
+text = "Rods of coiled coil hang from the sheet and grip the thin cell wall below. They hold the sheath 70 nm off the cell along its sides. Each is drawn as three chains, as predicted."
+find = "TM_0477"
+target = [0.0, 262.0, 0.0]
+dist = 150.0
+cut = true
+yaw = 0.2
+pitch = 0.14
+
+[[toga.show.guide]]
+id = "membrane"
+title = "The inner membrane"
+hide = ["cytoplasm"]
+text = "Under the wall is the cell's real skin. Its lipids reach all the way across it in one layer, which helps it hold together in the heat. Proteins in it pump, sense and let sugars in."
+target = [0.0, 224.0, 0.0]
+dist = 105.0
+cut = true
+plane = 2.0
+yaw = 0.3
+pitch = 0.2
+
+[[toga.show.guide]]
+id = "balloon"
+title = "Room at the ends"
+text = "At the poles the sheath lifts about 450 nm off the cell, leaving a wide space. Most of the lipid islands sit out here, and that is where the sheath comes loose as a cell ages."
+target = [-860.0, 0.0, 0.0]
+dist = 1500.0
+cut = true
+plane = 0.0
+yaw = 0.42
+pitch = 0.22
+
+[[toga.show.guide]]
+id = "tube"
+title = "A tube across the gap"
+text = "Tubes 80 nm long and 10 nm wide cross from the membrane to the sheath. They look like pili, or like machines that export proteins. Which proteins build them is not settled, so a plain tube is drawn."
+find = "Tube across the envelope"
+target = [300.0, 260.0, 0.0]
+dist = 190.0
+cut = true
+yaw = 0.2
+pitch = 0.16
+
+[[toga.show.guide]]
+id = "sugar"
+title = "Enzymes carried on the outside"
+text = "Xylanase A, the most common protein in the isolated sheath, cuts plant fiber into smaller sugars. Gold labels in thin sections show it is held in the sheath at the cell surface. Its number here follows the whole cell, where it is rare."
+find = "TM_0061"
+target = [0.0, 302.0, 0.0]
+dist = 70.0
+cut = true
+yaw = 0.22
+pitch = 0.16
+
+[[toga.show.guide]]
+id = "inside"
+title = "Inside, nearly solid"
+text = "The cytoplasm is packed. Ribosomes build proteins, the chromosome runs between them, and enzymes turn sugar into hydrogen gas. Every one of these proteins works at 80 degrees C."
+target = [160.0, 40.0, 0.0]
+dist = 170.0
+cut = true
+plane = 2.0
+yaw = 0.25
+pitch = 0.2
+
+[[toga.show.guide]]
+id = "barrel"
+title = "The barrel engineers borrow"
+text = "HisF is a barrel of eight strands wrapped in eight helices, a shape many enzymes share. Engineers rebuilt this one from two copies of its own half, and evolved a relative to do another enzyme's job."
+find = "Imidazole glycerol phosphate synthase (HisF with HisH)"
+target = [0.0, 0.0, 0.0]
+dist = 26.0
+focus = 18.0
+cut = true
+yaw = 0.12
+pitch = 0.08
+
+[[toga.show.guide]]
+id = "shell"
+title = "A hollow shell to fill"
+text = "Sixty copies of one protein, encapsulin, close into a shell 24 nm wide, cut open here. Engineers have grown silver particles inside it and widened its pores to let other molecules through. The cell's own cargo is not drawn."
+find = "TM_0785"
+target = [0.0, 0.0, 0.0]
+dist = 62.0
+focus = 34.0
+cut = true
+yaw = 0.2
+pitch = 0.14
+
+[[toga.show.guide]]
+id = "flagellum"
+title = "One propeller"
+text = "A single flagellum leaves near one end and drives the cell. In life it reaches up to 8 um, more than three times the length of this cell in its coat. It is cut short here so the cell stays in view."
+find = "TM_0758"
+target = [-734.0, 194.0, 344.0]   # a little way out, so the base and the thread are both in view
+dist = 430.0
+yaw = 0.35
+pitch = 0.22
+
+[[toga.show.guide]]
+id = "end"
+title = "Your turn"
+text = "Double-tap or double-click anything to fly to it, drag to turn the cell, and pinch or scroll to zoom. The notes under each protein say what is measured and what is drawn."
+target = [0.0, 0.0, 0.0]
+dist = 2700.0
+yaw = 0.35
+pitch = 0.3
+
+[[toga.show.destinations]]
+key = "toga"
+name = "Toga"
+find = "TM_0639"
+target = [0.0, 300.0, 0.0]
+dist = 120.0
+cut = true
+text = "One layer of barrel proteins in threes, 9.8 nm apart, with islands of lipid. Which barrel sits where is drawn."
+
+[[toga.show.destinations]]
+key = "periplasm"
+name = "Under the toga"
+find = "TM_0477"
+target = [0.0, 262.0, 0.0]
+dist = 180.0
+cut = true
+text = "The space between the two layers, 70 nm along the sides. The anchors crossing it are predicted structures."
+
+[[toga.show.destinations]]
+key = "cell_wall"
+name = "Cell wall"
+find = "Cell wall strand (peptidoglycan)"
+target = [0.0, 244.0, 0.0]
+dist = 110.0
+cut = true
+text = "A thin layer of sugar strands over the membrane. Its presence is measured; every strand here is drawn, and they are further apart than in life."
+
+[[toga.show.destinations]]
+key = "membrane"
+name = "Inner membrane"
+target = [0.0, 224.0, 0.0]
+dist = 105.0
+plane = 2.0
+cut = true
+
+[[toga.show.destinations]]
+key = "cytoplasm"
+name = "Cytoplasm"
+target = [160.0, 40.0, 0.0]
+dist = 170.0
+plane = 2.0
+cut = true
+
+[[toga.show.destinations]]
+key = "nucleoid"
+name = "DNA"
+target = [0.0, 0.0, 0.0]
+dist = 620.0
+plane = 1.0
+cut = true
+text = "The chromosome is not shut away. It lies in the same space as the ribosomes that read it."
+
+[[toga.show.destinations]]
+key = "flagellum"
+name = "Flagellum"
+stop = "flagellum"              # uncut, the same view as the tour stop

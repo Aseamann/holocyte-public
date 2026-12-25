@@ -17,6 +17,14 @@
    "resolution_A": 1.94,
    "state_source": "UniProt"
   },
+  "O08398": {
+   "gene": "ftsZ",
+   "n": 2,
+   "pdb": "1W5F",
+   "coverage": 1,
+   "resolution_A": 2.0,
+   "state_source": "UniProt"
+  },
   "O14531": {
    "gene": "DPYSL4",
    "n": 4,
@@ -39,6 +47,30 @@
    "pdb": "7Q00",
    "coverage": 1,
    "resolution_A": 1.74,
+   "state_source": "UniProt"
+  },
+  "O33830": {
+   "gene": "aglA",
+   "n": 2,
+   "pdb": "1OBB",
+   "coverage": 1,
+   "resolution_A": 1.9,
+   "state_source": "UniProt"
+  },
+  "O33832": {
+   "gene": "suhB",
+   "n": 4,
+   "pdb": "2P3N",
+   "coverage": 1,
+   "resolution_A": 2.2,
+   "state_source": "UniProt"
+  },
+  "O33927": {
+   "gene": "lexA",
+   "n": 2,
+   "pdb": "3K2Z",
+   "coverage": 0.99,
+   "resolution_A": 1.37,
    "state_source": "UniProt"
   },
   "O43464": {
@@ -72,6 +104,14 @@
    "coverage": 1,
    "resolution_A": 1.9,
    "state_source": "UniProt"
+  },
+  "O51933": {
+   "gene": "ahcY",
+   "n": 4,
+   "pdb": "5TOW",
+   "coverage": 1,
+   "resolution_A": 1.75,
+   "state_source": "PDB consensus"
   },
   "O60701": {
    "gene": "UGDH",
@@ -1233,6 +1273,14 @@
    "resolution_A": 1.7,
    "state_source": "UniProt"
   },
+  "P16115": {
+   "gene": "ldh",
+   "n": 4,
+   "pdb": "1A5Z",
+   "coverage": 1,
+   "resolution_A": 2.1,
+   "state_source": "UniProt"
+  },
   "P16219": {
    "gene": "ACADS",
    "n": 4,
@@ -1263,6 +1311,14 @@
    "pdb": "8Z0E",
    "coverage": 1,
    "resolution_A": 1.82,
+   "state_source": "UniProt"
+  },
+  "P17721": {
+   "gene": "gap",
+   "n": 4,
+   "pdb": "1HDG",
+   "coverage": 0.997,
+   "resolution_A": 2.5,
    "state_source": "UniProt"
   },
   "P17858": {
@@ -2033,6 +2089,14 @@
    "resolution_A": 1.35000279615,
    "state_source": "UniProt"
   },
+  "P96110": {
+   "gene": "gdhA",
+   "n": 6,
+   "pdb": "2TMG",
+   "coverage": 0.998,
+   "resolution_A": 2.9,
+   "state_source": "UniProt"
+  },
   "Q01105": {
    "gene": "SET",
    "n": 2,
@@ -2313,6 +2377,30 @@
    "resolution_A": 2.6,
    "state_source": "UniProt"
   },
+  "Q56307": {
+   "gene": "lacZ",
+   "n": 8,
+   "pdb": "6S6Z",
+   "coverage": 0.999,
+   "resolution_A": 2.0,
+   "state_source": "PDB consensus"
+  },
+  "Q56320": {
+   "gene": "trpF",
+   "n": 2,
+   "pdb": "1NSJ",
+   "coverage": 1,
+   "resolution_A": 2.0,
+   "state_source": "UniProt"
+  },
+  "Q60034": {
+   "gene": "folA",
+   "n": 2,
+   "pdb": "1CZ3",
+   "coverage": 0.994,
+   "resolution_A": 2.1,
+   "state_source": "UniProt"
+  },
   "Q6PI48": {
    "gene": "DARS2",
    "n": 2,
@@ -2577,6 +2665,14 @@
    "resolution_A": 2.0,
    "state_source": "UniProt"
   },
+  "Q9S5X0": {
+   "gene": "hppA",
+   "n": 2,
+   "pdb": "8B21",
+   "coverage": 0.999,
+   "resolution_A": 2.59,
+   "state_source": "UniProt"
+  },
   "Q9SJQ9": {
    "gene": "FBA6",
    "n": 4,
@@ -2615,6 +2711,510 @@
    "pdb": "4DYO",
    "coverage": 0.965,
    "resolution_A": 2.2,
+   "state_source": "UniProt"
+  },
+  "Q9WXP0": {
+   "gene": "",
+   "n": 6,
+   "pdb": "3DOH",
+   "coverage": 0.962,
+   "resolution_A": 2.6,
+   "state_source": "PDB consensus"
+  },
+  "Q9WXR9": {
+   "gene": "uxaC",
+   "n": 3,
+   "pdb": "1J5S",
+   "coverage": 1,
+   "resolution_A": 2.85,
+   "state_source": "UniProt"
+  },
+  "Q9WXS1": {
+   "gene": "",
+   "n": 3,
+   "pdb": "1WA3",
+   "coverage": 1,
+   "resolution_A": 1.9,
+   "state_source": "UniProt"
+  },
+  "Q9WXT2": {
+   "gene": "axeA",
+   "n": 6,
+   "pdb": "5FDF",
+   "coverage": 1,
+   "resolution_A": 1.76,
+   "state_source": "UniProt"
+  },
+  "Q9WY16": {
+   "gene": "rex1",
+   "n": 2,
+   "pdb": "5ZZ5",
+   "coverage": 1,
+   "resolution_A": 2.0,
+   "state_source": "UniProt"
+  },
+  "Q9WY43": {
+   "gene": "disA",
+   "n": 8,
+   "pdb": "3C1Y",
+   "coverage": 1,
+   "resolution_A": 2.1,
+   "state_source": "UniProt"
+  },
+  "Q9WYA0": {
+   "gene": "",
+   "n": 2,
+   "pdb": "1VPK",
+   "coverage": 1,
+   "resolution_A": 2.0,
+   "state_source": "UniProt"
+  },
+  "Q9WYA4": {
+   "gene": "mnmE",
+   "n": 2,
+   "pdb": "1XZP",
+   "coverage": 1,
+   "resolution_A": 2.3,
+   "state_source": "UniProt"
+  },
+  "Q9WYB1": {
+   "gene": "ackA",
+   "n": 2,
+   "pdb": "2IIR",
+   "coverage": 1,
+   "resolution_A": 3.3,
+   "state_source": "UniProt"
+  },
+  "Q9WYB3": {
+   "gene": "araA",
+   "n": 6,
+   "pdb": "7CWV",
+   "coverage": 1,
+   "resolution_A": 3.53,
+   "state_source": "PDB consensus"
+  },
+  "Q9WYB7": {
+   "gene": "",
+   "n": 6,
+   "pdb": "3UG3",
+   "coverage": 1,
+   "resolution_A": 1.8,
+   "state_source": "UniProt"
+  },
+  "Q9WYE2": {
+   "gene": "",
+   "n": 6,
+   "pdb": "2ZXD",
+   "coverage": 1,
+   "resolution_A": 2.15,
+   "state_source": "PDB consensus"
+  },
+  "Q9WYG7": {
+   "gene": "pyrF",
+   "n": 2,
+   "pdb": "1VQT",
+   "coverage": 1,
+   "resolution_A": 2.0,
+   "state_source": "UniProt"
+  },
+  "Q9WYH8": {
+   "gene": "aroF",
+   "n": 4,
+   "pdb": "1VR6",
+   "coverage": 1,
+   "resolution_A": 1.92,
+   "state_source": "UniProt"
+  },
+  "Q9WYN2": {
+   "gene": "tdk",
+   "n": 4,
+   "pdb": "2ORW",
+   "coverage": 1,
+   "resolution_A": 1.5,
+   "state_source": "UniProt"
+  },
+  "Q9WYP7": {
+   "gene": "iolO",
+   "n": 2,
+   "pdb": "5B7Y",
+   "coverage": 1,
+   "resolution_A": 1.32,
+   "state_source": "UniProt"
+  },
+  "Q9WYS8": {
+   "gene": "purK",
+   "n": 2,
+   "pdb": "3AX6",
+   "coverage": 1,
+   "resolution_A": 2.2,
+   "state_source": "UniProt"
+  },
+  "Q9WYT0": {
+   "gene": "thyX",
+   "n": 4,
+   "pdb": "4GT9",
+   "coverage": 1,
+   "resolution_A": 1.39,
+   "state_source": "UniProt"
+  },
+  "Q9WYV6": {
+   "gene": "",
+   "n": 4,
+   "pdb": "1VK8",
+   "coverage": 1,
+   "resolution_A": 1.8,
+   "state_source": "UniProt"
+  },
+  "Q9WYV8": {
+   "gene": "prmC",
+   "n": 2,
+   "pdb": "1SG9",
+   "coverage": 1,
+   "resolution_A": 2.3,
+   "state_source": "UniProt"
+  },
+  "Q9WYW2": {
+   "gene": "trpS",
+   "n": 2,
+   "pdb": "2G36",
+   "coverage": 1,
+   "resolution_A": 2.5,
+   "state_source": "UniProt"
+  },
+  "Q9WZ12": {
+   "gene": "",
+   "n": 4,
+   "pdb": "1VL6",
+   "coverage": 1,
+   "resolution_A": 2.61,
+   "state_source": "PDB consensus"
+  },
+  "Q9WZ26": {
+   "gene": "leuB",
+   "n": 2,
+   "pdb": "1VLC",
+   "coverage": 1,
+   "resolution_A": 1.9,
+   "state_source": "UniProt"
+  },
+  "Q9WZ31": {
+   "gene": "corA",
+   "n": 5,
+   "pdb": "4I0U",
+   "coverage": 1,
+   "resolution_A": 2.7,
+   "state_source": "UniProt"
+  },
+  "Q9WZ49": {
+   "gene": "ftsH",
+   "n": 6,
+   "pdb": "7TDO",
+   "coverage": 1,
+   "resolution_A": 3.15,
+   "state_source": "PDB consensus"
+  },
+  "Q9WZC2": {
+   "gene": "speE",
+   "n": 4,
+   "pdb": "1INL",
+   "coverage": 1,
+   "resolution_A": 1.5,
+   "state_source": "UniProt"
+  },
+  "Q9WZC8": {
+   "gene": "",
+   "n": 3,
+   "pdb": "2ZBV",
+   "coverage": 1,
+   "resolution_A": 2.05,
+   "state_source": "PDB consensus"
+  },
+  "Q9WZK0": {
+   "gene": "coaD",
+   "n": 6,
+   "pdb": "1VLH",
+   "coverage": 1,
+   "resolution_A": 2.2,
+   "state_source": "UniProt"
+  },
+  "Q9WZK7": {
+   "gene": "",
+   "n": 4,
+   "pdb": "1O54",
+   "coverage": 0.996,
+   "resolution_A": 1.65,
+   "state_source": "UniProt"
+  },
+  "Q9WZP2": {
+   "gene": "enc",
+   "n": 60,
+   "pdb": "7KQ5",
+   "coverage": 1,
+   "resolution_A": 2.0,
+   "state_source": "PDB consensus"
+  },
+  "Q9WZX7": {
+   "gene": "tsaB",
+   "n": 2,
+   "pdb": "2A6A",
+   "coverage": 1,
+   "resolution_A": 2.5,
+   "state_source": "UniProt"
+  },
+  "Q9WZY4": {
+   "gene": "",
+   "n": 4,
+   "pdb": "7KB0",
+   "coverage": 1,
+   "resolution_A": 1.85,
+   "state_source": "PDB consensus"
+  },
+  "Q9WZY5": {
+   "gene": "coaX",
+   "n": 2,
+   "pdb": "3BEX",
+   "coverage": 1,
+   "resolution_A": 1.51,
+   "state_source": "UniProt"
+  },
+  "Q9X055": {
+   "gene": "rbsK",
+   "n": 2,
+   "pdb": "1VM7",
+   "coverage": 1,
+   "resolution_A": 2.15,
+   "state_source": "UniProt"
+  },
+  "Q9X0D0": {
+   "gene": "hisC",
+   "n": 2,
+   "pdb": "1UU1",
+   "coverage": 1,
+   "resolution_A": 2.38,
+   "state_source": "UniProt"
+  },
+  "Q9X0E6": {
+   "gene": "cutA",
+   "n": 3,
+   "pdb": "1KR4",
+   "coverage": 1,
+   "resolution_A": 1.4,
+   "state_source": "UniProt"
+  },
+  "Q9X0G6": {
+   "gene": "panC",
+   "n": 2,
+   "pdb": "2EJC",
+   "coverage": 1,
+   "resolution_A": 2.4,
+   "state_source": "UniProt"
+  },
+  "Q9X0H2": {
+   "gene": "",
+   "n": 10,
+   "pdb": "3DCL",
+   "coverage": 0.996,
+   "resolution_A": 2.25,
+   "state_source": "PDB consensus"
+  },
+  "Q9X0I0": {
+   "gene": "purB",
+   "n": 4,
+   "pdb": "1C3C",
+   "coverage": 0.995,
+   "resolution_A": 1.8,
+   "state_source": "UniProt"
+  },
+  "Q9X0I6": {
+   "gene": "rnc",
+   "n": 2,
+   "pdb": "1O0W",
+   "coverage": 1,
+   "resolution_A": 2.0,
+   "state_source": "UniProt"
+  },
+  "Q9X0L5": {
+   "gene": "",
+   "n": 2,
+   "pdb": "1VP4",
+   "coverage": 1,
+   "resolution_A": 1.82,
+   "state_source": "UniProt"
+  },
+  "Q9X0P5": {
+   "gene": "",
+   "n": 3,
+   "pdb": "3X30",
+   "coverage": 1,
+   "resolution_A": 1.921,
+   "state_source": "PDB consensus"
+  },
+  "Q9X0Y2": {
+   "gene": "aspC",
+   "n": 2,
+   "pdb": "1O4S",
+   "coverage": 1,
+   "resolution_A": 1.9,
+   "state_source": "UniProt"
+  },
+  "Q9X0Z7": {
+   "gene": "aar",
+   "n": 4,
+   "pdb": "9IZ5",
+   "coverage": 1,
+   "resolution_A": 1.7,
+   "state_source": "UniProt"
+  },
+  "Q9X108": {
+   "gene": "bglT",
+   "n": 4,
+   "pdb": "1UP7",
+   "coverage": 1,
+   "resolution_A": 2.4,
+   "state_source": "UniProt"
+  },
+  "Q9X113": {
+   "gene": "",
+   "n": 2,
+   "pdb": "1O4T",
+   "coverage": 1,
+   "resolution_A": 1.95,
+   "state_source": "UniProt"
+  },
+  "Q9X168": {
+   "gene": "guaB",
+   "n": 4,
+   "pdb": "1VRD",
+   "coverage": 1,
+   "resolution_A": 2.18,
+   "state_source": "UniProt"
+  },
+  "Q9X1H5": {
+   "gene": "psuG",
+   "n": 3,
+   "pdb": "1VKM",
+   "coverage": 1,
+   "resolution_A": 1.9,
+   "state_source": "UniProt"
+  },
+  "Q9X1K8": {
+   "gene": "dapB",
+   "n": 4,
+   "pdb": "1VM6",
+   "coverage": 1,
+   "resolution_A": 2.27,
+   "state_source": "UniProt"
+  },
+  "Q9X1K9": {
+   "gene": "dapA",
+   "n": 4,
+   "pdb": "1O5K",
+   "coverage": 1,
+   "resolution_A": 1.8,
+   "state_source": "UniProt"
+  },
+  "Q9X1P7": {
+   "gene": "tgt",
+   "n": 2,
+   "pdb": "2ASH",
+   "coverage": 1,
+   "resolution_A": 1.9,
+   "state_source": "UniProt"
+  },
+  "Q9X1T8": {
+   "gene": "niaR",
+   "n": 2,
+   "pdb": "9EBR",
+   "coverage": 1,
+   "resolution_A": 2.3,
+   "state_source": "UniProt"
+  },
+  "Q9X1V3": {
+   "gene": "cheX",
+   "n": 2,
+   "pdb": "1SQU",
+   "coverage": 1,
+   "resolution_A": 2.4,
+   "state_source": "UniProt"
+  },
+  "Q9X1V5": {
+   "gene": "",
+   "n": 6,
+   "pdb": "1VKE",
+   "coverage": 1,
+   "resolution_A": 1.56,
+   "state_source": "PDB consensus"
+  },
+  "Q9X1X0": {
+   "gene": "mre11",
+   "n": 2,
+   "pdb": "6X1Z",
+   "coverage": 0.839,
+   "resolution_A": 1.9,
+   "state_source": "UniProt"
+  },
+  "Q9X1X6": {
+   "gene": "nadX",
+   "n": 2,
+   "pdb": "1J5P",
+   "coverage": 1,
+   "resolution_A": 1.9,
+   "state_source": "UniProt"
+  },
+  "Q9X255": {
+   "gene": "NADK",
+   "n": 2,
+   "pdb": "1YT5",
+   "coverage": 1,
+   "resolution_A": 2.3,
+   "state_source": "UniProt"
+  },
+  "Q9X266": {
+   "gene": "",
+   "n": 4,
+   "pdb": "9E97",
+   "coverage": 0.994,
+   "resolution_A": 1.53,
+   "state_source": "PDB consensus"
+  },
+  "Q9X278": {
+   "gene": "buk2",
+   "n": 8,
+   "pdb": "1SAZ",
+   "coverage": 1,
+   "resolution_A": 2.5,
+   "state_source": "PDB consensus"
+  },
+  "Q9X2A1": {
+   "gene": "argG",
+   "n": 4,
+   "pdb": "1VL2",
+   "coverage": 1,
+   "resolution_A": 1.65,
+   "state_source": "UniProt"
+  },
+  "Q9X2A4": {
+   "gene": "argB",
+   "n": 6,
+   "pdb": "2BTY",
+   "coverage": 1,
+   "resolution_A": 2.75,
+   "state_source": "UniProt"
+  },
+  "Q9X2A5": {
+   "gene": "argD",
+   "n": 2,
+   "pdb": "2ORD",
+   "coverage": 1,
+   "resolution_A": 1.4,
+   "state_source": "UniProt"
+  },
+  "Q9X2B7": {
+   "gene": "cas1",
+   "n": 2,
+   "pdb": "4XTK",
+   "coverage": 1,
+   "resolution_A": 2.7,
    "state_source": "UniProt"
   },
   "Q9Y2J8": {

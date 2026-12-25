@@ -1,0 +1,67 @@
+# Evidence page. See docs/EVIDENCE.md for the fields.
+title = "The data behind Mycoplasma"
+short = "One of the smallest cells, frozen whole and scanned."
+lede = "This bacterium is small enough to freeze whole and scan in 3D. It is also small enough to model with every protein in place."
+checked = "December 24, 2026"
+cover = ["scan.jpg", "model.jpg"]
+not_measured = [
+  ["The size and outline.", "A capsule of chosen size."],
+  ["The chromosome's path.", "Its length is real. Its folding is modeled."],
+  ["Where each molecule sits.", "The amounts are measured, and a computer packs them in."],
+  ["The cell-wide total.", "It rests on the assumed 200 grams of protein per liter."],
+]
+
+[[section]]
+heading = "A whole cell at the same scale"
+text = ["The cell in the scan has one thin membrane and no wall outside it, and it is filled with grains. The largest dark grains are ribosomes, which build proteins. The model has the same single membrane and the same crowding."]
+note = ["Both pictures are about 735 nm across."]
+differ = [
+  "This real cell is 400 to 500 nm wide in the slice. The model is 300 nm wide and 700 nm long, so it stands for a smaller cell.",
+  "Real cells bend to fit whatever they touch. The model is a plain capsule.",
+  "Many real cells have a stiff tip used for gripping and gliding. The model keeps the tip's proteins together at one end, but not the rods that stiffen it.",
+]
+[[section.pair]]
+real = "scan.jpg"
+real_alt = "Gray scan of a bacterium with a thin dark outline and a grainy inside"
+real_text = "Mycoplasma pneumoniae, frozen in ice. Another cell touches it below."
+model = "model.jpg"
+model_alt = "Model cell cut lengthwise, packed with colored proteins"
+model_text = "The model cut lengthwise. Each dot is a molecule. The large pink ones are ribosomes."
+
+[[section]]
+heading = "What fills it"
+stats = [["126,607", "molecules placed"], ["624", "kinds of molecule"], ["278", "ribosomes"]]
+text = [
+  "The amount of each protein follows a proteomics study of the same strain, M129. The total was set by assuming 200 grams of protein per liter, a common value for bacteria.",
+  "The ribosome's shape comes from scans like this one, made inside living cells of the same species.",
+]
+
+[[source]]
+text = "The scan, dataset 10299, from the work of Krause et al. 2018, Molecular Microbiology:"
+name = "CryoET Data Portal"
+url = "https://cryoetdataportal.czscience.com/datasets/10299"
+license = "CC0"
+[[source]]
+text = "Protein amounts, Yus et al. 2019, Cell Systems:"
+name = "PaxDb"
+url = "https://pax-db.org/"
+license = "Numbers used with credit"
+
+# How the pictures are made
+[[scan]]
+kind = "tomogram"
+out = "scan.jpg"
+file = "10299/jsa2010-02-21-19/Reconstructions/VoxelSpacing15.640/Tomograms/100/jsa2010-02-21-19.mrc"
+voxel_nm = 1.564
+slices = 9
+smooth = 1.2
+turn = 1
+crop = [0.23, 0.57, 0.46]
+bar = [100, "100 nm"]
+
+[[view]]
+out = "model.jpg"
+target = [0, 0, 0]
+field = 737
+cut = ["z", 0]
+bar = [100, "100 nm"]

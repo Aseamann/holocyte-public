@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The data behind the Human beta cell: Holocyte</title>
+<meta name="description" content="The outline, nucleus, mitochondria and insulin granules of this cell come from one real beta cell, scanned in 3D inside a mouse islet. Both pictures below are cut at the same place.">
+<meta property="og:title" content="The data behind the Human beta cell: Holocyte">
+<meta property="og:description" content="The outline, nucleus, mitochondria and insulin granules of this cell come from one real beta cell, scanned in 3D inside a mouse islet. Both pictures below are cut at the same place.">
+<link rel="icon" href="../favicon.svg">
+<style>
+:root { color-scheme:dark; --ink:#eef2fb; --dim:#a7b1c4; --line:rgba(255,255,255,.13); --warm:#f2c94c; --cool:#84d6b8; --bg:#0b0f18; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+main { max-width:1040px; margin:0 auto; padding:22px 20px 80px; }
+nav { display:flex; gap:10px 18px; flex-wrap:wrap; font-size:14.5px; margin-bottom:30px; }
+nav a { display:inline-block; padding:8px 0; }
+nav a.go { background:var(--warm); color:#171300; font-weight:650; text-decoration:none; padding:8px 14px; border-radius:10px; }
+h1 { font-size:clamp(26px,5vw,34px); line-height:1.18; margin:0 0 10px; letter-spacing:-.01em; }
+h2 { font-size:21px; line-height:1.3; margin:48px 0 8px; }
+p { margin:10px 0; max-width:72ch; }
+.lede { color:var(--dim); font-size:18px; }
+.note, figcaption { color:var(--dim); font-size:14px; }
+figure { margin:0; }
+figure img { width:100%; height:auto; border-radius:10px; border:1px solid var(--line); display:block; background:#000; }
+figcaption { margin-top:8px; }
+.pair { display:grid; gap:18px; margin:18px 0; }
+@media (min-width:700px) { .pair { grid-template-columns:1fr 1fr; } }
+.tag { display:inline-block; font-size:12px; font-weight:700; border-radius:6px; padding:1px 8px; margin-right:6px; color:#0b0f18; background:#dfe6f3; }
+.tag.model { background:var(--cool); }
+.stats { display:flex; gap:18px 34px; flex-wrap:wrap; margin:18px 0; }
+.stats div { max-width:280px; }
+.stats b { display:block; font-size:27px; line-height:1.25; font-weight:650; font-variant-numeric:tabular-nums; }
+.stats span { color:var(--dim); font-size:14px; line-height:1.4; display:block; }
+.scroll { overflow-x:auto; }
+table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14.5px; }
+th,td { text-align:left; vertical-align:top; padding:8px 12px 8px 0; border-bottom:1px solid var(--line); }
+th { color:var(--dim); font-weight:600; font-size:13.5px; }
+.differ { border:1px solid var(--line); border-radius:12px; padding:4px 18px 10px; margin:20px 0; background:rgba(255,255,255,.035); }
+.differ h3 { font-size:15.5px; margin:12px 0 0; }
+li { margin:7px 0; max-width:72ch; }
+a { color:var(--warm); }
+a:focus-visible { outline:2px solid var(--warm); outline-offset:3px; }
+.cells { display:grid; gap:20px; grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr)); padding:0; list-style:none; margin:26px 0; }
+.cells li { margin:0; }
+.cells a { display:block; color:inherit; text-decoration:none; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:rgba(255,255,255,.035); }
+.cells a:hover { border-color:var(--warm); }
+.cells .two { display:grid; grid-template-columns:1fr 1fr; gap:2px; background:#000; }
+.cells img { width:100%; aspect-ratio:1; object-fit:cover; display:block; }
+.cells b { display:block; padding:12px 14px 0; font-size:17px; }
+.cells span { display:block; padding:2px 14px 14px; color:var(--dim); font-size:14px; line-height:1.45; }
+</style>
+</head>
+<body>
+<main>
+<nav><a class="go" href="../index.html#beta_cell">Open this cell in 3D</a><a href="index.html">Data behind every cell</a></nav>
+<h1>The data behind the beta cell</h1>
+<p class="lede">The outline, nucleus, mitochondria and insulin granules of this cell come from one real beta cell, scanned in 3D inside a mouse islet. Both pictures below are cut at the same place.</p>
+
+<h2>One cell, cut at the same place</h2>
+<p>An electron microscope shaved the islet away layer by layer and photographed each new face. The slice on the left was taken out of that scan at the angle and depth where the model is cut.</p>
+<div class="pair">
+<figure><img src="beta_cell/scan.jpg" width="1000" height="1000" loading="lazy" alt="Electron microscope slice of a beta cell with a large oval nucleus and many black dots, surrounded by similar cells"><figcaption><span class="tag">Real</span>The cell lies across the middle with its nucleus right of center. Each black dot is a packet of insulin.</figcaption></figure>
+<figure><img src="beta_cell/model.jpg" width="1000" height="1000" loading="lazy" alt="Model beta cell cut open, with the same outline and nucleus, and many round granules"><figcaption><span class="tag model">Model</span>The same cut through the model. The neighbors are hidden.</figcaption></figure>
+</div>
+<p class="note">Both pictures are 18 µm across. The scan is of a mouse islet kept in high sugar. No open scan of a whole human beta cell was found. Black is outside the scan.</p>
+<div class="differ"><h3>Where they differ</h3><p>The outline was traced by eye on 12 slices and smoothed, so the small folds of the real surface are missing.</p><p>The nucleus in the scan has a dark rim and dark patches where DNA is packed tightly. The model colors these regions at random.</p></div>
+
+<h2>The insulin granules, close up</h2>
+<p>Each granule is a small sac with a solid core of insulin and a pale gap around it. In rat cells, part of that gap was found to come from how the sample is prepared, so the real one may be narrower.</p>
+<div class="pair">
+<figure><img src="beta_cell/scan_granules.jpg" width="1000" height="1000" loading="lazy" alt="Close-up of black round cores, each inside a pale ring"><figcaption><span class="tag">Real</span>Black insulin cores in their pale rings. The larger gray shapes are mitochondria.</figcaption></figure>
+<figure><img src="beta_cell/model_granules.jpg" width="1000" height="1000" loading="lazy" alt="The same spot in the model, with round granules cut open"><figcaption><span class="tag model">Model</span>The same spot in the model. Insulin is gold, its sacs are pink, and mitochondria are orange. The blue shapes stand for the packed space between.</figcaption></figure>
+</div>
+<p class="note">Both pictures are 4 µm across and show the same spot in the same cell.</p>
+<div class="differ"><h3>Where they differ</h3><p>Real cores have uneven shapes, and some sacs look empty. Every sac in the model holds one round, solid crystal, and the empty ones are missing.</p><p>Only the cores were found one by one. The model puts each sac's membrane 82 nm outside its core, where the pale gap ends on average, or closer where space is tight.</p><p>The mitochondria sit where the scan has them, built from simple rods. Their folded insides are plain to see in the scan.</p></div>
+
+<h2>What was taken from the scan</h2>
+<p>The model holds 7,712 granules, because some were mirrored into the drawn end. They fill 21% of the cell. The model's outline covers the same space as the traced cell with an overlap of 96%.</p>
+<p>They match because the model was built from this scan. The match is not a test of it.</p>
+<div class="stats">
+<div><b>889 µm³</b><span>volume of the cell, with the drawn end</span></div>
+<div><b>114 µm³</b><span>nucleus</span></div>
+<div><b>7,424</b><span>granules counted in the scan</span></div>
+<div><b>202 nm</b><span>width of an average insulin core</span></div>
+</div>
+
+<h2>Compared with other studies</h2>
+<p>These studies were not used to build the cell, so they are a fairer check. Counts differ a lot between cells, animals and studies.</p>
+<div class="scroll"><table>
+<thead><tr><th>Granules in one beta cell</th><th></th><th>Source</th></tr></thead>
+<tbody>
+<tr><td><strong>Model</strong></td><td>7,712</td><td>Counted in this scan</td></tr>
+<tr><td>Mouse</td><td>4,073 to 13,812</td><td><a href="https://doi.org/10.1083/jcb.202010039">Müller et al. 2021</a></td></tr>
+<tr><td>Mouse, one cell</td><td>11,700</td><td><a href="https://doi.org/10.1016/j.jsb.2014.10.013">Pfeifer et al. 2015</a></td></tr>
+<tr><td>Rat</td><td>5,000 to 6,000</td><td><a href="https://doi.org/10.1007/s00125-011-2438-4">Fava et al. 2012</a></td></tr>
+</tbody></table></div>
+
+<h2>The proteins</h2>
+<p>The shape is from a mouse cell and the contents are from human cells, because no single cell has both measured. How much of each protein there is comes from two studies of human islets that agree fairly well. Insulin is far too low in both, so its amount comes from the crystal instead: a measured structure of human insulin, repeated to fill each core.</p>
+
+<h2>What is drawn, not measured</h2>
+<ul>
+<li><strong>The left end.</strong> It lies outside the scan. The model closes it with a plain rounded cap and mirrors 730 granules into it.</li>
+<li><strong>The membrane network and the Golgi.</strong> The ER is generated. The Golgi sits where the scan has it, with a drawn shape.</li>
+<li><strong>The proteins on each granule.</strong> The number of pumps and the amount of C-peptide are drawn.</li>
+<li><strong>The granule ready to open.</strong> It was placed by hand at the bottom of the cell, where the detailed region is.</li>
+<li><strong>The neighbors.</strong> 26 stand on nuclei from the scan. The rest, their shapes, their kinds and the blood vessel are drawn.</li>
+</ul>
+
+<h2>Sources</h2>
+<ul>
+<li>The scan, dataset jrc_mus-pancreas-1: <a href="https://openorganelle.janelia.org/datasets/jrc_mus-pancreas-1">Janelia OpenOrganelle</a>. CC BY 4.0. Xu et al. 2021, Nature.</li>
+<li>The insulin crystal: <a href="https://www.rcsb.org/structure/1MSO">Protein Data Bank, 1MSO</a>. CC0.</li>
+<li>Protein amounts, human beta cells cut out with a laser: <a href="https://doi.org/10.1038/s41467-026-77890-6">Mardamshina et al. 2026, Nature Communications</a>. CC BY 4.0.</li>
+<li>Protein amounts, whole human islets: <a href="https://doi.org/10.1016/j.cmet.2024.06.001">Kolic et al. 2024, Cell Metabolism</a>. CC BY, through HumanIslets.com. This work includes data and/or analyses from HumanIslets.com funded by the Canadian Institutes of Health Research, JDRF Canada, and Diabetes Canada (5-SRA-2021-1149-S-B/TG 179092) with data from islets isolated by the Alberta Diabetes Institute IsletCore with the support of the Human Organ Procurement and Exchange program, Trillium Gift of Life Network, BC Transplant, Quebec Transplant, and other Canadian organ procurement organizations with written informed donor consent as approved by the Human Research Ethics Board at the University of Alberta (Pro00013094).</li>
+<li>The pale gap in rat granules: <a href="https://doi.org/10.1007/s00125-011-2438-4">Fava et al. 2012, Diabetologia</a>. Cited, no picture used.</li>
+</ul>
+<p class="note">Pictures were cropped and adjusted in contrast. Some were averaged over a few slices. Last checked December 25, 2026.</p>
+</main>
+</body>
+</html>

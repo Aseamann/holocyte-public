@@ -1,0 +1,258 @@
+# Human heart muscle cell (left ventricle): the cell surface with the outermost myofibril below it, a
+# mitochondrion beside that, and sarcoplasmic reticulum in the gaps. The myofibril is the first part of
+# any Holocyte cell that is built as a lattice and not packed at random (holocyte/sarcomere.py).
+# Sources and open questions: docs/CARDIOMYOCYTE_PLAN.md.
+
+[organism]
+name = "Homo sapiens heart muscle cell, left ventricle (cell-edge region)"
+slug = "human_cardiomyocyte"
+taxid = 9606
+kind = "region"
+
+[paths]
+cache = "data/cache"
+build = "data/build"
+
+[abundance]
+# Weighted average of the human heart studies PaxDb holds. It is whole tissue, atria included, so
+# proteins of blood, vessels and connective tissue are left out below.
+# The PaxDb copy of Doll et al. 2017 (ventricle) is not used: its values run from 126 to 256 only.
+paxdb_dataset = "9606-HEART-integrated.txt"
+density_g_per_l = { cytosol = 200.0, cortex = 220.0, mito_matrix = 400.0, mito_ims = 120.0, er_lumen = 120.0, extracellular = 40.0 }
+cell_area_um2 = 5200.0          # the plain outline drawn here, without the folds and T-tubules of a real cell
+membrane_area_fraction = { plasma_membrane = 0.25, er_membrane = 0.35, mito_outer_membrane = 0.20, mito_inner_membrane = 0.45 }
+
+[selection]
+coverage = 0.92
+max_per_compartment = { cytosol = 320, cortex = 80, plasma_membrane = 160, er_membrane = 80, er_lumen = 40, mito_matrix = 140, mito_inner_membrane = 80, mito_outer_membrane = 25, mito_ims = 20, extracellular = 40, nucleus = 90, golgi = 40, z_disk = 20, m_band = 8 }
+min_ppm = 0.5
+min_fraction_default = 0.2
+min_fraction = { extracellular = 0.5, cortex = 0.25, nucleus = 0.5, golgi = 0.3 }
+# What the tour, the pathways and the drug notes point at. Kept at measured abundance.
+always = ["ATP2A2", "PLN", "RYR2", "CASQ2", "CACNA1C", "CACNB2", "CACNA2D1", "SLC8A1", "ATP1A1", "ATP1B1", "SCN5A", "KCNQ1",
+  "KCNH2", "KCNJ2", "ADRB1", "ADRB2", "GNAS", "ADCY5", "ADCY6", "PRKACA", "PRKAR1A", "CAMK2D", "CALM1", "MB", "CKM", "CKMT2",
+  "SLC2A4", "SLC2A1", "CD36", "LDHB", "FABP3", "ACADVL", "HADHA", "SLC25A4", "VDAC1", "MCU", "DMD", "SGCD", "SGCA", "DAG1",
+  "ITGB1", "ITGA7", "CAV3", "DYSF", "TRDN", "JPH2", "HRC", "S100A1", "PPP1CA", "GAA", "NPPA", "NPPB", "PRKAG2", "FKBP1B", "BIN1"]
+exclude_gene_prefixes = ["KRT", "IGHG", "IGKC", "IGLC", "IGHA", "IGHM", "HBA", "HBB", "HBD", "HBG", "APOA", "APOB", "APOC",
+  "DEFA", "S100A8", "S100A9", "LTF", "MPO", "COL1A", "COL3A", "COL5A", "COL6A"]
+# Blood plasma, red cells, vessel muscle and connective tissue, all present in a piece of heart.
+exclude_genes = ["ALB", "SERPINA1", "TF", "TTR", "FGA", "FGB", "FGG", "DCD", "HP", "HPX", "A2M", "APOD", "APOE", "APOH", "ORM1", "ORM2",
+  "C3", "C4A", "C4B", "CP", "GC", "AHSG", "SERPINC1", "SERPINA3", "VTN", "ITIH1", "ITIH2", "ITIH4", "CA1", "CA2", "SLC4A1", "SPTA1", "SPTB",
+  "ANK1", "EPB42", "MYH11", "ACTA2", "ACTG2", "TAGLN", "CNN1", "SMTN", "LUM", "DCN", "BGN", "OGN", "PRELP", "FMOD", "MFAP4", "POSTN", "VWF", "PECAM1",
+  "IGLL5", "GPX3", "A1BG", "SERPING1", "SAA1", "SAA2", "ADIPOQ", "F9", "KNG1", "APCS", "AGT", "F2", "HRG", "TG", "CLEC3B", "F13A1", "LRG1", "RBP4", "C9",
+  # Muscle proteins of other muscles, of the embryo or of the atria. They share peptides with this cell's
+  # own filaments, so proteomics reports them here too.
+  "MYH1", "MYH2", "MYH3", "MYH4", "MYH7B", "MYH8", "MYH13", "MYH15", "MYL1", "MYL4", "MYL7", "MYL10", "MYOM3", "TPM3", "TNNI1", "TNNT1",
+  "TNNI2", "TNNT3", "TNNC2", "ACTBL2", "POTEF", "POTEE", "ACTN3", "ATP2A1", "HBE1", "HBZ",
+  # Fat, nerve, vessel and connective tissue cells
+  "FABP4", "PMP2", "VIM", "CAV1", "MFAP5", "LGALS3BP", "TINAGL1",
+  "MYL9", "MYLK", "CD34", "CD93", "LCP1", "PRPH", "PLP1", "LYZ",
+  # Plasma, tears, saliva and skin
+  "CFB", "CFH", "CFI", "C4BPA", "C7", "C8G", "F12", "PLG", "HPR", "AFM", "CLU", "SERPINF1", "SERPINF2", "PGLYRP2", "RETN",
+  "LACRT", "LCN1", "PIP", "STATH", "DSC1", "DSG1", "CALML5",
+  # Testis and gene copies that only shared peptides point to
+  "ATP1A4", "SLC25A31", "TUBA3C", "TUBA3E", "PDHA2", "PGAM4", "POTEI", "POTEJ", "GLUD2", "EIF5AL1", "H3-4", "H3-5", "H3-7",
+  # Junctions at the ends of the cell, which are not drawn. This region is on its side.
+  "JUP", "PKP2", "DSP", "DSG2", "DSC2", "CTNNA3", "CDH2", "GJA1", "XIRP1", "XIRP2"]
+
+[selection.places]       # annotated in several places; drawn in the one that holds most of it
+PLN = "er_membrane"
+VDAC1 = "mito_outer_membrane"
+VDAC2 = "mito_outer_membrane"
+VDAC3 = "mito_outer_membrane"
+SLC25A4 = "mito_inner_membrane"
+SLC25A5 = "mito_inner_membrane"
+SLC25A6 = "mito_inner_membrane"
+GOT2 = "mito_matrix"
+PHB1 = "mito_inner_membrane"
+PHB2 = "mito_inner_membrane"
+HSPB1 = "cytosol"
+PEBP1 = "cytosol"
+PPIA = "cytosol"
+CYB5R1 = "mito_outer_membrane"
+CYCS = "mito_ims"
+AIFM1 = "mito_inner_membrane"
+HSPA9 = "mito_matrix"
+PRDX5 = "mito_matrix"
+COQ9 = "mito_matrix"
+DECR1 = "mito_matrix"
+LDHD = "mito_matrix"
+COQ6 = "mito_inner_membrane"
+ACADVL = "mito_inner_membrane"
+HK1 = "mito_outer_membrane"
+HSPA5 = "er_lumen"
+CKB = "cytosol"
+PGK1 = "cytosol"
+GSTP1 = "cytosol"
+PRDX1 = "cytosol"
+PFKM = "cytosol"
+EEF1A2 = "cytosol"
+EIF5A = "cytosol"
+S100A1 = "cytosol"
+HMGB1 = "nucleus"
+
+[structures]
+prefer_experimental = false
+afdb_homo_oligomers = true
+min_iptm = 0.75
+min_pdb_coverage = 0.8
+low_confidence = 0.6
+plddt_disorder_cut = 50.0
+
+[glycans]
+mode = "generic_per_site"
+
+[names]
+er = "Sarcoplasmic reticulum"
+er_membrane = "Sarcoplasmic reticulum membrane"
+er_lumen = "Sarcoplasmic reticulum lumen"
+plasma_membrane = "Cell membrane (sarcolemma)"
+
+# ---- the lattice: these stand in for the proteins that build them
+[[complexes]]
+id = "thick_filament"
+name = "Thick filament (myosin, titin, MyBP-C), 43 nm"
+pdb = "8G4L"
+compartment = "myofibril"
+members_genes = ["MYH7", "MYH6", "MYL2", "MYL3", "MYL4", "MYL7", "MYBPC3", "TTN"]
+
+[[complexes]]
+id = "thin_filament"
+name = "Thin filament (actin, tropomyosin, troponin), 38 nm"
+pdb = "6KN7"
+compartment = "myofibril"
+members_genes = ["ACTC1", "ACTA1", "TPM1", "TPM2", "TNNT2", "TNNI3", "TNNC1"]
+
+[[complexes]]
+id = "alpha_actinin"
+name = "Alpha-actinin-2 crosslink"
+pdb = "4D1E"
+assembly = true
+compartment = "myofibril"
+members_genes = ["ACTN2"]
+
+[[complexes]]
+id = "ryr2"
+name = "Ryanodine receptor 2 (calcium release channel)"
+pdb = "7U9Q"
+compartment = "er_membrane"
+members_genes = ["RYR2", "FKBP1B"]
+membrane_entity_terms = ["Ryanodine receptor"]
+
+[[complexes]]
+id = "cav12"
+name = "L-type calcium channel Cav1.2"
+pdb = "8WE6"
+compartment = "plasma_membrane"
+members_genes = ["CACNA1C", "CACNB2", "CACNA2D1"]
+# Proteomics barely sees it (0.2 ppm). Drug binding counted 14.8 per square micrometer of outer membrane on
+# rabbit heart cells; the whole cell's plain outline is about 5,200 square micrometers.
+copies = 77000
+scale = "area"
+copies_source = "14.8 dihydropyridine sites per square micrometer, rabbit ventricle (Lew et al. 1991, doi 10.1161/01.res.69.4.1139)"
+note = "Counted on rabbit heart cells by drug binding. Human counts were not found."
+membrane_entity_terms = ["alpha-1C"]
+bulk_side = "outer"
+
+[[complexes]]
+id = "nucleosome"
+name = "Nucleosome (147 bp DNA on a histone octamer)"
+pdb = "1KX5"
+compartment = "chromatin"
+members_gene_prefix = ["H2AC", "H2BC", "H3C", "H4C", "H2AZ", "H2AX", "H3-3", "H2AJ", "H2BU"]
+
+[[complexes]]
+id = "ribosome80S"
+name = "80S ribosome (human)"
+pdb = "6QZP"
+compartment = "cytosol"
+members_keyword = "Ribosomal protein"
+members_exclude_location = "Mitochondrion"
+
+[[complexes]]
+id = "proteasome26S"
+name = "26S proteasome (human)"
+pdb = "5GJR"
+compartment = "cytosol"
+members_gene_prefix = ["PSMA", "PSMB", "PSMC", "PSMD"]
+
+[[complexes]]
+id = "atp_synthase"
+name = "ATP synthase (human, monomer)"
+pdb = "8H9S"
+compartment = "mito_inner_membrane"
+members_gene_prefix = ["ATP5"]
+membrane_entity_terms = ["subunit c", "subunit a", "membrane subunit"]
+membrane_orientation = "OPM"
+
+[templates.sarcomere]
+# One sarcomere, repeated through every myofibril by the viewer. Lattice spacings are measured in
+# intact cardiomyocytes and live in holocyte/sarcomere.py. Proteins of the Z-disk and the M-band are
+# counted against myosin: their measured abundance over that of the heavy chains, times the heavy
+# chains in the tile.
+length_nm = 1800.0
+cells = [3, 2]                 # unit cells of the thick filament lattice across the tile
+soluble_g_per_l = 120.0        # soluble protein in the space the filaments leave free. Assumed
+soluble_max_radius = 4.2       # larger complexes stay outside, where the tomograms found the ribosomes
+z_disk = ["LDB3", "CSRP3", "TCAP", "MYOZ2", "MYPN", "MYOT", "PDLIM3", "PDLIM5", "SYNPO2L", "NEBL", "FLNC", "FHL2", "CAPZB"]
+m_band = ["MYOM1", "MYOM2", "OBSCN", "TMOD1"]      # TMOD1 caps the thin filaments, which end near here
+
+[region]
+# nm; the sarcolemma is the plane z = 100 with the outside at +z. The filaments run along x.
+box = [[-300.0, -250.0, -300.0], [300.0, 350.0, 150.0]]
+pm_z = 100.0
+glycocalyx_top = 150.0
+cortex_depth = 60.0
+actin_filaments = 60
+intermediate_filament_gene = "DES"   # desmin, which ties the myofibrils to each other and to the membrane
+microtubule_yz = [285.0, 22.0]
+mito_center = [0.0, 335.0, -150.0]
+mito_radii = [420.0, 130.0, 130.0]
+# Sarcoplasmic reticulum tubules along the myofibril: center, axis, radius. The lengthwise tubules are
+# drawn; the terminal sacs that face the T-tubules, where most RyR2 sits, are not modeled yet.
+er = [[[0.0, 190.0, 0.0], [1.0, 0.0, 0.0], 25.0], [[0.0, 225.0, -275.0], [1.0, 0.0, 0.0], 25.0]]
+
+[region.myofibril]
+center = [0.0, -250.0, -400.0]
+radius = 450.0
+z_disk_x = -150.0
+
+[packing]
+seed = 3
+
+[context]
+layout = "cardiomyocyte"       # holocyte/cardiomyocyte.py
+shape_kind = "rod"
+cell_radii = [50000.0, 7600.0, 7900.0]   # 100 um long, cross-section 188 um2
+nucleus_radii = [6200.0, 2500.0, 2600.0]
+nucleus_offset = [9000.0, -600.0, 0.0]
+# Targets, from biopsies of human left ventricle: 59% myofibrils, 23% mitochondria, 18% the rest (Schaper et al.
+# 1985, doi 10.1161/01.res.56.3.377). One healthy human cell imaged in 3D had 27.9% mitochondria (Sulkin et al.
+# 2014, doi 10.1016/j.jsb.2014.08.005). The rows below come to 50% and 20%.
+# The gaps that keep one part from touching the next take the rest.
+myofibril_share = 0.59
+mitochondria_share = 0.23
+myofibril_width = 1600.0       # nm between centers. Chosen, with the next line, to give those shares
+mitochondrion_radius = 408.0   # rows fill the corners between myofibrils, one mitochondrion per sarcomere
+# T-tubules and lipid droplets, from the same 3D scan of one non-failing human heart (Sulkin et al. 2014).
+t_tubule_diameter = 317.0            # nm, 317 +/- 24
+t_tubule_share = 0.018               # of the cell
+lipid_droplet_share = 0.019          # of the cell
+lipid_droplets_near_surface = 0.29   # share of droplets, the others lie between myofibrils
+lipid_droplets_near_t_tubule = 0.59  # of those others, within 0.5 um of a T-tubule
+mitochondria = 0               # counted by the layout
+granules = 0
+golgi = true
+shape_noise = 0.05
+microvilli = 0
+nucleus_noise = 0.05
+cytoplasm_color = [0.80, 0.42, 0.40]
+
+[templates.nucleus]
+tile_nm = 160.0
+chromatin_fraction = 0.55
+protein_g_per_l = 90.0
+
+[templates.golgi]
+membrane_per_nm2 = 0.004
+lumen_g_per_l = 120.0

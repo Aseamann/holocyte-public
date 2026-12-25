@@ -5,6 +5,7 @@ coverage.md. Run through scripts/build_manifest.py.
 """
 from __future__ import annotations
 
+import csv
 import json
 import math
 import re
@@ -15,6 +16,7 @@ from pathlib import Path
 from . import assemblies
 from .http import CachedClient
 from . import predict
+from . import toga
 from .sources import alphafold, glygen, opm, paxdb, pdb, uniprot
 
 SCHEMA_VERSION = 1
@@ -209,17 +211,51 @@ def build_complexes(client: CachedClient, cfg: dict, entries: list[dict]) -> lis
             "id": c["id"], "name": c["name"], "kind": "complex", "compartment": c["compartment"],
             "members": [e["accession"] for e in members],
             "abundance": {"copies_per_cell": n,
-                          "source": f"median of {len(copies)} member copy numbers (PaxDb)",
+                          "source": f"median of {len(copies)} member copy numbers ({'PaxDb' if not cfg['abundance'].get('table') else 'same proteome'})",
                           "confidence": 0.6},
-            "structure": {"source": "PDB", "id": c["pdb"], "chain": "*", "method":
+            "structure": {"source": "PDB", "id": c["pdb"], "chain": "*", **({"assembly": 1} if c.get("assembly") else {}), "method":
                           ((ent.get("exptl") or [{}])[0]).get("method", ""),
                           "resolution_A": ((ent.get("rcsb_entry_info") or {}).get("resolution_combined") or [None])[0],
                           "title": (ent.get("struct") or {}).get("title", ""),
-                          "url": f"https://files.rcsb.org/download/{c['pdb']}.cif.gz",
+                          "url": assemblies.URL.format(c["pdb"]) if c.get("assembly") else f"https://files.rcsb.org/download/{c['pdb']}.cif.gz",
                           "confidence": 0.9, "needs_attention": False},
             "provenance": {"definition": "config complexes[]", "note": c.get("note", "")},
         })
     return out
+
+
+def hetero_complexes(client: CachedClient, key: str, entries: list[dict], total: float, src: str, log) -> tuple[list, dict]:
+    """Machines made of several different proteins (config/assemblies_local.toml). Their subunits are
+    drawn in the assembly and not again as single proteins."""
+    seen = {}
+    for e in entries:
+        if e["abundance"].get("ppm"):
+            seen[e["locus"]] = (e["accession"], e["abundance"]["ppm"], e["mass_da"])
+    rules = {a["id"]: a for a in assemblies.local(key)}
+    kept = {g for a in rules.values() if a.get("undetected") for g in a["genes"]}
+    for e in entries:                # too rare for the proteome to see, drawn at the default count
+        if e["locus"] in kept and e["locus"] not in seen:
+            seen[e["locus"]] = (e["accession"], e["abundance"]["copies_per_cell"] / total * 1e6, e["mass_da"])
+    out, _ = assemblies.select(client, seen, log=log, source=tuple(rules.values()))
+    absorbed = {}
+    for c in out:
+        a = rules[c["id"]]
+        place = a.get("place", "cytoplasm")
+        c["compartment"] = place
+        c["localization"].update(compartment=place, region_compartment=place, source="config/assemblies_local.toml")
+        c["abundance"].update(copies_per_cell=round(c["abundance"]["ppm"] * 1e-6 * total, 1),
+                              source=f"{src}; " + c["abundance"]["source"].replace("PaxDb, ", ""))
+        if a.get("undetected"):
+            c["abundance"].update(source="default (not detected in the proteome)", confidence=0.1)
+        c["provenance"]["definition"] = "config/assemblies_local.toml"
+        if place == "membrane":
+            c["membrane_chains"] = a.get("membrane_chains", [])
+            c["membrane"] = {"type": "integral", "orientation": {"source": "OPM" if a.get("opm") else "TM spans"}}
+        names = {e["accession"]: e["gene"] or e["locus"] for e in entries}
+        for x in c["components"]:
+            x["gene"] = names.get(x["accession"], x["gene"])
+        absorbed.update({m: c["id"] for m in c["members"]})
+    return out, absorbed
 
 
 # ---------------------------------------------------------------- main build
@@ -231,10 +267,17 @@ def build(cfg: dict, root: Path, log=print) -> dict:
     prots = [uniprot.parse_entry(e) for e in raw]
     log(f"  {len(prots)} entries (release {up_prov['release'] or 'n/a'})")
 
-    pax_file = cfg["abundance"]["paxdb_dataset"] or paxdb.list_datasets(client, org["taxid"])[0]
-    pax, pax_hdr = paxdb.fetch_dataset(client, org["taxid"], pax_file)
+    table = cfg["abundance"].get("table")
+    pax_file = "" if table else cfg["abundance"]["paxdb_dataset"] or paxdb.list_datasets(client, org["taxid"])[0]
+    if table:       # a published proteome that PaxDb does not hold: locus and ppm, one row per protein
+        with (root / table).open() as f:
+            pax = {f"{org['taxid']}.{r['locus']}": {"ppm": float(r["ppm"])} for r in csv.DictReader(f)}
+        pax_hdr = {"name": cfg["abundance"]["table_source"], "file": table}
+    else:
+        pax, pax_hdr = paxdb.fetch_dataset(client, org["taxid"], pax_file)
+    pax_src = cfg["abundance"]["table_source"] if table else f"PaxDb {pax_file}"
     total, total_src = total_protein_copies(cfg)
-    log(f"PaxDb {pax_file}: {len(pax)} proteins; total proteins/cell ~ {total:,.0f}")
+    log(f"{pax_src}: {len(pax)} proteins; total proteins/cell ~ {total:,.0f}")
 
     # GlyGen covers a few (mostly eukaryotic) species and answers slowly: probe once with the
     # most abundant reviewed protein and skip per-protein queries if the organism is absent.
@@ -254,16 +297,20 @@ def build(cfg: dict, root: Path, log=print) -> dict:
     t0 = time.time()
     for i, p in enumerate(prots):
         loc = classify_localization(p)
-        sid = next((s for s in p["string"]), f"{org['taxid']}.{p['locus']}")
+        if cfg.get("toga"):
+            loc = toga.localize(p, loc, cfg["toga"])
+        sid = f"{org['taxid']}.{p['locus']}"
+        if not table:
+            sid = next((s for s in p["string"]), sid)
         pr = pax.get(sid)
         if pr:
             copies = pr["ppm"] * 1e-6 * total
             ab = {"ppm": pr["ppm"], "copies_per_cell": round(copies, 1),
-                  "source": f"PaxDb {pax_file}", "dataset_name": pax_hdr.get("name", ""),
+                  "source": pax_src, "dataset_name": pax_hdr.get("name", ""),
                   "method": f"ppm x total ({total_src})", "confidence": 0.7 if pr["ppm"] > 10 else 0.5}
         else:
             ab = {"ppm": None, "copies_per_cell": cfg["abundance"]["missing_copies"],
-                  "source": "default (not detected in PaxDb dataset)", "confidence": 0.1}
+                  "source": "default (not detected in " + ("the proteome" if table else "PaxDb dataset") + ")", "confidence": 0.1}
         st = structure_record(client, p, cfg)
         if cfg["structures"].get("homo_oligomers"):
             exp = assemblies.homomer_structure(p["accession"])
@@ -302,6 +349,12 @@ def build(cfg: dict, root: Path, log=print) -> dict:
             log(f"  {i + 1}/{len(prots)} proteins ({time.time() - t0:.0f}s, "
                 f"cache hits {client.stats['hits']}, fetched {client.stats['fetches']})")
     complexes = build_complexes(client, cfg, entries)
+    if cfg["structures"].get("assemblies"):
+        found, absorbed = hetero_complexes(client, cfg["structures"]["assemblies"], entries, total, pax_src, log)
+        complexes += found
+        for e in entries:
+            if e["accession"] in absorbed:
+                e["abundance"]["in_complex"] = absorbed[e["accession"]]
     manifest = {
         "schema": "holocyte-manifest", "schema_version": SCHEMA_VERSION,
         "built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),

@@ -1,5 +1,5 @@
 """Check the CD8 synapse, an ordinary camera journey and whole ribosome framing."""
-from check_scene_review import DRAW, INIT, Path, sys, sync_playwright
+from check_scene_review import VIEWER_URL, DRAW, INIT, Path, sys, sync_playwright
 
 # Record actual draw counts. The lipid cache can contain both bilayers even
 # when only the host is present. Checking the dropdown alone misses this.
@@ -102,5 +102,5 @@ if __name__=='__main__':
     output.mkdir(parents=True,exist_ok=True)
     with sync_playwright() as pw:
         browser=pw.chromium.launch(args=['--enable-unsafe-swiftshader'])
-        review(browser,output,sys.argv[2] if len(sys.argv)>2 else 'http://127.0.0.1:8765/')
+        review(browser,output,sys.argv[2] if len(sys.argv)>2 else f'{VIEWER_URL}/')
         browser.close()

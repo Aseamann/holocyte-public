@@ -9,7 +9,7 @@ from pathlib import Path
 
 from build_mobile_detail import LUNG, STRIDE
 from check_molecular_clicks import PIXELS
-from check_scene_review import DRAW, INIT, sync_playwright
+from check_scene_review import VIEWER_URL, DRAW, INIT, sync_playwright
 
 
 def verify_models():
@@ -41,7 +41,7 @@ def review(pw, out):
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.on('request', lambda req: assets.append(req.url.split('?')[0].split('/')[-1]))
     page.add_init_script(INIT)
-    page.goto('http://127.0.0.1:8765/?notour=1&ui=advanced#lung')
+    page.goto(f'{VIEWER_URL}/?notour=1&ui=advanced#lung')
     page.wait_for_function('window.cellviewer?.scene?.destinations?.size && !!window.reviewFrame')
     page.evaluate('window.c=cellviewer; void 0')
     page.evaluate(DRAW)

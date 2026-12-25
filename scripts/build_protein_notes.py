@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT))
 from holocyte import assemblies  # noqa: E402
 from holocyte.http import CachedClient  # noqa: E402
 
-FIELDS = "accession,gene_names,protein_name,organism_id,cc_function,cc_subunit,cc_catalytic_activity,go_f,go_p,length,xref_pdb"
+FIELDS = "accession,gene_names,protein_name,organism_id,cc_function,cc_subunit,cc_catalytic_activity,go_f,go_p,length,xref_pdb,cc_similarity"
 STATES = dict(di=2, tri=3, tetra=4, penta=5, hexa=6, hepta=7, octa=8, deca=10, dodeca=12, tetradeca=14)
 # Filaments, processed fragments and crystal contacts that pass the automatic test.
 REJECT = set("ACTA1 ACTB ACTC1 ACTG1 ACTG2 SUMO1 SUMO2 CASP1 HTRA1 ECI2 GLUD2 UBC UBB UBA52 RPS27A HSPD1 CCT5 GZMA VDAC1 recA dnaK".split())
@@ -89,7 +89,12 @@ def note(e):
               for p in x["properties"] if p["key"] == "GoTerm" and p["value"].startswith(k + ":")] for k in "FP"}
     # binding terms alone say little about what a protein does
     terms = [t for t in go["P"][:2]] or [t for t in go["F"] if t not in ("protein binding", "identical protein binding")][:2]
-    return ("Annotated role: " + " and ".join(terms) + ".", "Gene Ontology") if terms else ("", "")
+    if terms:
+        return "Annotated role: " + " and ".join(terms) + ".", "Gene Ontology"
+    kin = re.search(r"[Bb]elongs to the (.+? (?:super)?family)", comment(e, "SIMILARITY"))
+    if kin and "UPF" not in kin[1]:
+        return f"Its sequence places it in the {kin[1]}. What it does in this cell is not recorded.", "UniProt"
+    return "", ""
 
 
 def copies(expr):

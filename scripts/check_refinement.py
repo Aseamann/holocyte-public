@@ -1,5 +1,5 @@
 """Repeatable small-screen comparison. Includes GPU completion, not an estimate of phone hardware FPS."""
-from check_scene_review import Path, sys, INIT, DRAW, sync_playwright
+from check_scene_review import VIEWER_URL, Path, sys, INIT, DRAW, sync_playwright
 import json
 import time
 
@@ -10,7 +10,7 @@ def measure(browser, out, cell):
     page.add_init_script(INIT)
     page.on('pageerror',lambda e:errors.append(str(e)))
     start=time.monotonic()
-    page.goto(f'http://127.0.0.1:8765/?notour=1&ui=advanced&q=low&style=realistic&journey=1#{cell}')
+    page.goto(f'{VIEWER_URL}/?notour=1&ui=advanced&q=low&style=realistic&journey=1#{cell}')
     page.wait_for_function('window.cellviewer?.scene?.destinations?.size && !!window.reviewFrame',timeout=90000)
     page.evaluate("window.c=cellviewer;panel.classList.add('collapsed');document.body.classList.add('noui');keyList.children[0].click()")
     page.evaluate(DRAW)
@@ -46,7 +46,7 @@ def journeys(browser,out,cell):
     errors=[]
     page.add_init_script(INIT)
     page.on('pageerror',lambda e:errors.append(str(e)))
-    page.goto(f'http://127.0.0.1:8765/?notour=1&ui=advanced&q=low&style=realistic#{cell}')
+    page.goto(f'{VIEWER_URL}/?notour=1&ui=advanced&q=low&style=realistic#{cell}')
     page.wait_for_function('window.cellviewer?.scene?.destinations?.size && !!window.reviewFrame',timeout=90000)
     page.evaluate("window.c=cellviewer;panel.classList.add('collapsed');document.body.classList.add('noui')")
     for route in range(3):

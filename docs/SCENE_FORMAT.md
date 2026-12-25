@@ -345,3 +345,34 @@ then the manifest and scene for lung, neuron, plant and E. coli, then `build_pro
 - `scene.surroundingStats`: vertices, triangles and build time in ms.
 - Lung, dermis, lymph node and bacterial neighbors reuse the specimen's own outline, so a rebuilt cell shape
   updates its neighbors too.
+
+## backbone.json and backbone.bin (optional, next to scene.json)
+Written by `scripts/build_backbones.py` for the Cartoon, Tube and Surface shapes. `backbone.json` is
+`{version, stride, bytes, types}`; each entry of `types` maps a type id to
+`[first residue, residue count, nm per step, share of beads matched]`. `backbone.bin` holds 10 bytes per residue,
+little-endian: three int16 C-alpha coordinates in the type's local frame, three int8 for the carbonyl direction,
+and one flag byte. Bits 0-1 are the fold (0 coil, 1 helix, 2 strand, 3 nucleic acid), bit 2 marks low
+confidence, bit 3 the first residue after a chain break, and bits 4-6 the chain tone. The viewer reads one
+type at a time with an HTTP Range request. A scene without these files keeps its beads.
+
+The fold is worked out from the coordinates with a simplified hydrogen-bond rule, not copied from the PDB
+header, so its ends can differ from other programs by a residue or two. Surface is an envelope around residue
+beads. It shows overall form, not a solvent-accessible surface at atomic detail.
+
+## context.platelet (optional)
+`dense`, `canals`, `tubules`, `coil` and `drawn` describe the dense granules, the surface canals, the dense
+tubular system and the microtubule coil of the platelet. Each canal has `open` (part of the network that reaches the
+surface), `mouth` (starts at an opening), `flat` (how oval it is) and `path` rows of x, y, z and mean radius. A path may
+start or end inside another canal: the viewer blends the two walls into one membrane, and does the same where a
+mouth meets the cell surface. Each dense granule has `fill`, the core's share of its volume, and `core`, the core's offset. `drawn` holds the resulting totals. Compartments 11, 12
+and 13 in the cell-scale shader are the canal, the dense granule and the coil.
+
+## templates.dense (optional)
+A library, like the Golgi. `core` lists the clump types that fill a dense granule core with their shares, placed
+`spacing_nm` apart, `rim` is the chance of a loose clump outside the core, and `membrane` lists the proteins docked on
+the granule membrane at `membrane_per_nm2`. The clumps have `kind: "small_molecule"`.
+
+## viewer/scenes.json
+`scenes` lists the cells. `"local": true` keeps one on the PC: `scripts/build_site.sh` leaves it out of the public
+bundle. `roadmap` lists cells to build next, each with an `id`, `name`, `why` and an optional
+`"status": "building"`. Visitors back a cell by its id, so an id must not change.

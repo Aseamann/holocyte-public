@@ -7,6 +7,12 @@
       "sub": "One of the smallest living cells"
     },
     {
+      "id": "tmaritima",
+      "name": "Thermotoga",
+      "path": "scene_tmaritima/",
+      "sub": "Thrives at 80 degrees C, in a loose coat"
+    },
+    {
       "id": "tcell",
       "name": "Human T cell",
       "path": "scene_tcell/",
@@ -23,6 +29,38 @@
       "name": "Human red blood cell",
       "path": "scene_rbc/",
       "sub": "Carries oxygen around the body"
+    },
+    {
+      "id": "cardiomyocyte",
+      "name": "Human heart muscle cell",
+      "path": "scene_cardiomyocyte/",
+      "sub": "Squeezes with every heartbeat"
+    },
+    {
+      "id": "beta_cell",
+      "name": "Human beta cell",
+      "path": "scene_beta_cell/",
+      "sub": "Makes insulin when sugar rises"
+    },
+    {
+      "id": "colon",
+      "name": "Human colon cell",
+      "path": "scene_colon_normal/",
+      "sub": "The lining of the gut, healthy and cancerous",
+      "states": [
+        {
+          "id": "normal",
+          "name": "Healthy colon cell",
+          "path": "scene_colon_normal/",
+          "note": "Normal mucosa, microdissected from eight patients"
+        },
+        {
+          "id": "tumor",
+          "name": "Colon cancer cell",
+          "path": "scene_colon_tumor/",
+          "note": "The primary carcinoma from the same eight patients"
+        }
+      ]
     },
     {
       "id": "lung",
@@ -49,14 +87,5 @@
       "sub": "Turns sunlight into sugar and fiber"
     }
   ],
-  "roadmap": [
-    {
-      "name": "Heart muscle cell (cardiomyocyte)",
-      "why": "Sarcomeres as a repeating lattice, and a third of the volume mitochondria."
-    },
-    {
-      "name": "Insulin-making beta cell",
-      "why": "Dense insulin granules with heavy rough ER and Golgi behind them."
-    }
-  ]
+  "roadmap": []
 }

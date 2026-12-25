@@ -86,3 +86,149 @@ stoich_all = 2
 min_detected = 0.5
 isoforms = [["CCT6A", "CCT6B"]]
 function = "A barrel of two stacked rings that closes around freshly made actin and tubulin and lets them fold in isolation."
+
+# Thermotoga maritima. Genes are given by TM number, because half of them have no name. Structures are of
+# this species unless proxy_species says otherwise.
+
+[[tmaritima]]
+id = "HYDABC"
+name = "Electron-bifurcating hydrogenase"
+pdb = "7P5H"
+genes = ["TM_1424", "TM_1425", "TM_1426"]
+function = "Makes hydrogen gas. It takes electrons from two carriers at once, NADH and ferredoxin, and puts them on protons. Four copies of three proteins work together."
+
+[[tmaritima]]
+id = "IGPS"
+name = "Imidazole glycerol phosphate synthase (HisF with HisH)"
+pdb = "7AC8"
+genes = ["TM_1036", "TM_1038"]
+undetected = true
+function = "Makes a building block of histidine. HisH frees ammonia, which runs through the barrel of HisF to where it is needed. Its barrel is a favorite of protein designers."
+
+[[tmaritima]]
+id = "ETFABCX"
+name = "Electron-bifurcating flavoprotein"
+pdb = "7KOE"
+genes = ["TM_1530", "TM_1531", "TM_1532", "TM_1533"]
+stoich = { TM_1530 = 2, TM_1531 = 2, TM_1532 = 2, TM_1533 = 2 }
+function = "Splits pairs of electrons between a strong and a weak carrier, so that little energy is lost."
+
+[[tmaritima]]
+id = "RNAP"
+name = "RNA polymerase holoenzyme"
+pdb = "1IW7"
+genes = ["TM_1472", "TM_0458", "TM_0459", "TM_1451"]
+count_genes = ["TM_0458", "TM_0459"]
+stoich = { TM_1472 = 2, TM_0458 = 1, TM_0459 = 1, TM_1451 = 1 }
+proxy_species = "Thermus thermophilus"
+place = "nucleoid"
+function = "Copies genes into RNA. The structure is from another heat-loving bacterium, Thermus thermophilus."
+
+[[tmaritima]]
+id = "GROELS"
+name = "GroEL-GroES chaperonin"
+pdb = "4V4O"
+genes = ["TM_0505", "TM_0506"]
+count_genes = ["TM_0506"]
+stoich = { TM_0505 = 7, TM_0506 = 14 }
+proxy_species = "Thermus thermophilus"
+function = "A barrel with a lid. Newly made or damaged proteins get a closed space to fold in. The structure is from Thermus thermophilus."
+
+[[tmaritima]]
+id = "PDXST"
+name = "Vitamin B6 synthase"
+pdb = "2ISS"
+genes = ["TM_0472", "TM_0473"]
+function = "Twelve pairs of two proteins make the active form of vitamin B6. One frees ammonia, which travels through a tunnel to the other."
+
+[[tmaritima]]
+id = "PURLQS"
+name = "FGAM synthase"
+pdb = "3D54"
+genes = ["TM_1244", "TM_1245", "TM_1246"]
+function = "One step on the way to the building blocks of DNA and RNA."
+
+[[tmaritima]]
+id = "GATCAB"
+name = "Glutamine transamidosome"
+pdb = "3AL0"
+genes = ["TM_0252", "TM_1272", "TM_1273"]
+members_genes = ["TM_1875"]
+count_genes = ["TM_1273", "TM_0252"]
+stoich = { TM_0252 = 1, TM_1272 = 1, TM_1273 = 1, TM_1875 = 1 }
+function = "Loads the tRNA for glutamine by an indirect route: it is first given glutamate, which is then changed into glutamine."
+
+[[tmaritima]]
+id = "HISGZ"
+name = "ATP phosphoribosyltransferase"
+pdb = "1USY"
+genes = ["TM_1042", "TM_1043"]
+function = "Takes the first step in making the amino acid histidine."
+
+[[tmaritima]]
+id = "ATPASE"
+name = "ATP synthase"
+pdb = "6N2Y"
+genes = ["TM_1609", "TM_1610", "TM_1611", "TM_1612", "TM_1613", "TM_1614", "TM_1615", "TM_1616"]
+count_genes = ["TM_1610", "TM_1612"]
+stoich = { TM_1609 = 1, TM_1610 = 3, TM_1611 = 1, TM_1612 = 3, TM_1613 = 1, TM_1614 = 2, TM_1615 = 10, TM_1616 = 1 }
+proxy_species = "Bacillus PS3"
+place = "membrane"
+opm = true
+function = "A rotary motor in the inner membrane that makes ATP. The structure is from another heat-loving bacterium, Bacillus PS3."
+
+[[tmaritima]]
+id = "SECAY"
+name = "SecA-SecYEG protein channel"
+pdb = "3DIN"
+genes = ["TM_1578"]
+members_genes = ["TM_1480", "TM_0452"]
+stoich = { TM_1578 = 1, TM_1480 = 1, TM_0452 = 1 }
+place = "membrane"
+opm = true
+function = "Threads new proteins through the inner membrane. SecA pushes, and SecY is the channel."
+
+[[tmaritima]]
+id = "CHEAW"
+name = "Chemotaxis kinase core (CheA with CheW)"
+pdb = "2CH4"
+genes = ["TM_0702", "TM_0701"]
+place = "membrane_peripheral"
+function = "Passes on what the cell's sensors detect. CheA puts phosphate on CheY, which then changes how the flagellum turns."
+
+[[tmaritima]]
+id = "CHECD"
+name = "CheC-CheD"
+pdb = "2F9Z"
+genes = ["TM_0903", "TM_0904"]
+function = "Helps to reset the sensing system, so the cell notices changes and not steady levels."
+
+[[tmaritima]]
+id = "TSABDE"
+name = "tRNA threonylcarbamoyl transferase"
+pdb = "6N9A"
+genes = ["TM_0145", "TM_0874", "TM_1632"]
+function = "Adds a small tag to some tRNAs, which helps the ribosome read the genetic code correctly."
+
+[[tmaritima]]
+id = "ECFA"
+name = "Vitamin transporter motor (EcfA1-EcfA2)"
+pdb = "4HLU"
+genes = ["TM_0222", "TM_1663"]
+place = "membrane_peripheral"
+function = "Burns ATP to drive the uptake of vitamins through the inner membrane."
+
+[[tmaritima]]
+id = "PYRKD"
+name = "Ferredoxin-NADP reductase (NfnAB)"
+pdb = "4YRY"
+genes = ["TM_1639", "TM_1640"]
+function = "Moves electrons between carriers, one pair split two ways."
+
+[[tmaritima]]
+id = "HK_RR"
+name = "Two-component sensor (HK853 with RR468)"
+pdb = "6RH8"
+genes = ["TM_0853", "TM_0468"]
+place = "membrane_peripheral"
+function = "A sensor passes a phosphate to its partner, which carries the message on."

@@ -1,11 +1,11 @@
 """Check camera motion, loading feedback, lazy geometry and Assembly in Chromium."""
-from check_scene_review import INIT, DRAW, Path, sys, sync_playwright
+from check_scene_review import VIEWER_URL, INIT, DRAW, Path, sys, sync_playwright
 
 
 def load(browser, cell, public=False):
     page = browser.new_page(viewport={'width': 630, 'height': 410} if cell=='lung' else {'width': 850, 'height': 540})
     page.add_init_script(INIT + ('window.HOLOCYTE_EDITION="public";' if public else ''))
-    page.goto(f'http://127.0.0.1:8765/?notour=1&ui=advanced&q=low&style=realistic#{cell}')
+    page.goto(f'{VIEWER_URL}/?notour=1&ui=advanced&q=low&style=realistic#{cell}')
     page.wait_for_function('!!window.cellviewer?.scene?.destinations?.size && !!window.reviewFrame', timeout=90000)
     page.evaluate("window.c=cellviewer;panel.classList.add('collapsed');void 0")
     assert page.evaluate('statsOn.checked===!stats.hidden && statsOn.checked') == (not public)

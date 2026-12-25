@@ -11,6 +11,8 @@ from pathlib import Path
 
 from . import pack as P
 from . import shapes as SH
+from . import toga as TG
+from .http import CachedClient
 import numpy as np
 
 # Bump when the pipeline changes what a scene contains (shown in the viewer's corner).
@@ -22,6 +24,8 @@ HUES = {
     "membrane": (85, 140), "attachment_organelle_membrane": (0, 14),
     "attachment_organelle": (8, 22), "lipoprotein": (40, 56), "surface": (40, 56),
     "membrane_peripheral": (160, 185), "dna": (48, 52),
+    "periplasm": (150, 178), "toga": (8, 26), "cell_wall": (70, 80), "flagellum": (285, 300), "spacer": (330, 350),
+    "z_disk": (172, 188), "m_band": (295, 318),
 }
 
 CATEGORIES = [  # first keyword match wins
@@ -35,6 +39,9 @@ CATEGORIES = [  # first keyword match wins
     ("Transport", "transport"), ("Cell adhesion", "adhesion"), ("Virulence", "adhesion"),
     ("Cell division", "division"),
 ]
+
+
+RIBOSOMES = ("7P6Z", "4Y4P")
 
 
 def category(e: dict) -> str:
@@ -142,7 +149,10 @@ def build_scene(manifest: dict, lib: dict, cfg: dict, out_dir: Path, log=print) 
     rnd = random.Random(cfg["packing"]["seed"])
     types, shapes = [], []
     offset = 0
-    entries = [e for e in manifest["entries"] if e["localization"]["compartment"] != "ribosome"]
+    if cfg.get("toga"):
+        root = Path(__file__).resolve().parents[1]
+        TG.assemble(manifest, lib, cfg, CachedClient(root / cfg["paths"]["cache"], offline=cfg.get("offline", False)), log)
+    entries = [e for e in manifest["entries"] if e["localization"]["compartment"] != "ribosome" and not e["abundance"].get("in_complex")]
     entries += manifest.get("complexes", [])
     scale = 1.0
     total = sum(e["abundance"]["copies_per_cell"] or 0 for e in entries)
@@ -157,7 +167,7 @@ def build_scene(manifest: dict, lib: dict, cfg: dict, out_dir: Path, log=print) 
             continue
         comp = e.get("localization", {}).get("compartment") or e.get("compartment")
         if e.get("kind") == "complex":
-            comp_c = "ribosome"
+            comp_c = "ribosome" if e["structure"]["id"] in RIBOSOMES or comp not in HUES else comp
         else:
             comp_c = comp
         copies = (e["abundance"]["copies_per_cell"] or 0) * scale
@@ -185,6 +195,7 @@ def build_scene(manifest: dict, lib: dict, cfg: dict, out_dir: Path, log=print) 
                                               "resolution_A", "mean_plddt", "coverage", "oligomer", "oligomeric_state", "iptm", "assembly", "state_source") if k in st},
             "frame": sh["frame"], "orientation": sh.get("orientation"),
             "placeholder": sh.get("placeholder", False),
+            **({"components": e["components"]} if e.get("components") else {}),
             "provenance": {
                 "copies": e["abundance"]["source"],
                 "localization": e.get("localization", {}).get("source", e.get("provenance", {}).get("definition", "")),
@@ -220,9 +231,17 @@ def build_scene(manifest: dict, lib: dict, cfg: dict, out_dir: Path, log=print) 
     shapes += dna_sph
     n_dna = pk["dna_bp"] // seg_bp
 
+    env = None
+    if cfg.get("toga"):
+        env = TG.Envelope(cfg["toga"], manifest["cell"], log)
+        for t, sph, lv in env.types(types, len(types), offset + nb):
+            types.append(t)
+            shapes += sph
+            add_lods(t, lv, None)
+
     log(f"{len(types)} types, {len(shapes)} shape spheres; packing ...")
     inst, stats = P.pack(types, manifest["cell"], seed=pk["seed"], dna_segments=n_dna,
-                         dna_seg_len=seg_len, dna_type=dna["id"], log=log)
+                         dna_seg_len=seg_len, dna_type=dna["id"], log=log, envelope=env)
     for i in inst:
         types[int(i[7])]["placed"] += 1
     dna["copies"] = n_dna
@@ -260,5 +279,7 @@ def build_scene(manifest: dict, lib: dict, cfg: dict, out_dir: Path, log=print) 
                     for k, v in manifest["sources"].items()},
         "types": types,
     }
+    if env:
+        env.describe(scene, types, inst)
     (out_dir / "scene.json").write_text(json.dumps(scene, separators=(",", ":")))
     return scene

@@ -1,0 +1,75 @@
+# Evidence page. See docs/EVIDENCE.md for the fields.
+title = "The data behind the T cell"
+short = "A killer T cell scanned while attacking a tumor cell."
+lede = "The outline, nucleus and granules of this cell come from one real killer T cell, scanned in 3D while it was attacking a cancer cell. Both pictures below are cut at the same place."
+checked = "December 24, 2026"
+cover = ["scan.jpg", "model.jpg"]
+not_measured = [
+  ["Small surface fingers.", "Their number and places."],
+  ["The mitochondria's inner folds.", "Real ones are folded inside. Here they are simplified."],
+  ["The membrane network.", "The ER is generated. The Golgi sits where the scan has it, with a drawn shape."],
+  ["Where each protein sits.", "The amounts are measured, and a computer packs them in."],
+  ["The crowding away from the detailed region.", "It repeats a smaller packed sample."],
+]
+
+[[section]]
+heading = "One cell, cut at the same place"
+text = ["An electron microscope shaved the block away layer by layer and photographed each new face. The slice on the left was taken out of that scan at the angle and depth where the model is cut."]
+note = ["Both pictures are 19 µm across. The scan is of a mouse T cell."]
+differ = [
+  "The nucleus in the scan has a dark rim and dark patches where DNA is packed tightly. The model colors these regions at random.",
+  "The real surface is ragged. The model keeps the overall outline and loses folds that double back, then adds short fingers that are drawn.",
+  "The granules in the scan have dark cores. The model fills them evenly.",
+]
+[[section.pair]]
+real = "scan.jpg"
+real_alt = "Electron microscope slice of a T cell with a large nucleus, pressed against a bigger tumor cell above it"
+real_text = "The T cell fills the lower half. The larger cell above it is the ovarian cancer cell it is attacking."
+model = "model.jpg"
+model_alt = "Model T cell cut open, with the same outline and tilted nucleus, and two magenta granules on the right"
+model_text = "The same cut through the model. The nucleus is orange and purple, and the granules are magenta. The tumor cell is hidden."
+
+[[section]]
+heading = "What was taken from the scan"
+stats = [["609 µm³", "volume of the T cell"], ["146 µm³", "nucleus, about a quarter of the cell"], ["27 µm³", "granules, which hold the killing proteins"], ["14 µm³", "mitochondria"]]
+text = [
+  "The outline, the nucleus, 21 granules and the path of the mitochondria were measured from the scan's own labels and placed in the model at the same spots. The model's outline covers the same space as the real cell with an overlap of 84%.",
+  "They match because the model was built from this scan. The match is not a test of it.",
+]
+
+[[section]]
+heading = "The proteins"
+text = ["How much of each protein there is comes from a proteomics study of human CD8 T cells. The shape is from a mouse cell and the contents are from human cells, because no single cell has both measured."]
+
+[[source]]
+text = "The scan, dataset jrc_ctl-id8-2:"
+name = "Janelia OpenOrganelle"
+url = "https://doi.org/10.1038/s41586-021-03992-4"
+license = "CC BY 4.0. Xu et al. 2021, Nature"
+[[source]]
+text = "The experiment, T cells attacking tumor cells:"
+name = "Ritter et al. 2022, Science"
+url = "https://doi.org/10.1126/science.abl3855"
+license = "Cited, no picture used"
+[[source]]
+text = "Protein amounts, CD8 T cells from Kim et al. 2014:"
+name = "PaxDb"
+url = "https://pax-db.org/"
+license = "Numbers used with credit"
+
+# How the pictures are made
+[[scan]]
+kind = "tcell_plane"
+out = "scan.jpg"
+center = [-862, 222, -220]
+field = 19000
+step = 16
+bar = [2000, "2 µm"]
+
+[[view]]
+out = "model.jpg"
+target = [-862, -3062, -220]
+field = 19000
+cut = ["z", -220]
+bar = [2000, "2 µm"]
+wait = 8

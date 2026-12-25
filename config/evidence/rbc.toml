@@ -1,0 +1,130 @@
+# Evidence page. See docs/EVIDENCE.md for the fields.
+title = "The data behind the red blood cell"
+short = "The average shape of real red cells, laid over the model."
+lede = "Red cells were measured so carefully in 1972 that their average shape fits in one equation. The model uses that equation."
+checked = "December 24, 2026"
+cover = ["scan.jpg", "model_whole.jpg"]
+not_measured = [
+  ["Where each molecule sits.", "The counts are published figures, and a computer packs them in."],
+  ["The mesh under the membrane.", "Spectrin's structure is known. The net it forms here is representative."],
+  ["The surroundings.", "The vessels and neighboring cells are drawn, using the same measured shape."],
+]
+
+[[section]]
+heading = "The measured shape, over the model"
+text = ["Evans and Fung measured the thickness of human red cells from how light passes through them. The dashed line is their average cell, drawn from the published equation. Behind it is the model, cut in half."]
+stats = [["7.82 µm", "across"], ["0.81 µm", "thick in the middle"], ["2.57 µm", "thick near the rim"]]
+note = ["The picture is 9 µm across. The line and the model agree because the model was built from the equation."]
+[[section.figure]]
+image = "model.jpg"
+kind = "model"
+alt = "Model red cell cut in half with a dashed white line following its dumbbell shape"
+text = "The dashed white line is measured. Inside, the cell is packed with hemoglobin."
+
+[[section]]
+heading = "What real ones look like"
+text = ["This picture was taken with a scanning electron microscope and colored afterward. The red cell sits beside a platelet in yellow and a white blood cell in blue."]
+note = ["The two pictures are not at the same scale. The microscope picture was published without a scale bar."]
+differ = [
+  "Real red cells bend as they squeeze through vessels, and no two are the same. The model is the average cell at rest.",
+  "The real surface is slightly rough. The model's is smooth at this distance.",
+]
+[[section.pair]]
+real = "scan.jpg"
+real_alt = "Colored microscope picture of a red cell with a deep dimple, a spiky yellow platelet and a rough blue white blood cell"
+real_text = "A human red cell, on the left."
+model = "model_whole.jpg"
+model_alt = "Smooth red model cell with a deep dimple"
+model_text = "The whole model cell from a similar angle."
+
+[[section]]
+heading = "The blood type sugars"
+text = ["Each sugar at the end of a chain has the shape seen in a real crystal: type O from <a href=\"https://www.rcsb.org/structure/8D0W\">8D0W</a>, type A from <a href=\"https://www.rcsb.org/structure/3WG3\">3WG3</a> and type B from <a href=\"https://www.rcsb.org/structure/2YGM\">2YGM</a>. The chain hangs from band 3 at the spot where <a href=\"https://www.rcsb.org/structure/7TY4\">an electron microscope map</a> shows its first two sugars.",
+  "The middle of the chain has not been seen in one piece. It is put together from sugars in three other structures (<a href=\"https://www.rcsb.org/structure/4BYH\">4BYH</a>, <a href=\"https://www.rcsb.org/structure/2ZHN\">2ZHN</a>, <a href=\"https://www.rcsb.org/structure/6IAL\">6IAL</a>)."]
+differ = [
+  "Real chains vary in length and in how often they branch. Every chain here has 19 sugars before the A or B sugar is added, and three ends.",
+  "Real chains move all the time. The bends here are modeled, and were set so that nothing touches.",
+  "Other proteins and fats on a real red cell carry the same sugars. Here only band 3 does.",
+  "A person has one blood type. The four strips are there to compare them. On a real AB cell, how many ends carry each sugar varies. Here it is half and half.",
+]
+[[section.figure]]
+image = "blood_four.jpg"
+kind = "model"
+alt = "Model red cell surface from above in four strips, side by side. Chains end in red alone, red and gold, red and blue, or a mix"
+text = "Types O, A, B and AB, from left to right. Red is the sugar all four share, gold makes type A and blue makes type B."
+[[section.figure]]
+image = "blood_ends.jpg"
+kind = "model"
+alt = "Close view of a gold A sugar and a blue B sugar, each beside a red fucose"
+text = "An A end and a B end up close. The gold sugar has one more small group of atoms than the blue one."
+
+[[section]]
+heading = "The proteins"
+text = ["PaxDb, the source for most cells here, has no set for red cells. The number of each protein is a rounded figure based on published reviews and proteomics of red cells. These numbers have not yet been checked against each paper line by line."]
+
+[[source]]
+text = "The shape:"
+name = "Evans and Fung 1972, Microvascular Research"
+url = "https://pubmed.ncbi.nlm.nih.gov/4635577/"
+license = "Cited, no picture used"
+[[source]]
+text = "The microscope picture, by the Electron Microscopy Facility at NCI-Frederick:"
+name = "Wikimedia Commons"
+url = "https://commons.wikimedia.org/wiki/File:Red_White_Blood_cells.jpg"
+license = "Public domain"
+
+[[source]]
+text = "Band 3 with its first sugars, by Capper and colleagues:"
+name = "Nature Structural and Molecular Biology 2023"
+url = "https://doi.org/10.1038/s41594-023-01085-6"
+license = "PDB 7TY4, free to reuse (CC0)"
+[[source]]
+text = "The end of type O, by Kadirvelraj and colleagues:"
+name = "Nature Chemical Biology 2023"
+url = "https://doi.org/10.1038/s41589-023-01345-y"
+license = "PDB 8D0W, free to reuse (CC0)"
+[[source]]
+text = "The end of type A, by Kuwabara and colleagues:"
+name = "FEBS Letters 2013"
+url = "https://doi.org/10.1016/j.febslet.2013.08.046"
+license = "PDB 3WG3, free to reuse (CC0)"
+[[source]]
+text = "The end of type B, by Higgins and colleagues:"
+name = "Journal of Molecular Biology 2011"
+url = "https://doi.org/10.1016/j.jmb.2011.06.035"
+license = "PDB 2YGM, free to reuse (CC0)"
+
+# How the pictures are made
+[[scan]]
+kind = "photo"
+out = "scan.jpg"
+url = "https://upload.wikimedia.org/wikipedia/commons/2/24/Red_White_Blood_cells.jpg"
+
+[[view]]
+out = "model.jpg"
+target = [0, -305, 0]
+field = 9000
+cut = ["z", 0]
+overlay = "evans_fung"
+trim = [0.28, 0.72]
+bar = [1000, "1 µm"]
+wait = 8
+
+[[view]]
+out = "model_whole.jpg"
+target = [0, -305, 0]
+field = 9600
+turn = [0.3, 0.42]
+trim = [0.18, 0.82]
+bar = [1000, "1 µm"]
+wait = 8
+
+[[view]]
+out = "blood_four.jpg"
+landmark = "Blood types: O, A, B and AB"
+wait = 10
+
+[[view]]
+out = "blood_ends.jpg"
+landmark = "A handful of atoms"
+wait = 10

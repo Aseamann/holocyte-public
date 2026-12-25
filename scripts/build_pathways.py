@@ -24,9 +24,10 @@ def main():
     ap.add_argument("config")
     ap.add_argument("--viewer", default=None, help="viewer scene folder to copy pathways.json into")
     ap.add_argument("--min-types", type=int, default=3)
+    ap.add_argument("--state", help="cell state, for a config with [abundance.copies_table]")
     a = ap.parse_args()
     cfg = tomllib.loads(Path(a.config).read_text())
-    org = cfg["organism"]["slug"]
+    org = cfg["organism"]["slug"] + ("_" + a.state if a.state else "")
     scene_dir = ROOT / cfg["paths"]["build"] / org / "scene"
     scene = json.loads((scene_dir / "scene.json").read_text())
     manifest = json.loads((ROOT / cfg["paths"]["build"] / org / "manifest.json").read_text())

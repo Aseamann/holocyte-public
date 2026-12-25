@@ -17,9 +17,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("config")
     ap.add_argument("--offline", action="store_true", help="use only cached downloads")
+    ap.add_argument("--state", help="cell state, for a config with [abundance.copies_table] "
+                    "(the colon cell: normal or tumor). The build is written to <slug>_<state>.")
     ap.add_argument("--assets", type=Path, help="authored coordinates (default data/cache/anatomy)")
     a = ap.parse_args()
     cfg = tomllib.loads(Path(a.config).read_text())
+    if a.state:
+        tables = cfg.get("abundance", {}).get("copies_table") or {}
+        if a.state not in tables:
+            ap.error(f"--state {a.state} is not in [abundance.copies_table] ({', '.join(sorted(tables)) or 'none'})")
+        cfg["abundance"]["state"] = a.state
+        cfg["organism"]["slug"] += "_" + a.state
     if cfg["organism"].get("kind") == "anatomy":
         from holocyte import anatomy
         slug = cfg["organism"]["slug"]

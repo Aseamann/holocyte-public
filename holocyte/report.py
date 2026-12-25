@@ -11,6 +11,14 @@ def _pct(a, b):
     return f"{100.0 * a / b:.0f}%" if b else "n/a"
 
 
+def source(m: dict) -> str:
+    """What the copy numbers came from: the dataset's own name where it has one, else PaxDb."""
+    src = (m.get("sources") or {}).get("paxdb") or {}
+    if str(src.get("file", "")).endswith(".csv"):      # a published table the config pointed at
+        return (src.get("name") or "the published table").split(",")[0]
+    return "PaxDb"
+
+
 def summarize(m: dict) -> dict:
     E = m["entries"]
     n = len(E)
@@ -34,7 +42,7 @@ def summarize(m: dict) -> dict:
     return {
         "n": n, "tot_copies": tot_copies,
         "rows": [
-            ("Copy number (detected in PaxDb)", len(has_copy), sum(copies(e) for e in has_copy)),
+            (f"Copy number (detected in {source(m)})", len(has_copy), sum(copies(e) for e in has_copy)),
             ("Any structure", len(has_struct), sum(copies(e) for e in has_struct)),
             ("  experimental (PDB)", len(pdb_), sum(copies(e) for e in pdb_)),
             ("  AlphaFold DB", len(af_), sum(copies(e) for e in af_)),
@@ -79,7 +87,7 @@ def to_markdown(m: dict) -> str:
     if len(s["attention"]) > 40:
         L.append(f"\n{len(s['attention']) - 40} more in manifest.json (structure.needs_attention).")
     L += ["", "## Gaps and caveats", "",
-          "- Abundance is the weak spot: PaxDb gives relative ppm; absolute copies assume a total "
+          f"- Abundance is the weak spot: {source(m)} gives relative ppm; absolute copies assume a total "
           "from cell volume and protein density.",
           "- Membrane orientation uses OPM only where the chosen PDB entry is in OPM; others are "
           "oriented from UniProt TM spans and topology (a PPM stand-in).",

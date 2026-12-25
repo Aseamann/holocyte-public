@@ -8,6 +8,8 @@ from pathlib import Path
 
 import numpy as np
 
+from . import beta_cell as BC
+from . import dense_store as DS
 from . import templates as TP
 from . import region as RG
 from . import shapes as SH
@@ -46,7 +48,8 @@ COMP_HUE = {"plasma_membrane": "membrane", "gpi_anchored": "lipoprotein", "pm_in
             "cortex": "attachment_organelle", "cytosol": "cytoplasm", "extracellular": "surface",
             "er_membrane": "membrane", "er_lumen": "nucleoid", "mito_outer_membrane": "membrane",
             "mito_inner_membrane": "membrane", "mito_matrix": "attachment_organelle_membrane", "mito_ims": "nucleoid",
-            "nucleus": "nucleoplasm", "chromatin": "nucleoid", "granule": "ribosome", "golgi": "golgi"}
+            "nucleus": "nucleoplasm", "chromatin": "nucleoid", "granule": "ribosome", "golgi": "golgi", "dense": "membrane",
+            "myofibril": "cytoplasm", "z_disk": "z_disk", "m_band": "m_band", "granule_membrane": "membrane", "granule_core": "ribosome"}
 COMPARTMENTS = [
     ("extracellular", "Glycocalyx and extracellular space", [0.70, 0.86, 0.72]),
     ("plasma_membrane", "Plasma membrane", [0.55, 0.80, 0.45]),
@@ -62,6 +65,12 @@ COMPARTMENTS = [
     ("chromatin", "Chromatin", [0.95, 0.78, 0.42]),
     ("granule", "Cytotoxic granule lumen", [0.86, 0.42, 0.56]),
     ("golgi", "Golgi apparatus", [0.95, 0.72, 0.35]),
+    ("dense", "Dense granule", [0.97, 0.67, 0.30]),
+    ("myofibril", "Myofibril filaments", [0.84, 0.40, 0.36]),
+    ("z_disk", "Z-disk", [0.42, 0.66, 0.70]),
+    ("m_band", "M-band", [0.70, 0.50, 0.72]),
+    ("granule_membrane", "Granule membrane", [0.88, 0.58, 0.68]),
+    ("granule_core", "Granule core", [0.98, 0.78, 0.32]),
 ]
 
 
@@ -313,6 +322,11 @@ def context_spec(cfg: dict, reg: "RG.Region", lo, hi) -> dict | None:
     c = cfg.get("context")
     if not c:
         return None
+    # A cell measured in more than one state can differ at cell scale too, where that difference was
+    # measured: [context.states.<state>] overrides the shared values.
+    state = cfg.get("abundance", {}).get("state")
+    if c.get("states") and state in c["states"]:
+        c = {**c, **c["states"][state]}
     R = c["cell_radii"]
     shape = None
     if c.get("measured"):
@@ -349,7 +363,7 @@ def context_spec(cfg: dict, reg: "RG.Region", lo, hi) -> dict | None:
         measured = {
             "nucleus": {"center": [center[i] + nuc["center"][i] for i in range(3)],
                         "radii": extent(np.array(nuc["surface"], float)), "surface": nuc["surface"]},
-            "shape": {"kind": "measured", "surface": shape["surface"], **({"scale": stretch} if "scale" in shape else {}), "source": shape["source"], "measured": shape["measured"],
+            "shape": {"kind": shape.get("kind", "measured"), "surface": shape["surface"], **({"scale": stretch} if "scale" in shape else {}), "source": shape["source"], "measured": shape["measured"],
                       "fit": shape["fit"], "method": shape["method"]},
             **{k: {"items": shape[k]} for k in ("mitochondria", "granules") if k in shape},
             **({"golgi": {"position": shape["golgi"]}} if "golgi" in shape else {})}
@@ -370,19 +384,53 @@ def context_spec(cfg: dict, reg: "RG.Region", lo, hi) -> dict | None:
         "region_organelles": {
             **({"mito": {"center": yup(reg.mito_c), "radii": [float(reg.mito_r[0]), float(reg.mito_r[2]), float(reg.mito_r[1])],
                          "axis": [1.0, 0.0, 0.0], "ims": reg.ims}} if reg.has_mito else {}),
-            "er": [{"center": yup(cc), "axis": yup(ax), "radius": float(rad), "extend": 2500.0} for cc, ax, rad, L in reg.er],
+            "er": [{"center": yup(cc), "axis": yup(ax), "radius": float(rad), "extend": c.get("er_extend", 2500.0)} for cc, ax, rad, L in reg.er],
+            **({"granule": {"center": yup(reg.granule["c"]), "radius": reg.granule["r"], "core": yup(reg.granule["core"]),
+                            "core_radius": reg.granule["core_r"], "turn": [round(v, 6) for v in qmul(YUP_Q, RG.quat_from_matrix(BC.orientation(cfg)))]}}
+               if reg.granule else {}),
         },
         # irregular cell outline (electron microscopy: lymphocytes are not spheres and carry microvilli;
         # fibroblasts are flat and lobed)
-        "shape": {"kind": c.get("shape_kind", "lobed"), "dimple": c.get("dimple", 0.0), **({"profile_um": c["profile_um"], "source": c["shape_source"]} if c.get("profile_um") else {}),
+        "shape": {"kind": c.get("shape_kind", "lobed"), "dimple": c.get("dimple", 0.0), **({"taper": c["taper"]} if c.get("taper") else {}), **({"profile_um": c["profile_um"], "source": c["shape_source"]} if c.get("profile_um") else {}),
                   "seed": c.get("shape_seed", 3), "noise": c.get("shape_noise", 0.06), "terms": 7,
                   "microvilli": c.get("microvilli", 0), "microvillus_length": c.get("microvillus_length", [250.0, 700.0]),
+                  **({"apical_microvilli": c["apical_microvilli"]} if c.get("apical_microvilli") else {}),
                   "microvillus_radius": 45.0, "nucleus_noise": c.get("nucleus_noise", 0.05),
                   "nucleus_indent": c.get("nucleus_indent", 0.0)},
     }
     if shape:
         for k, v in measured.items():
             spec[k].update(v)
+        if "insulin" in shape:      # rows of x, y, z, membrane radius, core radius, core offset x, y, z
+            spec["insulin"] = {"items": shape["insulin"]}
+    # Where real cells of this kind sat, for the neighborhood drawn around this one. The viewer
+    # stands a cell on each measured nucleus instead of inventing an arrangement.
+    if c.get("arrangement"):
+        src = json.loads((Path(__file__).resolve().parents[1] / "config/shapes" / f"{c['arrangement']}.json").read_text())
+        vol = next((v for k, v in src["volumes"].items() if v.get("nuclei")), None)
+        if vol:
+            spec["arrangement"] = {"nuclei": vol["nuclei"], "imaged_nm": vol["imaged_nm"],
+                                   "nucleus_share": vol["share_of_imaged_volume"],
+                                   "source": src["source"], "method": src["method"]}
+            if shape and "own" in shape:       # which of those nuclei is this cell's, and how the block is turned
+                spec["arrangement"].update(own=shape["own"], frame=shape["frame"])
+            elif "own" in vol:
+                spec["arrangement"].update(own=vol["own"], frame=vol["frame"])
+    if c.get("layout") == "cardiomyocyte":
+        from . import cardiomyocyte
+        L = cardiomyocyte.layout(c, cfg, np.array(center), [lo, hi], spec["nucleus"])
+        spec["rod"] = L
+        spec["er_tubules"] = 0
+        spec["er_sheets"] = 0
+    if c.get("layout") == "platelet":
+        from . import platelet
+        L = platelet.layout({**c, "_region_er": spec["region_organelles"]["er"]}, np.array(center), [lo, hi])
+        spec["mitochondria"]["items"] = L["mitochondria"]
+        spec["granules"]["items"] = L["granules"]
+        spec["er_tubules"] = 0
+        spec["er_sheets"] = 0
+        spec["platelet"] = {k: L[k] for k in ("dense", "canals", "tubules", "coil", "drawn")}
+        spec["shape"]["source"] = c["shape_source"]
     return spec
 
 
@@ -407,6 +455,10 @@ def build_region_scene(m: dict, cfg: dict, root: Path, out_dir: Path, workers: i
                       "localization": {"compartment": "extracellular"},
                       "structure": {"source": "PDB", "id": pid, "chain": "*", "url": f"https://files.rcsb.org/download/{pid}.cif.gz",
                                     "confidence": 0.95}}
+    # The filaments of a myofibril are cut from their structures and built into a lattice, not packed.
+    lattice = [c for c in m["complexes"] if c["compartment"] == "myofibril"]
+    if lattice:
+        m = dict(m, complexes=[c for c in m["complexes"] if c not in lattice])
     m2 = dict(m, entries=m["entries"], complexes=m["complexes"] + [actin_entry] + ([hero_entry] if hero_entry else []))
     lib = SH.build_library(m2, cfg, root, workers=workers, log=log)
     sdir = lib["_dir"]
@@ -493,7 +545,7 @@ def build_region_scene(m: dict, cfg: dict, root: Path, out_dir: Path, workers: i
             nm = e.get("gene") or e["id"]
             log(f"  copies per cell need [abundance] cell_volume_fl and cell_area_um2; {nm} skipped")
             continue
-        n = cpc * frac / (e["structure"].get("oligomer") or 1)
+        n = max(cpc * frac / (e["structure"].get("oligomer") or 1), e["abundance"].get("region_min") or 0)
         copies[e.get("accession") or e["id"]] = n
         cpc_log[e.get("gene") or e["id"]] = round(n, 1)
     if cpc_log:
@@ -512,6 +564,18 @@ def build_region_scene(m: dict, cfg: dict, root: Path, out_dir: Path, workers: i
     for e in by_comp.get("golgi", []):
         copies[e.get("accession") or e["id"]] = 1.0 if golcfg else 0.0
 
+    for e in by_comp.get("z_disk", []) + by_comp.get("m_band", []):
+        copies[e.get("accession") or e["id"]] = 1.0 if lattice else 0.0
+
+    dencfg = (cfg.get("templates") or {}).get("dense")
+    for e in by_comp.get("dense", []):
+        copies[e.get("accession") or e["id"]] = 1.0 if dencfg else 0.0
+
+    inscfg = (cfg.get("templates") or {}).get("insulin")
+    if inscfg:      # a beta cell's insulin granules, one of them docked in the region
+        em = json.loads((root / "config/shapes" / f"{cfg['context']['measured']}.json").read_text())
+        budget_log["insulin_granule"] = BC.budget(by_comp, copies, cfg, reg, em, mc_volume, log)
+
     # types, shapes and levels of detail (with glycan shells)
     types, shapes = [], []
     LOD = {"residue": [], "atom": []}
@@ -526,7 +590,9 @@ def build_region_scene(m: dict, cfg: dict, root: Path, out_dir: Path, workers: i
         cp = copies.get(eid, 0.0)
         if e.get("wall_part"):
             cp = 1.0  # kept only as a part of the microtubule wall, emptied once that is built
-        if not sh or cp < 0.5:
+        # A protein measured in every state of this cell keeps its type even where this patch holds
+        # none of it. Its absence here is a measurement too, and both states then carry the same list.
+        if not sh or (cp < 0.5 and not e["abundance"].get("copies_by_state")):
             continue
         lv = SH.load_levels(sdir, eid) or {}
         co = np.array(sh["spheres"], np.float32)
@@ -536,7 +602,7 @@ def build_region_scene(m: dict, cfg: dict, root: Path, out_dir: Path, workers: i
         comp = e["localization"]["compartment"]
         gly = np.zeros((0, 5), np.float32)
         if sites and "resi" in lv and comp in ("plasma_membrane", "gpi_anchored", "extracellular", "er_lumen",
-                                               "er_membrane"):
+                                               "er_membrane", "dense", "granule_membrane"):
             gly = glycan_spheres(res, lv["resi"], sites, grng, bias=[0, 0, 1.0] if sh["frame"] in ("membrane", "anchor") else None)
         if comp == "chromatin":  # nucleotides here are DNA: flag 4 (DNA tint) instead of 3 (RNA)
             co, res, atom = (np.where(np.isclose(a[:, 4:5], 3), np.concatenate([a[:, :4], np.full((len(a), 1), 4.0)], 1), a).astype(np.float32)
@@ -552,7 +618,8 @@ def build_region_scene(m: dict, cfg: dict, root: Path, out_dir: Path, workers: i
         t = {"id": len(types), "name": e["name"], "gene": e.get("gene", ""), "uniprot": e.get("uniprot", ""),
              "kind": kind, "compartment": comp,
              "membrane": {"plasma_membrane": "pm", "gpi_anchored": "pm", "er_membrane": "er",
-                          "mito_outer_membrane": "mito_outer", "mito_inner_membrane": "mito_inner"}.get(comp),
+                          "mito_outer_membrane": "mito_outer", "mito_inner_membrane": "mito_inner",
+                          "granule_membrane": "granule"}.get(comp),
              "category": "translation" if e.get("id") == "ribosome80S" else category(e),
              "color": (cfg.get("colors") or {}).get(e.get("gene") or e["id"]) or color_for(COMP_HUE.get(comp, "cytoplasm"), crng),
              "radius": float(np.max(np.linalg.norm(co2[:, :3], axis=1) + co2[:, 3])),
@@ -572,6 +639,13 @@ def build_region_scene(m: dict, cfg: dict, root: Path, out_dir: Path, workers: i
              "centroid": [float(v) for v in co[:, :3].mean(0)],
              "r_eff": r_eff({"spheres": co.tolist(), "radius": sh["radius"], "n_residues": sh.get("n_residues", 0),
                              "n_nucleotides": sh.get("n_nucleotides", 0)})}
+        # A cell measured in more than one state (the colon cell: healthy and cancer) carries what
+        # every state measured, so the viewer can name the change without loading the other scene.
+        if e["abundance"].get("copies_by_state"):
+            t["measured"] = {"copies": e["abundance"]["measured_copies_per_cell"],
+                             "state": e["abundance"]["state"],
+                             "by_state": e["abundance"]["copies_by_state"],
+                             "source": e["abundance"]["source"]}
         if e.get("id") == "ribosome80S":
             t["color"] = [0.88, 0.45, 0.62]
         if e.get("kind") == "complex":
@@ -717,14 +791,47 @@ def build_region_scene(m: dict, cfg: dict, root: Path, out_dir: Path, workers: i
         types.append(linker_t)
         shapes.append(dl["residue"]); LOD["residue"].append(dl["residue"]); LOD["atom"].append(dl["atom"])
 
+    fibril = None
+    if lattice:
+        from . import sarcomere as SA
+        scfg = cfg["templates"]["sarcomere"]
+        log("sarcomere: cutting filament repeats from 8G4L and 6KN7 ...")
+        seg = SA.segments(client, cfg)
+        ids = SA.add_types(seg, lattice, types, shapes, LOD)
+        heavy_ppm = sum(v for k, v in lattice[0]["member_ppm"].items() if k.startswith("MYH"))
+
+        def part(t):
+            return t["id"], max(1.0, t["r_eff"] * .92), t["centroid"]
+        n_mer = lambda t: t_entry[t["id"]]["structure"].get("oligomer") or 1  # noqa: E731
+        small = [(*part(t), share(t_entry[t["id"]]) / n_mer(t), mass(t_entry[t["id"]]) * n_mer(t)) for t in types
+                 if t["compartment"] == "cytosol" and t["id"] in t_entry and t["r_eff"] < scfg.get("soluble_max_radius", 4.2)]
+        extra = {c: [(*part(t), share(t_entry[t["id"]]) / n_mer(t) / heavy_ppm) for t in types if t["compartment"] == c]
+                 for c in ("z_disk", "m_band")}
+        fibril = SA.build_tile(scfg, seg, ids, [x for x in small if x[3] > 0], extra, np.random.default_rng(cfg["packing"]["seed"] + 23), log=log)
+        measured = lattice[-1]["member_ppm"].get("ACTN2", 0) / heavy_ppm * fibril["heavy"] / 2
+        log(f"  alpha-actinin: {fibril['actinin']} dimers drawn, {measured:.0f} expected from its abundance against myosin")
+        budget_log["sarcomere"] = {k: fibril[k] for k in ("heavy", "actinin", "thick", "thin")} | {"actinin_expected": round(measured), "free_share": round(fibril["free"], 3)}
+
     log(f"{len(types)} types; packing region ...")
-    proc_ids = {t["id"] for t in types if t.get("frame") == "segment" or t["compartment"] in ("nucleus", "chromatin", "granule", "golgi")}
+    proc_ids = {t["id"] for t in types if t.get("frame") == "segment" or t["compartment"] in ("nucleus", "chromatin", "golgi", "dense", "myofibril", "z_disk", "m_band", "granule_core")
+                or (t["compartment"] == "granule" and not reg.granule)}
     inst, stats = RG.pack_region([t for t in types if t is not actin_t and t is not glyco_t and t["id"] not in proc_ids], reg, rng, log=log,
                                  ecm=ecm, ifil=ifil,
                                  glycolipid={"type": glyco_t["id"], "fraction": cfg["region"].get("glycolipid_fraction", 0.04)},
                                  microtubule=mt,
                                  actin={"type": actin_t["id"], "R": Rh, "t": th, "origin": origin,
                                         "r_eff": 2.6, "filaments": cfg["region"].get("actin_filaments", 140)})
+    if fibril:
+        rows = SA.place(fibril, cfg, reg)
+        inst += [tuple(r) for r in rows]
+        stats["myofibril"] = {"placed": len(rows), "requested": len(rows)}
+        log(f"  myofibril in the region: {len(rows)} pieces")
+    hexamer = next((t for t in types if t["compartment"] == "granule_core"), None) if inscfg else None
+    if hexamer:
+        rows = BC.crystal(cfg, reg, hexamer["id"])
+        inst += rows
+        stats["insulin crystal"] = {"placed": len(rows), "requested": len(rows)}
+        log(f"  insulin crystal in the region: {len(rows)} hexamers")
     if hero_entry and hero_entry["id"] in lib:
         inst += dock_lectin(hero_entry, hero_cfg, lib, sdir, client, types, shapes, LOD, off, inst, rng, log)
     for i in inst:
@@ -756,7 +863,7 @@ def build_region_scene(m: dict, cfg: dict, root: Path, out_dir: Path, workers: i
                          "structure": {"source": "procedural", "id": "sulfated GAG bead chain, 1 nm per disaccharide"},
                          "localization_method": "granule matrix (serglycin proteoglycan)",
                          "provenance": {"copies": f"{gcfg.get('gag_chains_per_core', 8)} chains of 40-70 nm per serglycin core (Kolset & Pejler 2011, Serglycin: a structural and functional chameleon)",
-                                        "localization": "cytotoxic granule core", "structure": "procedural worm-like chain"},
+                                        "localization": f"{gcfg.get('label', 'cytotoxic granule')} core", "structure": "procedural worm-like chain"},
                          "centroid": [0, 0, 0], "r_eff": 1.0, "template": "granule"}
                 types.append(gag_t)
                 shapes.append(cs); LOD["residue"].append(cs); LOD["atom"].append(cs)
@@ -775,6 +882,15 @@ def build_region_scene(m: dict, cfg: dict, root: Path, out_dir: Path, workers: i
             templates["granule"] = {"file": "template_granule.bin", "tile_nm": tile["T"], "count": int(len(GI)),
                                     "proteins": tile["proteins"],
                                     "provenance": f"holocyte/templates.py: granule cargo at {gcfg.get('protein_g_per_l', 250)} g/L by PaxDb share"}
+    if hexamer:
+        hexamer["copies"] = hexamer["placed"]
+        tile = BC.halo_tile(np.random.default_rng(cfg["packing"]["seed"] + 13), types, t_entry, cfg, em, log=log)
+        GI = np.array(tile["instances"], float).reshape(-1, 8)
+        GI.astype("<f4").tofile(out_dir / "template_halo.bin")
+        templates["halo"] = {"file": "template_halo.bin", "tile_nm": tile["T"], "count": int(len(GI)),
+                             "provenance": "holocyte/beta_cell.py: copies per cell shared over the granules counted in the scan"}
+        templates["insulin"] = {"library": True, "type": hexamer["id"], "cell_a_nm": inscfg["cell_a_nm"], "cell_c_nm": inscfg["cell_c_nm"],
+                                "hexamer_radius_nm": inscfg["hexamer_radius_nm"], "provenance": inscfg["source"]}
     # Golgi: a library, not a tile. The viewer docks membrane enzymes on its cisternae (shape frame z = normal,
     # +z toward the lumen, the topological outside) and fills the lumens with the soluble ones, by abundance share.
     if golcfg:
@@ -789,6 +905,43 @@ def build_region_scene(m: dict, cfg: dict, root: Path, out_dir: Path, workers: i
         templates["golgi"] = {"library": True, "types": [t["id"] for t in gol],
                               "membrane_per_nm2": golcfg.get("membrane_per_nm2", 0.004), "lumen_g_per_l": golcfg.get("lumen_g_per_l", 120.0),
                               "provenance": "Golgi-resident proteins (UniProt/HPA location) by PaxDb share; densities from config templates.golgi"}
+    # Dense granules: a library too. The viewer packs the core with clumps of the stored small molecules and
+    # docks these proteins on the membrane. `shared` names proteins the region already holds.
+    if dencfg:
+        cx = cfg["context"]
+        n_gran, vol = cx.get("dense_granules", 6), cx.get("dense_volume_um3", .009) * 1e9
+        spacing, fill = dencfg.get("clump_spacing_nm", 4.2), dencfg.get("core_share", .48)
+        own = [t for t in types if t["compartment"] == "dense" and t["id"] in t_entry]
+        also = [next((t for t in types if t["gene"] == g and t["compartment"] in ("plasma_membrane", "pm_inner")), None)
+                for g in dencfg.get("shared", [])]
+        also = [t for t in also if t]
+        area = n_gran * 4 * math.pi * (vol * 3 / 4 / math.pi) ** (2 / 3)
+        dens = dencfg.get("membrane_per_nm2", .004)
+        tot = sum(share(t_entry[t["id"]]) for t in own + also) or 1.0
+        membrane = [{"type": t["id"], "share": round(share(t_entry[t["id"]]) / tot, 5)} for t in own + also]
+        for t, mm in zip(own, membrane):
+            t.update(template="dense", membrane="dense", placed=0, copies=round(area * dens * mm["share"]))
+        core = []
+        for d in DS.types(client, dencfg["millimolar"]):
+            lv = d["levels"]
+            n = round(d["share"] * n_gran * vol * fill / spacing ** 3)
+            t = {"id": len(types), "name": d["name"], "gene": "", "uniprot": "", "kind": "small_molecule", "compartment": "dense",
+                 "category": "small molecule", "color": d["color"], "radius": 2.6,
+                 "sphere_offset": int(sum(len(x) for x in shapes)), "sphere_count": int(len(lv["coarse"])),
+                 "lod": {k: [int(sum(len(x) for x in LOD[k])), int(len(lv[k]))] for k in ("residue", "atom")},
+                 "copies": n, "placed": 0, "confidence": 0.5, "frame": "centroid", "orientation": None,
+                 "structure": {"source": "procedural", "id": f"{d['made']}. {d['source']}"},
+                 "localization_method": "dense granule core",
+                 "note": f"One clump holds {d['made']}. The clump and its place are drawn. Its share follows the measured {d['mM']} mM.",
+                 "provenance": {"copies": f"share of the core by volume, from {d['mM']} mM ({dencfg['source']})",
+                                "localization": "dense granule core", "structure": "procedural packing of real molecules"},
+                 "centroid": [0, 0, 0], "r_eff": 2.1, "template": "dense"}
+            types.append(t)
+            shapes.append(lv["coarse"]); LOD["residue"].append(lv["residue"]); LOD["atom"].append(lv["atom"])
+            core.append({"type": t["id"], "share": d["share"]})
+        templates["dense"] = {"library": True, "core": core, "spacing_nm": spacing, "rim": dencfg.get("rim", .05),
+                              "membrane": membrane, "membrane_per_nm2": dens, "provenance": dencfg["source"]}
+        log(f"dense granule: {len(core)} stores, {len(membrane)} membrane proteins")
     # nucleus template tile, streamed by the viewer anywhere inside the nucleus
     if tcfg:
         cx = cfg["context"]
@@ -814,6 +967,18 @@ def build_region_scene(m: dict, cfg: dict, root: Path, out_dir: Path, workers: i
                                                   f"{tcfg.get('chromatin_fraction', 0.55)}) + nuclear proteins at "
                                                   f"{tcfg.get('protein_g_per_l', 90)} g/L by PaxDb share"}
 
+    if fibril:      # the same sarcomere, for every myofibril the viewer streams. Viewer frame: y up
+        T, (L, Ly, Lz) = fibril["instances"].copy(), fibril["size"]
+        T[:, 3:7] = np.array([qmul(YUP_Q, q) for q in T[:, 3:7]])
+        T[:, 1], T[:, 2] = fibril["instances"][:, 2], Ly - fibril["instances"][:, 1]
+        T = T[np.argsort(T[:, 0])]
+        T.astype("<f4").tofile(out_dir / "template_sarcomere.bin")
+        f = cfg["region"]["myofibril"]
+        templates["sarcomere"] = {"file": "template_sarcomere.bin", "size_nm": [L, float(Lz), float(Ly)], "tile_nm": L, "count": len(T),
+                                  "origin": [float(f["z_disk_x"]), float(f["center"][2]), -float(f["center"][1]) - float(Ly)],
+                                  "provenance": "holocyte/sarcomere.py: filament lattice of Burbaum et al. 2021, structures 8G4L and 6KN7, "
+                                                f"soluble protein at {scfg['soluble_g_per_l']:.0f} g/L of free space (assumed)"}
+
     np.concatenate(shapes).astype("<f4").tofile(out_dir / "shapes.bin")
     I = np.array(inst, float)
     I[:, :3] = I[:, :3] @ YUP.T
@@ -835,8 +1000,11 @@ def build_region_scene(m: dict, cfg: dict, root: Path, out_dir: Path, workers: i
     if reg.has_mito:
         labels.append({"text": "Mitochondrion", "position": reg.mito_c.tolist(), "kind": "compartment", "priority": 0.9})
     if reg.er:
-        labels.append({"text": "Endoplasmic reticulum", "position": reg.er[0][0].tolist(), "kind": "compartment", "priority": 0.8})
-    comps = [{"id": c, "name": n, "color": col} for c, n, col in COMPARTMENTS]
+        labels.append({"text": cfg.get("names", {}).get("er", "Endoplasmic reticulum"), "position": reg.er[0][0].tolist(), "kind": "compartment", "priority": 0.8})
+    if reg.granule:
+        labels.append({"text": "Insulin granule", "position": reg.granule["core"].tolist(), "kind": "compartment", "priority": 0.92})
+    rename = cfg.get("names", {})
+    comps = [{"id": c, "name": rename.get(c, n), "color": col} for c, n, col in COMPARTMENTS]
     for lb in labels:
         lb["position"] = yup(lb["position"])
     mems = reg.membranes()
@@ -848,6 +1016,8 @@ def build_region_scene(m: dict, cfg: dict, root: Path, out_dir: Path, workers: i
     scene = {
         "format": "holocyte-scene", "version": 2, "scene_version": "2.6",
         "organism": {"name": m["organism"]["name"], "taxid": 9606}, "units": "nm",
+        # Which state of the cell this is, for a cell measured in more than one (the colon cell).
+        **({"state": cfg["abundance"]["state"]} if len(cfg["abundance"].get("copies_table") or {}) > 1 else {}),
         "region": {"box": [lo.tolist(), hi.tolist()]},
         "bounds": [lo.tolist(), hi.tolist()],
         "membranes": mems, "compartments": comps, "labels": labels, "up_axis": "y",

@@ -9,11 +9,11 @@ import sys
 from pathlib import Path
 
 from check_molecular_clicks import PIXELS
-from check_scene_review import DRAW, INIT, sync_playwright
+from check_scene_review import VIEWER_URL, DRAW, INIT, sync_playwright
 
 # Stable feature ID (zero based) and the middle of the zoom ramp in nm.
 SITES = {'neuron': (2, 3200), 'plant': (1, 3200), 'ecoli': (6, 1350)}
-MEASURED = {'tcell': [210224, 1710], 'rbc': [243186, 40]}
+MEASURED = {'tcell': [210224, 1710], 'rbc': [264365, 61]}
 
 
 def flight(page, out, cell):
@@ -56,7 +56,7 @@ def check(browser, out, cell, baseline=False, sample_flight=False):
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     page.add_init_script(INIT)
-    page.goto(f'http://127.0.0.1:8765/?notour=1&ui=advanced&q=low&style=realistic#{cell}')
+    page.goto(f'{VIEWER_URL}/?notour=1&ui=advanced&q=low&style=realistic#{cell}')
     page.wait_for_function('window.cellviewer?.scene?.destinations?.size && !!window.reviewFrame')
     page.evaluate("""window.c=cellviewer; panel.classList.add('collapsed');
         document.body.classList.add('noui'); c.S.motion=false; void 0""")

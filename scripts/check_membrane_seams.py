@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 from scipy.spatial import cKDTree
 
 from check_molecular_clicks import PIXELS
-from check_scene_review import INIT, DRAW
+from check_scene_review import VIEWER_URL, all_cells, INIT, DRAW
 
 
 # Test the patches returned by the workers, before carving around proteins.
@@ -73,15 +73,25 @@ def check(browser, out, cell):
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.add_init_script(INIT)
-    page.goto(f'http://127.0.0.1:8765/?notour=1&ui=advanced&q=high&style=realistic#{cell}')
+    page.goto(f'{VIEWER_URL}/?notour=1&ui=advanced&q=high&style=realistic#{cell}')
     page.wait_for_function('window.cellviewer?.scene?.destinations?.size && !!window.reviewFrame', timeout=90000)
     page.evaluate("window.c=cellviewer; panel.classList.add('collapsed')")
+    # Packed cells only. A red cell or a platelet has neither, and a heart muscle cell has a Golgi but
+    # tubes of reticulum in place of ER sheets.
+    keys = page.evaluate('''()=>!c.scene.ctx || c.scene.authored ? [] : [['er_membrane',c.scene.ctx.geo.erSheets],['golgi',c.scene.ctx.geo.golgi]]
+        .filter(([k,made])=>made?.length && document.querySelector(`[data-go-key="${k}"]`)).map(([k])=>k)''')
+    if not keys:
+        print(cell, 'has no packed ER sheets or Golgi to measure', flush=True)
+        page.close()
+        return
 
     def capture(name):
         page.evaluate('c.STREAM.idle=1')
         page.evaluate(DRAW)
         page.wait_for_function('!!c.STREAM.c && !c.STREAM.busy && !!c.scene.mem2.stream?.length',
                                polling=250, timeout=150000)
+        # Protein detail loads on its own; the counts below mean nothing until it is in.
+        page.wait_for_function('!c.scene.resLoading', polling=250, timeout=90000)
         page.evaluate(DRAW)
         result = page.evaluate(PIXELS, ['lipid'])
         print(cell, name, result, flush=True)
@@ -89,7 +99,7 @@ def check(browser, out, cell):
         assert result.get('point') and result['fine'] >= 5, result
         return result['point']
 
-    for key in ('er_membrane', 'golgi'):
+    for key in keys:
         page.locator(f'[data-go-key="{key}"]').evaluate('b=>b.click()')
         point = capture(key)
         if key == 'er_membrane':
@@ -118,6 +128,6 @@ if __name__ == '__main__':
     output.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as pw:
         browser = pw.chromium.launch(args=['--enable-unsafe-swiftshader'])
-        for name in sys.argv[2:] or ['tcell', 'lung', 'fibroblast']:
+        for name in sys.argv[2:] or all_cells():
             check(browser, output, name)
         browser.close()
