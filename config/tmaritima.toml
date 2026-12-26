@@ -61,6 +61,18 @@ dna_segment_bp = 30
 [membrane]
 target_embedded_area_fraction = 0.22   # assumed, within the 20 to 30% measured for other membranes
 
+# MreB under the inner membrane (holocyte/bacterial.py). The proteome counts the copies and so the total length. Filaments lie
+# across the long axis, as this protein does inside small lipid tubes (Hussain et al. 2018, doi 10.7554/eLife.32471).
+[skeleton]
+seed = 11
+
+[skeleton.mreb]
+loci = ["TM_1544", "TM_0588"]   # both MreB proteins of this species, in the proteome's ratio
+color = [1.0, 0.60, 0.24]
+length = 500.0                  # nm, the average in E. coli (Ouzounov et al. 2016). Not measured in this species
+note = "Stands in a double filament just under the inner membrane. The pairing comes from crystals of a relative's MreB (4CZJ), and the loop that dips into the membrane points outward. Which copy sits where is drawn."
+placement = "Filaments run around the cell. Their total length follows from the measured number of copies, and their places are drawn."
+
 [toga]
 source = "Sexton et al. 2023, cryo-electron tomography of 35 cells"
 side_gap = 70.0                 # inner membrane to sheet along the sides, 70 +- 10 nm (Sexton et al. 2023)
@@ -208,6 +220,31 @@ yaw = 0.25
 pitch = 0.2
 
 [[toga.show.guide]]
+id = "frame"
+title = "The frame under the skin"
+hide = ["cytoplasm", "nucleoid", "membrane_peripheral"]
+text = "The crowd is left out here. Threads of MreB run around the cell just under the inner membrane and guide the machines that build its wall, which keeps the cell a rod. MreB is a relative of the actin in our own cells. The number of copies is measured. Where each thread lies is drawn."
+target = [0.0, 0.0, 0.0]
+dist = 1000.0
+cut = true
+plane = 0.0
+yaw = 0.16
+pitch = 0.12
+
+[[toga.show.guide]]
+id = "mreb"
+title = "Two rows of MreB"
+text = "Each thread is two rows of MreB that point opposite ways, as in crystals of a relative's protein. One edge dips into the membrane and holds the thread there."
+find = "TM_1544"
+target = [0.0, 200.0, 90.0]
+dist = 70.0
+cut = true
+axis = "x"
+ahead = 4.0
+yaw = 1.45
+pitch = 0.08
+
+[[toga.show.guide]]
 id = "barrel"
 title = "The barrel engineers borrow"
 text = "HisF is a barrel of eight strands wrapped in eight helices, a shape many enzymes share. Engineers rebuilt this one from two copies of its own half, and evolved a relative to do another enzyme's job."
@@ -306,3 +343,8 @@ text = "The chromosome is not shut away. It lies in the same space as the riboso
 key = "flagellum"
 name = "Flagellum"
 stop = "flagellum"              # uncut, the same view as the tour stop
+
+[[toga.show.destinations]]
+key = "cytoskeleton"
+name = "Cell skeleton"
+stop = "mreb"

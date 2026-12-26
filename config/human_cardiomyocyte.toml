@@ -32,11 +32,12 @@ min_fraction = { extracellular = 0.5, cortex = 0.25, nucleus = 0.5, golgi = 0.3 
 always = ["ATP2A2", "PLN", "RYR2", "CASQ2", "CACNA1C", "CACNB2", "CACNA2D1", "SLC8A1", "ATP1A1", "ATP1B1", "SCN5A", "KCNQ1",
   "KCNH2", "KCNJ2", "ADRB1", "ADRB2", "GNAS", "ADCY5", "ADCY6", "PRKACA", "PRKAR1A", "CAMK2D", "CALM1", "MB", "CKM", "CKMT2",
   "SLC2A4", "SLC2A1", "CD36", "LDHB", "FABP3", "ACADVL", "HADHA", "SLC25A4", "VDAC1", "MCU", "DMD", "SGCD", "SGCA", "DAG1",
-  "ITGB1", "ITGA7", "CAV3", "DYSF", "TRDN", "JPH2", "HRC", "S100A1", "PPP1CA", "GAA", "NPPA", "NPPB", "PRKAG2", "FKBP1B", "BIN1"]
+  "ITGB1", "ITGA7", "CAV3", "DYSF", "TRDN", "JPH2", "HRC", "S100A1", "PPP1CA", "GAA", "NPPA", "NPPB", "PRKAG2", "FKBP1B", "BIN1",
+  "DSG2", "DSC2", "DSP", "PKP2", "JUP", "CDH2", "CTNNA3"]
 exclude_gene_prefixes = ["KRT", "IGHG", "IGKC", "IGLC", "IGHA", "IGHM", "HBA", "HBB", "HBD", "HBG", "APOA", "APOB", "APOC",
   "DEFA", "S100A8", "S100A9", "LTF", "MPO", "COL1A", "COL3A", "COL5A", "COL6A"]
 # Blood plasma, red cells, vessel muscle and connective tissue, all present in a piece of heart.
-exclude_genes = ["ALB", "SERPINA1", "TF", "TTR", "FGA", "FGB", "FGG", "DCD", "HP", "HPX", "A2M", "APOD", "APOE", "APOH", "ORM1", "ORM2",
+exclude_genes = ["PRSS1", "ALB", "SERPINA1", "TF", "TTR", "FGA", "FGB", "FGG", "DCD", "HP", "HPX", "A2M", "APOD", "APOE", "APOH", "ORM1", "ORM2",
   "C3", "C4A", "C4B", "CP", "GC", "AHSG", "SERPINC1", "SERPINA3", "VTN", "ITIH1", "ITIH2", "ITIH4", "CA1", "CA2", "SLC4A1", "SPTA1", "SPTB",
   "ANK1", "EPB42", "MYH11", "ACTA2", "ACTG2", "TAGLN", "CNN1", "SMTN", "LUM", "DCN", "BGN", "OGN", "PRELP", "FMOD", "MFAP4", "POSTN", "VWF", "PECAM1",
   "IGLL5", "GPX3", "A1BG", "SERPING1", "SAA1", "SAA2", "ADIPOQ", "F9", "KNG1", "APCS", "AGT", "F2", "HRG", "TG", "CLEC3B", "F13A1", "LRG1", "RBP4", "C9",
@@ -45,15 +46,15 @@ exclude_genes = ["ALB", "SERPINA1", "TF", "TTR", "FGA", "FGB", "FGG", "DCD", "HP
   "MYH1", "MYH2", "MYH3", "MYH4", "MYH7B", "MYH8", "MYH13", "MYH15", "MYL1", "MYL4", "MYL7", "MYL10", "MYOM3", "TPM3", "TNNI1", "TNNT1",
   "TNNI2", "TNNT3", "TNNC2", "ACTBL2", "POTEF", "POTEE", "ACTN3", "ATP2A1", "HBE1", "HBZ",
   # Fat, nerve, vessel and connective tissue cells
-  "FABP4", "PMP2", "VIM", "CAV1", "MFAP5", "LGALS3BP", "TINAGL1",
+  "FABP4", "PMP2", "VIM", "MFAP5", "LGALS3BP", "TINAGL1",
   "MYL9", "MYLK", "CD34", "CD93", "LCP1", "PRPH", "PLP1", "LYZ",
   # Plasma, tears, saliva and skin
   "CFB", "CFH", "CFI", "C4BPA", "C7", "C8G", "F12", "PLG", "HPR", "AFM", "CLU", "SERPINF1", "SERPINF2", "PGLYRP2", "RETN",
   "LACRT", "LCN1", "PIP", "STATH", "DSC1", "DSG1", "CALML5",
   # Testis and gene copies that only shared peptides point to
   "ATP1A4", "SLC25A31", "TUBA3C", "TUBA3E", "PDHA2", "PGAM4", "POTEI", "POTEJ", "GLUD2", "EIF5AL1", "H3-4", "H3-5", "H3-7",
-  # Junctions at the ends of the cell, which are not drawn. This region is on its side.
-  "JUP", "PKP2", "DSP", "DSG2", "DSC2", "CTNNA3", "CDH2", "GJA1", "XIRP1", "XIRP2"]
+  # Junction proteins at the ends of the cell without a place in the joints drawn there
+  "XIRP1", "XIRP2"]
 
 [selection.places]       # annotated in several places; drawn in the one that holds most of it
 PLN = "er_membrane"
@@ -135,7 +136,7 @@ members_genes = ["ACTN2"]
 id = "ryr2"
 name = "Ryanodine receptor 2 (calcium release channel)"
 pdb = "7U9Q"
-compartment = "er_membrane"
+compartment = "dyad"          # it stands in the calcium stores at the T-tubules, so none drift in the rest of the reticulum
 members_genes = ["RYR2", "FKBP1B"]
 membrane_entity_terms = ["Ryanodine receptor"]
 
@@ -209,7 +210,7 @@ microtubule_yz = [285.0, 22.0]
 mito_center = [0.0, 335.0, -150.0]
 mito_radii = [420.0, 130.0, 130.0]
 # Sarcoplasmic reticulum tubules along the myofibril: center, axis, radius. The lengthwise tubules are
-# drawn; the terminal sacs that face the T-tubules, where most RyR2 sits, are not modeled yet.
+# drawn here. The sacs that face the T-tubules, where most RyR2 sits, are in [macro] dyads.
 er = [[[0.0, 190.0, 0.0], [1.0, 0.0, 0.0], 25.0], [[0.0, 225.0, -275.0], [1.0, 0.0, 0.0], 25.0]]
 
 [region.myofibril]
@@ -256,3 +257,17 @@ protein_g_per_l = 90.0
 [templates.golgi]
 membrane_per_nm2 = 0.004
 lumen_g_per_l = 120.0
+
+[macro]
+# Large structures (holocyte/macro.py, docs/MACROSTRUCTURE_PLAN.md). What is measured and what is drawn is on the evidence page.
+# No whole heart cell with labeled microtubules was found, so their number is drawn. An adult heart muscle cell has no
+# single centrosome that its microtubules start from, so none is drawn.
+microtubules = { layout = "long", total_um = 3000.0, length_um = 9.0, persistence_um = 60.0, basis = "They run lengthwise between the myofibrils. Their number and paths are drawn." }
+bodies = [{ kind = "lysosome", per_um3 = 0.05, radius_nm = [110, 160, 260] }, { kind = "endosome", per_um3 = 0.08, radius_nm = [40, 65, 130] }, { kind = "peroxisome", per_um3 = 0.05, radius_nm = [60, 90, 150] }]   # drawn
+# Calcium stores pressed against the T-tubules. Cleft area and height from mouse hearts (Hayashi 2009), channels per
+# cluster and their spacing from rat hearts (Jayasinghe 2018). How much of a tubule they cover is drawn.
+dyads = { area_nm2 = 36600.0, gap_nm = 12.0, half_thickness_nm = 14.0, every_nm = 230.0, channels = 9, spacing_nm = 40.1 }
+joints = [{ kind = "gap_junction", count = 60, radius_nm = [90, 160], spacing_nm = 9.0, genes = [] }, { kind = "desmosome", count = 140, radius_nm = [90, 160], spacing_nm = 7.5, genes = ["DSG2", "DSC2", "DSP", "PKP2", "JUP"] }, { kind = "adherens", count = 160, radius_nm = [160, 300], spacing_nm = 10.0, genes = ["CDH2", "CTNNA3"] }]   # sizes and numbers drawn
+pits = { caveola = { per_um2 = 2.6, bulb_nm = 34.0, neck_nm = 19.0, deep_nm = 82.0, within_um = 6.0 } }   # number and size as in mouse fibroblasts
+cristae = { half_thickness_nm = 12.0, spacing_nm = 48.0 }     # packed tighter than elsewhere, spacing drawn from rat hearts
+lamina = { depth_nm = 14.0, thickness_nm = 3.5, segments_per_um2 = 2600 }   # depth and thickness measured in mouse fibroblasts, density drawn

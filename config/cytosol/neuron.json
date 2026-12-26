@@ -2851,19 +2851,6 @@
    }
   },
   {
-   "gene": "DES",
-   "uniprot": "P17661",
-   "mass": 53536,
-   "ppm": 303.0,
-   "string": "9606.ENSP00000363071",
-   "structure": {
-    "source": "AlphaFold DB",
-    "id": "AF-P17661-F1",
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P17661-F1-model_v6.cif",
-    "version": "v6"
-   }
-  },
-  {
    "gene": "ABLIM2",
    "uniprot": "Q6H8Q1",
    "mass": 67812,

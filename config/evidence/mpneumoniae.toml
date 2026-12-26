@@ -36,6 +36,16 @@ text = [
   "The ribosome's shape comes from scans like this one, made inside living cells of the same species.",
 ]
 
+[[section]]
+heading = "The large structures"
+text = ["These are the parts too big for a list of molecules: tracks, ropes, sacs and joints. Some follow measurements. Others are drawn so the cell is not missing something every real one has."]
+head = ["Structure", "What was measured", "What is drawn"]
+rows = [
+  ["The rod in the tip", 'Size and repeat of its two plates, in frozen whole cells (<a href="https://doi.org/10.1128/mBio.00243-16">Kawamoto et al. 2016</a>)', "How the copies touch, the angle of the bend, and the shape of the button and the bowl"],
+  ["Which protein builds which part", 'Labels place several of them (<a href="https://doi.org/10.1371/journal.ppat.1005299">Nakane et al. 2015</a>)', "That HMW1 and HMW2 build the plates is likely, not proven"],
+  ["How many copies", "The same protein counts as the rest of the cell", "Nothing"],
+]
+
 [[source]]
 text = "The scan, dataset 10299, from the work of Krause et al. 2018, Molecular Microbiology:"
 name = "CryoET Data Portal"

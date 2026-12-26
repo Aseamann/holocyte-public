@@ -1,0 +1,25 @@
+slug = "beta-cell"
+name = "Beta cell"
+title = "Beta cell in 3D: insulin granules in the pancreas"
+desc = "A 3D beta cell with 7,712 insulin granules, placed from an electron microscopy scan of a real one. Follow sugar in and insulin out. Free in your browser."
+data_title = "A beta cell in 3D electron microscopy, beside its model"
+same = "https://en.wikipedia.org/wiki/Beta_cell"
+about = [
+  "A <b>beta cell</b> of the pancreas makes <b>insulin</b>, stores it, and releases it when sugar in the blood rises. The outline, nucleus, mitochondria and insulin granules of this one come from a real beta cell, scanned in 3D inside a mouse islet.",
+  "The model holds 7,712 granules, each with a solid core of insulin crystal. At its edge it goes down to single molecules, about {molecules} of {kinds} kinds. The proteins are human, in amounts measured in human islets.",
+]
+
+[[ask]]
+q = "How many insulin granules does a beta cell have?"
+a = "The scanned cell had 7,424, and the model has 7,712 because one end of the cell was cut off in the scan and filled in. Other studies counted 4,073 to 13,812 in mouse cells and 5,000 to 6,000 in rat cells."
+
+[[ask]]
+q = "How does sugar make a beta cell release insulin?"
+a = "Sugar enters through a gate and is burned to make ATP. Plenty of ATP shuts a potassium channel, which flips an electric switch and lets calcium in. Calcium is the order to let insulin go."
+
+[[ask]]
+q = "What are the islets of the pancreas?"
+a = "Small clusters of cells that release hormones into the blood. Beta cells sit there beside neighbors that make other hormones."
+
+[card]
+closer = 1.1

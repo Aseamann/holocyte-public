@@ -52,6 +52,17 @@ model = "model_cell.jpg"
 model_alt = "Model of a green and a purple neuron among darker neighbors"
 model_text = "The same branches on the green cell. The neighbors reuse the two tracings, turned."
 
+[[section]]
+heading = "The large structures"
+text = ["These are the parts too big for a list of molecules: tracks, ropes, sacs and joints. Some follow measurements. Others are drawn so the cell is not missing something every real one has."]
+head = ["Structure", "What was measured", "What is drawn"]
+rows = [
+  ["Microtubules in the axon", 'The gap between them, about 21 nm, in frozen mammalian axons (<a href="https://doi.org/10.1083/jcb.202103154">Foster et al. 2022</a>)', "Their paths"],
+  ["Sacs carried along the axon", 'Their sizes and how many there are per µm (<a href="https://doi.org/10.1083/jcb.202103154">Foster et al. 2022</a>)', "Their places, and the motors that pull them"],
+  ["Neurofilaments", "Their width", "Their number, paths and side arms"],
+  ["Coated vesicle", 'The cage of 36 clathrins (<a href="https://doi.org/10.1038/nature03079">Fotin et al. 2004</a>)', "That one is forming here at this moment"],
+]
+
 [[source]]
 text = "The nerve endings, dataset 10443, by Mallak Ali and colleagues:"
 name = "CryoET Data Portal"

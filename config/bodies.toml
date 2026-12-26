@@ -1,0 +1,23 @@
+# Proteins that live in the small bodies of a cell: lysosomes, endosomes, peroxisomes. A cell that lists a body under
+# [macro] bodies puts these genes there, at the share its own proteomics gives them. They are residents by UniProt
+# and textbook use. Proteins that only pass through (receptors, cargo) stay where they are drawn already.
+[lysosome]
+name = "Lysosome"
+color = [0.93, 0.47, 0.40]
+genes = ["LAMP1", "LAMP2", "SCARB2", "CD63", "NPC1", "MCOLN1", "TMEM192", "CTSA", "CTSB", "CTSC", "CTSD", "CTSH", "CTSL", "CTSS",
+  "CTSZ", "HEXA", "HEXB", "GBA1", "GAA", "GLB1", "GNS", "GUSB", "PSAP", "ASAH1", "LIPA", "TPP1", "PPT1", "NPC2", "GM2A", "MAN2B1", "LGMN", "ACP2", "NAGLU", "FUCA1", "ARSA"]
+lumen_g_per_l = 200.0          # drawn: no measured protein concentration was found
+
+[endosome]
+name = "Endosome"
+color = [0.36, 0.80, 0.80]
+genes = ["RAB5A", "RAB5B", "RAB5C", "RAB7A", "RAB11A", "RAB11B", "RAB14", "EEA1", "VPS35", "VPS26A", "VPS29", "SNX1", "SNX2", "SNX3", "VAMP3",
+  "VAMP8", "VAMP7", "STX7", "STX8", "STX12", "VTI1B", "TMEM9", "LAMTOR1", "SCAMP1", "SCAMP2", "SCAMP3", "HGS", "VTA1"]
+lumen_g_per_l = 0.0
+
+[peroxisome]
+name = "Peroxisome"
+color = [0.62, 0.86, 0.40]
+genes = ["CAT", "ACOX1", "HSD17B4", "ACAA1", "SCP2", "ECH1", "ECI2", "PEX14", "PEX11B", "PEX13", "PEX3", "PEX16", "ABCD1", "ABCD3", "PXMP2", "PXMP4",
+  "AGPS", "GNPAT", "PHYH", "DHRS4", "AMACR", "PIPOX", "HACL1", "PECR", "NUDT19", "HSDL2", "MLYCD"]
+lumen_g_per_l = 200.0          # drawn

@@ -14,6 +14,7 @@ import re
 
 import numpy as np
 
+from .macro import SEG
 from .pack import Grid, quat_random
 
 # ---------------------------------------------------------------- rotations
@@ -75,6 +76,13 @@ class Region:
             self.er = [(np.array(c, float), np.array(a, float), float(rad), float(np.abs(np.array(a)) @ (self.hi - self.lo)))
                        for c, a, rad in r["er"]]
         self.mt_yz = r.get("microtubule_yz", [-180.0, 25.0])
+        # Cristae: folds of the inner membrane, drawn as flat round sacs across the mitochondrion. The space
+        # inside a sac is intermembrane space.
+        self.cristae = []
+        rule = (cfg.get("macro") or {}).get("cristae")
+        if rule and self.has_mito:
+            from .macro import flat_sacs
+            self.cristae = flat_sacs(self.mito_c, self.mito_r, self.ims, rule, np.random.default_rng(rule.get("seed", 3)))
         # A myofibril is a cylinder of ordered filaments. Nothing packed at random may enter it.
         self.fibril = None
         if r.get("myofibril"):
@@ -94,6 +102,25 @@ class Region:
             return np.full(np.shape(p)[:-1], 1e9)
         d = (p - self.mito_c) / (self.mito_r - shrink)
         return np.sqrt((d ** 2).sum(-1))
+
+    def sac(self, p, k, grow=0.0):
+        """Level of the k-th crista grown by `grow` nm: below 1 inside."""
+        c, a, h, w = self.cristae[k]
+        d = p - c
+        x = d @ a
+        rho2 = np.maximum((d * d).sum(-1) - x * x, 0.0)
+        return np.sqrt((x / (h + grow)) ** 2 + rho2 / (w + grow) ** 2)
+
+    def out_of_cristae(self, p, r):
+        """Is a sphere in the matrix clear of every fold?"""
+        ok = np.ones(np.shape(p)[:-1], bool)
+        for k in range(len(self.cristae)):
+            ok &= self.sac(p, k, r + self.t / 2 + 0.3) > 1.0
+        return ok
+
+    def cristae_viewer(self):
+        """Each fold as x, y, z, axis x, y, z, half thickness, radius, with y up."""
+        return [[c[0], c[2], -c[1], a[0], a[2], -a[1], h, w] for c, a, h, w in self.cristae]
 
     def cyl_dist(self, p, k):
         c, a, r, L = self.er[k]
@@ -150,7 +177,7 @@ class Region:
         if comp == "granule":
             return bool(self.in_halo(p, r))
         if comp == "mito_matrix":
-            return e_in_inner < 1.0
+            return e_in_inner < 1.0 and bool(self.out_of_cristae(p[None], r)[0])
         if comp == "mito_ims":  # between the inner and outer membranes
             return self.ell(p[None], self.ims - t2 - r)[0] > 1.0 and self.ell(p[None], t2 + r)[0] < 1.0
         if comp == "er_lumen":
@@ -187,7 +214,7 @@ class Region:
         if comp == "granule":
             return inb & self.in_halo(P, r)
         if comp == "mito_matrix":
-            return inb & (ell(self.ims + self.t + r) < 1.0)
+            return inb & (ell(self.ims + self.t + r) < 1.0) & self.out_of_cristae(P, r)
         if comp == "mito_ims":
             return inb & (ell(self.ims - t2 - r) > 1.0) & (ell(t2 + r) < 1.0)
         if comp == "er_lumen":
@@ -195,7 +222,25 @@ class Region:
         return np.zeros(len(P), bool)
 
     # surface sampling: returns point on the bilayer midplane and the "topological outside" normal
-    def sample_membrane(self, comp: str, rng) -> tuple[np.ndarray, np.ndarray]:
+    def sample_membrane(self, comp: str, rng, rim: bool = False) -> tuple[np.ndarray, np.ndarray]:
+        """rim: only on the edge of a crista, where rows of ATP synthase sit."""
+        if comp == "mito_inner_membrane" and self.cristae:
+            wall = self.inner_wall_area()
+            areas = np.array([2 * math.pi * w * w for c, a, h, w in self.cristae])     # two faces of a flat round sac
+            if rim or rng.random() * (wall + areas.sum()) > wall:
+                for _ in range(2000):
+                    k = int(rng.choice(len(areas), p=areas / areas.sum()))
+                    c, a, h, w = self.cristae[k]
+                    b1 = np.cross(a, [0.0, 0.0, 1.0])
+                    b1 /= np.linalg.norm(b1)
+                    b2, th = np.cross(a, b1), rng.uniform(0, 2 * math.pi)
+                    q = math.sqrt(rng.uniform(.62, .90)) if rim else math.sqrt(rng.random()) * .985
+                    x = h * math.sqrt(1 - q * q) * (1 if rng.random() < .5 else -1)
+                    out = math.cos(th) * b1 + math.sin(th) * b2
+                    p = c + a * x + out * q * w
+                    g = a * x / h ** 2 + out * q / w
+                    if self.in_box(p[None])[0] and self.ell(p[None], self.ims + 2.0)[0] < 1.0:
+                        return p, -g / np.linalg.norm(g)      # topological outside is the inside of the sac
         for _ in range(1000):
             if comp in ("plasma_membrane", "gpi_anchored", "pm_inner"):
                 p = np.array([rng.uniform(self.lo[0], self.hi[0]), rng.uniform(self.lo[1], self.hi[1]), self.pm_z])
@@ -234,6 +279,11 @@ class Region:
                 return p, n
         raise RuntimeError("no surface point in region for " + comp)
 
+    def inner_wall_area(self) -> float:
+        a, b, c = self.mito_r - self.ims
+        p = 1.6075
+        return 4 * math.pi * (((a * b) ** p + (a * c) ** p + (b * c) ** p) / 3) ** (1 / p)
+
     def membranes(self) -> list[dict]:
         """Scene-format v2 membrane list (procedural lipids in viewers)."""
         L = self.hi - self.lo
@@ -248,6 +298,10 @@ class Region:
                         "radii": (self.mito_r - shrink).tolist(), "thickness": self.t,
                         "lipid_colors": [[0.95, 0.80, 0.70]] if mid == "mito_inner" else [[0.93, 0.85, 0.74]],
                         "lipid_weights": [1.0], "outer_sign": 1})
+        for i, (c, a, h, w) in enumerate(self.cristae):
+            out.append({"id": f"mito_crista{i + 1}", "name": "Crista membrane", "compartment": "mito_inner_membrane",
+                        "shape": "ellipsoid", "center": c.tolist(), "axis": a.tolist(), "radii": [h, w, w], "thickness": self.t,
+                        "lipid_colors": [[0.95, 0.80, 0.70]], "lipid_weights": [1.0], "outer_sign": -1})
         for i, (c, a, r, Ln) in enumerate(self.er):
             out.append({"id": f"er{i + 1}", "name": "Endoplasmic reticulum membrane", "compartment": "er_membrane",
                         "shape": "cylinder", "center": c.tolist(), "axis": a.tolist(), "radius": r, "length": float(Ln),
@@ -461,38 +515,22 @@ def pack_region(types: list[dict], reg: Region, rng, log=print, actin: dict | No
         stats["hyaluronan segments"] = [placed, placed]
         log(f"  hyaluronan: {ha['n']} chains, {placed} segments ({placed * 10 / 1000:.1f} um)")
 
-    # 1d. intermediate filaments: stiff worm-like chains through the cytosol (persistence ~1 um)
+    # 1d. intermediate filaments, cut out of the cube that repeats through the whole cell (macro.yarn)
     if ifil:
-        placed, chains = 0, 0
-        target = int(ifil["total_nm"] / 20.0)
-        while placed < target and chains < 400:
-            chains += 1
-            p = rng.uniform(reg.lo, reg.hi)
-            if not reg.compartment_ok("cytosol", p, 6.0):
+        placed, target = 0, int(ifil["total_nm"] / SEG)
+        for x, y, z, u, v, w in ifil["rows"]:
+            mid, nt = np.array([x, y, z]), np.array([u, v, w])
+            ends = [mid + nt * f for f in (-10.0, 0.0, 10.0)]
+            if not all(reg.compartment_ok("cytosol", q, 5.5) for q in (ends[1],)) or not all(grid.free(tuple(q), 5.0) for q in (ends[1],)):
                 continue
-            t = rng.normal(size=3); t[2] *= 0.3; t /= np.linalg.norm(t)
-            for _ in range(int(rng.integers(15, 60))):
-                ok = False
-                for _try in range(12):
-                    nt = t + rng.normal(scale=0.12, size=3)
-                    nt /= np.linalg.norm(nt)
-                    q = p + nt * 20.0
-                    mid = (p + q) / 2
-                    if reg.compartment_ok("cytosol", q, 5.5) and grid.free(tuple(mid), 5.2) and grid.free(tuple(q), 5.2):
-                        ok = True
-                        break
-                if not ok:
-                    break
-                grid.add(tuple(mid), 5.2)
-                grid.add(tuple(mid + nt * 5), 5.2)
-                grid.add(tuple(mid - nt * 5), 5.2)
-                inst.append((*mid, *quat_from_matrix(rot_z_to(nt)), ifil["type"]))
-                p, t = q, nt
-                placed += 1
-                if placed >= target:
-                    break
+            if any(not reg.compartment_ok("cytosol", q, 3.0) and reg.in_box(q[None], 0.0)[0] for q in (ends[0], ends[2])):
+                continue
+            for f in (-6.5, 0.0, 6.5):
+                grid.add(tuple(mid + nt * f), 5.2)
+            inst.append((*mid, *quat_from_matrix(rot_z_to(nt)), ifil["type"]))
+            placed += 1
         stats["intermediate filaments"] = [placed, target]
-        log(f"  intermediate filaments: {placed} of {target} segments ({placed * 20 / 1000:.1f} um)")
+        log(f"  intermediate filaments: {placed} of {target} segments ({placed * SEG / 1000:.1f} um)")
 
     # 2. membrane proteins (largest first)
     memb = [t for t in types if t["compartment"] in ("plasma_membrane", "gpi_anchored", "pm_inner", "er_membrane",
@@ -504,7 +542,7 @@ def pack_region(types: list[dict], reg: Region, rng, log=print, actin: dict | No
         comp = t["compartment"]
         ok = False
         for _ in range(60):
-            p, n = reg.sample_membrane(comp, rng)
+            p, n = reg.sample_membrane(comp, rng, rim=bool(reg.cristae) and t["name"].startswith("ATP synthase"))
             if comp == "gpi_anchored":
                 origin = p + n * (reg.t / 2 + 0.3)
                 Rm = rot_z_to(n) @ rot_about(np.array([0, 0, 1.0]), rng.uniform(0, 2 * math.pi))
@@ -576,9 +614,7 @@ def pack_region(types: list[dict], reg: Region, rng, log=print, actin: dict | No
                 pos = c + a * rng.uniform(-L / 2, L / 2) + b * rng.uniform(0, max(0.1, rad - reg.t - r)) ** 1
             elif comp == "mito_ims":
                 p, n = reg.sample_membrane("mito_inner_membrane", rng)
-                g = (p - reg.mito_c) / (reg.mito_r - reg.ims) ** 2
-                g /= np.linalg.norm(g)
-                pos = p + g * (reg.ims / 2)
+                pos = p + n * (reg.ims / 2)
             else:
                 lo, hi = boxes[comp]
                 pos = rng.uniform(lo, hi)

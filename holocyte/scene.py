@@ -11,6 +11,7 @@ from pathlib import Path
 
 from . import pack as P
 from . import shapes as SH
+from . import bacterial as SK
 from . import toga as TG
 from .http import CachedClient
 import numpy as np
@@ -25,7 +26,8 @@ HUES = {
     "attachment_organelle": (8, 22), "lipoprotein": (40, 56), "surface": (40, 56),
     "membrane_peripheral": (160, 185), "dna": (48, 52),
     "periplasm": (150, 178), "toga": (8, 26), "cell_wall": (70, 80), "flagellum": (285, 300), "spacer": (330, 350),
-    "z_disk": (172, 188), "m_band": (295, 318),
+    "z_disk": (172, 188), "m_band": (295, 318), "lysosome": (2, 20), "endosome": (168, 190), "peroxisome": (78, 112),
+    "coated_vesicle": (268, 290), "caveola": (322, 338), "joint": (356, 372), "dyad": (92, 120),
 }
 
 CATEGORIES = [  # first keyword match wins
@@ -239,9 +241,10 @@ def build_scene(manifest: dict, lib: dict, cfg: dict, out_dir: Path, log=print) 
             shapes += sph
             add_lods(t, lv, None)
 
+    skel = SK.Skeleton(cfg["skeleton"], manifest["cell"], manifest, lib, log) if cfg.get("skeleton") else None
     log(f"{len(types)} types, {len(shapes)} shape spheres; packing ...")
     inst, stats = P.pack(types, manifest["cell"], seed=pk["seed"], dna_segments=n_dna,
-                         dna_seg_len=seg_len, dna_type=dna["id"], log=log, envelope=env)
+                         dna_seg_len=seg_len, dna_type=dna["id"], log=log, envelope=env, skeleton=skel)
     for i in inst:
         types[int(i[7])]["placed"] += 1
     dna["copies"] = n_dna
@@ -279,6 +282,8 @@ def build_scene(manifest: dict, lib: dict, cfg: dict, out_dir: Path, log=print) 
                     for k, v in manifest["sources"].items()},
         "types": types,
     }
+    if skel:
+        scene["skeleton"] = skel.record
     if env:
         env.describe(scene, types, inst)
     (out_dir / "scene.json").write_text(json.dumps(scene, separators=(",", ":")))

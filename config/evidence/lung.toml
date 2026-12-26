@@ -58,6 +58,19 @@ model = "fusion_model.jpg"
 model_alt = "Model virus joined to the cell surface by a short neck, with a gold RNA strand passing through"
 model_text = "The same step in the model, with the virus's RNA in gold."
 
+[[section]]
+heading = "The large structures"
+text = ["These are the parts too big for a list of molecules: tracks, ropes, sacs and joints. Some follow measurements. Others are drawn so the cell is not missing something every real one has."]
+head = ["Structure", "What was measured", "What is drawn"]
+rows = [
+  ["Microtubules", 'Total length per volume, in a human cancer cell line (<a href="https://doi.org/10.1038/s41586-021-03977-3">Heinrich et al. 2021</a>)', "Every path. They run top to bottom"],
+  ["Keratin filaments, joints, small bodies and lamina", "Protein amounts, in whole lung", "The models are borrowed from the gut cell, another lining cell. Paths, places and numbers are drawn"],
+  ["Vimentin", "It is plentiful in whole lung", "It is left out here. In lung it belongs mostly to connective tissue and immune cells"],
+  ["Coated vesicle", 'The cage of 36 clathrins (<a href="https://doi.org/10.1038/nature03079">Fotin et al. 2004</a>)', "How many there are, and where"],
+  ["Folds inside mitochondria", "Nothing in this cell type", "Their number, shape and spacing"],
+  ["Inside the cilia", "Nothing yet", "The cilia are plain surfaces. Real ones hold a ring of microtubules, which is missing"],
+]
+
 [[source]]
 text = "The airway scan, dataset jrc_hum-airway-14953vc:"
 name = "Janelia OpenOrganelle"
@@ -73,6 +86,11 @@ text = "The virus joining an airway cell, EMD-14366, from Pinto et al. 2022, Nat
 name = "Electron Microscopy Data Bank"
 url = "https://www.ebi.ac.uk/emdb/EMD-14366"
 license = "Free to reuse with credit"
+[[source]]
+text = "Microtubules, lysosomes and endosomes, counted in dataset jrc_hela-2:"
+name = "Janelia OpenOrganelle"
+url = "https://doi.org/10.1038/s41586-021-03977-3"
+license = "CC BY 4.0. Heinrich et al. 2021, Nature"
 [[source]]
 text = "Protein amounts, whole human lung:"
 name = "PaxDb"

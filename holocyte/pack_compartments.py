@@ -10,7 +10,8 @@ from holocyte.assemblies import membrane_plane
 
 # Relative sampling weights for an illustration, not measured copy numbers.
 WALL_AND_NUCLEOID=('3qr3','2mwk','2o97')
-SOLUBLE={'1omp','2dri','1dsb','1ag6','1a70'}
+SOLUBLE={'1omp','2dri','1dsb','1ag6','1a70','1gox','1smk'}
+ASSEMBLED={'1gox','1smk'}      # biological assembly 1, one MODEL per copy
 MODELS = {
     'ecoli': [
         ('outer','2j1n','OmpC porin','ff996c',4),
@@ -42,6 +43,9 @@ MODELS = {
         ('tonoplast','7uw9','V-type ATPase (citrus)','e8965a',2),
         ('lumen','1ag6','Plastocyanin','7cbfd4',1),
         ('stroma','1a70','Ferredoxin','e6a472',1),
+        ('peroxFluid','1gox','Glycolate oxidase','f0a24a',5),
+        ('peroxFluid','1smk','Malate dehydrogenase, peroxisomal','8fd0c4',3),
+        ('perox','7vwc','Fatty acid transporter ABCD1 (human)','d58ac0',2),
         ('chlOuter','7bgh','Outer envelope channel OEP21','ac97e1',1),
         ('chlInner','5y78','Triose phosphate translocator','f4b768',1),
         ('chlBridge','7xzi','TOC-TIC protein import complex','f68083',1),
@@ -171,6 +175,14 @@ def append_compartments(path, folder, types, shapes, detail, instances):
     for role,code,name,col,weight in MODELS.get(key,[]):
         mem=code not in SOLUBLE
         lines=filename(folder,code).read_text().splitlines()
+        if code in ASSEMBLED:
+            # Give the chains of each copy their own letters.
+            names,copy={},''
+            for i,row in enumerate(lines):
+                if row.startswith('MODEL '): copy=row[6:].strip()
+                if row.startswith('ATOM  '):
+                    letter=names.setdefault((copy,row[21]),chr(65+len(names)))
+                    lines[i]=row[:21]+letter+row[22:]
         atoms=[row for row in lines if row.startswith('ATOM  ') and row[12:16].strip()=='CA' and row[16] in ' A']
         if code=='1dsb':
             atoms=[row for row in atoms if row[21]=='A']
@@ -193,7 +205,7 @@ def append_compartments(path, folder, types, shapes, detail, instances):
                 group=points[i:i+7]
                 coarse.append((*group.mean(axis=0),.32*np.cbrt(len(group)),8*j))
         cp=dict(outer='Outer membrane',inner='Inner membrane',efflux='Inner membrane',thylakoidEnd='Grana',surface='Plasma membrane',
-                lumen='Grana',stroma='Chloroplast stroma',
+                lumen='Grana',stroma='Chloroplast stroma',perox='Peroxisomes',peroxFluid='Peroxisome matrix',
                 chlOuter='Chloroplast',chlInner='Chloroplast',chlBridge='Chloroplast',
                 tonoplast='Vacuole',thylakoid='Grana',periplasm='Periplasm')[role]
         append(role,weight,cp,name,[v/255 for v in bytes.fromhex(col)],
@@ -222,6 +234,8 @@ def append_compartments(path, folder, types, shapes, detail, instances):
            'mito_outer_membrane':('mito','Mitochondria',True),
            'mito_inner_membrane':('innerMito','Mitochondria',True),
            'nucleus':('nuclear','Chromatin',False)}
+    # Human stand-ins for the leaf enzymes and the membrane protein without a plant structure.
+    leaf={'CAT':6,'HSD17B4':1,'ACAA1':2,'PEX11B':3}
     if key=='lung':
         roles={k:(role,k,mem) for k,(role,_,mem) in roles.items()
                if role in ('er','erFluid','golgi','mito','innerMito')}
@@ -232,6 +246,18 @@ def append_compartments(path, folder, types, shapes, detail, instances):
     used={}
     for t in json.loads((ref/'scene.json').read_text())['types']:
         cp=t['compartment']
+        # Lysosomal enzymes are made in the ER and pass through the Golgi, so they fill its lumen here.
+        transit=cp=='lysosome' and t.get('body_role')=='lumen'
+        if transit:
+            cp='golgi'
+        if key=='plant' and cp=='peroxisome' and t.get('gene') in leaf:
+            a,n=t['sphere_offset'],t['sphere_count']
+            b,m=t['lod']['residue']
+            mem=t['frame']=='membrane'
+            append('perox' if mem else 'peroxFluid',leaf[t['gene']],'Peroxisomes' if mem else 'Peroxisome matrix',t['name'],
+                   t['color'],t['structure'],beads[a:a+n],res[b:b+m],mem,'Human stand-in for the leaf protein',
+                   gene=t['gene'],uniprot=t['uniprot'],orientation=t.get('orientation'))
+            continue
         if key=='lung' and t['structure'].get('id')=='6QZP':
             a,n=t['sphere_offset'],t['sphere_count']
             b,m=t['lod']['residue']
@@ -244,9 +270,9 @@ def append_compartments(path, folder, types, shapes, detail, instances):
         if cp not in roles or not machine and (not t.get('gene') or t['radius']>11):
             continue
         role,group,mem=roles[cp]
-        if role=='surface' and t['gene'] not in 'ATP1A1 ATP1B3 CD81 CD47 ITGB1 SLC2A3 SCAMP3 TMEM205'.split():
+        if role=='surface' and not machine and t['gene'] not in 'ATP1B3 CD81 CD47 CD99 ITGB1 SLC2A3'.split():
             continue
-        if role=='golgi' and t.get('golgi_role')=='lumen':
+        if role=='golgi' and (transit or t.get('golgi_role')=='lumen'):
             role,mem='golgiFluid',False
         if mem!=(t['frame']=='membrane') or (used.get(role,0)>=28 and not machine) or not t.get('lod',{}).get('residue'):
             continue
@@ -262,6 +288,8 @@ def append_compartments(path, folder, types, shapes, detail, instances):
         if panel:
             entry=types[-1]
             row=panel['proteins'].get(t['uniprot'])
+            if machine and role=='surface':      # a pump needs one catalytic chain each, so that chain counts it
+                row=panel['proteins'].get('P05023')
             if row:
                 entry['weight']=row['ppm']
                 entry['tissueAbundance']=dict(**row,url=panel['url'],tissue=panel['tissue'])

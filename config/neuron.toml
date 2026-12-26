@@ -36,8 +36,8 @@ seed = 91
 near_nm = 2200
 far_nm = 4200
 # Rendering samples, not protein counts. Reserve headroom for the existing
-# terminal, vesicle, soma, shaft and organelle shells (about 600k beads).
-blob_budget = 310000
+# terminal, vesicle, soma, shaft and organelle shells (about 700k beads).
+blob_budget = 290000
 judgment = "The sending bouton and its apposed spine share the cleft. Both remain attached to processes and somata. Branch lengths and the second cell's position are illustrative."
 
 [[context.volumes]]

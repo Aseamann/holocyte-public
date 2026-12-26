@@ -1,0 +1,29 @@
+slug = "heart-muscle-cell"
+name = "Heart muscle cell"
+title = "Heart muscle cell in 3D: inside a cardiomyocyte"
+desc = "A 3D human heart muscle cell (cardiomyocyte): sarcomeres at their measured spacing, mitochondria, T-tubules and calcium channels. Free in your browser."
+data_title = "Heart muscle in electron microscopy, beside a 3D model"
+same = "https://en.wikipedia.org/wiki/Cardiac_muscle_cell"
+about = [
+  "A <b>heart muscle cell</b> (cardiomyocyte) squeezes with every beat. Inside, thick filaments of myosin stand in a honeycomb with thin filaments of actin between them, and the two slide past each other to pull the ends closer.",
+  "About half of this cell is that machinery and a fifth is mitochondria, which supply the energy. The part modeled in full holds about {molecules} molecules of {kinds} kinds, with the filaments spaced as electron microscopy measured them. The outline of the cell and the path of each part are drawn.",
+]
+
+[[ask]]
+q = "What makes a heart muscle cell contract?"
+a = "An electric signal opens small calcium channels in its surface. That pinch of calcium opens larger gates inside, and the calcium that pours out of storage tells the filaments to pull."
+
+[[ask]]
+q = "What are T-tubules?"
+a = "Tunnels where the cell's surface folds inward. They carry the signal for each heartbeat to the middle of the cell. In a human heart that was not failing they measured about 317 nm wide."
+
+[[ask]]
+q = "What is a sarcomere?"
+a = "The smallest unit of muscle that can pull: thick and thin filaments between two walls, the Z-discs. Seen end on, each thick filament has six thin ones around it."
+
+[[ask]]
+q = "How much of a heart cell is mitochondria?"
+a = "Between 23% and 28% in the studies this model is compared with. The model holds a little less, 20%."
+
+[card]
+closer = 1.2

@@ -16,8 +16,9 @@ def verify_models():
     scene = json.loads((LUNG / 'scene.json').read_text())
     full = (LUNG / 'shapes_residue.bin').read_bytes()
     compact = (LUNG / 'shapes_mobile.bin').read_bytes()
-    # The assemblies added in viewer 4.23 took this from 1.4 to 2.2 MB.
-    assert 0 < len(compact) < len(full) / 8
+    # The assemblies added in viewer 4.23 took this from 1.4 to 2.2 MB. The junctions, lysosomes, coated
+    # vesicles and other large structures of 5.3 added 74 kinds of protein, which makes 3.2 MB.
+    assert 0 < len(compact) < 4e6, len(compact)
     offset = 0
     for t in scene['types']:
         lod = t.get('lod', {})
@@ -45,7 +46,8 @@ def review(pw, out):
     page.wait_for_function('window.cellviewer?.scene?.destinations?.size && !!window.reviewFrame')
     page.evaluate('window.c=cellviewer; void 0')
     page.evaluate(DRAW)
-    assert page.evaluate("c.S.quality==='low' && navigator.maxTouchPoints>0")
+    # Newer phones start above low quality since viewer 5.2 (phoneQuality). This one starts at medium.
+    assert page.evaluate("c.S.quality==='medium' && navigator.maxTouchPoints>0")
     assert page.evaluate("coverageList.textContent.includes('Mobile detail')")
     for step, key in enumerate(('golgi', 'er_membrane', 'golgi')):
         page.locator('#panelToggle').tap()

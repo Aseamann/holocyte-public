@@ -115,6 +115,7 @@ function = "Burns ATP to pump protons into the dense granule. The inside turns a
 
 [region]
 box = [[-250.0, -250.0, -220.0], [250.0, 250.0, 150.0]]
+intermediate_filament_gene = "VIM"   # platelets keep a little vimentin
 glycocalyx_top = 150.0
 cortex_depth = 60.0
 mito_center = [-60.0, -60.0, -130.0]
@@ -167,3 +168,7 @@ rim = 0.05                      # drawn: a few clumps loose in the rim
 genes = ["CD63", "LAMP2", "SLC18A2", "ABCC4", "SLC35D3"]
 shared = ["SELP", "VAMP8", "RAB27B"]
 membrane_per_nm2 = 0.004
+
+[macro]
+# Large structures (holocyte/macro.py, docs/MACROSTRUCTURE_PLAN.md). What is measured and what is drawn is on the evidence page.
+cristae = { half_thickness_nm = 11.0, spacing_nm = 60.0 }     # drawn. The microtubule coil comes from [context]

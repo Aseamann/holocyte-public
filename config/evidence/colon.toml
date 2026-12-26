@@ -64,6 +64,23 @@ rows = [
 ]
 note = ["The study assumed the same volume for both kinds of cell, so these numbers compare the mix and not the size. Part of the fall in mucin comes from there being fewer mucus-making cells in the tumor samples."]
 
+[[section]]
+heading = "The large structures"
+text = ["These are the parts too big for a list of molecules: tracks, ropes, sacs and joints. Some follow measurements. Others are drawn so the cell is not missing something every real one has."]
+head = ["Structure", "What was measured", "What is drawn"]
+rows = [
+  ["Microtubules", 'Total length per volume, in a human cancer cell line (<a href="https://doi.org/10.1038/s41586-021-03977-3">Heinrich et al. 2021</a>)', "Every path. They run top to bottom in the healthy cell and spread from the centrosome in the cancer cell"],
+  ["Intermediate filaments", "How much keratin the cell holds, which sets their total length", "Their paths"],
+  ["Joints between cells", "Which proteins they hold, and how those change in cancer", "Width of the belts, number of desmosomes. The next cell's half is left out"],
+  ["Cores of the surface fingers", "Nothing", "19 actin filaments in each. Textbooks give 20 to 30"],
+  ["Centrosome", 'The gap between its two barrels, in a human cancer cell line (<a href="https://doi.org/10.1038/s41586-021-03977-3">Heinrich et al. 2021</a>)', "Its place"],
+  ["Lysosomes and endosomes", 'Number and size, in a human cancer cell line (<a href="https://doi.org/10.1038/s41586-021-03977-3">Heinrich et al. 2021</a>)', "Their places, and how full they are"],
+  ["Peroxisomes", "Nothing in this cell type. A human cell has 100 to more than 1,000", "Their number, size and places"],
+  ["Coated vesicle", 'The cage of 36 clathrins (<a href="https://doi.org/10.1038/nature03079">Fotin et al. 2004</a>)', "How many there are, and where"],
+  ["Nuclear lamina", 'Thickness and depth, in mouse fibroblasts (<a href="https://doi.org/10.1080/19491034.2017.1337622">Turgay et al. 2017</a>)', "The path and number of its filaments"],
+  ["Folds inside mitochondria", "Nothing in this cell type", "Their number, shape and spacing"],
+]
+
 [[source]]
 text = "The scan, EMPIAR-11380, from D'Imprima et al. 2023, Developmental Cell:"
 name = "EMPIAR"
@@ -79,6 +96,11 @@ text = "Nucleus size in biopsies:"
 name = "Lim et al. 2015, Scientific Reports"
 url = "https://doi.org/10.1038/srep18521"
 license = "Cited, no picture used"
+[[source]]
+text = "Microtubules, lysosomes and endosomes, counted in dataset jrc_hela-2:"
+name = "Janelia OpenOrganelle"
+url = "https://doi.org/10.1038/s41586-021-03977-3"
+license = "CC BY 4.0. Heinrich et al. 2021, Nature"
 [[source]]
 text = "Vessel width:"
 name = "Ciocâlteu et al. 2014, PLOS ONE"

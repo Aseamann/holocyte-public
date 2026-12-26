@@ -58,3 +58,44 @@ dna_segment_bp = 30         # one coarse bead per 30 bp
 # (Dupuy & Engelman 2008); Mycoplasma membranes are protein-rich (~2:1 protein:lipid by mass).
 target_embedded_area_fraction = 0.28
 target_surface_area_fraction = 0.35   # lipoprotein layer on the outer face
+
+# The rod inside the attachment tip (holocyte/bacterial.py). Plate sizes and repeats: Kawamoto et al. 2016, electron
+# cryotomography of whole cells, doi 10.1128/mBio.00243-16. Which protein sits in which part: Nakane et al. 2015, gold and
+# fluorescent labels, doi 10.1371/journal.ppat.1005299. Copy numbers are this cell's own proteome.
+[skeleton]
+seed = 5
+
+[skeleton.core]
+front = 296.0                   # x of the front end of the plates, so that the button just clears the membrane
+bend = 25.0                     # degrees. A bend is seen, its angle is not given
+gap = 7.0                       # nm between the plates, drawn
+clear = 26.0                    # 25 to 30 nm on both sides hold no ribosomes or DNA
+
+[skeleton.core.thin]
+locus = "MPN_447"               # HMW1
+thickness = 10.6
+width = 43.5
+length = [106.2, 51.8]          # in front of the bend and behind it
+repeat = 7.5
+layers = 2
+note = "Part of the thin plate in the core of the attachment tip. The size of the plate and its 7.5 nm repeat are measured. That this protein builds it is likely, not proven, and how the copies touch is drawn."
+
+[skeleton.core.thick]
+locus = "MPN_310"               # HMW2
+thickness = 22.3
+width = 43.5
+length = [122.4, 58.5]
+repeat = 10.4
+layers = 2
+note = "Part of the thick plate in the core of the attachment tip. The size of the plate and its 10.4 nm stripes are measured. That this protein builds it is likely, not proven, and how the copies touch is drawn."
+
+[skeleton.core.button]
+loci = ["MPN_309"]              # P65
+size = [44.0, 44.0, 36.0]       # drawn, no size is given
+note = "Sits in the button at the very front of the core. Gold labels put it there. The shape of the button is drawn."
+
+[skeleton.core.bowl]
+loci = ["MPN_567", "MPN_119", "MPN_387", "MPN_311", "MPN_312"]   # P200, TopJ, MPN387, P41, P24
+radius = 62.0                   # drawn, chosen so the whole core is close to the 291 to 316 nm measured
+thickness = 20.0
+note = "Part of the bowl at the back of the core, which helps the cell glide. Labels place this group of proteins at the base of the tip. The shape of the bowl and the place of each copy are drawn."

@@ -13,3 +13,16 @@ slug = "lung"
 kind = "anatomy"
 [paths]
 build = "data/build"
+
+[macro]
+# Large structures (holocyte/lung_macro.py, docs/MACROSTRUCTURE_PLAN.md). The models come from the gut cell.
+scan = "jrc_hela-2"      # a human cancer cell line of the same tissue type (epithelium)
+# Measured in whole lung, and not this cell's: vimentin belongs to connective tissue and immune cells (this cell is drawn
+# with keratin), and the testis and muscle tubulins share most of their peptides with the common ones.
+other_cells = ["VIM", "TUBA3C", "TUBA3E", "TUBA8"]
+microtubules = { layout = "down", length_um = 6.0, persistence_um = 25.0, basis = "Their total length per volume follows a scan of a human cancer cell. In a standing cell they run top to bottom. Each path is drawn. A ciliated cell has no centrosome like the other cells here: its many centrioles stand at the feet of the cilia." }
+bodies = [{ kind = "lysosome" }, { kind = "endosome" }, { kind = "peroxisome", per_um3 = 0.4, radius_nm = [60, 90, 150] }]
+joints = [{ kind = "tight", belt_nm = [500, 850], spacing_nm = 9.0, genes = ["CLDN3", "OCLN", "TJP2"] }, { kind = "adherens", belt_nm = [950, 1400], spacing_nm = 10.0, genes = ["CDH1", "CTNND1"] }, { kind = "desmosome", count = 140, radius_nm = [90, 170], spacing_nm = 7.5, genes = ["DSG2", "DSC2", "DSP", "PKP2", "PKP3", "JUP"] }]    # sizes and numbers drawn
+pits = { coated = { per_um2 = 0.4, radius_nm = 17.0, within_um = 6.0 } }     # number drawn
+cristae = { half_thickness_nm = 12.0, spacing_nm = 72.0 }     # drawn
+lamina = { depth_nm = 14.0, thickness_nm = 3.5, segments_per_um2 = 2600 }   # depth and thickness measured in mouse fibroblasts, density drawn

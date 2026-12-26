@@ -20,7 +20,8 @@ if __name__=='__main__':
     client=CachedClient(ROOT/'data/cache',offline=True)
     ids={t['uniprot'] for t in json.loads((ROOT/'data/build/human_tcell/scene/scene.json').read_text())['types']
          if t.get('uniprot') and t['compartment'] in ('er_membrane','er_lumen','golgi','mito_matrix',
-          'mito_outer_membrane','mito_inner_membrane','plasma_membrane','nucleus')}
+          'mito_outer_membrane','mito_inner_membrane','plasma_membrane','nucleus','lysosome')}
+    ids|={'P05023','P05026','P54710'}      # sodium pump: alpha 1, beta 1 and gamma chains
     data=client.get_text('https://rest.uniprot.org/uniprotkb/stream',params={
         'query':'organism_id:9606 AND reviewed:true','format':'tsv','fields':human.UNIPROT_FIELDS})
     rows=data.splitlines()

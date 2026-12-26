@@ -17,6 +17,8 @@ class Window:
     relaxation consult it, so the solver never obtains a movable landmark.
     """
     has_mito=False
+    granule=None
+    cristae=()
     er=()
     mito_c=mito_r=np.zeros(3)
     cortex_depth=0
@@ -48,7 +50,7 @@ class Window:
             ok &= [self.compartment_ok(comp,q,h) for q,h in zip(p,r)]
         return ok
 
-    def sample_membrane(self,comp,rng):
+    def sample_membrane(self,comp,rng,rim=False):
         return np.array([*rng.uniform(self.lo[:2],self.hi[:2]),0]),np.array([0.,0.,1.])
 
     def in_box(self,p):

@@ -5,6 +5,7 @@ import tomllib
 
 import numpy as np
 from holocyte.scene_region import area_count, footprint_nm2, volume_count
+from holocyte import lung_macro
 from holocyte.pack_cytosol import composition, locked_profile
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -21,7 +22,7 @@ def windows(key,j):
         elif key=='lung' and t['display_group']==t['compartment'] and (t.get('uniprot') or t.get('machine')):
             role={'nucleus':'nuclear','mito_matrix':'matrix','cytosol':'cyto',
                   'plasma_membrane':'surface'}.get(t['compartment'])
-            if role:
+            if role and lung_macro.loose(t):
                 yield role,t
 
 
@@ -99,6 +100,8 @@ def budgets(key,j,reference,shapes=None):
                 near=[round(total)+d for d in range(-6,7) if round(total)+d>0]
                 total=min(near,key=lambda n:(miss(n),abs(n-total)))
             split(ts,share,total)
+            if key=='lung' and role=='cyto':
+                record['microtubule_dimers']=lung_macro.debit(ts,size)
         for t in ts:
             t['budget']=role
         n=sum(t['copies'] for t in ts)

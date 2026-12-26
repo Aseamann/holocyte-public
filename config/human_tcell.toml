@@ -26,7 +26,9 @@ min_ppm = 1.0
 min_fraction_default = 0.2
 min_fraction = { extracellular = 0.5, cortex = 0.25, nucleus = 0.5, granule = 0.25, golgi = 0.3 }
 exclude_gene_prefixes = ["KRT", "IGHG", "IGKC", "IGLC", "HBA", "HBB", "APOA", "APOB"]
-exclude_genes = ["ALB", "SERPINA1", "TF", "TTR", "FGA", "FGB", "FGG", "DCD"]   # serum and skin contaminants
+exclude_genes = ["ALB", "SERPINA1", "TF", "TTR", "FGA", "FGB", "FGG", "DCD", "THBS1", "PRSS1",   # serum, platelet and skin contaminants, and the trypsin used to prepare the sample
+  # a filament protein of nerve and tubulins of testis: they share most peptides with vimentin and the common tubulins
+  "PRPH", "TUBA3C", "TUBA3D", "TUBA3E", "TUBA8"]
 
 [structures]
 prefer_experimental = false   # AlphaFold models for monomers; PDB for configured complexes
@@ -85,6 +87,7 @@ membrane_entity_terms = ["CD3", "T-cell surface glycoprotein", "T cell receptor"
 box = [[-250.0, -250.0, -220.0], [250.0, 250.0, 150.0]]
 glycocalyx_top = 150.0
 cortex_depth = 60.0
+intermediate_filament_gene = "VIM"   # vimentin monomers are assembled into ~10 nm filaments
 
 [packing]
 seed = 3
@@ -138,3 +141,15 @@ color = [0.97, 0.45, 0.28]
 # catalytic domain in the lumen
 membrane_per_nm2 = 0.004       # ~4000 per um2 of cisternal membrane
 lumen_g_per_l = 120.0
+
+[macro]
+# Large structures (holocyte/macro.py). Amounts come from a whole human T cell line cell, jrc_jurkat-1, whose
+# microtubules, centrioles, lysosomes and endosomes are labeled (scripts/measure_tracks.py). The centrosome stands
+# where it was found in the T cell this scene is shaped after.
+scan = "jrc_jurkat-1"
+microtubules = { layout = "radial", length_um = 5.0, persistence_um = 50.0, from_centrosome = 0.8, basis = "Their total length follows a scan of another human T cell. The scan misses some, so there may be more in life. Each path is drawn." }
+centrosome = { basis = "It stands where it was found in the T cell this scene is shaped after." }
+bodies = [{ kind = "lysosome" }, { kind = "endosome" }, { kind = "peroxisome", per_um3 = 0.4, radius_nm = [60, 90, 150] }]   # peroxisomes: count and size drawn, within 100 to 1,000 per human cell
+pits = { coated = { per_um2 = 0.4, radius_nm = 17.0, within_um = 6.0 } }     # number drawn
+cristae = { half_thickness_nm = 12.0, spacing_nm = 72.0 }     # drawn
+lamina = { depth_nm = 14.0, thickness_nm = 3.5, segments_per_um2 = 2600 }   # depth and thickness measured in mouse fibroblasts, density drawn

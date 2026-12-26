@@ -1,0 +1,22 @@
+slug = "neuron"
+name = "Neuron"
+title = "Neuron and synapse in 3D: vesicles, receptors, dendrites"
+desc = "Follow a signal between two neurons in 3D: dendrites traced from real human cells, synaptic vesicles, the cleft and its receptors. Free in your browser."
+data_title = "Synapses in cryo-ET and traced human neurons, beside a 3D model"
+same = "https://en.wikipedia.org/wiki/Chemical_synapse"
+about = [
+  "Two <b>neurons</b> meet here at a single <b>synapse</b>. The turquoise one sends a signal and the lavender one receives it. Their branches follow two real neurons from the human hippocampus, a part of the brain used for memory.",
+  "Zoom in to where they meet and the scene becomes a synapse built from proteins: vesicles full of glutamate above, a gap 24 nm wide, and receptors gathered in small groups below, right across from where the message is released.",
+]
+
+[[ask]]
+q = "What is a synapse?"
+a = "The spot where one nerve cell passes a message to the next. The two cells do not touch. The sender empties small bubbles of a chemical into the gap, and receptors on the other side catch it."
+
+[[ask]]
+q = "How wide is the gap between two neurons?"
+a = "About 24 nm in this model, a distance taken from a study of neurons grown in a dish. A message crosses it in less than a thousandth of a second."
+
+[[ask]]
+q = "What is inside a synaptic vesicle?"
+a = "Thousands of molecules of a messenger, here glutamate. The synapse in this scene keeps 94 vesicles ready."

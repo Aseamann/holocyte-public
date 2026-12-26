@@ -33,11 +33,33 @@ model_text = "The model from the same side. The thin lines are collagen fibers, 
 heading = "The proteins"
 text = ["The amount of each protein follows measurements of human skin fibroblasts, so the contents do match the cell's name."]
 
+[[section]]
+heading = "The large structures"
+text = ["These are the parts too big for a list of molecules: tracks, ropes, sacs and joints. Some follow measurements. Others are drawn so the cell is not missing something every real one has."]
+head = ["Structure", "What was measured", "What is drawn"]
+rows = [
+  ["Microtubules", "Nothing in this cell type", "Their number, set to about a third of the density in a scanned human cancer cell, and every path"],
+  ["Stress fibers", "Nothing", "Their number, thickness and paths"],
+  ["Caveolae", 'Number and size, in mouse fibroblasts (<a href="https://doi.org/10.1038/s41467-022-34958-3">Matthaeus et al. 2022</a>)', "Their places"],
+  ["Intermediate filaments", "How much vimentin the cell holds, which sets their total length", "Their paths"],
+  ["Centrosome", 'The gap between its two barrels, in a human cancer cell line (<a href="https://doi.org/10.1038/s41586-021-03977-3">Heinrich et al. 2021</a>)', "Its place"],
+  ["Lysosomes and endosomes", 'Number and size, in a human cancer cell line (<a href="https://doi.org/10.1038/s41586-021-03977-3">Heinrich et al. 2021</a>)', "Their places, and how full they are"],
+  ["Peroxisomes", "Nothing in this cell type. A human cell has 100 to more than 1,000", "Their number, size and places"],
+  ["Coated vesicle", 'The cage of 36 clathrins (<a href="https://doi.org/10.1038/nature03079">Fotin et al. 2004</a>)', "How many there are, and where"],
+  ["Nuclear lamina", 'Thickness and depth, in mouse fibroblasts (<a href="https://doi.org/10.1080/19491034.2017.1337622">Turgay et al. 2017</a>)', "The path and number of its filaments"],
+  ["Folds inside mitochondria", "Nothing in this cell type", "Their number, shape and spacing"],
+]
+
 [[source]]
 text = "The cell outline, NIST 3D cell shapes, from Florczyk et al. 2017, Biomedical Materials:"
 name = "NIST"
 url = "https://isg.nist.gov/deepzoomweb/data/stemcellmaterialinteractions"
 license = "Work of the US government"
+[[source]]
+text = "Microtubules, lysosomes and endosomes, counted in dataset jrc_hela-2:"
+name = "Janelia OpenOrganelle"
+url = "https://doi.org/10.1038/s41586-021-03977-3"
+license = "CC BY 4.0. Heinrich et al. 2021, Nature"
 [[source]]
 text = "Protein amounts, human skin fibroblasts:"
 name = "PaxDb"

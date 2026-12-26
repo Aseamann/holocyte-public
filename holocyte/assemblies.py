@@ -107,12 +107,12 @@ def matches(a: dict, gene: str) -> bool:
             or any(gene.startswith(p) for p in a.get("members_gene_prefix", [])))
 
 
-def select(client: CachedClient, by_gene: dict, skip=(), log=print, source=None) -> tuple[list[dict], set]:
+def select(client: CachedClient, by_gene: dict, skip=(), log=print, source=None, macro=()) -> tuple[list[dict], set]:
     """by_gene: gene -> (accession, ppm, mass_da) of what this cell's proteomics detected.
     Returns complex records for the manifest and the accessions they absorb."""
     out, absorbed = [], set()
     for a in registry() if source is None else source:
-        if a["id"] in skip:
+        if a["id"] in skip or (a.get("macro") and a["macro"] not in macro):
             continue
         pinned = a.get("accessions")  # for gene symbols that two proteins share
         ok = lambda g: not pinned or by_gene[g][0] in pinned  # noqa: E731
@@ -127,7 +127,15 @@ def select(client: CachedClient, by_gene: dict, skip=(), log=print, source=None)
         st = {"source": "PDB", "id": a["pdb"], "chain": "*", "assembly": 1, "url": URL.format(a["pdb"]),
               "method": ent["method"], "resolution_A": ent["resolution_A"], "title": ent["title"],
               "confidence": 0.9, "needs_attention": False}
+        if a.get("deposited"):       # the entry itself, not the assembly built from its symmetry
+            st.pop("assembly")
+            st["url"] = f"https://files.rcsb.org/download/{a['pdb']}.cif.gz"
+        if a.get("flip"):            # OPM drew this one with the inside of the cell up
+            st["flip"] = True
         n = chain_counts(client, st, ent)
+        if a.get("chains"):
+            st["keep_chains"] = a["chains"]
+            n = Counter(ent["chains"][c]["uniprot"] or "?" for c in a["chains"])
         if a.get("only"):
             # Reference isoforms in the deposited model may not be the ones this cell uses.
             keep = [c for c, v in ent["chains"].items() if v["uniprot"] in wanted(client, a)]
@@ -144,11 +152,12 @@ def select(client: CachedClient, by_gene: dict, skip=(), log=print, source=None)
         counting = [g for g in members if g in a.get("count_genes", []) or (prefix and g.startswith(prefix))] \
             or found
         # Isoforms fill the same slot, so their abundances add up before the median is taken.
-        slots = {}
+        slots, group = {}, {}
         for g in counting:
             slot = next((i for i, iso in enumerate(a.get("isoforms", []))
                          if any(g == x or (x.endswith("*") and g.startswith(x[:-1])) for x in iso)), g)
             total, k = slots.get(slot, (0.0, 1))
+            group.setdefault(str(slot), []).append(members[g][0])
             slots[slot] = (total + members[g][1], max(k, n.get(members[g][0], 1)))
         ppm = median(total / k for total, k in slots.values())
         # Proteomics sees the most abundant subunits of a large, scarce machine first. Taking the
@@ -156,12 +165,14 @@ def select(client: CachedClient, by_gene: dict, skip=(), log=print, source=None)
         distinct = [u for u in n if u != "?"]
         if len(distinct) >= 10:
             ppm *= min(1.0, len(accs) / len(distinct))
-        absorbed |= {acc for acc, g in accs.items() if g not in a.get("lattice_genes", [])}
+        wall = [next((g for g in ([x] if isinstance(x, str) else x) if g in members), None) for x in a.get("lattice_genes", [])]
+        absorbed |= {acc for acc, g in accs.items() if g not in wall}
         out.append({
             "id": a["id"], "name": a["name"], "kind": "complex", "compartment": a["compartment"],
             "localization": {"compartment": a["compartment"], "region_compartment": a["compartment"],
                              "source": "config/assemblies.toml", "confidence": 0.9},
-            "members": sorted(accs), "lattice": [members[g][0] for g in a.get("lattice_genes", []) if g in members],
+            "members": sorted(accs), "lattice": [members[g][0] for g in wall if g],
+            "slots": group,
             "components": [{"accession": u, "n": k, "gene": accs.get(u, "")} for u, k in sorted(n.items(), key=lambda x: (-x[1], accs.get(x[0], ""), x[0])) if u != "?"],
             "membrane_chains": [], "bulk_side": "inner",
             "abundance": {"ppm": round(ppm, 3), "ppm_in_compartment": round(ppm, 3), "copies_per_cell": None,
@@ -169,7 +180,7 @@ def select(client: CachedClient, by_gene: dict, skip=(), log=print, source=None)
                           "confidence": 0.6},
             "structure": st,
             "membrane": {"type": "integral", "orientation": {"source": "OPM" if a.get("opm") else "TM spans"}}
-            if "membrane" in a["compartment"] else None,
+            if "membrane" in a["compartment"] or a.get("opm") else None,
             "function": a["function"], "note": a.get("note", ""), "detected": f"{len(found)} of {len(a['genes'])}",
             "provenance": {"definition": "config/assemblies.toml"},
         })

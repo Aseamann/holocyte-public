@@ -1,0 +1,29 @@
+slug = "fibroblast"
+name = "Fibroblast"
+title = "Fibroblast in 3D: a human skin cell on collagen"
+desc = "A 3D human skin fibroblast with the outline of one real cell stretched along collagen, and about {molecules} molecules at its edge. Free in your browser."
+data_title = "A real fibroblast on collagen, beside its 3D model"
+same = "https://en.wikipedia.org/wiki/Fibroblast"
+about = [
+  "A <b>fibroblast</b> builds the fibers that hold skin together, and helps to close a wound. This long, thin shape belongs to one real cell, grown on <b>collagen</b> and scanned with a light microscope.",
+  "At its edge the model goes down to single molecules, about {molecules} of {kinds} kinds, in the amounts measured in human skin fibroblasts. The striped ropes outside are collagen fibers.",
+]
+
+[[ask]]
+q = "What does a fibroblast do?"
+a = "It makes the material between cells, above all collagen, and pulls on it. When skin is cut, fibroblasts help to close the wound."
+
+[[ask]]
+q = "How big is a fibroblast?"
+a = "This one is 191 micrometers long, 46 wide and only 12 high. Its volume is 19,641 cubic micrometers."
+
+[[ask]]
+q = "What is collagen?"
+a = "The most common protein in your body. Its molecules pack side by side into striped ropes, which give skin its strength."
+
+[[ask]]
+q = "Is this the shape of a real cell?"
+a = "Yes. The outline and nucleus were taken from the surface of one scanned cell, and the two overlap by 87%. The amounts of protein come from other skin fibroblasts."
+
+[card]
+closer = 1.2

@@ -1,49 +1,55 @@
 # Coverage report: Homo sapiens heart muscle cell, left ventricle (cell-edge region)
 
-Built 2026-12-24T03:38:07Z. 1172 protein entries (976 distinct proteins) and 49 complexes.
+Built 2026-12-26T00:56:15Z. 1206 protein entries (1013 distinct proteins) and 51 complexes.
 
 | Compartment | Proteins kept | Candidates | Share of compartment abundance | AlphaFold mean confidence |
 | --- | ---: | ---: | ---: | ---: |
-| cytosol | 324 | 2893 | 58% | 0.86 |
-| plasma_membrane | 169 | 1106 | 71% | 0.82 |
-| mito_matrix | 140 | 654 | 52% | 0.87 |
-| nucleus | 91 | 1477 | 33% | 0.81 |
-| er_membrane | 82 | 351 | 85% | 0.84 |
+| cytosol | 324 | 2907 | 57% | 0.86 |
+| plasma_membrane | 169 | 1100 | 71% | 0.82 |
+| mito_matrix | 140 | 650 | 51% | 0.87 |
+| nucleus | 91 | 1492 | 33% | 0.80 |
+| er_membrane | 82 | 350 | 85% | 0.84 |
 | mito_inner_membrane | 81 | 254 | 37% | 0.81 |
-| cortex | 80 | 284 | 36% | 0.75 |
+| cortex | 80 | 283 | 36% | 0.76 |
 | extracellular | 42 | 249 | 83% | 0.71 |
-| er_lumen | 40 | 243 | 62% | 0.83 |
-| golgi | 40 | 269 | 72% | 0.86 |
-| granule | 29 | 79 | 92% | 0.80 |
+| golgi | 40 | 267 | 65% | 0.86 |
+| er_lumen | 39 | 94 | 92% | 0.84 |
 | mito_outer_membrane | 24 | 90 | 92% | 0.87 |
 | mito_ims | 20 | 24 | 90% | 0.81 |
+| granule | 20 | 57 | 93% | 0.77 |
+| endosome | 17 | 25 | 93% | 0.84 |
+| lysosome | 12 | 27 | 92% | 0.90 |
+| peroxisome | 8 | 19 | 96% | 0.90 |
 | z_disk | 7 | 12 | 93% | 0.72 |
+| joint | 7 | 7 | 100% | 0.75 |
 | m_band | 3 | 4 | 97% | 0.77 |
 
 ## Where localization came from
 
-- UniProt + HPA (Supported): 401
-- UniProt + HPA (Approved): 250
-- UniProt: 213
-- UniProt + HPA (Enhanced): 135
+- UniProt + HPA (Supported): 391
+- UniProt + HPA (Approved): 254
+- UniProt: 211
+- UniProt + HPA (Enhanced): 132
 - HPA (Approved): 54
-- UniProt + HPA (Uncertain): 46
+- UniProt + HPA (Uncertain): 48
+- config/bodies.toml: 37
 - config selection.places: 34
-- HPA (Enhanced): 14
+- HPA (Enhanced): 13
 - HPA (Supported): 7
 - config templates.sarcomere.z_disk: 7
 - predicted from sequence: 7
+- config macro.joints: 7
 - config templates.sarcomere.m_band: 3
 - HPA (Uncertain): 1
 
 ## Plasma membrane attachment
 
-- integral: 197
-- peripheral: 139
-- inner_lipid: 17
+- integral: 202
+- peripheral: 179
+- inner_lipid: 16
 - gpi: 3
 
-Glycosylation sites on kept proteins: 624 (UniProt CARBOHYD).
+Glycosylation sites on kept proteins: 665 (UniProt CARBOHYD).
 
 ## Complexes
 
@@ -96,3 +102,5 @@ Glycosylation sites on kept proteins: 624 (UniProt CARBOHYD).
 - Mitochondrial trifunctional protein: PDB 5ZQZ (Structure of human mitochondrial trifunctional protein, tetramer); 2 member proteins; membrane chains n/a
 - Sodium-potassium pump: PDB 7E1Z (Cryo EM structure of a Na+-bound Na+,K+-ATPase in the E1 state); 3 member proteins; membrane chains n/a
 - CD98hc/LAT1 amino acid transporter: PDB 6IRT (human LAT1-4F2hc complex bound with BCH); 1 member proteins; membrane chains n/a
+- Caveolin disk (11 chains): PDB 7SC0 (CryoEM structure of the Caveolin-1 8S complex); 2 member proteins; membrane chains n/a
+- Connexin 43 half channel: PDB 7XQB (Structure of connexin43/Cx43/GJA1 gap junction intercellular channel in POPE/CHS nanodiscs at pH ~8.0); 1 member proteins; membrane chains n/a

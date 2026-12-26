@@ -1,6 +1,6 @@
 # Coverage report: Thermotoga maritima MSB8
 
-Built 2026-12-25T07:53:40Z. 1852 proteins from UniProt proteome UP000008183; about 715,296 protein copies per cell (cell volume 2.17e+08 nm^3 x 200.0 g/L protein / 36505.0 Da mean mass).
+Built 2026-12-25T22:03:49Z. 1852 proteins from UniProt proteome UP000008183; about 715,296 protein copies per cell (cell volume 2.17e+08 nm^3 x 200.0 g/L protein / 36505.0 Da mean mass).
 
 | Item | Proteins | Share of types | Share of copies |
 | --- | ---: | ---: | ---: |

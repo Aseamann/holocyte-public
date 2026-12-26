@@ -46,6 +46,15 @@ model_text = "One stack in the model."
 heading = "The proteins"
 text = ["The mix of dissolved proteins follows measurements of Arabidopsis leaves, at an assumed 200 grams of protein per liter."]
 
+[[section]]
+heading = "The large structures"
+text = ["These are the parts too big for a list of molecules: tracks, ropes, sacs and joints. Some follow measurements. Others are drawn so the cell is not missing something every real one has."]
+head = ["Structure", "What was measured", "What is drawn"]
+rows = [
+  ["Peroxisomes", 'Their volume, 0.97 µm³ each, and their share of a leaf cell, 0.14%, in Arabidopsis (<a href="https://doi.org/10.1017/qpb.2024.1">Tolleter et al. 2024</a>)', "Their places. Eleven are drawn, which is that share of a cell this size"],
+  ["What is inside them", "Two of the enzymes are plant structures, from spinach and watermelon", "The others are human stand-ins, and the crowding is drawn"],
+]
+
 [[source]]
 text = "The scan, EMD-52544, from Wietrzynski et al. 2025, eLife:"
 name = "Electron Microscopy Data Bank"

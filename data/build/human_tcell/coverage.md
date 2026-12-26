@@ -1,45 +1,49 @@
 # Coverage report: Homo sapiens CD8 T cell (cell-edge region)
 
-Built 2026-12-22T08:12:32Z. 1102 protein entries (927 distinct proteins) and 46 complexes.
+Built 2026-12-26T00:56:13Z. 1154 protein entries (981 distinct proteins) and 47 complexes.
 
 | Compartment | Proteins kept | Candidates | Share of compartment abundance | AlphaFold mean confidence |
 | --- | ---: | ---: | ---: | ---: |
-| cytosol | 320 | 3358 | 53% | 0.84 |
-| plasma_membrane | 160 | 1183 | 67% | 0.82 |
-| mito_matrix | 120 | 701 | 53% | 0.87 |
-| nucleus | 90 | 2589 | 29% | 0.73 |
-| er_membrane | 80 | 427 | 62% | 0.84 |
-| cortex | 80 | 259 | 82% | 0.78 |
-| mito_inner_membrane | 80 | 343 | 41% | 0.81 |
-| er_lumen | 40 | 244 | 27% | 0.82 |
-| golgi | 40 | 346 | 51% | 0.85 |
-| granule | 30 | 85 | 87% | 0.84 |
-| mito_outer_membrane | 25 | 76 | 84% | 0.85 |
-| extracellular | 20 | 107 | 81% | 0.81 |
-| mito_ims | 17 | 19 | 82% | 0.82 |
+| cytosol | 320 | 3633 | 50% | 0.83 |
+| plasma_membrane | 160 | 1217 | 68% | 0.82 |
+| mito_matrix | 120 | 704 | 52% | 0.87 |
+| nucleus | 90 | 2597 | 32% | 0.74 |
+| er_membrane | 80 | 446 | 63% | 0.84 |
+| cortex | 80 | 295 | 85% | 0.77 |
+| mito_inner_membrane | 80 | 264 | 38% | 0.80 |
+| golgi | 40 | 346 | 52% | 0.84 |
+| er_lumen | 40 | 76 | 86% | 0.83 |
+| mito_outer_membrane | 25 | 87 | 80% | 0.84 |
+| granule | 25 | 66 | 92% | 0.84 |
+| lysosome | 21 | 30 | 93% | 0.91 |
+| extracellular | 20 | 117 | 74% | 0.81 |
+| mito_ims | 20 | 23 | 85% | 0.82 |
+| endosome | 20 | 27 | 92% | 0.84 |
+| peroxisome | 13 | 23 | 93% | 0.89 |
 
 ## Where localization came from
 
-- UniProt + HPA (Supported): 435
-- UniProt + HPA (Approved): 232
-- UniProt: 179
-- UniProt + HPA (Enhanced): 136
-- HPA (Approved): 46
-- UniProt + HPA (Uncertain): 30
+- UniProt + HPA (Supported): 434
+- UniProt + HPA (Approved): 228
+- UniProt: 180
+- UniProt + HPA (Enhanced): 149
+- config/bodies.toml: 54
+- HPA (Approved): 37
+- UniProt + HPA (Uncertain): 34
 - predicted from sequence: 14
-- HPA (Enhanced): 12
 - config templates.granule.genes: 11
-- HPA (Supported): 6
+- HPA (Enhanced): 9
+- HPA (Supported): 3
 - HPA (Uncertain): 1
 
 ## Plasma membrane attachment
 
-- integral: 215
-- peripheral: 113
-- inner_lipid: 16
+- integral: 217
+- peripheral: 164
+- inner_lipid: 17
 - gpi: 1
 
-Glycosylation sites on kept proteins: 453 (UniProt CARBOHYD).
+Glycosylation sites on kept proteins: 599 (UniProt CARBOHYD).
 
 ## Complexes
 
@@ -89,3 +93,4 @@ Glycosylation sites on kept proteins: 453 (UniProt CARBOHYD).
 - Mitochondrial trifunctional protein: PDB 5ZQZ (Structure of human mitochondrial trifunctional protein, tetramer); 2 member proteins; membrane chains n/a
 - Sodium-potassium pump: PDB 7E1Z (Cryo EM structure of a Na+-bound Na+,K+-ATPase in the E1 state); 3 member proteins; membrane chains n/a
 - CD98hc/LAT1 amino acid transporter: PDB 6IRT (human LAT1-4F2hc complex bound with BCH); 2 member proteins; membrane chains n/a
+- Clathrin triskelion: PDB 1XI4 (Clathrin D6 Coat); 3 member proteins; membrane chains n/a

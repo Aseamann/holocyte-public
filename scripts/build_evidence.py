@@ -20,6 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG, OUT = ROOT / "config/evidence", ROOT / "viewer/evidence"
+SITE = "https://holocyte.austinseamann.com"
 
 CSS = """
 :root { color-scheme:dark; --ink:#eef2fb; --dim:#a7b1c4; --line:rgba(255,255,255,.13); --warm:#f2c94c; --cool:#84d6b8; --bg:#0b0f18; }
@@ -73,7 +74,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<link rel="icon" href="../favicon.svg">
+{more}<link rel="icon" href="../favicon.svg">
 <style>
 {css}
 </style>
@@ -83,6 +84,22 @@ HEAD = """<!DOCTYPE html>
 """
 esc = lambda s: html.escape(str(s), quote=True)  # noqa: E731
 plain = lambda s: re.sub(r"<[^>]+>", "", s)      # noqa: E731
+
+
+def found(path, title, desc, image, trail, extra=None):
+    """Head tags the public pages need to be found and shared: one address, a picture, and where the page belongs."""
+    url = SITE + path
+    crumbs = [{"@type": "ListItem", "position": i, "name": n, "item": SITE + p} for i, (n, p) in enumerate(trail, 1)]
+    graph = [{"@type": "WebPage", "@id": url, "url": url, "name": title, "description": desc, "inLanguage": "en",
+              "isPartOf": {"@type": "WebSite", "@id": SITE + "/#site", "name": "Holocyte", "url": SITE + "/"},
+              "primaryImageOfPage": SITE + image, **(extra or {})},
+             {"@type": "BreadcrumbList", "itemListElement": crumbs}]
+    tags = {"og:url": url, "og:type": "article", "og:site_name": "Holocyte", "og:image": SITE + image,
+            "og:image:width": 1200, "og:image:height": 630}
+    return (f'<link rel="canonical" href="{url}">\n<meta name="robots" content="max-image-preview:large">\n'
+            + "".join(f'<meta property="{k}" content="{esc(v)}">\n' for k, v in tags.items())
+            + '<meta name="twitter:card" content="summary_large_image">\n<script type="application/ld+json">'
+            + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False) + "</script>\n")
 
 
 def size(path):
@@ -111,9 +128,18 @@ def table(rows, head):
     return f'<div class="scroll"><table>\n<thead><tr>{out}</tr></thead>\n<tbody>\n{body}</tbody></table></div>\n'
 
 
-def page(cell, name, d):
-    out = [HEAD.format(title=esc(f"The data behind the {name}: Holocyte"), desc=esc(plain(d["lede"])), css=CSS)]
-    out.append(f'<nav><a class="go" href="../index.html#{cell}">Open this cell in 3D</a><a href="index.html">Data behind every cell</a></nav>\n')
+def page(cell, name, d, about=None):
+    """`about` is the cell's config/pages file, given for the public site, where every cell has its own address."""
+    title, desc = (about or {}).get("data_title") or f"The data behind the {name}: Holocyte", plain(d["lede"])
+    more, open3d, every = "", f"../index.html#{cell}", "index.html"
+    if about:
+        open3d, every = f"/cell/{about['slug']}", "/evidence/"
+        more = found(f"/evidence/{cell}.html", title, desc, f"/cards/{cell}.jpg",
+                     [("Holocyte", "/"), (about["name"], open3d), ("The data behind it", f"/evidence/{cell}.html")],
+                     {"about": {"@type": "Thing", "name": about["name"], "sameAs": about["same"]}})
+    out = [HEAD.format(title=esc(title), desc=esc(desc), css=CSS, more=more)]
+    out.append(f'<nav><a class="go" href="{open3d}">Open this cell in 3D</a><a href="{every}">Data behind every cell</a>'
+               + ('<a href="/cells/">All cells</a>' if about else "") + "</nav>\n")
     out.append(f'<h1>{d["title"]}</h1>\n<p class="lede">{d["lede"]}</p>\n')
     for s in d["section"]:
         out.append(f'\n<h2>{s["heading"]}</h2>\n')
@@ -142,10 +168,13 @@ def page(cell, name, d):
     return "".join(out) + "</main>\n</body>\n</html>\n"
 
 
-def index(cells):
+def index(cells, public=False):
     desc = "Real scans of cells beside the Holocyte models at the same scale, with what is measured and what is drawn."
-    out = [HEAD.format(title="The data behind every cell: Holocyte", desc=desc, css=CSS)]
-    out.append('<nav><a class="go" href="../index.html">Open Holocyte</a></nav>\n<h1>The data behind every cell</h1>\n')
+    title = "Real microscopy beside 3D cell models: the data behind Holocyte" if public else "The data behind every cell: Holocyte"
+    more = found("/evidence/", title, desc, "/og.png", [("Holocyte", "/"), ("The data behind every cell", "/evidence/")]) if public else ""
+    out = [HEAD.format(title=title, desc=desc, css=CSS, more=more)]
+    out.append(('<nav><a class="go" href="/">Open Holocyte</a><a href="/cells/">All cells</a></nav>' if public else
+                '<nav><a class="go" href="../index.html">Open Holocyte</a></nav>') + '\n<h1>The data behind every cell</h1>\n')
     out.append('<p class="lede">Each cell has a page with real microscopy beside the model at the same scale. '
                "It says which parts were measured, where the model differs and what is drawn.</p>\n<ul class=\"cells\">\n")
     for cell, name, d in cells:
@@ -206,7 +235,8 @@ def main():
     if bad:
         sys.exit("\n".join(bad))
     out = Path(a.public) / "evidence" if a.public else OUT
-    files = {f"{c}.html": page(c, n, d) for c, n, d in cells} | {"index.html": index(cells)}
+    about = {c: tomllib.loads((ROOT / f"config/pages/{c}.toml").read_text()) if a.public else None for c, _, _ in cells}
+    files = {f"{c}.html": page(c, n, d, about[c]) for c, n, d in cells} | {"index.html": index(cells, bool(a.public))}
     if a.check:
         old = [n for n, t in files.items() if not (out / n).is_file() or (out / n).read_text() != t]
         sys.exit("run scripts/build_evidence.py, these are out of date: " + ", ".join(old) if old else 0)

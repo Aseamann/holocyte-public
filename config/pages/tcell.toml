@@ -1,0 +1,22 @@
+slug = "t-cell"
+name = "T cell"
+title = "T cell in 3D: a killer T cell and its receptors"
+desc = "A 3D killer T cell, shaped from a real cell scanned while attacking a tumor cell, with about {molecules} molecules and its T cell receptor. Free in your browser."
+data_title = "A killer T cell in 3D electron microscopy, beside its model"
+same = "https://en.wikipedia.org/wiki/Cytotoxic_T_cell"
+about = [
+  "A <b>killer T cell</b> (cytotoxic, or CD8, T cell) touches other cells to check them for signs of infection or cancer. The outline, nucleus and granules of this one come from a real cell, scanned in 3D while it was attacking a cancer cell.",
+  "At its edge the model goes down to single molecules: about {molecules} of {kinds} kinds, in the amounts measured in human CD8 T cells. Follow the tour to the place where the <b>T cell receptor</b> meets a scrap of protein held up by another cell.",
+]
+
+[[ask]]
+q = "How does a T cell recognize an infected cell?"
+a = "Every cell displays small scraps of the proteins it is making. The T cell receptor grips the holder and the scrap together. If the scrap looks wrong, the T cell can attack."
+
+[[ask]]
+q = "What is the T cell receptor made of?"
+a = "Eight protein chains. Two of them do the recognizing. The others pass the alarm through the membrane into the cell."
+
+[[ask]]
+q = "How big is a T cell?"
+a = "The one scanned for this model has a volume of 609 cubic micrometers, and its nucleus takes up about a quarter of that. It is a mouse cell. The proteins inside the model are human, because no single cell has both measured."

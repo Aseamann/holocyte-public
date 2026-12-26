@@ -52,7 +52,8 @@ min_ppm = 1.0
 # and the hallmark markers named in the tour.
 always = ["KRAS", "NRAS", "BRAF", "EGFR", "ERBB2", "TP53", "CTNNB1", "APC", "MYC", "TYMS", "SRC",
           "SLC2A1", "SLC7A5", "SLC3A2", "SLC1A5", "MKI67", "PCNA", "MCM2", "B2M", "HLA-A", "TAP1",
-          "MUC2", "CA2", "CDH1", "VEGFA", "CD274", "MLH1", "MSH2", "MSH6", "PMS2", "RB1", "CDKN2A"]
+          "OCLN", "TJP2", "DSG2", "DSC2", "DSP", "PKP2", "JUP", "TUBA1C", "MUC2", "CA2", "CDH1", "VEGFA", "CD274", "MLH1", "MSH2", "MSH6", "PMS2", "RB1", "CDKN2A"]
+places = { KRT18 = "cytosol" }     # a filament protein; the antibody atlas also reports it in the nucleus
 min_fraction_default = 0.2
 min_fraction = { extracellular = 0.5, cortex = 0.25, nucleus = 0.5, golgi = 0.3 }
 # Blood, skin and other cells' proteins ride along with any piece of tissue. Keratins 8, 18, 19 and 20
@@ -64,6 +65,7 @@ exclude_genes = ["ALB", "SERPINA1", "TF", "TTR", "FGA", "FGB", "FGG", "DCD", "HP
                  "KRT1", "KRT2", "KRT3", "KRT4", "KRT5", "KRT6A", "KRT6B", "KRT6C", "KRT9", "KRT10",
                  "KRT13", "KRT14", "KRT15", "KRT16", "KRT17",
                  "PRSS1", "PRSS2", "PRSS3", "CELA3A", "CPA1", "CPB1", "CTRB1", "CTRB2", "PNLIP", "AMY2A",
+                 "VIM", "DES", "DSG1",       # connective tissue, muscle and skin: not made by this cell
                  "RNASE3", "CLC", "TPSAB1", "TPSB2", "PRTN3", "ELANE", "MPO", "LTF", "DEFA1", "DEFA3"]
 
 [structures]
@@ -125,6 +127,10 @@ lumen_g_per_l = 120.0
 box = [[-250.0, -250.0, -220.0], [250.0, 250.0, 180.0]]
 glycocalyx_top = 180.0
 cortex_depth = 60.0
+# Keratin 18 pairs with a type II keratin, one to one. The table this cell is built from lists no keratin 8, 19 or 20,
+# so the filament's length is twice what keratin 18 alone would make.
+intermediate_filament_gene = "KRT18"
+intermediate_filament_partner = 2.0
 
 [packing]
 seed = 3
@@ -179,3 +185,20 @@ measured = "colon_tumor_cell"
 # detect villin, espin or myosin-1a in either state, so it cannot say how many microvilli are left.
 microvilli = 0
 apical_microvilli = 0
+
+[macro]
+# Large structures (holocyte/macro.py, docs/MACROSTRUCTURE_PLAN.md). What is measured and what is drawn is on the evidence page.
+scan = "jrc_hela-2"      # a human cancer cell line of the same tissue type (epithelium)
+microtubules = { layout = "down", length_um = 6.0, persistence_um = 25.0, from_centrosome = 0.05, basis = "Their total length per volume follows a scan of a human cancer cell. In a standing cell they run top to bottom. Each path is drawn." }
+centrosome = { position = [600.0, 10200.0, 0.0], basis = "In a standing gut cell it sits near the top. The exact place is drawn." }
+bodies = [{ kind = "lysosome" }, { kind = "endosome" }, { kind = "peroxisome", per_um3 = 0.4, radius_nm = [60, 90, 150] }]
+microvillus_core = { filaments = 19, spacing_nm = 12.0, rootlet_nm = 220.0 }       # drawn, textbook numbers are 20 to 30
+joints = [{ kind = "tight", belt_nm = [1150, 1500], spacing_nm = 9.0, genes = ["CLDN3", "OCLN", "TJP2"] }, { kind = "adherens", belt_nm = [1600, 2050], spacing_nm = 10.0, genes = ["CDH1", "CTNND1"] }, { kind = "desmosome", count = 160, radius_nm = [90, 170], spacing_nm = 7.5, genes = ["DSG2", "DSC2", "DSP", "PKP2", "PKP3", "JUP"] }]    # sizes and numbers drawn
+pits = { coated = { per_um2 = 0.4, radius_nm = 17.0, within_um = 6.0 } }     # number drawn
+cristae = { half_thickness_nm = 12.0, spacing_nm = 72.0 }     # drawn
+lamina = { depth_nm = 14.0, thickness_nm = 3.5, segments_per_um2 = 2600 }   # depth and thickness measured in mouse fibroblasts, density drawn
+
+[macro.states.tumor]           # no top or bottom left: tracks spread from the centrosome and the belts are gone
+microtubules = { layout = "radial", length_um = 6.0, persistence_um = 25.0, from_centrosome = 0.6, basis = "Their total length per volume follows a scan of a human cancer cell. Each path is drawn." }
+centrosome = { basis = "Its place is drawn." }
+joints = [{ kind = "adherens", count = 40, radius_nm = [120, 260], spacing_nm = 10.0, genes = ["CDH1", "CTNND1", "CLDN3", "OCLN", "TJP2"] }, { kind = "desmosome", count = 70, radius_nm = [90, 170], spacing_nm = 7.5, genes = ["DSG2", "DSC2", "DSP", "PKP2", "PKP3", "JUP"] }]

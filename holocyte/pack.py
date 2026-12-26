@@ -161,7 +161,7 @@ class Grid:
 
 # ---------------------------------------------------------------- DNA
 def pack_dna(cap: Capsule, n_seg: int, seg_len: float, rnd: random.Random, grid: Grid,
-             margin: float = 25.0, persistence: float = 50.0, log=print) -> list[tuple]:
+             margin: float = 25.0, persistence: float = 50.0, log=print, blocked=None) -> list[tuple]:
     """Confined, self-avoiding-ish worm-like chain. Returns [(pos, quat)] per segment with the
     segment's local +Z along the chain tangent and its center at pos."""
     out = []
@@ -187,7 +187,7 @@ def pack_dna(cap: Capsule, n_seg: int, seg_len: float, rnd: random.Random, grid:
                 l = math.sqrt(sum(c * c for c in t)) or 1
                 t = (t[0] / l, t[1] / l, t[2] / l)
                 continue
-            if not grid.free(q, r_col) or not grid.free(mid, r_col):
+            if not grid.free(q, r_col) or not grid.free(mid, r_col) or (blocked and blocked(q, r_col, "nucleoid")):
                 continue
             ok = True
             break
@@ -207,7 +207,7 @@ def pack_dna(cap: Capsule, n_seg: int, seg_len: float, rnd: random.Random, grid:
 
 # ---------------------------------------------------------------- main packing
 def pack(types: list[dict], cell: dict, seed: int = 1, dna_segments: int = 0,
-         dna_seg_len: float = 10.2, dna_type: int | None = None, log=print, envelope=None) -> tuple[list[tuple], dict]:
+         dna_seg_len: float = 10.2, dna_type: int | None = None, log=print, envelope=None, skeleton=None) -> tuple[list[tuple], dict]:
     """types: [{"id", "compartment", "copies", "r_eff", "radius", "frame"}].
 
     Returns (instances [(x, y, z, qx, qy, qz, qw, type_id)], stats).
@@ -225,18 +225,20 @@ def pack(types: list[dict], cell: dict, seed: int = 1, dna_segments: int = 0,
     # membrane "wall": collision spheres just outside the inner leaflet stop cytoplasmic
     # molecules from poking through. Handled by sdf tests instead (cheaper).
 
+    laid = skeleton.pack(types, inst, grid, rnd, stats) if skeleton else {}
+
     if dna_segments and dna_type is not None:
         log(f"Packing DNA: {dna_segments} segments")
-        for pos, q in pack_dna(cap, dna_segments, dna_seg_len, rnd, grid, log=log):
+        for pos, q in pack_dna(cap, dna_segments, dna_seg_len, rnd, grid, log=log, blocked=skeleton.blocked if skeleton else None):
             inst.append((*pos, *q, dna_type))
-        stats["nucleoid DNA"] = [len(inst), dna_segments]
+        stats["nucleoid DNA"] = [sum(i[7] == dna_type for i in inst), dna_segments]
 
     def expand(ts):
         lst = []
         for t in ts:
             c = t["copies"]
             n = int(c) + (1 if rnd.random() < c - int(c) else 0)
-            lst += [t] * n
+            lst += [t] * max(0, n - laid.get(t["id"], 0))
         return lst
 
     mid_r = cap.R - thick / 2  # bilayer midplane
@@ -304,6 +306,8 @@ def pack(types: list[dict], cell: dict, seed: int = 1, dna_segments: int = 0,
                     continue
             else:
                 pos = cap.random_inside(rnd, thick + r + 0.3)
+                if skeleton and t["kind"] == "complex" and skeleton.blocked(pos, r, "ribosome"):
+                    continue
             if grid.free(pos, r, slack=0.6 if attempt > 40 else 0.3):
                 grid.add(pos, r)
                 q = quat_random(rnd)

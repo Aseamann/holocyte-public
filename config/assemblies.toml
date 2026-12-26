@@ -49,7 +49,8 @@ only = true
 compartment = "cytosol"
 genes = ["TUBA1B", "TUBB"]
 members_gene_prefix = ["TUBA1", "TUBA4", "TUBB"]
-lattice_genes = ["TUBA1B", "TUBB"]      # single chains stay as parts of the microtubule wall
+lattice_genes = [["TUBA1B", "TUBA1C", "TUBA4A"], ["TUBB", "TUBB4B"]]      # the first of each that the cell has stays as a part of the microtubule wall
+min_detected = 0.5
 count_prefix = ["TUBA1", "TUBA4", "TUBB"]
 isoforms = [["TUBA*"], ["TUBB*"]]
 function = "The building block of microtubules. Dimers add to and fall off the ends of a microtubule, which lets the cell rebuild its internal tracks within minutes."
@@ -413,6 +414,48 @@ members_genes = ["SLC3A2", "SLC7A5"]
 min_detected = 1.0
 count_genes = ["SLC3A2"]
 function = "Brings in large amino acids such as leucine. The CD98 heavy chain carries the transporter to the surface and also binds integrins."
+
+# ------------------------------------------------------------------ parts of large structures
+# `macro` names a structure in [macro] of a cell's config (holocyte/macro.py). The viewer places these, so
+# only cells that draw the structure get them. `chains` keeps part of a deposited entry.
+[[assembly]]
+id = "CLATHRIN"
+name = "Clathrin triskelion"
+macro = "coated"
+pdb = "1XI4"
+deposited = true
+chains = ["A", "B", "C", "J", "K", "L"]
+compartment = "coated_vesicle"
+genes = ["CLTC"]
+members_genes = ["CLTA", "CLTB"]
+proxy_species = "cow"
+function = "Three-legged protein that locks together into a cage. The cage pulls a patch of membrane, with the cargo caught in it, into a small sac inside the cell."
+note = "Bovine clathrin, whose heavy chain is nearly the same as the human one. 36 of these make the cage drawn here (the D6 barrel)."
+
+[[assembly]]
+id = "CAVEOLIN"
+name = "Caveolin disk (11 chains)"
+macro = "caveola"
+pdb = "7SC0"
+opm = "7SC0"
+compartment = "caveola"
+genes = ["CAV1", "CAV3"]
+min_detected = 0.5
+function = "A flat disk in the inner half of the membrane. Many of them together help shape caveolae, small caves in the cell surface that flatten out when the membrane is stretched."
+note = "Eleven caveolin-1 chains form each disk. Heart muscle cells mostly use the related caveolin-3."
+
+[[assembly]]
+id = "CX43"
+name = "Connexin 43 half channel"
+macro = "gap_junction"
+pdb = "7XQB"
+opm = "7XQB"
+flip = true
+chains = ["A", "B", "C", "D", "E", "F"]
+compartment = "joint"
+genes = ["GJA1"]
+function = "Six chains around a pore. It docks with the same ring in the next cell, and the current that makes the heart beat passes through."
+note = "Half of the channel in the structure. The other half belongs to the neighboring cell and is not drawn."
 
 # Integrins are left as AlphaFold single chains. The human structures that show alpha and beta
 # together stop outside the membrane, so there is nothing to place them in the bilayer with.

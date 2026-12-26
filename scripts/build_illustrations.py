@@ -1,4 +1,5 @@
 """Build the three schematic teaching scenes. Dimensions are illustrative, in nm."""
+from datetime import date
 from pathlib import Path
 from math import sin, cos, pi, sqrt, exp, sinh, cosh, atan2, hypot
 import gzip
@@ -10,6 +11,7 @@ from scipy.spatial import cKDTree
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from holocyte.pack_cytosol import append_cytosol
 from holocyte.pack_compartments import append_compartments
+from holocyte import strands as ST
 
 ROOT = Path(__file__).resolve().parents[1] / 'viewer'
 OUTPUT = ROOT
@@ -31,6 +33,11 @@ class Plate:
         self.ribosomes = []
         self.chains = {"6WLB":3}
         self.sourced = {}   # models that are not plain RCSB assemblies
+        self.moving = {}    # parts a process turns: model -> how (holocyte/flagellum.py)
+        self.process = None
+        self.strands = []   # filaments the viewer lays piece by piece up close (holocyte/strands.py)
+        self.pieces = {}    # repeating pieces: key -> structure record
+        self.neurites, self.cargo, self.tracks, self.window = [], [], None, None
         self.grana_spacing = None
         self.rng = np.random.default_rng(45)
 
@@ -48,7 +55,7 @@ class Plate:
         self.bodies.append(dict(name=name,center=c.tolist(),half=h.tolist(),box=box))
 
     def shell(self, name, color, center, axes, radius, count, transform=None):
-        if name in ('Nucleus','Chloroplast','Vacuole','Mitochondria') or name.endswith(' nucleus'):
+        if name in ('Nucleus','Chloroplast','Vacuole','Mitochondria','Peroxisomes') or name.endswith(' nucleus'):
             self.reserve(name,center,np.asarray(axes)+radius)
             self.bodies[-1]['axes']=list(axes)
         for j in range(count):
@@ -130,6 +137,24 @@ class Plate:
         self.models[code]=(name,color,[(*q,.34,8*(chains.index(a['chain'])%5)) for q,a in zip(xyz,atoms)],[])
         self.sourced[code]=note
         return xyz
+
+    def piece(self, code, name, color, beads, structure, chains, note):
+        """The repeating piece of a filament, axis along +z."""
+        self.models[code]=(name,color,[tuple(map(float,b)) for b in beads],[])
+        self.chains[code]=chains
+        self.sourced[code]=note
+        self.pieces[code]=structure
+
+    def filament(self, code, path, step, reach, layer, color, bead, spacing, turn=0., out=False, lift=0.):
+        """One filament along path (points in nm). Far away it is a row of beads.
+        out: the piece keeps its +x side turned away from the long axis of the cell, toward the membrane.
+        lift: nm the far row stands off the membrane, whose own coarse beads would bury it."""
+        path=np.asarray(path,float)
+        self.strands.append(dict(piece=code,step=step,reach=reach,turn=turn,path=np.round(path,1).tolist(),**({'out':True} if out else {})))
+        for q in ST.smooth(path,spacing):
+            if lift:
+                q=q-[0,*(lift*q[1:]/np.linalg.norm(q[1:]))]
+            self.bead(layer,color,q,bead)
 
     def place(self, code, pos, normal, spin=0.):
         """Put a +Z model at pos with its axis along normal."""
@@ -240,15 +265,27 @@ class Plate:
                 types[-1].update(motionGroup=1,motionRange=[self.polysome_start,3])
             elif pdb=='1EMA':
                 types[-1]['motionGroup']=1
-            elif pdb in ('2O97','8CXM','2OMF','6WLB','3QR3','2MWK','4C4C','3ZYZ','3KG2','1TUB','1KX5','6QZP'):
+            elif pdb in ('2O97','2OMF','6WLB','3QR3','2MWK','4C4C','3ZYZ','3KG2','1TUB','1KX5','6QZP'):
                 types[-1]['anchored']=True
+            if pdb in self.pieces:
+                types[-1].update(structure=dict(self.pieces[pdb]),strand=True,kind='filament')
+                types[-1]['provenance'].pop('Geometry')
             if pdb in self.sourced:
                 types[-1]['anchored']=True
                 types[-1]['provenance'].update(self.sourced[pdb])
                 if pdb.startswith('AF-'):
                     types[-1]['structure'].update(source='AlphaFold DB',id=pdb+'-F1')
             if self.chains[pdb]>1:
-                types[-1]['structure'].update(oligomer=self.chains[pdb],assembly=1)
+                types[-1]['structure'].update(oligomer=self.chains[pdb],**({} if pdb in self.pieces else {'assembly':1}))
+            if pdb in self.moving:
+                m=self.moving[pdb]
+                types[-1].update(structure=dict(m['structure']),compartment=m['compartment'],anchored=True,kind=m['kind'],
+                                 **{k:m[k] for k in ('fiber','attachment') if k in m})
+                types[-1]['provenance']=dict(m['note'])
+                if 'ratio' in m: self.process['movers'].append(dict(type=idx,ratio=m['ratio'],**{k:m[k] for k in ('axis','centers') if k in m}))
+                instances.extend((*point,idx) for point in placements)
+                detail.extend(residues)
+                continue
             if pdb in self.notes:
                 types[-1]['provenance']['Geometry']=self.notes[pdb]
             if pdb=='6QZP':
@@ -256,8 +293,6 @@ class Plate:
                 types[-1]['kind']='complex'
             if pdb=='1KX5':
                 types[-1]['provenance'].update(Geometry='1KX5 histone and DNA proxy from the T-cell scene')
-            if pdb=='8CXM':
-                types[-1]['attachment']=self.anchors['Flagella@0']
             if pdb=='2OMF':
                 types[-1].update(kind='membrane_protein',localRole='outer',weight=5,compartment='Outer membrane')
                 types[-1]['provenance'].update(Geometry='OPM 2OMF trimer, heavy atoms in the close-up',
@@ -278,7 +313,10 @@ class Plate:
                 b=next(v for v in self.bodies if v['name']==name)
                 self.stop(title,list(np.array(b['center'])+np.array([*b['normal'],0])*offset),137,text,2)
                 self.views[-1].update(molecular=True)
-            self.tour=[4,5,11,10,6,0,1,8,2,3,7,9]
+            at,(along,_,_)=self.window
+            self.stop('Along the axon',[round(float(v),1) for v in at[:3]],1150,'Gold microtubules run the length of the axon, 25 nm wide and about 21 nm apart. Motor proteins walk along them and pull sacs of cargo. The thinner green neurofilaments give the axon its width. Spacing and sac sizes were measured in mouse axons. The number of neurofilaments and every path are drawn.',round(float(at[2]))+26)
+            self.views[-1].update(aspect=1.5,yaw=.05,pitch=.05)
+            self.tour=[4,5,11,10,12,6,0,1,8,2,3,7,9]
         elif self.path.name=='plant':
             self.stop('Traffic at the cell surface',[505,0,0],85,'Pink proton pumps use ATP to push protons out of the cell. Look for gold water channels, violet nitrate transporters and green sugar transporters alongside them. The mixture illustrates several plant species.',3)
             self.views[-1].update(molecular=True,pitch=.28,yaw=.08)
@@ -287,28 +325,50 @@ class Plate:
             self.views[-1].update(aspect=1.3,yaw=.10,pitch=.06)
             self.stop('The chain cutter up close',self.tunnel,14.5,'This section opens Cel7A along its tunnel. One cellulose chain lifts off the crystal at the right and threads through. The catalytic site near the left end releases two glucose units at a time. Chain and enzyme come from PDB 4C4C.',self.tunnel[2]+.25)
             self.views[-1].update(yaw=0,pitch=.05,focus=8)
-            self.tour=[4,5,6,8,10,7,9,1,0,2,3,11]
+            x,y,z=(round(float(v),1) for v in self.peroxisome)
+            self.stop('A peroxisome',[x,y,z],2100,'The yellow ball is a peroxisome. It sits beside a chloroplast because the two share a job. When Rubisco picks up oxygen instead of carbon dioxide, a peroxisome helps save the carbon. Its size, and how much of the cell peroxisomes fill, were measured in leaves. Where each one sits is drawn.',0)
+            self.views[-1].update(aspect=1.4,yaw=.05,pitch=.05)
+            self.tour=[4,5,6,12,8,10,7,9,1,0,2,3,11]
         elif self.path.name=='ecoli':
             self.stop('Nucleoid DNA',[0,84,-55],127,'Follow the violet strands among the surrounding proteins. HU binding sites and this shortened DNA path are illustrative.',-52)
             self.views[-1].update(molecular=True)
-            self.tour=[4,8,5,0,6,10,1,2,7,3,9]
+            self.stop('The frame under the skin',[0,0,0],1010,'The fluid is left out here. Orange threads of MreB run around the cell just under its inner membrane and guide the machines that build the wall, which keeps the cell a rod. The yellow ring at the middle is FtsZ. It marks where the cell will split in two. Numbers and lengths were measured in E. coli. Where each thread lies is drawn.',0)
+            self.views[-1].update(aspect=1.45,hide=['cytosol','nucleoid'],yaw=.16,pitch=.12)
+            self.stop('The ring that splits the cell',[0,-332,2],120,'FtsZ molecules line up in filaments about 16 nm under the inner membrane, as seen in frozen E. coli cells. They are relatives of the tubulin in our own microtubules. Before the cell divides, this ring gathers the proteins that pinch it in two.',4)
+            self.views[-1].update(molecular=True,yaw=.05,pitch=.05)
+            self.tour=[4,8,5,0,11,12,6,10,1,2,7,3,9]
         assert sorted(self.tour)==list(range(len(self.views)))
         append_compartments(self.path,ASSEMBLIES,types,shapes,detail,instances)
+        if self.process:     # nothing else stands where a motor does
+            wide={t['id']:36 if t['localRole']=='inner' else 15 for t in types if t.get('localRole') and t.get('placed')}
+            gone=[k for k,v in enumerate(instances) if int(v[7]) in wide and self.room(v[:3],0,wide[int(v[7])],-60)]
+            for k in reversed(gone):
+                types[int(instances[k][7])]['placed']-=1
+                del instances[k]
+            print('  kept out of the motors',len(gone))
         np.asarray(detail,'<f4').tofile(self.path/'shapes_residue.bin')
+        if self.process:      # what stands out from the cell belongs to its bounds
+            out=np.concatenate([np.array(self.models[k][3])[:,:3] for k in self.moving])
+            allpts=np.concatenate([allpts,np.column_stack([out,np.full(len(out),14.)])])
         bounds = [fn(allpts[:,:3]+sign*allpts[:,3:],axis=0).tolist()
                   for fn,sign in [(np.min,-1),(np.max,1)]]
-        j = dict(format='holocyte-scene', version=2, scene_version='2.6', built='2026-12-13',
+        j = dict(format='holocyte-scene', version=2, scene_version='2.6', built=date.today().isoformat(),
                  bodies=self.bodies, templates=dict(cytosol=meta), organism=dict(name=self.title), types=types, bounds=bounds,
-                 views=self.views, sources=[self.source,meta['url']]+[('https://alphafold.ebi.ac.uk/entry/'+k[3:]) if k.startswith('AF-') else 'https://www.rcsb.org/structure/'+k for k in self.models],
+                 views=self.views, sources=[self.source,meta['url']]+[('https://alphafold.ebi.ac.uk/entry/'+k[3:]) if k.startswith('AF-') else 'https://www.rcsb.org/structure/'+k for k in self.models if k not in self.pieces and k not in self.moving]+sorted({'https://www.rcsb.org/structure/'+m['structure']['id'] for m in self.moving.values()})+['https://www.rcsb.org/structure/'+v['id'] for v in self.pieces.values() if v['source']=='PDB'],
                  environment=self.path.name, tour=self.tour, cytosolView=cytosol_view, home=self.home, regionView=self.region,
                  lods=[dict(name='residue', file='shapes_residue.bin', stride=5, spheres=len(detail))],
                  caption='PaxDb-based cytosol in an illustrative cell. '+self.views[0]['text'],
                  files=dict(shapes='shapes.bin', instances='instances.bin'),
                  counts=dict(instances=len(instances),shape_spheres=len(shapes)))
+        if self.process: j['process']=self.process
         j['sources'].extend('https://www.rcsb.org/structure/'+t['structure']['id'] for t in types
                             if t.get('localRole') and t['structure']['source']=='PDB')
+        if self.strands:
+            ids={k:len(self.layers)+i for i,k in enumerate(self.models)}
+            j['strands']=[dict(s,type=ids[s['piece']]) for s in self.strands]
         if self.path.name=='ecoli':
-            j['sources'].append('https://pmc.ncbi.nlm.nih.gov/articles/PMC8612244/')
+            j['sources']+=['https://pmc.ncbi.nlm.nih.gov/articles/PMC8612244/','https://www.rcsb.org/structure/1JCG',
+                           'https://pmc.ncbi.nlm.nih.gov/articles/PMC5018124/','https://pmc.ncbi.nlm.nih.gov/articles/PMC4383033/']
         if self.path.name=='plant':
             j['envelopeGap']=next(t['spanNm'] for t in types if t.get('localRole')=='chlBridge')
             j['sources'].append('https://pubmed.ncbi.nlm.nih.gov/26676644/')
@@ -349,7 +409,10 @@ class Plate:
         if self.path.name=='neuron':
             j['sources'].append('https://pubmed.ncbi.nlm.nih.gov/16337914/')
             j['vesicles']=self.vesicles
+            j['coated']=self.coated
             j['arbors']=self.arbors
+            j['neurites']=self.neurites
+            j['cargo']=[[round(v,1) for v in q] for q in self.cargo]
             j['shapeSource']={k:ARBORS[k] for k in ('source','method')}
             j['sources']+=['https://pmc.ncbi.nlm.nih.gov/articles/PMC5002394/',
                            'https://pubmed.ncbi.nlm.nih.gov/17110340/','https://pmc.ncbi.nlm.nih.gov/articles/PMC1182136/',
@@ -384,6 +447,123 @@ def porin(p):
     p.models['2OMF'][3].append((0,380,0,-sqrt(.5),0,0,sqrt(.5)))
 
 
+def bacterial_skeleton(p):
+    """MreB filaments under the inner membrane and the FtsZ ring at mid-cell. Returns a tree of their points."""
+    rng=np.random.default_rng(734)
+    face=350-2.         # cytosolic side of the inner membrane
+    beads,step,info=ST.mreb_pair(ASSEMBLIES)
+    p.piece('MREB2','MreB double filament','ff9a3c',beads,dict(source='PDB',id='4CZJ'),2,
+            dict(Geometry='Two chains side by side and pointing opposite ways, as in crystals of the Caulobacter protein (4CZJ), each drawn with the Thermotoga chain (1JCG). E. coli MreB has no structure of its own here.',
+                 Placement='Seven filaments, 500 nm long and square to the long axis: averages measured in E. coli (Ouzounov 2016). Where each one lies is drawn.'))
+    lines=[]
+    # 7 per cell, 500 nm long, 91 degrees from the long axis (Ouzounov 2016, doi 10.1016/j.bpj.2016.07.017).
+    r=face-info['loop'][0]+.8
+    for x,a0 in zip([-352,-268,-196,-118,122,214,318],[2.9,5.2,.7,3.9,1.7,4.6,.2]):
+        n=int(500/step)
+        a=a0+np.arange(n+1)*step/r
+        tilt=np.tan(np.radians(rng.normal(1,6)))
+        s=(np.arange(n+1)-n/2)*step
+        q=np.column_stack([x+s*tilt+3*np.sin(s/90),r*np.cos(a),r*np.sin(a)])
+        lines.append(q)
+        p.filament('MREB2',q[::4],step,4.2,'MreB skeleton','ff9a3c',3.3,5.,out=True,lift=6.5)
+    beads,step,info=ST.ftsz_piece(ASSEMBLIES)
+    p.piece('FTSZ1','FtsZ filament','fff07a',beads,dict(source='PDB',id='8IBN'),1,
+            dict(Geometry='One protein of a straight filament from Klebsiella, a close relative of E. coli (8IBN, cryo-EM).',
+                 Placement='A single layer 16 nm from the membrane with pairs 6.8 nm apart, as seen in E. coli (Szwedziak 2014). Where filaments start and stop is drawn.'))
+    # One layer, 16 nm from the membrane, 5 to 10 filaments wide, 6.8 nm between partners (Szwedziak 2014, doi 10.7554/eLife.04601).
+    r=face-16
+    count=0
+    for k,x in enumerate([-23.4,-16.6,0,16.6,23.4]):
+        start=rng.uniform(0,2*pi)
+        cuts=np.sort(rng.uniform(.75,1.25,3)); cuts=np.r_[0,np.cumsum(cuts/cuts.sum())]*2*pi
+        phase=[0,0,2.1,4.4,4.4][k]
+        for a,b in zip(cuts,cuts[1:]):
+            t=start+np.arange(a+9/r,b-9/r,step/r)
+            q=np.column_stack([x+2.5*np.sin(2*t+phase),r*np.cos(t),r*np.sin(t)])
+            count+=len(q); lines.append(q)
+            p.filament('FTSZ1',q[::4],step,3.0,'Division ring','fff07a',2.4,4.4,out=True)
+    print('  FtsZ in the ring',count)
+    from scipy.spatial import cKDTree
+    return cKDTree(np.concatenate(lines))
+
+
+def flagella(p):
+    """Five flagella from measured parts, laid so that a process can turn them. Returns a test for the room the motors need."""
+    from holocyte import flagellum as F
+    from scipy.spatial.transform import Rotation
+    parts,chains,_=F.motor()
+    hook,rise,twist,z0=F.hook_ring(chains)
+    piece,info=F.filament_piece()
+    ring,pair,drive=F.drive_unit()
+    tup=lambda rows: [tuple(map(float,r)) for r in rows]
+    salm=dict(source='PDB',id='8WO5')
+    where={'Placement':'Five motors on one end of the cell, which is drawn. Real ones sit all around it.'}
+    whole=dict(Geometry='Whole motor of Salmonella, a close relative of E. coli, in the state that drives swimming (8WO5, cryo-EM).',**where)
+    part='Flagellar motor'
+    p.process=dict(id='flagellar_motor',rate=F.RATE,slow=1000,movers=[],anchors=[],paths=[],keep=[])
+    def add(code,name,color,rows,chains,structure,note,**how):
+        p.models[code]=(name,color,tup(rows),[]); p.chains[code]=chains
+        p.moving[code]=dict(structure=dict(structure,oligomer=chains),note=note,compartment=how.pop('compartment',part),kind=how.pop('kind','complex'),**how)
+    add('M-ring','Rotor ring','e8b04a',parts['ring'],170,salm,whole,ratio=1,axis=[])
+    add('M-base','Rotor base and export gate','c98a5b',parts['base'],44,salm,whole,ratio=1,axis=[])
+    add('M-rod','Drive rod','f0d58a',parts['rod'],46,salm,whole,ratio=1,axis=[])
+    add('M-bearing','Bearing rings','7f9fd0',parts['bearing'],52,salm,whole)
+    cs=dict(source='PDB',id='8UCS')
+    unit=dict(Geometry='Drive unit of Clostridium sporogenes holding on to the rotor (8UCS, cryo-EM), laid on the same protein in the ring. It leaned %d degrees in that fit and is drawn upright.'%round(drive['tilt']),
+              Placement='11 around the ring, about the number counted in living E. coli (Leake 2006). The number changes with the load.')
+    add('M-motA','Drive unit, turning part (MotA)','e0705f',ring,5,cs,unit,ratio=-F.TEETH/5,axis=[],kind='membrane_protein')
+    add('M-motB','Drive unit, fixed part (MotB)','a8d08d',pair,2,cs,dict(unit,Missing='The arm that holds on to the cell wall was not resolved.'),kind='membrane_protein')
+    bend=dict(Geometry='One turn of the hook of Salmonella (8WO5, cryo-EM), repeated along the bend.',
+              Placement='55 nm long, as measured. The bend is drawn.')
+    file=dict(Geometry='E. coli K-12 flagellin: the core as cryo-EM shows it in the swimming corkscrew (8CXM), the outer part from its AlphaFold model fitted on the core.',
+              Placement='Left-handed, 2.2 µm from turn to turn, 0.39 µm wide and 7.1 µm long, as measured in swimming cells (Darnton 2007). How it leaves the cell and joins the bundle is drawn.')
+    base=[]
+    starts=[np.array([-400-sqrt(380**2-y*y-z*z),y,z]) for y,z in [(-218,28),(-90,190),(88,-130),(235,35),(16,220)]]
+    lanes=F.lanes(starts)
+    for i,start in enumerate(starts):
+        n=(start+[400,0,0])/380
+        R=F.frames(n); q=R.as_quat(); base.append((start,n))
+        p.process['anchors'].append(start.round(2).tolist())
+        for code in ['M-ring','M-base','M-rod','M-bearing']:
+            p.models[code][3].append((*start,*q))
+            if 'axis' in p.moving[code]: p.moving[code]['axis'].append(n.round(5).tolist())
+        for k in range(F.DRIVES):
+            # every unit holds one tooth of the ring in the same way
+            a=2*pi/F.TEETH*round(k*F.TEETH/F.DRIVES); T=Rotation.from_rotvec([0,0,a])
+            at=start+R.apply(T.apply([*drive['at'],0]))
+            for code in ['M-motA','M-motB']:
+                p.models[code][3].append((*at,*(R*T).as_quat()))
+            p.moving['M-motA']['axis'].append(n.round(5).tolist())
+        c,d,path=F.filament_path(start,n,z0,lanes[i])
+        _,pos,quat=F.lay(c,0,rise,twist,F.HOOK)
+        code='M-hook@%d'%i
+        add(code,'Hook','d99ad0',hook,11,salm,bend,ratio=1,centers=pos.round(2).tolist(),fiber=F.FAR['hook'],kind='filament',attachment=start.tolist(),compartment='Flagella')
+        p.models[code][3].extend((*a,*b) for a,b in zip(pos,quat))
+        code='8CXM@%d'%i
+        add(code,'Flagella','8ed4cc',piece,info['subunits'],dict(source='PDB',id='8CXM'),file,ratio=1,centers=[],fiber=F.FAR['filament'],
+            kind='filament',attachment=start.tolist(),compartment='Flagella')
+        at,pos,quat=F.lay(path,F.HOOK+info['step']*.5,info['step'],info['turn'],F.HOOK+F.LENGTH)
+        mid=np.stack([np.interp(at,np.arange(len(c)),c[:,k]) for k in range(3)],1)
+        p.models[code][3].extend((*a,*b) for a,b in zip(pos,quat))
+        p.moving[code]['centers']=mid.round(2).tolist()
+        p.process['paths'].append(path[:int(at[-1])+1:60].round(1).tolist())
+        if i==0:
+            p.process['tube']=pos[int(330/info['step'])].round(2).tolist()
+            p.process['look']=(start-n*8).round(2).tolist()
+        for h,r in [(-48,34),(-36,37),(-30,35),(-18,17),(-8,15),(2,13),(12,11),(22,11)]:
+            p.process['keep'].append([*(start+n*h).round(1).tolist(),r])
+    def inside(q,pad,near=26,deep=-54):
+        q=np.asarray(q,float)
+        for s,n in base:
+            h=(q-s)@n
+            if deep-pad<h<14 and np.linalg.norm(q-s-h*n)<near+pad: return True
+        return False
+    for (name,color),pts in list(p.layers.items()):
+        near={'Outer membrane':11,'Cell wall':14,'Inner membrane':17}.get(name)
+        if near: p.layers[name,color]=[q for q in pts if q[0]>-560 or not inside(q[:3],q[3]*.6,near)]
+    p.room=inside
+    return lambda q,pad=0: inside(q,pad+14)
+
 def bacterium():
     p = Plate('ecoli','E. coli · plasmid and protein','https://www.genome.gov/genetics-glossary/Plasmid')
     # Coarse envelope remains continuous when the local leaflet patch unloads.
@@ -396,42 +576,13 @@ def bacterium():
             # Break up the lattice without displacing the membrane normal.
             a = 2.39996323*j + surface_rng.uniform(-2.8,2.8)/max(1,rad)
             p.bead(label,color,(x,rad*cos(a),rad*sin(a)),surface_rng.uniform(6.55,7.45))
-    # A swept bundle with separate anchors, hooks and gradually developing helices.
-    for i,(y,z) in enumerate([(-218,28),(-90,190),(88,-130),(235,35),(16,220)]):
-        start = np.array([-400-sqrt(380**2-y*y-z*z),y,z])
-        for name in ['Flagella','Filament ridges','Flagellar motor']:
-            p.anchors[f'{name}@{i}']=start.tolist()
-        axis = (start+[400,0,0])/380
-        side = np.cross(axis,[0,0,1])
-        side /= np.linalg.norm(side)
-        for d in range(-42,37,2):
-            radius = 16 if d in range(-40,-30) or abs(d)<4 else 6
-            for a in np.arange(0,2*pi,.23):
-                p.bead(f'Flagellar motor@{i}',GOLD,start+d*axis+radius*(cos(a)*side+sin(a)*np.cross(side,axis)),2.6)
-        def filament(t):
-            a = 2*pi*(1.17+.08*i)*t+i*.48
-            amp = 176*(1-exp(-t*8))
-            return start + axis*(36+80*(1-exp(-t*17))) + [-t*(1770+85*i),
-                 amp*sin(a)+t*(i-2)*64,amp*cos(a)+t*45*sin(i)]
-        if i==0:
-            core = filament(.34)
-            tangent = filament(.341)-filament(.339)
-            tangent /= np.linalg.norm(tangent)
-            q = np.array([-tangent[1],tangent[0],0,1+tangent[2]])
-            p.molecule('Flagellin core','80ebd9','8CXM',core,False)
-            p.models['8CXM'][3][0] = (*core,*(q/np.linalg.norm(q)))
-        for t in np.linspace(0,1,1140):
-            pt = filament(t)
-            if i==0 and np.linalg.norm(pt-core)<25: continue
-            p.bead(f'Flagella@{i}','8ed4cc',pt,10)
-            for k in range(3):
-                phi = k*2*pi/3+t*370
-                p.bead(f'Filament ridges@{i}','69b3b9',pt+[0,8*cos(phi),8*sin(phi)],3.6)
+    motors=flagella(p)
     for _ in range(40800):
         x,y,z = p.rng.uniform([-735,-335,-335],[735,335,335])
         if max(0,abs(x)-400)**2+y*y+z*z>335**2: continue
         if (x-370)**2+y*y<134**2 and abs(z)<40: continue
         if (x+316)**2+(y-73)**2<118**2 and abs(z)<60: continue
+        if x<-500 and motors([x,y,z],0): continue
         if p.rng.random()<.16:
             p.molecule('70S ribosome','e78093','4YBB',(x,y,z))
         else:
@@ -451,6 +602,11 @@ def bacterium():
     for key,pts in p.layers.items():
         if key[0]=='Cytoplasm':
             p.layers[key]=[q for q in pts if tree.query(q[:3])[0]>q[3]+4]
+    skeleton=bacterial_skeleton(p)
+    ribosomes[:]=[v for v in ribosomes if skeleton.query(v[:3])[0]>18]
+    for key,pts in p.layers.items():
+        if key[0]=='Cytoplasm':
+            p.layers[key]=[q for q in pts if skeleton.query(q[:3])[0]>q[3]+6]
     for t in np.linspace(0,2*pi,1900):
         for sign in [-1,1]:
             r = 101+14*sin(3*t)+1.1*sign*cos(165*t)
@@ -478,13 +634,13 @@ def bacterium():
     p.stop('Three readers, one message',[-315,92,0],202,'Several ribosomes can read one RNA at the same time. Look for three green chains of different lengths emerging from the pink particles.',12)
     p.views[-1].update(aspect=1.32,focus=75)
     p.stop('Which molecule would you keep?',[-315,69,0],17,'The green barrel is GFP, a fluorescent protein originally found in a jellyfish. Purification separates the product from its crowded surroundings outside the cell.',4)
-    p.stop('A bundle in motion',[-1110,0,0],2530,'Trace the long corkscrews back to independent motors on the cell. A swimming bacterium can gather its flexible filaments into a bundle. Lengths are compressed here.')
+    p.stop('A bundle in motion',[-1110,0,0],2530,'Trace the long corkscrews back to their motors in the cell. When all motors turn the same way, the filaments gather into a bundle that pushes the cell forward. Width, length and winding were measured in swimming E. coli.')
     p.views[-1].update(aspect=2.45,yaw=-.16,pitch=.19)
-    p.stop('Where rotation starts',[-710,-218,28],254,'Gold rings mark a motor in the envelope. A flexible hook joins it to a helical filament. The rings and filament ridges are schematic.',28)
+    p.stop('Where rotation starts',p.process['look'],150,'A rotary engine sits in the envelope. Protons flowing in through the drive units turn the ring. The rod passes the turning out through a bearing, and the bent hook hands it on to the filament.',29)
     p.stop('A pore through the outer membrane',[0,380,0],23,'The three openings belong to one OmpF trimer. Small solutes can pass through the outer membrane here. A second membrane still separates them from the cytoplasm.',8)
     p.views[-1].update(pitch=1.39,yaw=-.21,cut=False,focus=11)
     p.stop('The ribosome up close',[-315,106,0],47,'This E. coli ribosome uses PDB 4YBB. Gold marks the RNA backbone among the protein chains. The message and emerging chain illustrate translation.',12)
-    p.stop('Inside a flagellum',core.tolist(),54,'What looks like a single thread is a tube built from repeating flagellin proteins. This short exposed core comes from cryo-EM of E. coli K-12 (8CXM). The surrounding filament is illustrated.')
+    p.stop('Inside a flagellum',p.process['tube'],74,'What looks like a single thread is a hollow tube of thousands of copies of one protein, flagellin. New copies travel through the channel in the middle and add on at the far tip. The core comes from cryo-EM of E. coli K-12.')
     p.views[-1].update(yaw=-.24,pitch=-.23)
     p.home,p.region = 4,6
     p.save()
@@ -573,6 +729,40 @@ def soma_mitochondria(p,origin,seed):
     raise ValueError('Could not place soma mitochondria')
 
 
+def coated_vesicle(p,vesicles):
+    """One clathrin-coated vesicle in the sending terminal, where used vesicle membrane is taken back in.
+
+    The cage is 36 triskelions on the measured D6 barrel (PDB 1XI4), fitted by holocyte/macro.py
+    cage() for the T cell and read from that scene. Its place is drawn, clear of the counted vesicles.
+    """
+    from scipy.spatial.transform import Rotation
+    ref=ROOT.parent/'data/build/human_tcell/scene'
+    data=json.loads((ref/'scene.json').read_text())
+    cage=data['context']['macro']['cage']
+    model=data['types'][cage['type']]
+    off,n=model['lod']['residue']
+    beads=np.fromfile(ref/'shapes_residue.bin','<f4',count=n*5,offset=20*off).reshape(-1,5)
+    reach=max(np.linalg.norm(Rotation.from_quat(s[3:]).apply(beads[:,:3])+s[:3],axis=1).max() for s in cage['spots'])
+    rng=np.random.default_rng(1974)
+    others=np.array(vesicles)
+    best=None
+    for q in rng.uniform([-330,110,-10],[330,360,30],(20000,3)):
+        room=min(terminal_depth(*q)-reach-8,
+                 (np.linalg.norm(others[:,:3]-q,axis=1)-others[:,3]).min()-reach-4,
+                 (np.linalg.norm((q-[35,409,-30])/[117+reach+8,40+reach+8,49+reach+8])-1)*60)
+        if room>0 and (best is None or q[1]<best[1]): best=q      # the lowest free place, nearest the synapse
+    if best is None: raise ValueError('No room for the coated vesicle')
+    p.models['1XI4']=('Clathrin triskelion','c98ddb',beads,[(*(best+s[:3]),*s[3:]) for s in cage['spots']])
+    p.chains['1XI4']=6
+    p.sourced['1XI4']=dict(Geometry='Bovine clathrin, whose heavy chain is nearly the same as the human one. 36 of these make the cage (PDB 1XI4, the D6 barrel).',
+                           Placement='One is drawn. Its place in the terminal is illustrative.')
+    p.shell('Synaptic vesicles','f2a568',best.tolist(),[15.2]*3,2.1,320)
+    p.shell('Vesicle lining','c76a54',best.tolist(),[12.7]*3,2.15,180)
+    p.coated=[*(round(float(v),1) for v in best),round(float(reach),1)]
+    print('  coated vesicle at',p.coated)
+    return (*p.coated[:3],reach)
+
+
 def terminal_depth(x,y,z):
     """Distance in nm inside the membrane drawn by nerve(). Negative values lie outside.
 
@@ -602,6 +792,92 @@ def terminal_depth(x,y,z):
     root=sqrt(1-t*t)
     slope=.00005*r+(lift*t/(root*123) if t else 0)
     return (h-13-.000025*r*r-(1-root)*lift)/hypot(1,slope)
+
+
+def neurite(p,name,color,shaft,sign):
+    """Axon or dendrite from the synapse to its cell body: wall, microtubules, neurofilaments and cargo."""
+    rng=np.random.default_rng(271+sign)
+    dense=np.array([[*v,r] for v,r in map(shaft,np.linspace(.04,.80,6000))])
+    path=ST.smooth(dense,100)
+    whole=np.array([[*v,r] for v,r in map(shaft,np.linspace(0,.80,6000))])
+    p.neurites.append(dict(name=name,path=np.round(ST.smooth(whole,100),1).tolist()))
+    fr=ST.frames(path)
+    at=lambda i,a,b: path[i,:3]+a*fr[i][1]+b*fr[i][2]
+    t_of=np.linspace(.04,.80,len(path))
+    # The stretch shown up close: finer beads for everything in it.
+    mid=int(np.argmin(abs(np.linalg.norm(path[:,:3]-shaft(.33)[0],axis=1)))) if sign>0 else -99
+    if sign>0: p.window=(path[mid],fr[mid])
+    near=lambda q,pad=0: sign>0 and np.linalg.norm(np.asarray(q[:3])-path[mid,:3])<780+pad
+    # Cross section. Microtubules keep the 21 nm gap measured in axons, neurofilaments fill in between.
+    # A filament stops where the process grows too thin to hold it.
+    spots,want=[],((15,46,'mt'),(38,24,'nf')) if sign>0 else ((22,62,'mt'),(10,40,'nf'))
+    limit=.70*path[:,3].max()
+    for n,gap,kind in want:
+        done=0
+        for _ in range(9000):
+            if done==n: break
+            a,b=rng.uniform(-limit,limit,2)
+            if a*a+b*b>limit**2 or any((a-c)**2+(b-d)**2<((gap+g)/2)**2 for c,d,g,k in spots): continue
+            spots.append((a,b,gap,kind)); done+=1
+    lines=[]
+    for a,b,gap,kind in spots:
+        end=int(len(path)*rng.uniform(.90,.96)); begin=0 if rng.random()<.6 else int(len(path)*rng.uniform(0,.35))
+        f1,f2=rng.uniform(0,6.28,2)
+        wave=3. if kind=='mt' else 6.
+        q=[(*at(i,a+wave*sin(i*.21+f1),b+wave*sin(i*.17+f2)),) for i in range(begin,end)
+           if hypot(a,b)+18<.78*path[i,3]]
+        if len(q)<6: continue
+        q=np.array(q); lines.append((kind,q))
+        if kind=='mt':
+            p.filament('MT13',q,ST.DIMER,14,'Microtubules','ffd66b',12.5,18)
+        else:
+            p.filament('NF20',q,20.,8,'Neurofilaments','9fd58a',5.,11)
+    tree=cKDTree(np.concatenate([ST.smooth(q,9) for _,q in lines]))
+    p.tracks=tree if p.tracks is None else cKDTree(np.concatenate([p.tracks.data,tree.data]))
+    # Small sacs on their way along the microtubules: 63 and 95 nm wide, 8 in each micrometer, as counted in axons.
+    if sign>0:
+        tubes=[q for k,q in lines if k=='mt']
+        length=len(path)*100/1000
+        for i in range(int(8*length)):
+            for _ in range(400):
+                q=tubes[rng.integers(len(tubes))]; j=rng.integers(3,len(q)-3); r=47.5 if rng.random()<.35 else 31.5
+                k=int(np.argmin(np.linalg.norm(path[:,:3]-q[j],axis=1))); a=rng.uniform(0,6.28)
+                side=cos(a)*fr[k][1]+sin(a)*fr[k][2]
+                c=q[j]+side*(12.5+17+r)          # kinesin holds its cargo 17 nm from the track
+                if np.linalg.norm(c-path[k,:3])+r+14>.84*path[k,3]: continue
+                if tree.query(c)[0]<r+9 or any(np.linalg.norm(c-np.array(o[:3]))<r+o[3]+12 for o in p.cargo): continue
+                p.cargo.append([*map(float,c),r])
+                close=near(c,60); s_=2.1 if close else 9.
+                p.shell('Transport vesicles','f2a568',c,[r-s_*.6]*3,s_,int((r/s_)**2*(3.0 if close else 2.2)))
+                if close:
+                    p.shell('Transport vesicle lining','c76a54',c,[r-4.2]*3,2.1,int((r/2.1)**2*1.7))
+                    for h in np.arange(0,17,1.3):
+                        p.bead('Motor proteins','ff7f6e',q[j]+side*(12.5+h),1.5 if 2<h<15 else 2.4)
+                break
+    boxes=np.array(p.cargo) if p.cargo else np.zeros((0,4))
+    # Wall: a sheet of beads around the path, finer in the stretch shown up close and open toward the reader there.
+    for i,v in enumerate(ST.smooth(np.column_stack([path,np.arange(len(path))]),15.)):
+        k,r=min(int(v[4]),len(path)-1),v[3]
+        fine=near(v)
+        if not fine and i%3: continue
+        size=14. if fine else 38.
+        if np.interp(v[4],np.arange(len(path)),t_of)<.06: continue
+        for a in np.arange(0,2*pi,1.45*size/r)+(i%2)*.7*size/r:
+            p.bead(name,color,v[:3]+(r-size*.6)*(cos(a)*fr[k][1]+sin(a)*fr[k][2]),size)
+    # Fluid between the filaments.
+    steps=np.linalg.norm(np.diff(path[:,:3],axis=0),axis=1).sum()
+    for size,share,only in ((27.,.30,False),(10.5,.34,True)):
+        span=1560 if only else steps
+        if only and sign<0: continue
+        for _ in range(int(share*span*pi*(.8*path[:,3].max())**2/(4.19*size**3))):
+            i=int(np.clip(mid+rng.uniform(-7.8,7.8),0,len(path)-1)) if only else rng.integers(len(path))
+            r,a=.84*path[i,3]*sqrt(rng.random()),rng.uniform(0,6.28)
+            q=at(i,r*cos(a),r*sin(a))+fr[i][0]*rng.uniform(-50,50)
+            if not only and near(q,-20) or t_of[i]<.06 and r>.6*path[i,3]: continue
+            s_=size*rng.uniform(.72,1.1)
+            if tree.query(q)[0]<s_+(10 if only else 2): continue
+            if len(boxes) and (np.linalg.norm(boxes[:,:3]-q,axis=1)<boxes[:,3]+s_+3).any(): continue
+            p.bead('Axoplasm' if name=='Axon' else 'Dendrite cytoplasm','6896ac',q,s_)
 
 
 def nerve():
@@ -781,6 +1057,7 @@ def nerve():
             a=i+1.22*h
             q=[x*(1-h/157)+21*sin(h/22+i)+1.4*cos(a),-54-2.5*h,z+22*sin(h/32+i)+1.4*sin(a)]
             p.bead('Actin network','7999bc',q,2.45)
+    vesicles.append(coated_vesicle(p,vesicles))      # everything after this keeps out of its cage too
     p.vesicles=vesicles
     # The same traced dendrites, thinned, for the neighboring cells in the viewer's surroundings.
     p.arbors=[]
@@ -822,6 +1099,12 @@ def nerve():
     p.stop('Aligned protein clusters',[-19,-5,0],127,'Super-resolution imaging reveals clusters across the gap. Pink PSD-95 and violet twelve-part CaMKII rings hold receptors beneath a release site, at the numbers measured for an average synapse. Their exact places are illustrative.',8)
     # Each thin process starts at its own terminal. A smooth elbow
     # transitions from the vertical neck into the long axon or dendrite.
+    ring,genes=ST.microtubule_ring()
+    p.piece('MT13','Microtubule','ffd66b',ring,dict(source='procedural',id='13 protofilaments of alpha and beta tubulin'),26,
+        dict(Placement='Path is drawn. The 21 nm gap between microtubules was measured in mouse axons (Foster et al. 2022).',
+             Assembly='AlphaFold models of human '+' and '.join(genes.values())+' on the 13-protofilament lattice'))
+    p.piece('NF20','Neurofilament','9fd58a',ST.neurofilament(),dict(source='procedural',id='10 nm filament with side arms'),1,
+        dict(Placement='Number and paths are drawn.',Assembly='Schematic: four protofibrils and the long side arms of neurofilament proteins'))
     for sign,color,label in [(1,TEAL,'Sending neuron'),(-1,'a88ad3','Receiving neuron')]:
         origin = np.array([-sign*14500,sign*11100,0])
         # Each soma has its own dendritic pole. The Golgi faces that
@@ -861,12 +1144,7 @@ def nerve():
         def shaft(t):
             v = origin*t + sign*np.array([84+1450*sin(t*pi*2),(469 if sign>0 else 385)+1750*sin(t*2*pi),100*sin(4*pi*t)])
             return v,70+(206 if sign>0 else 345)*(1-exp(-t*9))
-        for t in np.linspace(0,.80,480):
-            v,radius=shaft(t)
-            if t>.06:
-                for a in np.linspace(0,2*pi,18,endpoint=False):
-                    p.bead(name,color,v+[radius*.78*cos(a),radius*.16*cos(a),radius*.78*sin(a)],radius*.24)
-            p.bead('Axoplasm','6896ac',v,radius*.60)
+        neurite(p,name,color,shaft,sign)
         # A finer wall where the process meets the synapse, seen close up.
         inside=('Bouton cytoplasm','598598') if sign>0 else ('Spine cytoplasm','8a84ac')
         for i,t in enumerate(np.arange(0,.061,.00036)):
@@ -875,11 +1153,9 @@ def nerve():
                 p.bead(name,color,v+[radius*.94*cos(a),radius*.19*cos(a),radius*.94*sin(a)],radius*.075)
             for _ in range(16):
                 a,q=p.rng.uniform(0,2*pi),radius*p.rng.uniform(.58,.80)
-                p.bead(*inside,v+[q*cos(a),q*.2*cos(a),q*sin(a)],radius*.065)
-        for i in range(7 if sign>0 else 0):
-            x,z = 27*cos(2*pi*i/7),27*sin(2*pi*i/7)
-            for j in range(16):
-                p.molecule('Tubulin',ICE,'1TUB',(x+76,sign*(505+8*j),z))
+                q=v+[q*cos(a),q*.2*cos(a),q*sin(a)]
+                if p.tracks.query(q)[0]>radius*.065+13:
+                    p.bead(*inside,q,radius*.065)
     p.stop('Connected neurons',[0,0,0],128000,'Start at the turquoise cell body. Follow its axon toward the lavender dendrite. The two meet in the middle, where a tiny fluid gap keeps their membranes separate. The branches are those of two real human hippocampal neurons, drawn at half scale and cut short.')
     p.views[-1].update(aspect=1.92,yaw=.06,pitch=.04)
     p.stop('At the sending cell',[-14500,11100,0],20500,'The pink nucleolus sits inside the nucleus. Proteins needed at the distant terminal travel along the axon from this cell body.',0)
@@ -903,6 +1179,56 @@ def strand(number,x):
     u=max(0,x+140-125*number-24)
     return np.array([x,7.6+2.2*(1-exp(-u/60))+1.1*sin(x/52+number*2)*(1-exp(-u/90)),
                      -(17+4*number)*(1-exp(-(u/72)**2))+1.4*sin(x/39+number)*(1-exp(-u/90))])
+
+
+# A leaf peroxisome holds .97 fL and all of them fill .14% of a spongy mesophyll cell
+# (Tolleter et al. 2024, doi 10.1017/qpb.2024.1, sections 4.12.1 and 2.3.5).
+PEROXISOME=dict(volume=.97e9,share=.0014,gap=45,color='efcf5a')
+
+
+def peroxisomes(p,plastids,center,cell):
+    """As many round peroxisomes as the measured share asks for, each beside a chloroplast.
+
+    Size and share are measured. The places are drawn: in the thin layer under the wall, clear
+    of every other body, with one on the plane of the cutaway.
+    """
+    radius=(PEROXISOME['volume']*3/(4*pi))**(1/3)
+    rng=np.random.default_rng(1969)
+    q=rng.uniform(-1,1,(200000,3))
+    volume=np.prod(2*cell)*((q**8).sum(1)<1).mean()
+    count=round(PEROXISOME['share']*volume/PEROXISOME['volume'])
+    # Points on every other body, to measure clear distances from.
+    j=np.arange(900)
+    u,t=1-(2*j+1)/900,j*2.39996323
+    ball=np.stack([u,np.sqrt(1-u*u)*np.cos(t),np.sqrt(1-u*u)*np.sin(t)],1)
+    skin=np.concatenate([np.array(b['center'])+ball*(np.array(b['half']) if 'axes' in b else np.array(b['half'])*1.45) for b in p.bodies])
+    tree=cKDTree(skin)
+    green=cKDTree(np.concatenate([np.array(c)+ball*(np.array(a)+83) for c,a,_ in plastids]))
+    shell=45
+    placed=[]
+    for _ in range(400000):
+        if len(placed)==count: break
+        c=center+rng.uniform(-1,1,3)*cell
+        if not placed: c[2]=rng.uniform(-150,150)          # one on the cut plane
+        wall=np.linalg.norm((c-center)/(cell-radius-shell-130),ord=8)
+        if wall>1 or np.linalg.norm((c-center)/(cell-radius-700),ord=8)<1: continue
+        if abs(c[0])<2000 and c[1]>-2500 and abs(c[2])<1800: continue     # the close-ups at the shared wall
+        if abs(c[2])<radius+200 and placed: continue
+        gap=tree.query(c)[0]-radius-shell
+        if gap<PEROXISOME['gap'] or green.query(c)[0]-radius-shell>260: continue
+        if any(np.linalg.norm(c-d)<6*radius for d in placed): continue
+        try: p.reserve('Peroxisomes',c,[radius+shell]*3)
+        except ValueError: continue                        # its box would touch another body's
+        p.bodies.pop()
+        placed.append(c)
+        p.shell('Peroxisomes',PEROXISOME['color'],c.tolist(),[radius]*3,shell,1500 if len(placed)==1 else 900)
+        near=len(placed)==1
+        for d in rng.uniform(-1,1,(9000 if near else 900,3)):      # densely filled where the section shows it
+            r=rng.uniform(20,34) if near else 38
+            if np.linalg.norm(d)<1-(shell+r)/radius: p.bead('Peroxisome matrix','b9983a' if rng.random()<.6 else 'd9bb55',c+d*radius,r)
+    if len(placed)!=count: raise ValueError(f'Placed {len(placed)} of {count} peroxisomes')
+    p.peroxisome=placed[0]
+    print('  peroxisomes',count,'radius',round(radius),'on the cut plane at',placed[0].round())
 
 
 def vacuole_neighbors(bodies):
@@ -1499,6 +1825,7 @@ def wall(opm):
             if any(np.linalg.norm((q-d)/(e+60))<1 for d,e in starch): continue
             p.bead('Chloroplast stroma','6caa96',center+T(q),59)
 
+    peroxisomes(p,plastids,CENTER,CELL)
     # The vacuole fills whatever the organelles leave free.
     drape=dict(cell=[CENTER.tolist(),CELL.tolist(),8],margin=560.,gap=230.,soft=120.)
     p.layers.setdefault(('Cell sap','5faacc'),[])

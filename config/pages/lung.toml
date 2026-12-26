@@ -1,0 +1,25 @@
+slug = "lung-epithelium"
+name = "Lung cell and SARS-CoV-2"
+title = "SARS-CoV-2 infecting a lung cell in 3D"
+desc = "See how the COVID-19 virus gets into a human airway cell, in 3D: spike and ACE2, membrane fusion, viral RNA and new virus particles. Free in your browser."
+data_title = "SARS-CoV-2 and human airway in real scans, beside a 3D model"
+same = "https://en.wikipedia.org/wiki/SARS-CoV-2"
+about = [
+  "Cells like this one line the airways, and the hairs on top sweep mucus and dust away. This one is being infected by <b>SARS-CoV-2</b>, the virus that causes COVID-19. The nucleus and how deep it sits come from a 3D scan of human airway.",
+  "The close-up shows the steps of an infection side by side: the <b>spike protein</b> grips ACE2, the virus merges with the cell, its RNA is read by the cell's own ribosomes, and new viruses form. In life these steps happen one after another over several hours. The molecules are real structures, and their placement here is drawn.",
+]
+
+[[ask]]
+q = "How does SARS-CoV-2 enter a cell?"
+a = "Its spike protein fits a protein on the cell called ACE2, like a key in a lock. Then the skin of the virus melts into the skin of the cell, and the virus's instructions slip inside."
+
+[[ask]]
+q = "How big is the COVID-19 virus?"
+a = "The body of the particle is about 90 nm across, both in this model and in the real frozen particles it is compared with. About a thousand would fit in the thickness of a sheet of paper."
+
+[[ask]]
+q = "What is inside the virus?"
+a = "One long strand of RNA, which holds the plans for making more viruses, and the proteins that pack it. A virus is not a living cell."
+
+[card]
+landmark = "keys"

@@ -1,0 +1,26 @@
+slug = "thermotoga-maritima"
+name = "Thermotoga maritima"
+title = "Thermotoga maritima in 3D: a microbe that lives at 80 °C"
+desc = "A whole Thermotoga maritima cell in 3D, a heat-loving bacterium in a loose coat called the toga: about {molecules} molecules. Free in your browser."
+data_title = "Thermotoga cells and encapsulin, beside a 3D model"
+same = "https://en.wikipedia.org/wiki/Thermotoga_maritima"
+about = [
+  "<b>Thermotoga maritima</b> lives in heated sea floor and grows best at about 80 degrees C. It is named for its toga, a loose outer coat that balloons out at both ends. This is a whole cell, with about {molecules} molecules of {kinds} kinds.",
+  "The size of the cell and its coat come from cells frozen whole and scanned in 3D, and the protein amounts from cells growing at 80 degrees C. The curve of the flagellum and the tubes between the cell and its coat are drawn.",
+]
+
+[[ask]]
+q = "What is the toga of Thermotoga?"
+a = "A single layer of barrel-shaped proteins, standing in groups of three in a neat honeycomb, with small islands of fat between them. It sits about 70 nm off the cell along the sides and about 450 nm at the ends."
+
+[[ask]]
+q = "How hot does Thermotoga maritima like it?"
+a = "It grows best at about 80 degrees C. Its enzymes keep working in heat that would ruin most others, which is why engineers study them."
+
+[[ask]]
+q = "What is encapsulin?"
+a = "A hollow ball made of 60 copies of one protein. Scientists fill it with things of their own, such as tiny grains of silver."
+
+[card]
+closer = 1.45
+js = "cellviewer.S.clip = true; cellviewer.S.clipAxis = 'z'; cellviewer.S.clipPos = 0"

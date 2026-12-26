@@ -49,10 +49,11 @@ def read_copies_table(path: Path) -> tuple[dict, dict]:
 UNIPROT_FIELDS = ("accession,id,gene_primary,protein_name,length,mass,sequence,cc_subcellular_location,"
                   "ft_transmem,ft_topo_dom,ft_signal,ft_lipid,ft_carbohyd,ft_transit,keyword,xref_string,"
                   "xref_pdb,reviewed")
+BODIES = ("lysosome", "endosome", "peroxisome", "coated_vesicle", "caveola", "joint", "dyad")       # drawn by the viewer, holocyte/macro.py
 REGION_COMPARTMENTS = ("extracellular", "plasma_membrane", "cortex", "cytosol", "er_membrane", "er_lumen",
                        "mito_outer_membrane", "mito_ims", "mito_inner_membrane", "mito_matrix", "nucleus",
-                       "granule", "golgi", "dense", "z_disk", "m_band", "granule_membrane")
-MEMBRANES = ("plasma_membrane", "er_membrane", "mito_outer_membrane", "mito_inner_membrane", "dense", "granule_membrane")
+                       "granule", "golgi", "dense", "z_disk", "m_band", "granule_membrane", *BODIES)
+MEMBRANES = ("plasma_membrane", "er_membrane", "mito_outer_membrane", "mito_inner_membrane", "dense", "granule_membrane", *BODIES)
 
 
 # ---------------------------------------------------------------- UniProt TSV
@@ -190,6 +191,12 @@ def compartment_distribution(p: dict, hpa: dict | None) -> tuple[dict, str, floa
             moved = w.pop("mito_inner_membrane", 0.0)
             if side:
                 w[side[0]] += moved
+    # A soluble protein needs a signal peptide to get inside the ER. Without one, "endoplasmic reticulum" means its outer
+    # face or a passing visit, so that share goes to the protein's other homes, or to the cytosol if it has none.
+    if w.get("er_lumen") and not has_tm and not p["signal"] and not any("lumen" in l.lower() for l in p["locations"]):
+        moved, homes = w.pop("er_lumen"), {k: w[k] for k in ("nucleus", "cytosol", "mito_matrix", "cortex") if w.get(k)}
+        for k, v in (homes or {"cytosol": 1.0}).items():
+            w[k] += moved * v / (sum(homes.values()) or 1.0)
     tot = sum(w.values())
     conf = 0.8 if "UniProt" in srcs and len(srcs) > 1 else 0.7
     return {k: v / tot for k, v in w.items()}, " + ".join(srcs), conf
@@ -250,6 +257,8 @@ def build(cfg: dict, root: Path, log=print) -> dict:
     # out of all of them, and so is any protein too scarce to clear the abundance floor.
     always = set(sel.get("always", []))
     mcopies: dict[str, dict] = {}
+    from . import macro
+    in_bodies, in_joints = macro.bodies(cfg), macro.joint_genes(cfg)
     rows_by_comp = collections.defaultdict(list)
     info = {}
     by_gene = {}
@@ -281,6 +290,11 @@ def build(cfg: dict, root: Path, log=print) -> dict:
             dist, src, conf = {"granule": 1.0}, "config templates.granule.genes", 0.9  # UniProt note is free text
         if p["gene"] in ((cfg.get("templates") or {}).get("dense") or {}).get("genes", []):
             dist, src, conf = {"dense": 1.0}, "config templates.dense.genes", 0.8
+        body = next((b for b in in_bodies if p["gene"] in in_bodies[b]["genes"]), None)
+        if body and "config" not in src:
+            dist, src, conf = {body: 1.0}, "config/bodies.toml", 0.8
+        if p["gene"] in in_joints:
+            dist, src, conf = {"joint": 1.0}, "config macro.joints", 0.8
         for part, comp in (("lumen", "granule"), ("membrane", "granule_membrane")):     # a beta cell's insulin granule
             if p["gene"] in ((cfg.get("templates") or {}).get("insulin") or {}).get(part, []):
                 dist, src, conf = {comp: 1.0}, f"config templates.insulin.{part}", 0.8
@@ -353,15 +367,16 @@ def build(cfg: dict, root: Path, log=print) -> dict:
         detected = {p["gene"]: (acc, ppm, p["mass_da"]) for acc, (p, ppm, *_rest) in info.items()
                     if ppm and p["gene"] and acc not in member_set and acc not in forced}
         taken = {c["id"] for c in cfg.get("complexes", [])}
-        shared, absorbed = assemblies.select(client, detected, skip=taken, log=log)
+        shared, absorbed = assemblies.select(client, detected, skip=taken, log=log, macro=macro.parts(cfg))
         lattice = {a for c in shared for a in c["lattice"]}
         for c in shared:
             mem = [states[k].get(a) for k in states for a in c.get("members", [])]
             if not any(mem) or len(states) < 2:
                 continue
             # the smallest member sets the count: a complex needs one of each
-            per = {k: min((states[k][a]["copies"] for a in c["members"] if a in states[k] and a in owner),
-                          default=0.0) for k in states}
+            # (genes that can stand in for each other are added up first)
+            per = {k: min((sum(states[k][a]["copies"] for a in g if a in states[k] and a in owner) for g in c["slots"].values()
+                           if any(a in states[k] and a in owner for a in g)), default=0.0) for k in states}
             if not all(per.values()):
                 continue
             c["abundance"] = dict(c["abundance"], copies_by_state=per, state=state,
@@ -446,7 +461,10 @@ def build(cfg: dict, root: Path, log=print) -> dict:
                 "localization": {"compartment": loc_comp, "region_compartment": c, "fraction": round(dist[c], 3),
                                  "distribution": {k: round(v, 3) for k, v in dist.items()},
                                  "source": src, "confidence": conf, "membrane_mode": mode,
-                                 "n_tm": len(p["transmembrane"])},
+                                 "n_tm": len(p["transmembrane"]),
+                                 **({"way_in": "signal peptide" if p["signal"] else "transmembrane" if p["transmembrane"] else
+                                     "UniProt names the lumen" if any("lumen" in l.lower() for l in p["locations"]) else
+                                     src if not p["locations"] or "config" in src else None} if c == "er_lumen" else {})},
                 "abundance": ({"ppm": None, "ppm_in_compartment": None,
                                "copies_per_cell": forced[acc]["copies"],
                                "source": f"copies per cell: {forced[acc]['source']}",

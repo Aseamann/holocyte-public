@@ -34,20 +34,24 @@ SPECIAL = {
     'outer_membrane': ('Outer membrane','5c9cea'), 'inner_membrane': ('Inner membrane','e6ab62'),
     'periplasm': ('Periplasm','85b7a7'), 'nucleoid': ('Nucleoid','ae8bda'),
     'flagellum': ('Flagellum','7bc7c4'),
+    'cytoskeleton': ('Cytoskeleton','ffd66b'), 'peroxisome': ('Peroxisome','9edb66'),
 }
 ROLES = dict(er='er_membrane', roughER='er_membrane', erFluid='er_lumen',
              golgi='golgi', golgiFluid='golgi', matrix='mito_matrix',
              mito='mito_outer_membrane', innerMito='mito_inner_membrane',
-             nuclear='nucleus', surface='plasma_membrane', sap='vacuole',
+             nuclear='nucleus', surface='plasma_membrane', sap='vacuole', perox='peroxisome', peroxFluid='peroxisome',
              tonoplast='tonoplast', lumen='thylakoid_lumen', stroma='stroma',
              chlOuter='chloroplast_envelope', chlInner='chloroplast_envelope',
              chlBridge='chloroplast_envelope', thylakoid='thylakoid', wallFiber='cell_wall',
              mesh='cell_wall', inner='inner_membrane', efflux='inner_membrane', thylakoidEnd='thylakoid', outer='outer_membrane', periplasm='periplasm')
 GROUPS = {
-    'cytosol': 'Cytoplasm|Neighbor cytoplasm|Surface cytoplasm|Cytosol proteins|Infection illustration|Bouton cytoplasm|Spine cytoplasm|Soma cytoplasm|Axoplasm|Tubulin|70S ribosome|Green fluorescent protein|Messenger RNA|Nascent chain',
+    'cytosol': 'Cytoplasm|Neighbor cytoplasm|Surface cytoplasm|Cytosol proteins|Infection illustration|Bouton cytoplasm|Spine cytoplasm|Soma cytoplasm|Axoplasm|Dendrite cytoplasm|70S ribosome|Green fluorescent protein|Messenger RNA|Nascent chain',
     'plasma_membrane': 'NMDA receptor|N-type calcium channel|Apical surface|AMPA receptor|Plasma membrane|Doorway membrane|Neighbor membrane|Sending terminal|Receiving spine|Sending neuron|Receiving neuron|Axon|Dendrite|Cellulose synthase',
     'cortex': 'PSD-95|CaMKII holoenzyme|Actin network|Active zone|Postsynaptic density|Vesicle connectors|Vesicle tethers',
-    'vesicle': 'Synaptobrevin-2|Synaptotagmin-1|Synaptophysin|Vesicular glutamate transporter 1|SV2A|Vesicle V-ATPase|Synaptic vesicles|Transport vesicles|Vesicle lining',
+    'vesicle': 'Synaptobrevin-2|Synaptotagmin-1|Synaptophysin|Vesicular glutamate transporter 1|SV2A|Vesicle V-ATPase|Synaptic vesicles|Transport vesicles|Transport vesicle lining|Vesicle lining',
+    'cytoskeleton': 'Tubulin|Microtubules|Microtubule|Neurofilaments|Neurofilament|Motor proteins|MreB skeleton|MreB double filament|Division ring|FtsZ filament',
+    'peroxisome': 'Peroxisomes|Peroxisome matrix|Catalase|Catalase crystal',
+    'coated_vesicle': 'Clathrin triskelion',
     'synaptic_cleft': 'Cleft bridges|Glutamate',
     'er_membrane': 'ER-bound ribosomes|Endoplasmic reticulum|Cortical ER|Desmotubule',
     'golgi': 'Golgi apparatus', 'ergic': 'ERGIC',
@@ -61,6 +65,8 @@ GROUPS = {
     'flagellum': 'Flagella|Filament ridges|Flagellin core',
     'nucleoid': 'Chromosome|HU heterodimer|Plasmid|Plasmid insert',
 }
+# Plant enzymes whose structures come from a crop, not from the measured species: taxon and accession.
+OTHER_SPECIES = {'1GOX': (3562,'P05414'), '1SMK': (3654,'P19446')}
 GROUP = {label:cp for cp,labels in GROUPS.items() for label in labels.split('|')}
 
 
@@ -97,7 +103,7 @@ def placement(t):
     g=t['display_group']
     if t.get('localRole'):
         return ROLES[t['localRole']]
-    if g in human.REGION_COMPARTMENTS or g=='chromatin':
+    if g in human.REGION_COMPARTMENTS or g in ('chromatin','lamina') or t.get('template')=='cytoskeleton':
         return g
     if g=='Binding complex':
         return 'plasma_membrane' if t['name'].startswith('ACE2') else 'viral_envelope'
@@ -119,7 +125,9 @@ def locate(key,t):
     match=re.fullmatch(r'AF-([A-Z0-9]+)-F[0-9]+',model)
     acc=t.get('uniprot') or (match[1] if match else accessions().get(model))
     source=9606 if key=='plant' and t.get('localRole') in (
-        'matrix','mito','innerMito','er','erFluid','nuclear','golgi','golgiFluid') else TAXON[key]
+        'matrix','mito','innerMito','er','erFluid','nuclear','golgi','golgiFluid','perox','peroxFluid') else TAXON[key]
+    if model in OTHER_SPECIES:
+        source,acc=OTHER_SPECIES[model]
     if cp.startswith('viral_'):
         acc=None
         t.pop('uniprot',None)
@@ -295,9 +303,9 @@ def basis(key,t):
             return 'Sampled cytoplasm and sketched chain paths around the 4YBB ribosomes.'
         return 'Concentric capsule surfaces and a wall mesh between the inner and outer membranes.'
     if key=='neuron':
-        if cp in ('vesicle','synaptic_cleft','cortex') or t['name'] in ('Sending terminal','Receiving spine'):
+        if cp in ('vesicle','coated_vesicle','synaptic_cleft','cortex') or t['name'] in ('Sending terminal','Receiving spine'):
             return 'Procedural synapse based on the cleft, tether and vesicle layout in the cited microscopy references.'
-        if t['name'] in ('Axon','Dendrite','Sending neuron','Receiving neuron','Axoplasm'):
+        if t['name'] in ('Axon','Dendrite','Sending neuron','Receiving neuron','Axoplasm','Dendrite cytoplasm'):
             return 'Branch paths between the two modeled cell bodies and their terminals.'
     if key=='plant':
         if cp=='cell_wall':
@@ -343,6 +351,8 @@ def refine(key,j,shapes=None):
     palette={c['id']:c for c in reference()['compartments']}
     for cp,(name,color) in SPECIAL.items():
         palette[cp]=dict(id=cp,name=name,color=[round(v/255,3) for v in bytes.fromhex(color)])
+    if key=='plant':
+        palette['peroxisome']['color']=[.94,.81,.35]      # apart from the greens of the chloroplast
     ids=sorted({t['compartment'] for t in j['types']})
     j['compartments']=[palette[cp] for cp in ids]
     print(key,len(ids),'compartments',len(j['types']),'types',flush=True)

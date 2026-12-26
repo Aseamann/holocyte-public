@@ -21,6 +21,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+import build_pages
+
 ROOT = Path(__file__).resolve().parents[1]
 DOC = ROOT / "docs/QUALITY.md"
 SIGNED = ROOT / "config/quality_signoff.json"
@@ -48,7 +50,7 @@ class Cell:
         folder = Path(folder).resolve()
         slug = folder.parent.name.removeprefix("human_")
         for e in load(ROOT / "viewer/scenes.json")["scenes"]:
-            if slug in [Path(s["path"]).name.removeprefix("scene_") for s in [e, *e.get("states", [])]]:
+            if slug == e["id"] or slug in [Path(s["path"]).name.removeprefix("scene_") for s in [e, *e.get("states", [])]]:
                 break
         else:
             e = dict(id=slug, name=slug, local=True)
@@ -84,6 +86,26 @@ def d3(c):
         v = sorted(e["abundance"]["ppm"] for e in load(f)["entries"] if (e.get("abundance") or {}).get("ppm"))
         if len(v) > 50 and v[-1] < 20 * statistics.median(v):
             yield f"abundances are nearly flat: top {v[-1]:.0f}, median {statistics.median(v):.0f}"
+
+
+def in_er(f):
+    """Gene -> how it gets inside the ER, for the proteins a manifest puts there."""
+    return {e["gene"]: e["localization"].get("way_in") for e in load(f)["entries"] if e["localization"]["region_compartment"] == "er_lumen"}
+
+
+@rule("D15")
+def d15(c):
+    """Hand-built cells borrow the T cell's proteins, so what is inside their ER has to be inside the T cell's."""
+    lent = in_er(ROOT / "data/build/human_tcell/manifest.json")
+    for sc, p in zip(c.scenes, c.paths):
+        if c.packed:
+            slug = (p.parent if p.name == "scene" and "build" in p.parts else p).name.replace("scene_", "").removeprefix("human_")
+            f = next((ROOT / "data/build" / s / "manifest.json" for s in (slug, "human_" + slug) if (ROOT / "data/build" / s / "manifest.json").is_file()), None)
+            bad = [g for g, how in in_er(f).items() if not how] if f and slug not in ("tmaritima", "mpneumoniae") else []
+        else:
+            bad = [t["gene"] for t in sc["types"] if t.get("compartment") == "er_lumen" and t.get("gene") and not lent.get(t["gene"])]
+        if bad:
+            yield f"{len(bad)} proteins float inside the ER with no way in: {', '.join(sorted(bad)[:8])}"
 
 
 @rule("D11")
@@ -305,6 +327,12 @@ def d4():
             doi = doi.rstrip(").,")
             doi += ")" * (doi.count("(") - doi.count(")"))
             seen.setdefault((who, year, doi.lower()), f)
+    # evidence pages: a linked "Name et al. 2020" and the license line of a source
+    for f in ROOT.glob("config/evidence/*.toml"):
+        text = f.read_text()
+        for doi, who, year in re.findall(r'doi\.org/([^"]+)\\?">([A-Z][^<\d]*?) et al\. (\d{4})', text) + [
+                (d, w, y) for d, w, y in re.findall(r'url = "https://doi\.org/([^"]+)"\nlicense = "[^"\n]*?([A-Z][\w-]+) et al\. (\d{4})', text)]:
+            seen.setdefault((who, year, doi.lower().rstrip("\\")), f)
     plain = lambda t: re.sub(r"[^a-z]", "", __import__("unicodedata").normalize("NFKD", t).encode("ascii", "ignore").decode().lower())  # noqa: E731
     for (who, year, doi), f in sorted(seen.items()):
         try:
@@ -327,6 +355,116 @@ def d4():
         if year not in years:
             yield f"{f.name}: {doi} is from {'/'.join(sorted(years))}, cited as {year}"
     print(f"  looked up {len(seen)} citations")
+
+
+def config_of(sc):
+    """The config a scene was built from, by the name of its organism."""
+    for f in ROOT.glob("config/*.toml"):
+        cfg = tomllib.loads(f.read_text())
+        if cfg.get("organism", {}).get("name") == sc["organism"]["name"]:
+            return cfg
+    return {}
+
+
+FILAMENT = re.compile(r"(VIM|DES|GFAP|INA|PRPH|NEF[LMH]|KRT\d+[A-Z]*|LMNA|LMNB[12])$")
+
+
+@rule("D14")
+def d14(c):
+    for sc in c.scenes:
+        loose = sorted({t["gene"] for t in sc["types"] if FILAMENT.match(t.get("gene") or "") and t.get("kind") != "filament" and (t.get("placed") or t.get("copies"))})
+        if loose:
+            yield f"{', '.join(loose)} float{'s' if len(loose) == 1 else ''} loose instead of standing in filaments"
+
+
+@rule("V18")
+def v18(c):
+    """Large structures by kind of cell. Hand-built cells are asked for by name."""
+    hand = dict(neuron=["Microtubule", "Neurofilament", "Clathrin triskelion"], plant=["Peroxisomes"], ecoli=["MreB double filament", "FtsZ filament"])
+    more = dict(cardiomyocyte=["dyads", "joints"], colon=["joints", "microvillus_core", "centrosome"], lung=["joints"], fibroblast=["bundles", "centrosome"],
+                tcell=["centrosome"], beta_cell=["centrosome"])
+    for sc in c.scenes:
+        x = sc.get("context") or {}
+        if c.id in hand:
+            names = [t["name"] for t in sc["types"]]
+            for n in hand[c.id]:
+                if not any(k.startswith(n) for k in names):
+                    yield f"has no {n}"
+            continue
+        if not x:
+            if not sc.get("skeleton"):
+                yield "has no skeleton"
+            continue
+        nucleated = max((x.get("nucleus") or {}).get("radii") or [0]) > 0
+        if (x.get("shape") or {}).get("kind") == "biconcave":
+            continue                    # a red cell has neither, and its net of spectrin is its skeleton
+        m, out = x.get("macro") or {}, (config_of(sc).get("macro") or {}).get("left_out", {})
+        want = ["cristae", "yarn"] + (["microtubules", "lamina", "pits", *more.get(c.id, [])] if nucleated else [])
+        words = dict(yarn="filaments")
+        lost = [words.get(k, k) for k in want if not m.get(k) and words.get(k, k) not in out]
+        if nucleated:
+            lost += [k for k in ("lysosome", "endosome", "peroxisome") if k not in [b["kind"] for b in m.get("bodies") or []] and k not in out]
+        elif not any("Microtubule" in t["name"] or t.get("gene") == "TUBB" and t["placed"] for t in sc["types"]):
+            lost.append("microtubules")
+        if lost:
+            yield f"has no {', '.join(lost)}, and its config gives no reason"
+
+
+@rule("V20")
+def v20(c):
+    for sc in c.scenes:
+        k = sc.get("skeleton") or {}
+        if c.id == "ecoli":
+            pieces = {}
+            for s in sc.get("strands", []):
+                pieces.setdefault(s["piece"], []).append(s)
+            line = lambda s: sum(math.dist(a, b) for a, b in zip(s["path"], s["path"][1:]))  # noqa: E731
+            rods = [line(s) for s in pieces.get("MREB2", [])]
+            if len(rods) != 7 or any(abs(v - 500) > 40 for v in rods):
+                yield f"MreB threads measure {[round(v) for v in rods]} nm, not seven of 500"
+            # the inner membrane's cytosolic face is 348 nm from the axis, and the ring lies 16 nm inside it
+            r = [math.hypot(p[1], p[2]) for s in pieces.get("FTSZ1", []) for p in s["path"]]
+            if not r or max(abs(v - 332) for v in r) > 1.5:
+                yield "the FtsZ ring is not 16 nm under the inner membrane"
+        if k.get("mreb"):
+            n = sum(t["placed"] for t in sc["types"] if "MreB" in t["name"])
+            if abs(n - k["mreb"]["copies"]) > 2:
+                yield f"{k['mreb']['copies']} MreB in threads, {n} in the cell"
+        if k.get("core"):
+            for key, n in k["core"].items():
+                if key.startswith("MPN_"):
+                    have = sum(t["placed"] for t in sc["types"] if key in (t.get("locus"), t.get("gene"), t.get("locus_tag")) or key in json.dumps([t.get("id"), t.get("name"), t.get("genes")]))
+                    if not .9 * have <= n <= have:          # the plate has a fixed number of places
+                        yield f"{key}: {n} copies in the rod, {have} in the cell"
+
+
+@rule("F18")
+def f18(c):
+    f = ROOT / f"config/evidence/{c.id}.toml"
+    big = any((sc.get("context") or {}).get("macro") or sc.get("skeleton") or sc.get("strands") for sc in c.scenes) or c.id == "plant"
+    if not big or not f.is_file():
+        return
+    s = next((s for s in tomllib.loads(f.read_text())["section"] if s["heading"] == "The large structures"), None)
+    if not s:
+        yield "the page of real data says nothing about the large structures"
+    elif len(s["rows"]) < 2 or any(len(r) != 3 or not all(r) for r in s["rows"]):
+        yield "a large structure on the page of real data lacks what was measured or what is drawn"
+
+
+@rule("M3")
+def m3(c):
+    f = ROOT / f"config/evidence/{c.id}.toml"
+    for sc in c.scenes:
+        p = sc.get("process")
+        if not p:
+            continue
+        if not (p.get("rate", 0) > 0 and p.get("slow", 0) > 0):
+            yield "a process has no measured rate or no time scale"
+        rows = [r for s in tomllib.loads(f.read_text())["section"] if (s.get("head") or [""])[0] == "What moves" for r in s["rows"]] if f.is_file() else []
+        if len(rows) < 3 or any(len(r) != 3 or not all(r) for r in rows):
+            yield "the page of real data does not say what was measured about the motion and what is drawn"
+        elif not any("doi.org" in r[1] for r in rows):
+            yield "the motion names no source"
 
 
 # ---------------------------------------------------------------- features
@@ -502,21 +640,18 @@ def r7(c):
     if site not in sys.path:
         sys.path.insert(0, site)
     import board
-    import gate
-    pages = [p for p in gate.SCENE_PAGES if p["scene"] == c.id]
-    if len(pages) != 1:
-        yield f"{len(pages)} pages at /cell/ (deploy/site/gate.py)"
-        return
-    text = re.sub(r"<[^>]+>", "", pages[0]["desc"] + " " + pages[0]["about"])
-    real = [sc["counts"]["instances"] for sc in c.scenes]
-    for n in re.findall(r"about ([\d,]+) molecules", text):
-        if not any(round(r, -3) == int(n.replace(",", "")) for r in real):
-            yield f"its page says {n} molecules, the scene has {real}"
-    for n in re.findall(r"([\d,]+) kinds", text):
-        if int(n.replace(",", "")) not in [len(sc["types"]) for sc in c.scenes]:
-            yield f"its page says {n} kinds, the scene has {len(c.scenes[0]['types'])}"
     if c.id not in board.KNOWN and c.id not in board.ALIAS.values():
         yield "the suggestion list does not know this cell is built (deploy/site/board.py)"
+
+
+@rule("S1")
+def s1(c):
+    yield from (x for r, x in build_pages.problems(c.entry) if r == "S1")
+
+
+@rule("S2")
+def s2(c):
+    yield from (x for r, x in build_pages.problems(c.entry) if r == "S2")
 
 
 def register():

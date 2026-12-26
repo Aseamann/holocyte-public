@@ -6,7 +6,7 @@ checked = "December 24, 2026"
 cover = ["scan.jpg", "model.jpg"]
 not_measured = [
   ["Small surface fingers.", "Their number and places."],
-  ["The mitochondria's inner folds.", "Real ones are folded inside. Here they are simplified."],
+  ["The mitochondria's inner folds.", "Real ones are folded inside. The folds here are drawn."],
   ["The membrane network.", "The ER is generated. The Golgi sits where the scan has it, with a drawn shape."],
   ["Where each protein sits.", "The amounts are measured, and a computer packs them in."],
   ["The crowding away from the detailed region.", "It repeats a smaller packed sample."],
@@ -41,6 +41,21 @@ text = [
 heading = "The proteins"
 text = ["How much of each protein there is comes from a proteomics study of human CD8 T cells. The shape is from a mouse cell and the contents are from human cells, because no single cell has both measured."]
 
+[[section]]
+heading = "The large structures"
+text = ["These are the parts too big for a list of molecules: tracks, ropes, sacs and joints. Some follow measurements. Others are drawn so the cell is not missing something every real one has."]
+head = ["Structure", "What was measured", "What is drawn"]
+rows = [
+  ["Microtubules", 'Total length per volume, in another human T cell line (<a href="https://doi.org/10.1038/s41586-021-03977-3">Heinrich et al. 2021</a>). The scan misses some, so there may be more', "Every path"],
+  ["Centrosome", "Its place, in the T cell this model is shaped after", "The angle between its two barrels"],
+  ["Lysosomes and endosomes", "Number and size, in the same human T cell line", "Their places, and how full they are"],
+  ["Intermediate filaments", "How much vimentin the cell holds, which sets their total length", "Their paths"],
+  ["Peroxisomes", "Nothing in this cell type. A human cell has 100 to more than 1,000", "Their number, size and places"],
+  ["Coated vesicle", 'The cage of 36 clathrins (<a href="https://doi.org/10.1038/nature03079">Fotin et al. 2004</a>)', "How many there are, and where"],
+  ["Nuclear lamina", 'Thickness and depth, in mouse fibroblasts (<a href="https://doi.org/10.1080/19491034.2017.1337622">Turgay et al. 2017</a>)', "The path and number of its filaments"],
+  ["Folds inside mitochondria", "Nothing in this cell type", "Their number, shape and spacing"],
+]
+
 [[source]]
 text = "The scan, dataset jrc_ctl-id8-2:"
 name = "Janelia OpenOrganelle"
@@ -51,6 +66,11 @@ text = "The experiment, T cells attacking tumor cells:"
 name = "Ritter et al. 2022, Science"
 url = "https://doi.org/10.1126/science.abl3855"
 license = "Cited, no picture used"
+[[source]]
+text = "Microtubules, lysosomes and endosomes, counted in dataset jrc_jurkat-1:"
+name = "Janelia OpenOrganelle"
+url = "https://doi.org/10.1038/s41586-021-03977-3"
+license = "CC BY 4.0. Heinrich et al. 2021, Nature"
 [[source]]
 text = "Protein amounts, CD8 T cells from Kim et al. 2014:"
 name = "PaxDb"

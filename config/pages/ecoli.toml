@@ -1,0 +1,26 @@
+slug = "e-coli"
+name = "E. coli"
+title = "E. coli in 3D: flagella, ribosomes, DNA and a plasmid"
+desc = "Explore an E. coli cell in 3D: its flagella and rotary motors, two membranes, ribosomes, chromosome and a plasmid. Free in your browser, no sign-up."
+data_title = "E. coli in cryo-ET: two membranes, measured beside a 3D model"
+same = "https://en.wikipedia.org/wiki/Escherichia_coli"
+about = [
+  "<b>Escherichia coli</b> lives in the gut, and most kinds are harmless. It is also the bacterium that molecular biology relies on most. In this 3D cell, long flagella turned by rotary motors push it along, and two membranes with a thin wall between them hold it together.",
+  "Inside, coral ribosomes crowd around the violet chromosome. In a growing cell they start work on a message while it is still being copied from the DNA. The small gold loop is a plasmid, the circle of DNA that scientists use to give a cell a new gene.",
+]
+
+[[ask]]
+q = "How does E. coli swim?"
+a = "With flagella: long corkscrew propellers, each turned by a motor set into the membranes. In swimming cells the motor turned about 163 times a second (Darnton et al. 2007). The model shows it running, a thousand times slower. It can also run in reverse, which makes the cell tumble and pick a new direction."
+
+[[ask]]
+q = "Does E. coli have a nucleus?"
+a = "No. It is a bacterium, so its DNA floats among everything else, bent and folded by small proteins so that it fits."
+
+[[ask]]
+q = "What is a plasmid?"
+a = "A small extra loop of DNA. The one in this scene carries a gene that a scientist added. The cell copies the loop and follows its instructions, which is how bacteria can be made to produce insulin."
+
+[[ask]]
+q = "How wide is an E. coli cell?"
+a = "One real cell, frozen and scanned, was measured for Holocyte at 927 nm across. The model is narrower, at 760 nm."

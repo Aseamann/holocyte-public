@@ -1,45 +1,48 @@
-# Large structures: what each cell has and what is missing
+# Large structures: what each cell has
 
-Audit of December 25, 2026, read from the scenes and the viewer, not from memory. Nothing here is built yet.
+Everything in this list was built for viewer 5.3.0 (December 25, 2026). It started as an audit of what was missing.
+Go through the table when making a new cell: rule V18 in [QUALITY.md](QUALITY.md) fails one that lacks what its
+kind has in life and gives no reason.
 
-## What is there
+What was measured and what is drawn, with sources, is on each cell's page of real data (`config/evidence/<cell>.toml`,
+section "The large structures").
 
-| Structure | Where it is | Where it should be and is not |
-| --- | --- | --- |
-| Microtubules | One straight one in the detailed region of the T cell, skin cell, heart and beta cell. The platelet's coil. Two 120 nm stubs at the neuron's synapse. | Colon, both states: about 1,900 to 2,200 loose tubulins and no microtubule. Lung. The neuron's axon and dendrites. No cell but the platelet shows any at whole-cell scale. |
-| Intermediate filaments | Vimentin in the skin cell (577 segments), desmin in the heart (137) | T cell: 1,911 loose vimentin molecules. Colon: about 1,700 to 2,300 loose keratin 18 molecules. Lung: 1,646 loose vimentin molecules. Neuron: no neurofilaments. |
-| Centrosome | Nowhere | T cell, skin cell, beta cell, colon. The T cell's own scan has it labeled. |
-| Lysosomes, endosomes | Killing granules in the T cell. Drawn balls in the large neighbor cell. | Every nucleated cell |
-| Peroxisomes | Nowhere | Every nucleated cell and the leaf |
-| Calcium stores at the T-tubules | Nowhere. Ryanodine receptors are not placed. | Heart |
-| Cell ends and joints | Loose junction proteins | Heart (ends), colon (tight junctions, desmosomes) |
-| Actin bundles | Cortex mesh everywhere, thin filaments in the heart | Stress fibers in the skin cell, cores of the colon's microvilli |
-| Folds in the detailed mitochondrion | Whole-cell and close-up illustrations only | T cell, skin cell, heart, beta cell, colon, platelet. The packing code (`holocyte/region.py`) has no folds. |
-| Pits and caves in the membrane | Loose clathrin and caveolin | Skin cell, heart (caveolae). T cell, colon, neuron (clathrin). |
-| Nuclear lamina | Lamin counts in the nuclear tile, no mesh | Every nucleus |
-| Bacterial skeleton | Attachment organelle proteins without their core rod | Mycoplasma (core rod), E. coli (MreB, FtsZ), Thermotoga (MreB) |
+| Structure | Where it is |
+| --- | --- |
+| Microtubules | Whole-cell tracks in the T cell, beta cell, heart, skin cell, both colon states and lung. The platelet's coil. The neuron's axon and dendrites. |
+| Intermediate filaments | Vimentin in the T cell, skin cell and platelet, desmin in the heart, keratin in the colon and lung, neurofilaments in the neuron. |
+| Centrosome | T cell (where its scan has it), beta cell, skin cell, colon. |
+| Lysosomes, endosomes, peroxisomes | Every packed cell with a nucleus. Peroxisomes in the leaf. |
+| Calcium stores at the T-tubules | Heart, with ryanodine receptors in the gap. |
+| Cell ends and joints | Heart (gap junctions, desmosomes, adherens junctions), colon and lung (tight and adherens belts, desmosomes). |
+| Actin bundles | Stress fibers in the skin cell, cores of the colon's microvilli. |
+| Folds in the mitochondria | Every packed cell that has mitochondria, in the detailed region too. |
+| Pits and caves in the membrane | Clathrin coats in the T cell, beta cell, colon, skin cell, lung and neuron. Caveolae in the skin cell and heart. |
+| Nuclear lamina | Every packed cell with a nucleus. |
+| Bacterial skeleton | Core rod in Mycoplasma, MreB in E. coli and Thermotoga, FtsZ ring in E. coli. |
 
-## Data to build from
+## Left out, and known
 
-- Jurkat, a human T cell line, dataset `jrc_jurkat-1` at Janelia OpenOrganelle: microtubules, endosomes, lysosomes, centrioles and
-  contacts between organelles labeled in the whole cell. `jrc_hela-2` and `jrc_macrophage-2` have the same labels.
-- The T cell already traced, `jrc_ctl-id8-2`: centrosome (`cent_seg`) and lysosomes (`lyso_seg`).
-- Beta cells: Müller et al. 2020, doi 10.1083/jcb.202010039. 291 to 1,101 microtubules per mouse cell, not radial, with centrioles.
-- Vimentin filaments inside fibroblasts: Eibauer et al. 2021, preprint, doi 10.1101/2021.07.15.452584.
-- Still to find: spacing of microtubules and neurofilaments in a brain axon, clusters of ryanodine receptors in human heart,
-  keratin network in colon cells, counts of peroxisomes per cell type. Check license and species before use.
+- **Lung cilia** are plain surfaces. The nine pairs of microtubules inside are not drawn.
+- **Nuclear pores** are large plain balls up close, not the real ring of proteins.
+- **Beta cell keratin** is missing. Keratin from skin hides its amount in the protein data.
+- **Heart centrosome**: an adult heart muscle cell has no single one, so none is drawn.
+- **Lung centrosome**: a ciliated cell keeps its centrioles at the feet of the cilia, and those are not drawn yet.
+- **Leaf cell**: one microtubule under the wall, beside the cellulose machines. The rest of the array is not drawn.
+- **The other half of every joint** belongs to the next cell and is left out.
 
-## Order
+## How it is made
 
-1. Tracks through whole cells: microtubules from the centrosome out, continuous with the molecular one in the detailed region.
-   T cell and beta cell first, because their layout is measured. Then colon, skin cell, heart, lung.
-2. The neuron's axon: microtubules and neurofilaments along it, vesicles and motors on them.
-3. Heart: calcium stores with ryanodine receptors at the T-tubules, then the ends of the cell.
-4. Intermediate filaments built from the molecules that now lie loose: keratin in colon, vimentin in T cell and lung.
-5. Lysosomes, endosomes and peroxisomes, with their proteins inside.
-6. Membrane pits, stress fibers, microvillus cores, lamina, bacterial skeletons.
-
-Colon keratin matters most for honesty: the count of loose vimentin there probably comes from other cells in the tissue.
+- `config/<cell>.toml`, section `[macro]`: what the cell has, with the source of each number in a comment.
+- `config/bodies.toml`: which proteins live in lysosomes, endosomes and peroxisomes.
+- `holocyte/macro.py` builds the models and the molecules of the detailed region. `holocyte/lung_macro.py` does the same for
+  the lung, with models borrowed from the colon cell. `holocyte/strands.py` and `holocyte/bacterial.py` serve the hand-built
+  cells and the bacteria.
+- `layMacro` in `viewer/viewer.js` lays everything out once. The picture of the whole cell and the molecules seen on
+  zooming in both read that layout, so they cannot disagree. Buttons come from `MACRO_VIEWS`, tour stops from `macroStops`.
+- `scripts/measure_tracks.py` measures microtubules and small bodies in the labeled scans of Janelia OpenOrganelle and
+  writes `config/shapes/tracks.json`. Those labels miss some microtubules, so lengths are lower bounds.
+- `scripts/check_macro.py` checks the layout in a real page (rule V19).
 
 ## Rules a structure has to meet
 

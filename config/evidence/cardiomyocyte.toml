@@ -9,9 +9,9 @@ not_measured = [
   ["Where things run.", "The rows of muscle, the path of each T-tubule, its openings and the place of each droplet are drawn."],
   ["The fat in the droplets.", "Every molecule is triolein, a common fat, at the density of the liquid. The real mix in a heart cell is not known here, and how the tails bend is modeled."],
   ["T-tubules along the cell.", "The human scan saw some. The model has only the ones that run across."],
-  ["The calcium stores beside the T-tubules.", "These sacs trigger each beat. They are not built yet."],
-  ["The folds inside the most detailed mitochondrion.", "Real ones are folded inside. This one is not yet."],
-  ["The ends of the cell.", "The joints to its neighbors are missing, and so is the second nucleus that some adult heart cells have."],
+  ["Where the calcium stores lie.", "The gap to the T-tubule and the channels in it are measured. The place of each store is drawn."],
+  ["The folds inside the mitochondria.", "Real ones are folded inside. The folds here are drawn."],
+  ["The ends of the cell.", "The joints to its neighbors are there, with number and size drawn. The stepped shape is missing, and so is the second nucleus that some adult heart cells have."],
 ]
 
 [[section]]
@@ -90,6 +90,21 @@ text = "The edge of the same droplet, about 25 nm across. The gold chains are fa
 [[section]]
 heading = "The proteins"
 text = ["Protein amounts combine published measurements of human heart tissue. A piece of heart also holds blood, vessels, fat and nerves, so proteins of those tissues were taken out by name. The heart's calcium channel is too rare for those methods, and its number comes from drug binding on rabbit heart cells."]
+
+[[section]]
+heading = "The large structures"
+text = ["These are the parts too big for a list of molecules: tracks, ropes, sacs and joints. Some follow measurements. Others are drawn so the cell is not missing something every real one has."]
+head = ["Structure", "What was measured", "What is drawn"]
+rows = [
+  ["Calcium stores at the T-tubules", 'The 12 nm gap and the area of each contact, in mouse hearts (<a href="https://doi.org/10.1242/jcs.028175">Hayashi et al. 2009</a>). Release channels per cluster and their spacing, in rat hearts (<a href="https://doi.org/10.1016/j.celrep.2017.12.045">Jayasinghe et al. 2018</a>)', "Where each store lies, and how much of a tunnel they cover"],
+  ["Microtubules", "Nothing. No whole heart cell with labeled microtubules was found", "Their number and paths. They run lengthwise, as in heart tissue"],
+  ["Joints at the ends", "The gap junction channel is a measured human structure", "Number and size of the joints. The next cell's half is left out"],
+  ["Caveolae", 'Number and size, in mouse fibroblasts (<a href="https://doi.org/10.1038/s41467-022-34958-3">Matthaeus et al. 2022</a>)', "Their places"],
+  ["Intermediate filaments", "How much desmin the cell holds, which sets their total length", "Their paths"],
+  ["Lysosomes, endosomes and peroxisomes", "Nothing in this cell type", "Their number, size and places"],
+  ["Nuclear lamina", 'Thickness and depth, in mouse fibroblasts (<a href="https://doi.org/10.1080/19491034.2017.1337622">Turgay et al. 2017</a>)', "The path and number of its filaments"],
+  ["Folds inside mitochondria", "Nothing in this cell type", "Their number, shape and spacing"],
+]
 
 [[source]]
 text = "The filaments, EMD-12572, from Burbaum et al. 2021, Nature Communications:"

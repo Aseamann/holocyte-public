@@ -26,6 +26,11 @@ built = ROOT / cfg["paths"]["build"] / cfg["organism"]["slug"] / "scene/scene.js
 for path in [built] + [ROOT / p / "scene.json" for p in args[1:]]:
     scene = json.loads(path.read_text())
     lo, hi = (np.array(v) for v in scene["region"]["box"])
+    built_in = (scene.get("context") or {}).get("macro") or {}      # laid out by the packer, so kept as they are
     scene["context"] = scene_region.context_spec(cfg, RG.Region(cfg), lo, hi)
+    if scene["context"].get("macro") is not None:
+        scene["context"]["macro"].update({k: built_in[k] for k in ("yarn", "cage") if k in built_in})
+        if "type" in (built_in.get("lamina") or {}):
+            scene["context"]["macro"].setdefault("lamina", {})["type"] = built_in["lamina"]["type"]
     path.write_text(json.dumps(scene, separators=(",", ":")))
     print(path, scene["context"]["shape"]["kind"])

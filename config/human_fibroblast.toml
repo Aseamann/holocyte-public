@@ -27,7 +27,9 @@ min_ppm = 1.0
 min_fraction_default = 0.2
 min_fraction = { extracellular = 0.5, cortex = 0.25, nucleus = 0.5, golgi = 0.3 }
 exclude_gene_prefixes = ["KRT", "IGHG", "IGKC", "IGLC", "IGHA", "IGHM", "HBA", "HBB", "HBD", "APOA", "APOB", "DEFA", "S100A8", "S100A9", "LTF", "MPO"]
-exclude_genes = ["ALB", "SERPINA1", "TF", "TTR", "FGA", "FGB", "FGG", "DCD", "COL1A1", "COL1A2", "COL3A1", "COL5A1", "HP", "HPX", "A2M", "APOD"]   # contaminants; fibrillar collagens are built as fibrils
+exclude_genes = ["VTN", "ALB", "SERPINA1", "TF", "TTR", "FGA", "FGB", "FGG", "DCD", "COL1A1", "COL1A2", "COL3A1", "COL5A1", "HP", "HPX", "A2M", "APOD",   # contaminants; fibrillar collagens are built as fibrils
+  # filament proteins of nerve, glia and muscle, and tubulins of testis: they share most peptides with vimentin and the common tubulins
+  "GFAP", "INA", "NEFL", "NEFM", "NEFH", "PRPH", "DES", "TUBA3C", "TUBA3D", "TUBA3E", "TUBA8"]
 
 [structures]
 prefer_experimental = false   # AlphaFold models for monomers; PDB for configured complexes
@@ -113,3 +115,14 @@ protein_g_per_l = 90.0         # non-histone nuclear protein density
 # catalytic domain in the lumen
 membrane_per_nm2 = 0.004       # ~4000 per um2 of cisternal membrane
 lumen_g_per_l = 120.0
+
+[macro]
+# Large structures (holocyte/macro.py, docs/MACROSTRUCTURE_PLAN.md). What is measured and what is drawn is on the evidence page.
+scan = "jrc_hela-2"      # a human cancer cell line: no fibroblast scan with these labels was found
+microtubules = { layout = "radial", total_um = 10000.0, length_um = 9.0, persistence_um = 25.0, from_centrosome = 0.8, basis = "Their number and paths are drawn, at about a third of the density in a scanned human cancer cell." }
+centrosome = { basis = "Its place beside the nucleus is drawn." }
+bodies = [{ kind = "lysosome" }, { kind = "endosome" }, { kind = "peroxisome", per_um3 = 0.4, radius_nm = [60, 90, 150] }]
+bundles = { count = 18, filaments = 24, spacing_nm = 12.0, depth_nm = 150.0, radius_nm = 36.0, length_um = 14.0 }   # stress fibers: drawn
+pits = { caveola = { per_um2 = 2.6, bulb_nm = 34.0, neck_nm = 19.0, deep_nm = 82.0, within_um = 6.0 }, coated = { per_um2 = 0.4, radius_nm = 17.0, within_um = 6.0 } }   # caveolae: number and size measured in mouse fibroblasts
+cristae = { half_thickness_nm = 12.0, spacing_nm = 72.0 }     # drawn
+lamina = { depth_nm = 14.0, thickness_nm = 3.5, segments_per_um2 = 2600 }   # depth and thickness measured in mouse fibroblasts, density drawn

@@ -44,15 +44,17 @@ for sc in scenes:
 PY
 # the page of real data behind each cell, public cells only
 python3 "$ROOT/scripts/build_evidence.py" --public "$OUT"
+# the page, share picture and sitemap entry of each cell (docs/PAGES.md)
+python3 "$ROOT/scripts/build_pages.py" --public "$OUT"
 # mark the public edition before viewer.js loads
 python3 - "$OUT/index.html" <<'PY'
 import sys
 p = sys.argv[1]; s = open(p).read()
 s = s.replace('<script src="viewer.js"', '<script>window.HOLOCYTE_EDITION = "public";</script>\n<script src="viewer.js"', 1)
-s = s.replace('<title>Holocyte</title>', '<title>Holocyte</title>\n<meta name="robots" content="noindex">', 1)
 open(p, "w").write(s)
 PY
 grep -q 'HOLOCYTE_EDITION' "$OUT/index.html" || { echo "could not mark public edition"; exit 1; }
 VER=$(grep -oE "VIEWER_VERSION = '[0-9.]+'" "$ROOT/viewer/viewer.js" | grep -oE "[0-9.]+")
 echo "{\"viewer\": \"$VER\", \"built\": \"$(date -u +%FT%TZ)\", \"git\": \"$(git -C "$ROOT" rev-parse --short HEAD)\"}" > "$OUT/version.json"
+python3 "$ROOT/scripts/check_site.py" || { echo "the packaged site is not ready for search engines, see above" >&2; exit 1; }
 du -sh "$OUT"; cat "$OUT/version.json"

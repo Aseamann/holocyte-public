@@ -107,7 +107,9 @@ def review(browser, name):
     if name in ('ecoli','lung'):
         assert result['linkedRibo']==3 and result['linked']==(8 if name=='ecoli' else 7)
         if name=='ecoli':
-            assert result['free70']==4088
+            # Every ribosome drifts, except the three held together on one message.
+            placed=page.evaluate("c.scene.types.find(t=>t.name==='70S ribosome').placed")
+            assert result['free70']==placed-3>3900, (result['free70'],placed)
         page.evaluate("i=>{c.scene.featureButtons[i].click(); c.STREAM.idle=1}", 2 if name=='ecoli' else 4)
         page.evaluate(DRAW)
         if name=='lung':

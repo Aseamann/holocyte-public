@@ -13,9 +13,15 @@ def check(browser,cell,out):
     assert page.evaluate("coverageList.children.length>0 && !coverageList.innerText.includes('Experimental structures can have')")
     keys=page.evaluate('Array.from(c.scene.destinations.keys())')
     print(cell,keys,flush=True)
+    # F19: every feature has a group of its own kind, each once, and no heading stands over nothing.
+    groups=page.evaluate('''()=>{const g=[];for(const e of goRow.children) e.tagName==='H4'?g.push([e.textContent]):(g.length||g.push(['']),g.at(-1).push(e.dataset.goKey));return g}''')
+    shown=[k for g in groups for k in g[1:]]
+    assert sorted(shown)==sorted(keys) and all(len(g)>1 for g in groups), groups
+    assert not any(g[0]=='More' for g in groups), ('no group in FEATURE_GROUPS for',[g[1:] for g in groups if g[0]=='More'])
+    assert len(keys)<=6 or len(groups)>1, groups
     assert 'nucleus' in keys if cell in ('neuron','plant','tcell','lung','fibroblast','colon','cardiomyocyte','beta_cell') else 'nucleus' not in keys
     assert page.evaluate('''()=>{
-      for (const b of goRow.children) {
+      for (const b of goRow.querySelectorAll('button')) {
         if (b.scrollWidth>b.clientWidth+1 || b.scrollHeight>b.clientHeight+1) return false;
         b.click();
         const to=c.cam.anim?.to;

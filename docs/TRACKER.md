@@ -1,12 +1,12 @@
 # Holocyte tracker (snapshot)
 
-Generated 2026-12-12 20:48 from sheet revision 39 by `scripts/write_tracker.py`.
+Generated 2026-12-25 23:21 from sheet revision 41 by `scripts/write_tracker.py`.
 
 **The sheet is authoritative, not this file.** It is edited by both Austin and Claude; this is a copy so the roadmap and its reasoning live in git too, and can be read without opening the artifact. Refresh it whenever the sheet changes.
 
-86 items: In progress 8, Next 4, Question 1, Later 10, Done 63.
+101 items: In progress 9, Next 6, Question 1, Later 12, Done 73.
 
-## In progress (8)
+## In progress (9)
 
 ### 19. Human complexes and filaments
 *Human · High priority · Medium · scene 2.0 to scene 2.2*
@@ -28,6 +28,11 @@ Done (human region scenes): molecules random insertion could not place are added
 
 Done: AlphaFold DB /api/complex used for soluble human proteins; confident homo-oligomers (ipTM >= 0.75) replace monomers and copies are divided by chain count. 86 proteins became dimers (GAPDH, 14-3-3, TPI1, SOD1, GSTP1, MDH2, DJ-1...). Also fixed: canonical F1 models are preferred over isoform models. Still to do: membrane homo-oligomers (orientation across chains), hetero pairs, raising ipTM to 0.8 for borderline cases like CAPZA1.
 
+### 38. Macro structures: flagella, pili, motors and other assemblies
+*Pipeline · High priority · Large · v5.3.0*
+
+A general helical-assembly builder from PDB/EMDB filament symmetry, shared with F-actin and microtubules. Flagellum = filament + hook + basal-body motor; also type IV pili, secretion systems, the Mycoplasma attachment-organelle core. M. pneumoniae has no flagellum, so showcase it on E. coli or similar.
+
 ### 39. Extracellular matrix
 *Human · High priority · Large · scene 2.2 to v3.2.0*
 
@@ -48,27 +53,37 @@ On the PC itself use http://localhost:8765. The tailnet address is for other dev
 
 Done: palette from real composition (consistent across zoom), painterly cell-scale shading with compartment outlines, mitochondria with cristae, smooth microvilli, DNA tint, smooth membrane skin at mid zoom. Next: depth of field and light for hero shots, per-scene color scripts.
 
-## Next (4)
+## Next (6)
 
 ### 36. ESMFold2 for proteins with no AlphaFold model, when no PTMs are expected
 *Pipeline · Medium priority · Medium*
 
 Faster than AF2/AF3. Use only where general PTMs are not expected; record the method and pLDDT in provenance. Check availability (local GPU or API) when implementing.
 
-### 38. Macro structures: flagella, pili, motors and other assemblies
-*Pipeline · High priority · Large*
-
-A general helical-assembly builder from PDB/EMDB filament symmetry, shared with F-actin and microtubules. Flagellum = filament + hook + basal-body motor; also type IV pili, secretion systems, the Mycoplasma attachment-organelle core. M. pneumoniae has no flagellum, so showcase it on E. coli or similar.
-
 ### 72. Fix: very abundant proteins placed by minor location annotations
 *Pipeline · Medium priority · Small*
 
 Found via the glycolysis pathway: PGK1 fills the mitochondrial matrix, PKM and PGAM1 only in the nucleus. Weight HPA main locations higher, or require a larger share for organelle compartments when the protein is mostly cytosolic.
 
-### 77. Cell roadmap: human cardiomyocyte (heart muscle)
-*Human · High priority · Large*
+### 90. Process 2: a motor protein pulls cargo along a track (neuron, then others)
+*Dynamics · High priority · Medium*
 
-Most visually distinct option: sarcomeres as a strict repeating lattice (thick and thin filaments, titin, Z-disc) built from real structures, and about a third of the volume mitochondria, which reuses the mitochondria work. Needs a lattice packer rather than random insertion. Feeds the cell picker (row 40).
+Kinesin walks one way, dynein the other. Tracks and motors are already in the cells.
+
+### 91. Process 3: a heartbeat (heart cell)
+*Dynamics · High priority · Large*
+
+Calcium leaves its store, the filaments slide, the sarcomere and the cell shorten, then relax. Needs a sliding pose for the sarcomere, close up and in the painted cell.
+
+### 92. Process 4: ATP synthase turning (every cell with mitochondria)
+*Dynamics · Medium priority · Medium*
+
+The ring and stalk turn against the head. Needs the model split into a part that turns and a part that stands still.
+
+### 102. Speed on real phones
+*Viewer · High priority · Small*
+
+Never measured. Phones start at a quality picked from their model; only emulated phones have been tested.
 
 ## Question (1)
 
@@ -77,7 +92,7 @@ Most visually distinct option: sarcomeres as a strict repeating lattice (thick a
 
 Asked for by Austin 2026-12-12. Claude's description of the scene was stopped by a safety classifier mid-message and it was instructed not to reproduce that content, so it did not build the scene or write the config. Not a judgment on the request: this is the kind of illustration PDB-101 publishes. To pursue: send feedback to Anthropic, and/or retry in a fresh session, since classifier results vary.
 
-## Later (10)
+## Later (12)
 
 ### 25. Oligomers and complexes with AF3/Boltz on the cluster
 *HPC · Medium priority · Large*
@@ -108,22 +123,32 @@ Currently a cluster at the +X tip.
 
 Begin only when you say so at the start of a session.
 
-### 79. Cell roadmap: neuron synapse (presynaptic bouton)
-*Human · Medium priority · Large*
+### 93. Process 5: the central dogma, live (E. coli)
+*Dynamics · High priority · Large*
 
-Docked vesicles, release machinery and receptors across the cleft; reuses vesicle and membrane work and makes a hero image. Quantitative synaptic vesicle proteomics gives grounded counts. Feeds the cell picker (row 40).
+RNA polymerase copies a gene while ribosomes already read the message and new chains grow. Needs chains that lengthen.
 
-### 80. Cell roadmap: pancreatic beta cell
-*Human · Medium priority · Medium*
+### 94. Process 6: a message crosses a synapse (neuron)
+*Dynamics · Medium priority · Large*
 
-Insulin granules at high density plus heavy rough ER and Golgi: reuses the granule and Golgi machinery almost directly, with a clear secretory story for a tour. Feeds the cell picker (row 40).
+Vesicles fuse, transmitter crosses the gap, channels open on the other side.
 
-### 81. Cell roadmap: E. coli with flagella
-*Pipeline · Medium priority · Large*
+### 95. Process 7: the life of an insulin molecule (beta cell)
+*Dynamics · High priority · Large*
 
-Second bacterium alongside Mycoplasma, and the home for the helical-assembly builder in row 38 (flagellar filament, hook, basal-body motor). Pairs naturally with a bacteriophage later. Feeds the cell picker (row 40).
+The showpiece: one protein from gene to release, through the nuclear pore, ER, Golgi, granule and track. Builds on processes 2 and 5 and needs a realistic nuclear pore.
 
-## Done (63)
+### 96. Process 8: a virus enters a lung cell
+*Dynamics · Medium priority · Large*
+
+Spike binds its receptor, the membranes join, the genome comes out.
+
+### 97. Process 9: follow any protein as it wanders
+*Dynamics · Medium priority · Medium*
+
+The camera stays with one molecule that moves at a measured rate for its size and compartment.
+
+## Done (73)
 
 ### 2. Cached, rate-limited fetchers: UniProt, PaxDb, AlphaFold DB, PDB, OPM, GlyGen
 *Pipeline · High priority · v1.0*
@@ -233,7 +258,7 @@ Scene binaries ship as base64 .b64.txt (artifact host refuses .bin). The v2 view
 ### 32. Answered: cluster GPUs are A100 40 GB
 *HPC · Low priority*
 
-Amarel (Rutgers): <user>@<amarel login node> via the Mac mini on the tailnet; partition p_sdk94_1; follow the rules in /projects/<group>/<user>/CLAUDE.md. 40 GB fits AF3/Boltz for complexes up to a few thousand residues.
+Amarel (Rutgers): <user>@<amarel login node> via the Mac mini on the tailnet; partition [redacted, see the sheet]; follow the rules in /projects/<group>/<user>/CLAUDE.md. 40 GB fits AF3/Boltz for complexes up to a few thousand residues.
 
 ### 33. Answered: glycan shells are generic per site first
 *Human · Low priority*
@@ -410,10 +435,30 @@ Both fingers lifting after a pinch counted as a double tap and flew to a fixed z
 
 Template libraries without a data file crashed base64 loading (and the site builder). Cell-scale blob budgets: fibroblast 1.95M to 0.92M, T cell 0.87M to 0.69M; both now load in about the same time.
 
+### 77. Cell roadmap: human cardiomyocyte (heart muscle)
+*Human · High priority · Large · v5.3.0*
+
+Most visually distinct option: sarcomeres as a strict repeating lattice (thick and thin filaments, titin, Z-disc) built from real structures, and about a third of the volume mitochondria, which reuses the mitochondria work. Needs a lattice packer rather than random insertion. Feeds the cell picker (row 40).
+
 ### 78. Human red blood cell (built)
 *Human · High priority · Medium · v3.8.0*
 
 248k molecules of 40 kinds: 16 cytosolic, 13 membrane skeleton, 10 membrane, plus glycolipids. Hemoglobin about 222k copies in the region. Biconcave disc with a dimple profile; no nucleus, mitochondria, ER or Golgi. CHECK THE NUMBERS: copies per cell in config/human_rbc.toml were written from the cited literature, not read back from it, with per-entry confidence (0.8 for hemoglobin, band 3, spectrin, ankyrin; 0.5 to 0.6 for the rest). Each is one line to correct. Next: name the cortex row 'membrane skeleton' for this cell, and build spectrin as a net rather than loose molecules.
+
+### 79. Cell roadmap: neuron synapse (presynaptic bouton)
+*Human · Medium priority · Large · v5.3.0*
+
+Docked vesicles, release machinery and receptors across the cleft; reuses vesicle and membrane work and makes a hero image. Quantitative synaptic vesicle proteomics gives grounded counts. Feeds the cell picker (row 40).
+
+### 80. Cell roadmap: pancreatic beta cell
+*Human · Medium priority · Medium · v5.3.0*
+
+Insulin granules at high density plus heavy rough ER and Golgi: reuses the granule and Golgi machinery almost directly, with a clear secretory story for a tour. Feeds the cell picker (row 40).
+
+### 81. Cell roadmap: E. coli with flagella
+*Pipeline · Medium priority · Large · v5.3.0*
+
+Second bacterium alongside Mycoplasma, and the home for the helical-assembly builder in row 38 (flagellar filament, hook, basal-body motor). Pairs naturally with a bacteriophage later. Feeds the cell picker (row 40).
 
 ### 83. Copies per cell as an abundance source
 *Pipeline · High priority · Medium · v3.8.0*
@@ -439,3 +484,33 @@ docs/HOSTING.md: measured 2.3 GB on the PC (cache 1.2 GB, build 414 MB, viewer 2
 *Setup · Medium priority · Quick · v3.8.0*
 
 docs/TRACKER.md, written by scripts/write_tracker.py from a dump of this sheet. Nothing on the PC can fetch the sheet (no credentials there), so Claude refreshes it whenever the sheet changes or Austin asks. The sheet stays authoritative; the file is the git-tracked copy.
+
+### 88. Processes: a shared engine for molecules that do their job
+*Dynamics · High priority · Medium · v5.4.0*
+
+Local only. Play, pause, slider, steps, and a line that always says how much it is slowed. Molecules move as rigid bodies from the time alone. Handles turning parts; sliding parts come with the next process. Rules M1 to M5 and scripts/check_process.py. Plan and measured numbers in docs/ANIMATION_PLAN.md, approach in the holocyte-animation skill. 60 frames a second on the PC; not measured on a real phone.
+
+### 89. Process 1: the motor that turns a flagellum (E. coli)
+*Dynamics · High priority · Large · v5.4.0*
+
+Local only. Watch the motor turn, in Views and Animate: four steps. Real motor (PDB 8WO5, Salmonella) and drive units (8UCS, Clostridium) in place of gold rings, 163 turns per second as measured in swimming cells (Darnton 2007), shown 1,000 times slower. Filaments corrected to left-handed and 7.1 µm. Not shown: the cell body turning the other way, tumbling, motors around the whole cell. The neighbors' flagella stand still.
+
+### 98. Large structures in every cell
+*Viewer · High priority · Large · v5.3.0*
+
+Local only. Tracks, motors, filaments, pores and other large structures in every cell, with buttons grouped under Cellular features. All browser checks pass. Known gaps: cilia of the lung cell without their 9+2 core, schematic nuclear pores, no keratin in the beta cell.
+
+### 99. Cells added since v3.8: platelet, colon healthy and cancerous, Thermotoga maritima, plant, lung
+*Human · High priority · Large · v5.2.2*
+
+All on the public site. Each has its own page, tours, featured views and a page of the real data it is based on.
+
+### 100. Quality requirements checked on every build
+*Setup · High priority · Medium · v5.3.0*
+
+docs/QUALITY.md: rules, the check for each, and a register of features. A new feature is finished when it has a rule, a check and a line there.
+
+### 101. Page text, share picture and address for every cell, for search engines
+*Sharing · Medium priority · Small · v5.2.3*
+
+Finished on the local build, not deployed: waiting for Austin's OK.

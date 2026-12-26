@@ -1,7 +1,7 @@
 {
  "schema": "holocyte-manifest",
  "schema_version": 1,
- "built": "2026-12-25T07:53:40Z",
+ "built": "2026-12-25T22:03:49Z",
  "organism": {
   "name": "Thermotoga maritima MSB8",
   "slug": "tmaritima",
@@ -152251,6 +152251,17 @@
     "O52683"
    ],
    "lattice": [],
+   "slots": {
+    "TM_1424": [
+     "O52681"
+    ],
+    "TM_1425": [
+     "O52682"
+    ],
+    "TM_1426": [
+     "O52683"
+    ]
+   },
    "components": [
     {
      "accession": "O52681",
@@ -152314,6 +152325,14 @@
     "Q9X0C8"
    ],
    "lattice": [],
+   "slots": {
+    "TM_1036": [
+     "Q9X0C6"
+    ],
+    "TM_1038": [
+     "Q9X0C8"
+    ]
+   },
    "components": [
     {
      "accession": "Q9X0C6",
@@ -152374,6 +152393,20 @@
     "Q9X1L9"
    ],
    "lattice": [],
+   "slots": {
+    "TM_1530": [
+     "Q9X1L6"
+    ],
+    "TM_1531": [
+     "Q9X1L7"
+    ],
+    "TM_1532": [
+     "Q9X1L8"
+    ],
+    "TM_1533": [
+     "Q9X1L9"
+    ]
+   },
    "components": [
     {
      "accession": "Q9X1L6",
@@ -152444,6 +152477,14 @@
     "Q9X1I2"
    ],
    "lattice": [],
+   "slots": {
+    "TM_0458": [
+     "P29398"
+    ],
+    "TM_0459": [
+     "P36252"
+    ]
+   },
    "components": [
     {
      "accession": "Q9X1I2",
@@ -152513,6 +152554,11 @@
     "Q9WYX6"
    ],
    "lattice": [],
+   "slots": {
+    "TM_0506": [
+     "Q9WYX6"
+    ]
+   },
    "components": [
     {
      "accession": "Q9WYX6",
@@ -152572,6 +152618,14 @@
     "Q9WYU4"
    ],
    "lattice": [],
+   "slots": {
+    "TM_0472": [
+     "Q9WYU3"
+    ],
+    "TM_0473": [
+     "Q9WYU4"
+    ]
+   },
    "components": [
     {
      "accession": "Q9WYU3",
@@ -152631,6 +152685,17 @@
     "Q9X0X3"
    ],
    "lattice": [],
+   "slots": {
+    "TM_1244": [
+     "Q9X0X1"
+    ],
+    "TM_1245": [
+     "Q9X0X2"
+    ],
+    "TM_1246": [
+     "Q9X0X3"
+    ]
+   },
    "components": [
     {
      "accession": "Q9X0X1",
@@ -152696,6 +152761,14 @@
     "Q9X2I8"
    ],
    "lattice": [],
+   "slots": {
+    "TM_1273": [
+     "Q9X100"
+    ],
+    "TM_0252": [
+     "Q9WY94"
+    ]
+   },
    "components": [
     {
      "accession": "Q9WY94",
@@ -152764,6 +152837,14 @@
     "Q9X0D3"
    ],
    "lattice": [],
+   "slots": {
+    "TM_1042": [
+     "Q9X0D2"
+    ],
+    "TM_1043": [
+     "Q9X0D3"
+    ]
+   },
    "components": [
     {
      "accession": "Q9X0D2",
@@ -152827,6 +152908,14 @@
     "Q9X1V0"
    ],
    "lattice": [],
+   "slots": {
+    "TM_1610": [
+     "O50550"
+    ],
+    "TM_1612": [
+     "Q9X1U7"
+    ]
+   },
    "components": [
     {
      "accession": "Q9X1V0",
@@ -152915,6 +153004,11 @@
     "Q9X1R4"
    ],
    "lattice": [],
+   "slots": {
+    "TM_1578": [
+     "Q9X1R4"
+    ]
+   },
    "components": [
     {
      "accession": "Q9X1R4",
@@ -152973,6 +153067,14 @@
     "Q56311"
    ],
    "lattice": [],
+   "slots": {
+    "TM_0702": [
+     "Q56310"
+    ],
+    "TM_0701": [
+     "Q56311"
+    ]
+   },
    "components": [
     {
      "accession": "Q56311",
@@ -153031,6 +153133,14 @@
     "Q9X006"
    ],
    "lattice": [],
+   "slots": {
+    "TM_0903": [
+     "Q9X005"
+    ],
+    "TM_0904": [
+     "Q9X006"
+    ]
+   },
    "components": [
     {
      "accession": "Q9X005",
@@ -153090,6 +153200,17 @@
     "Q9X1W7"
    ],
    "lattice": [],
+   "slots": {
+    "TM_0145": [
+     "Q9WXZ2"
+    ],
+    "TM_0874": [
+     "Q9WZX7"
+    ],
+    "TM_1632": [
+     "Q9X1W7"
+    ]
+   },
    "components": [
     {
      "accession": "Q9WXZ2",
@@ -153153,6 +153274,14 @@
     "Q9X1Z1"
    ],
    "lattice": [],
+   "slots": {
+    "TM_0222": [
+     "Q9WY65"
+    ],
+    "TM_1663": [
+     "Q9X1Z1"
+    ]
+   },
    "components": [
     {
      "accession": "Q9WY65",
@@ -153211,6 +153340,14 @@
     "Q9X1X5"
    ],
    "lattice": [],
+   "slots": {
+    "TM_1639": [
+     "Q9X1X4"
+    ],
+    "TM_1640": [
+     "Q9X1X5"
+    ]
+   },
    "components": [
     {
      "accession": "Q9X1X4",
@@ -153269,6 +153406,14 @@
     "Q9WZV7"
    ],
    "lattice": [],
+   "slots": {
+    "TM_0853": [
+     "Q9WZV7"
+    ],
+    "TM_0468": [
+     "Q9WYT9"
+    ]
+   },
    "components": [
     {
      "accession": "Q9WYT9",

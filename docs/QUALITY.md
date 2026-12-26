@@ -34,6 +34,8 @@ When Austin reports a problem, fix it on every cell it affects and add the rule 
 - **D11** [auto] A cell shown among cells placed from a scan is one of them: same rule for its outline (or an outline traced in that same scan), its own nucleus from the scan, and a volume that matches its protein counts.
 - **D12** [auto] Proteins a config leaves out as blood, another tissue, another muscle or another life stage are gone from the built scene. Proteomes of whole tissue contain all of them. A new cell's list is read through by name before it is called done.
 - **D13** [auto] A cell drawn with an outer envelope keeps the spacings it was measured at: the lattice the build lays down is within 0.3 nm of the published one, the two gaps and the sheet thickness are those of the config, and the cell's own plan says which envelope parts are drawn.
+- **D14** [auto] Proteins that build filaments stand in filaments. No vimentin, desmin, keratin, neurofilament protein or lamin floats loose in a cell, and proteins measured only because they share peptides with a common one are left out.
+- **D15** [auto] Nothing floats inside the ER that could not have got in: every soluble protein there has a signal peptide, or UniProt says "lumen".
 
 ## Looks right
 
@@ -54,6 +56,9 @@ When Austin reports a problem, fix it on every cell it affects and add the rule 
 - **V15** [check_features.py] The Golgi and the mitochondria stay outside the nucleus. Austin found the heart cell's Golgi 136 nm inside it.
 - **V16** [auto] The fat in a droplet is packed at the density of the liquid, and no two molecules touch.
 - **V17** [check_features.py] A cut through a fat droplet shows a flat face full of fat molecules, from close up to a view of the whole droplet. Austin asked for real molecules in the heart cell's droplets.
+- **V18** [auto] A cell has the large structures its kind has in life. With a nucleus: microtubules, intermediate filaments, a lamina, folded mitochondria, lysosomes, endosomes, peroxisomes and pits in the membrane. On top of that, what sets it apart: calcium stores and joined ends in the heart, belts and microvillus cores in the gut, stress fibers in the skin cell. One that is left out has its reason in the config, under `[macro] left_out`. The list to go through for a new cell is in [MACROSTRUCTURE_PLAN.md](MACROSTRUCTURE_PLAN.md).
+- **V19** [check_macro.py] Large structures lie where they can. Tracks run through no nucleus, mitochondrion or membrane, sacs do not overlap, joints face a neighbor and not the open, calcium stores keep the measured gap, the track in the detailed region goes on outside it, and each kind has a button that leads there. Austin asked for microtubules and the other large structures to be built.
+- **V20** [auto] The skeleton of a bacterium keeps its measured numbers: seven MreB threads of 500 nm and a ring 16 nm under the inner membrane in E. coli, and in the others at least 90% of the copies their protein counts give, since a plate has a fixed number of places.
 
 ## Every cell has every feature
 
@@ -74,6 +79,19 @@ When Austin reports a problem, fix it on every cell it affects and add the rule 
 - **F15** [auto] The red cell can wear all four ABO blood types in place. Every band 3 carries one sugar chain, the chains touch nothing, and each type shows its own end sugars and no others, in the view, the legend and the labels. The camera stays when the type changes up close. The types to choose from come up with the blood type view and leave with it, as Austin asked.
 - **F16** [check_features.py] A view about one molecule ends on a real copy of it: selected, on screen, and named in the caption, in every state of the cell. If the measurements put none in the patch drawn, one copy is placed and the caption says so. Austin found colon views that pointed at nothing in the healthy cell.
 - **F17** [check_features.py] A picture can have a see-through or a white background, PNG or JPEG, and full proteins. The see-through one has clear and solid parts. A single molecule can be taken alone.
+- **F18** [auto] The page of real data has a section on the large structures. Each one says what was measured, with its source, and what is drawn.
+- **F19** [check_compartment_views.py] The buttons under Cellular features stand in groups, from the outside of the cell inward: surface and joints, skeleton, nucleus and DNA, cytoplasm and organelles, and what is special to that cell. A new feature gets a place in `FEATURE_GROUPS`. A cell with six buttons or fewer needs no headings.
+
+## Moves right
+
+A process is anything in a cell that does its job on screen. How to build one is in the
+[animation guide](../.claude/skills/holocyte-animation/SKILL.md), and the backlog is in [ANIMATION_PLAN.md](ANIMATION_PLAN.md).
+
+- **M1** [check_process.py] A process runs in the direction and at the rate that was measured. While it is open, the card says how much time is stretched or squeezed.
+- **M2** [check_process.py] Joined parts stay joined through the whole cycle, fixed parts stand still, and nothing passes through anything else. The end of the cycle meets its start.
+- **M3** [auto] A cell with a process says on its page of real data what was measured about the motion, with the source, and what is drawn.
+- **M4** [check_process.py] It moves at every zoom, pauses at once, and puts every part back when it is closed. It keeps above 20 frames a second, fits a phone, and waits to be started for readers who asked for less motion.
+- **M5** [eye] Someone watched a whole cycle at every step, on a desktop and a phone, and compared the direction with the paper.
 
 ## Easy to use
 
@@ -83,13 +101,23 @@ When Austin reports a problem, fix it on every cell it affects and add the rule 
 - **U4** [check_features.py] Change cell marks the open cell as "You are here".
 - **U5** [check_features.py] The floating legend describes the coloring in use.
 - **U6** [eye] A non-biologist can follow the tour in Normal mode.
-- **U7** [check_features.py] A new cell is no heavier than the heaviest one today: 1.6 million cell-scale beads and 1.1 million triangles around it. Speed on real phones has not been measured.
+- **U7** [check_features.py] A new cell is no heavier than the heaviest one today: 1.6 million cell-scale beads and 1.1 million triangles around it. Over that, coarsen what no view shows up close. Do not raise the limit. Speed on real phones has not been measured.
 - **U8** [check_features.py] No errors in the page while any of this runs.
 - **U9** [check_features.py] On a phone the panel can be dragged to any height, from its tabs alone up to just under the top buttons, and the cell stays centered in the space that is left.
 - **U10** [check_features.py] A phone starts at the quality its hardware can carry: high on the newest, medium on those a few years old, low on the rest. If the picture still lags at the fewest pixels, the page goes one level down and remembers it. A choice made by hand is never overruled.
 - **U11** [check_features.py] A zoom bar on every screen goes from a few molecules to the whole cell and its surroundings, by dragging, by keys and by its buttons. It closes in on what is in the middle of the view, and no control covers it.
 - **U12** [check_features.py] Coloring by change runs from gray to red and from gray to blue, and a bigger change always stands further from gray.
 - **U13** [check_features.py] The line that opens a cell's description on the public site can be reached, read and closed on every screen. The local build does not show it, so the check adds it.
+
+## Easy to find
+
+Austin wants every cell to do well in search, new ones included. How it works is in [PAGES.md](PAGES.md).
+
+- **S1** [auto] A cell has the text of its own page in `config/pages/<cell>.toml`: an address, a title of at most 60 characters that names the cell and says 3D, a description, a title for its data page, at least three questions people really ask, answered in plain words, and 250 words or more with its tour. Counts are filled in from the scene, never typed.
+- **S2** [auto] A picture of its own for shared links and image search, 1200 x 630 and under 400 kB.
+- **S3** [check_site.py] Every page of the packaged site is found: listed in the sitemap with the day it last changed, linked from another page, at one address, with one main heading, its own title, description and picture, valid structured data and nothing that turns search engines away. No link on it is dead. `scripts/build_site.sh` refuses to finish without this.
+- **S4** [eye] The text says nothing the cell's data page, its tour or its scene does not. Answers are true for the cell in life, and say when a number is only this model's.
+- **S5** [check_features.py] Choosing another cell on the public site brings its address, title and description along, so a copied link opens the right cell.
 
 ## Working rules
 
@@ -99,7 +127,7 @@ When Austin reports a problem, fix it on every cell it affects and add the rule 
 - **R4** [eye] A check that fails is fixed or reported. If one does not apply to a cell, the handoff says so by name. It is not recorded as passing.
 - **R5** [auto] Cells being worked on are marked "Being built" in Change cell only while they are not there to open.
 - **R6** [eye] The private repository is pushed and `docs/STATUS.md` has a dated handoff.
-- **R7** [auto] A cell on the public site has its own page at `/cell/`, with counts that match the scene, and somebody who suggests it is told it is already there.
+- **R7** [auto] Somebody who suggests a cell that is on the public site is told it is already there.
 
 ## Feature register
 
@@ -109,7 +137,8 @@ Each line is a feature and the ids of its controls in `viewer/index.html`.
 - Vote for or suggest the next cell: `roadSec` `roadAdd` `btnSuggest` `sgKind` `sgName` `sgUse` `sgContact` `sgWebsite` `sgSend` `sgClose`
 - Switch a cell between states, and see what changed and what treatment aims at: `stateRow` `changed` `changedSort` `treatment`
 - Blood type of the red cell, one at a time or all four side by side, offered while a view of the sugars is open: `stateRow`
-- Read about the cell on the public site: the "About this cell" line that `deploy/site/gate.py` fills in
+- Read about the cell on the public site: the "About this cell" line, filled from `config/pages/`, which follows the cell when you change it
+- Pages for search engines and shared links on the public site: `/cell/<name>`, `/cells/`, `/evidence/`, `sitemap.xml`
 - Toolbar over the cell: `qInfo` `qData` `qTour` `qLabels` `qPhoto` `qLegend` `panelToggle`
 - Zoom bar, drag or tap: `zoomIn` `zoomTrack` `zoomOut`
 - Normal and Advanced: `modeRow`
@@ -121,6 +150,7 @@ Each line is a feature and the ids of its controls in `viewer/index.html`.
 - Surroundings: `surroundings` `fitVessel` `returnCell` `infectionLabels`
 - Focus box: `btnFocusBox` `btnFocusVirus` `btnFocusClear`
 - Cutting: `clipOn` `slabOn` `wholeOn` `clipAxis` `clipPos` `slabTh`
+- Large structures: tracks, filaments, small bodies, joints, pits, folds, stores and bacterial skeletons, laid out by the viewer or by the build, with buttons under Views, tour stops and rows on the page of real data
 - Search and compartments: `search` `compSec` `compAll`
 - A selected protein, its function and its look: `info` `infoClose` `shapeTint` `shapeCol` `shapeScope` `shapeReset` `btnFocus` `btnIsolate` `allShape`
 - One protein alone: `btnAlone` `soloBg` `soloBack`
@@ -129,6 +159,7 @@ Each line is a feature and the ids of its controls in `viewer/index.html`.
 - Coloring, art style and labels: `colorMode` `styleSel` `labelMode` `keyAngle` `studioEV` `scatter` `bounce` `exposure`
 - Membrane and quality: `lipidsOn` `glycansOn` `lipidDensity` `quality` `statsOn`
 - Animations and recording: `animSec` `moviePreset` `btnPlay` `btnRecord` `endRecording` `movieSeek` `keyDur` `keyLoop` `movieHD` `movieRender` `btnKey` `btnKeysCopy` `btnKeysLoad` `btnKeysClear` `vidClose`
+- Processes, such as the turning motor of E. coli: "Watch it work" under Views and Animate, with `pcPlay` `pcSeek` `pcPrev` `pcNext` `pcExit`
 - Motion: `turntable` `rock` `motion`
 - Membrane dynamics: `dynSec` `dynOn` `dynRafts` `dynRate` `dynLsd` `dynSpeed`
 - Renders on the PC, local build only: `renderSec` `rRes` `rSamples` `rStyle` `autoDetail` `btnRender` `btnRenders` `rtrayClear` `rtrayToggle` `rtrayHide` `rvClose`

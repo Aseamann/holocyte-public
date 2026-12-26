@@ -1,0 +1,26 @@
+slug = "mycoplasma-pneumoniae"
+name = "Mycoplasma pneumoniae"
+title = "Mycoplasma pneumoniae in 3D: a whole bacterial cell"
+desc = "A complete 3D model of a Mycoplasma pneumoniae cell: about {molecules} molecules, each a real structure in the amount measured. Free in your browser."
+data_title = "Mycoplasma pneumoniae in cryo-ET, beside a 3D model"
+same = "https://en.wikipedia.org/wiki/Mycoplasmoides_pneumoniae"
+about = [
+  "<b>Mycoplasma pneumoniae</b> is one of the smallest living cells, and it can cause a mild lung infection called walking pneumonia. It is small enough that a whole cell can be modeled molecule by molecule. This one holds about {molecules} molecules of {kinds} kinds, inside a cell 700 nm long.",
+  "It has one thin membrane and no cell wall. Cut through it to see the ribosomes and the folded chromosome packed in among the proteins.",
+]
+
+[[ask]]
+q = "How small is Mycoplasma pneumoniae?"
+a = "The cell modeled here is 0.7 micrometers long and 0.3 wide. More than a thousand of them end to end would span a millimeter."
+
+[[ask]]
+q = "What is inside a Mycoplasma cell?"
+a = "DNA, ribosomes, proteins and little else. There is no nucleus, so the DNA sits among the machines that read it. This model has 278 ribosomes."
+
+[[ask]]
+q = "Is every molecule really there?"
+a = "The amount of each protein follows measurements of the same strain, M129, scaled to 200 grams of protein per liter. Where each molecule sits inside its part of the cell is drawn."
+
+[card]
+closer = 1.35
+js = "cellviewer.S.clip = true; cellviewer.S.clipAxis = 'z'; cellviewer.S.clipPos = 0"

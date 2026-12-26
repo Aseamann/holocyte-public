@@ -2,7 +2,7 @@
  "schema": "holocyte-manifest",
  "schema_version": 1,
  "kind": "region",
- "built": "2026-12-23T05:31:01Z",
+ "built": "2026-12-26T01:03:41Z",
  "organism": {
   "name": "Homo sapiens platelet (cell-edge region)",
   "slug": "human_platelet",
@@ -22,6 +22,7 @@
     150.0
    ]
   ],
+  "intermediate_filament_gene": "VIM",
   "glycocalyx_top": 150.0,
   "cortex_depth": 60.0,
   "mito_center": [
@@ -65,33 +66,28 @@
  "selection": {
   "cytosol": {
    "kept": 261,
-   "candidates": 2391,
-   "abundance_share": 0.818
+   "candidates": 2423,
+   "abundance_share": 0.814
   },
   "nucleus": {
    "kept": 0,
-   "candidates": 810,
+   "candidates": 822,
    "abundance_share": 0.0
   },
   "plasma_membrane": {
    "kept": 143,
-   "candidates": 916,
-   "abundance_share": 0.615
+   "candidates": 910,
+   "abundance_share": 0.616
   },
   "er_membrane": {
    "kept": 62,
-   "candidates": 338,
-   "abundance_share": 0.695
+   "candidates": 342,
+   "abundance_share": 0.702
   },
   "cortex": {
    "kept": 50,
-   "candidates": 255,
+   "candidates": 256,
    "abundance_share": 0.921
-  },
-  "er_lumen": {
-   "kept": 30,
-   "candidates": 203,
-   "abundance_share": 0.421
   },
   "golgi": {
    "kept": 0,
@@ -100,8 +96,8 @@
   },
   "mito_matrix": {
    "kept": 100,
-   "candidates": 421,
-   "abundance_share": 0.594
+   "candidates": 422,
+   "abundance_share": 0.593
   },
   "extracellular": {
    "kept": 14,
@@ -117,6 +113,11 @@
    "kept": 40,
    "candidates": 94,
    "abundance_share": 0.993
+  },
+  "er_lumen": {
+   "kept": 30,
+   "candidates": 75,
+   "abundance_share": 0.457
   },
   "mito_ims": {
    "kept": 18,
@@ -2436,10 +2437,9 @@
    "localization": {
     "compartment": "er_membrane",
     "region_compartment": "er_membrane",
-    "fraction": 0.667,
+    "fraction": 1.0,
     "distribution": {
-     "er_membrane": 0.667,
-     "plasma_membrane": 0.333
+     "er_membrane": 1.0
     },
     "source": "UniProt + HPA (Approved)",
     "confidence": 0.8,
@@ -2448,7 +2448,7 @@
    },
    "abundance": {
     "ppm": 130.0,
-    "ppm_in_compartment": 86.667,
+    "ppm_in_compartment": 130.0,
     "copies_per_cell": null,
     "source": "PaxDb 9606-PLATELET-integrated.txt",
     "method": "relative abundance in compartment; counts from compartment density at scene time",
@@ -3801,12 +3801,11 @@
    "length": 380,
    "mass_da": 42915,
    "localization": {
-    "compartment": "er_lumen",
-    "region_compartment": "er_lumen",
-    "fraction": 0.5,
+    "compartment": "cytosol",
+    "region_compartment": "cytosol",
+    "fraction": 1.0,
     "distribution": {
-     "cytosol": 0.5,
-     "er_lumen": 0.5
+     "cytosol": 1.0
     },
     "source": "UniProt",
     "confidence": 0.7,
@@ -3815,7 +3814,7 @@
    },
    "abundance": {
     "ppm": 155.0,
-    "ppm_in_compartment": 77.5,
+    "ppm_in_compartment": 155.0,
     "copies_per_cell": null,
     "source": "PaxDb 9606-PLATELET-integrated.txt",
     "method": "relative abundance in compartment; counts from compartment density at scene time",
@@ -4101,6 +4100,103 @@
     "Transmembrane",
     "Transmembrane helix",
     "Transport"
+   ]
+  },
+  {
+   "accession": "O43852",
+   "uniprot": "O43852",
+   "entry_name": "CALU_HUMAN",
+   "gene": "CALU",
+   "locus": "",
+   "name": "Calumenin",
+   "kind": "protein",
+   "length": 315,
+   "mass_da": 37107,
+   "localization": {
+    "compartment": "er_lumen",
+    "region_compartment": "er_lumen",
+    "fraction": 0.333,
+    "distribution": {
+     "er_membrane": 0.167,
+     "golgi": 0.167,
+     "extracellular": 0.167,
+     "elsewhere": 0.167,
+     "er_lumen": 0.333
+    },
+    "source": "UniProt + HPA (Enhanced)",
+    "confidence": 0.8,
+    "membrane_mode": null,
+    "n_tm": 0,
+    "way_in": "signal peptide"
+   },
+   "abundance": {
+    "ppm": 189.0,
+    "ppm_in_compartment": 63.0,
+    "copies_per_cell": null,
+    "source": "PaxDb 9606-PLATELET-integrated.txt",
+    "method": "relative abundance in compartment; counts from compartment density at scene time",
+    "confidence": 0.6
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-O43852-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-O43852-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 79.5,
+    "fraction_plddt_low_or_very_low": 0.228,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-O43852-F1-model_v6.cif",
+    "retrieved": "2026-12-24T02:55:30Z",
+    "confidence": 0.795,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [
+     {
+      "position": 131,
+      "type": "N-linked (GlcNAc...) (complex) asparagine"
+     }
+    ],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [
+     [
+      1,
+      19,
+      ""
+     ]
+    ],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "Acetylation",
+    "Alternative splicing",
+    "Calcium",
+    "Direct protein sequencing",
+    "Endoplasmic reticulum",
+    "Glycoprotein",
+    "Golgi apparatus",
+    "Membrane",
+    "Metal-binding",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Reference proteome",
+    "Repeat",
+    "Sarcoplasmic reticulum",
+    "Secreted",
+    "Signal"
    ]
   },
   {
@@ -4674,15 +4770,15 @@
    ]
   },
   {
-   "accession": "O60762",
-   "uniprot": "O60762",
-   "entry_name": "DPM1_HUMAN",
-   "gene": "DPM1",
+   "accession": "O60613",
+   "uniprot": "O60613",
+   "entry_name": "SEP15_HUMAN",
+   "gene": "SELENOF",
    "locus": "",
-   "name": "Dolichol-phosphate mannosyltransferase subunit 1",
+   "name": "Selenoprotein F",
    "kind": "protein",
-   "length": 260,
-   "mass_da": 29634,
+   "length": 165,
+   "mass_da": 18092,
    "localization": {
     "compartment": "er_lumen",
     "region_compartment": "er_lumen",
@@ -4693,11 +4789,12 @@
     "source": "UniProt",
     "confidence": 0.7,
     "membrane_mode": null,
-    "n_tm": 0
+    "n_tm": 0,
+    "way_in": "signal peptide"
    },
    "abundance": {
-    "ppm": 71.7,
-    "ppm_in_compartment": 71.7,
+    "ppm": 54.6,
+    "ppm_in_compartment": 54.6,
     "copies_per_cell": null,
     "source": "PaxDb 9606-PLATELET-integrated.txt",
     "method": "relative abundance in compartment; counts from compartment density at scene time",
@@ -4706,21 +4803,12 @@
    "structure": {
     "candidates": {
      "pdb": [],
-     "alphafold": "AF-O60762-F1"
+     "alphafold": null
     },
-    "source": "AlphaFold DB",
-    "id": "AF-O60762-F1",
-    "chain": "A",
-    "version": "v6",
-    "model_date": "2025-08-01T00:00:00Z",
-    "tool": "AlphaFold Monomer v2.0 pipeline",
-    "mean_plddt": 88.56,
-    "fraction_plddt_low_or_very_low": 0.104,
-    "coverage": 1.0,
-    "url": "https://alphafold.ebi.ac.uk/files/AF-O60762-F1-model_v6.cif",
-    "retrieved": "2026-12-11T17:54:37Z",
-    "confidence": 0.886,
-    "needs_attention": false
+    "source": "none",
+    "confidence": 0.0,
+    "note": "no PDB or AlphaFold DB model; needs prediction (AF3/Boltz/Chai) on cluster",
+    "needs_attention": true
    },
    "membrane": null,
    "glycans": {
@@ -4731,25 +4819,24 @@
    "features": {
     "transmembrane": [],
     "topological_domains": [],
-    "signal": [],
+    "signal": [
+     [
+      1,
+      31,
+      ""
+     ]
+    ],
     "lipidation": [],
     "transit": []
    },
    "keywords": [
-    "Acetylation",
-    "Congenital disorder of glycosylation",
-    "Congenital muscular dystrophy",
-    "Disease variant",
-    "Dystroglycanopathy",
+    "Alternative splicing",
+    "Direct protein sequencing",
     "Endoplasmic reticulum",
-    "Glycosyltransferase",
-    "Magnesium",
-    "Manganese",
-    "Metal-binding",
-    "Phosphoprotein",
     "Proteomics identification",
     "Reference proteome",
-    "Transferase"
+    "Selenocysteine",
+    "Signal"
    ]
   },
   {
@@ -8199,7 +8286,8 @@
     "source": "UniProt",
     "confidence": 0.7,
     "membrane_mode": null,
-    "n_tm": 0
+    "n_tm": 0,
+    "way_in": "signal peptide"
    },
    "abundance": {
     "ppm": 101.0,
@@ -8347,10 +8435,9 @@
    "localization": {
     "compartment": "mito_matrix",
     "region_compartment": "mito_matrix",
-    "fraction": 0.667,
+    "fraction": 1.0,
     "distribution": {
-     "mito_matrix": 0.667,
-     "er_lumen": 0.333
+     "mito_matrix": 1.0
     },
     "source": "UniProt + HPA (Supported)",
     "confidence": 0.8,
@@ -8359,7 +8446,7 @@
    },
    "abundance": {
     "ppm": 101.0,
-    "ppm_in_compartment": 67.333,
+    "ppm_in_compartment": 101.0,
     "copies_per_cell": null,
     "source": "PaxDb 9606-PLATELET-integrated.txt",
     "method": "relative abundance in compartment; counts from compartment density at scene time",
@@ -8420,6 +8507,109 @@
    ]
   },
   {
+   "accession": "P00387",
+   "uniprot": "P00387",
+   "entry_name": "NB5R3_HUMAN",
+   "gene": "CYB5R3",
+   "locus": "",
+   "name": "NADH-cytochrome b5 reductase 3",
+   "kind": "protein",
+   "length": 301,
+   "mass_da": 34235,
+   "localization": {
+    "compartment": "cytosol",
+    "region_compartment": "cytosol",
+    "fraction": 0.256,
+    "distribution": {
+     "er_membrane": 0.154,
+     "mito_outer_membrane": 0.154,
+     "cytosol": 0.256,
+     "elsewhere": 0.308,
+     "nucleus": 0.128
+    },
+    "source": "UniProt + HPA (Supported)",
+    "confidence": 0.8,
+    "membrane_mode": null,
+    "n_tm": 0
+   },
+   "abundance": {
+    "ppm": 1462.0,
+    "ppm_in_compartment": 374.872,
+    "copies_per_cell": null,
+    "source": "PaxDb 9606-PLATELET-integrated.txt",
+    "method": "relative abundance in compartment; counts from compartment density at scene time",
+    "confidence": 0.6
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-P00387-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-P00387-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 93.88,
+    "fraction_plddt_low_or_very_low": 0.067,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P00387-F1-model_v6.cif",
+    "retrieved": "2026-12-11T17:55:18Z",
+    "confidence": 0.939,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [],
+    "lipidation": [
+     [
+      2,
+      2,
+      "N-myristoyl glycine"
+     ]
+    ],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Acetylation",
+    "Alternative promoter usage",
+    "Alternative splicing",
+    "Cholesterol biosynthesis",
+    "Cholesterol metabolism",
+    "Cytoplasm",
+    "Direct protein sequencing",
+    "Disease variant",
+    "Endoplasmic reticulum",
+    "FAD",
+    "Flavoprotein",
+    "Lipid biosynthesis",
+    "Lipid metabolism",
+    "Lipoprotein",
+    "Membrane",
+    "Mitochondrion",
+    "Mitochondrion outer membrane",
+    "Myristate",
+    "NAD",
+    "Oxidoreductase",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Reference proteome",
+    "Steroid biosynthesis",
+    "Steroid metabolism",
+    "Sterol biosynthesis",
+    "Sterol metabolism"
+   ]
+  },
+  {
    "accession": "P00390@cytosol",
    "uniprot": "P00390",
    "entry_name": "GSHR_HUMAN",
@@ -8432,11 +8622,10 @@
    "localization": {
     "compartment": "cytosol",
     "region_compartment": "cytosol",
-    "fraction": 0.571,
+    "fraction": 0.667,
     "distribution": {
-     "mito_matrix": 0.286,
-     "cytosol": 0.571,
-     "er_lumen": 0.143
+     "mito_matrix": 0.333,
+     "cytosol": 0.667
     },
     "source": "UniProt + HPA (Enhanced)",
     "confidence": 0.8,
@@ -8445,7 +8634,7 @@
    },
    "abundance": {
     "ppm": 281.0,
-    "ppm_in_compartment": 160.571,
+    "ppm_in_compartment": 187.333,
     "copies_per_cell": null,
     "source": "PaxDb 9606-PLATELET-integrated.txt",
     "method": "relative abundance in compartment; counts from compartment density at scene time",
@@ -8522,11 +8711,10 @@
    "localization": {
     "compartment": "mito_matrix",
     "region_compartment": "mito_matrix",
-    "fraction": 0.286,
+    "fraction": 0.333,
     "distribution": {
-     "mito_matrix": 0.286,
-     "cytosol": 0.571,
-     "er_lumen": 0.143
+     "mito_matrix": 0.333,
+     "cytosol": 0.667
     },
     "source": "UniProt + HPA (Enhanced)",
     "confidence": 0.8,
@@ -8535,7 +8723,7 @@
    },
    "abundance": {
     "ppm": 281.0,
-    "ppm_in_compartment": 80.286,
+    "ppm_in_compartment": 93.667,
     "copies_per_cell": null,
     "source": "PaxDb 9606-PLATELET-integrated.txt",
     "method": "relative abundance in compartment; counts from compartment density at scene time",
@@ -9014,7 +9202,7 @@
    ]
   },
   {
-   "accession": "P00505",
+   "accession": "P00505@mito_matrix",
    "uniprot": "P00505",
    "entry_name": "AATM_HUMAN",
    "gene": "GOT2",
@@ -9045,24 +9233,109 @@
     "confidence": 0.6
    },
    "structure": {
-    "source": "AlphaFold DB (complex)",
-    "id": "AF-0000000065764026",
+    "source": "PDB",
+    "id": "9YB6",
     "chain": "*",
-    "version": "v1",
-    "tool": "ColabFold v1.6.0 / AlphaFold-Multimer",
-    "provider": "NVIDIA",
+    "assembly": 1,
     "oligomer": 2,
-    "oligomeric_state": "dimer",
-    "iptm": 0.9,
-    "pdockq": 0.72,
-    "mean_plddt": 91.64,
-    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000065764026-model_v1.cif",
-    "coverage": 1.0,
-    "monomer_alternative": "AF-P00505-F1",
-    "confidence": 0.908,
-    "needs_attention": false
+    "resolution_A": 1.5,
+    "coverage": 1,
+    "url": "https://files.rcsb.org/download/9YB6-assembly1.cif.gz",
+    "state_source": "UniProt",
+    "confidence": 0.9,
+    "needs_attention": false,
+    "monomer_alternative": "AF-P00505-F1"
    },
    "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [],
+    "lipidation": [],
+    "transit": [
+     [
+      1,
+      29,
+      "Mitochondrion"
+     ]
+    ]
+   },
+   "keywords": [
+    "3D-structure",
+    "Acetylation",
+    "Alternative splicing",
+    "Aminotransferase",
+    "Cell membrane",
+    "Direct protein sequencing",
+    "Disease variant",
+    "Epilepsy",
+    "Lipid transport",
+    "Membrane",
+    "Methylation",
+    "Mitochondrion",
+    "Nitration",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Pyridoxal phosphate",
+    "Reference proteome",
+    "Transferase",
+    "Transit peptide",
+    "Transport"
+   ]
+  },
+  {
+   "accession": "P00505@plasma_membrane",
+   "uniprot": "P00505",
+   "entry_name": "AATM_HUMAN",
+   "gene": "GOT2",
+   "locus": "",
+   "name": "Aspartate aminotransferase, mitochondrial",
+   "kind": "protein",
+   "length": 430,
+   "mass_da": 47518,
+   "localization": {
+    "compartment": "pm_inner",
+    "region_compartment": "plasma_membrane",
+    "fraction": 0.5,
+    "distribution": {
+     "mito_matrix": 0.5,
+     "plasma_membrane": 0.5
+    },
+    "source": "UniProt",
+    "confidence": 0.7,
+    "membrane_mode": "peripheral",
+    "n_tm": 0
+   },
+   "abundance": {
+    "ppm": 134.0,
+    "ppm_in_compartment": 67.0,
+    "copies_per_cell": null,
+    "source": "PaxDb 9606-PLATELET-integrated.txt",
+    "method": "relative abundance in compartment; counts from compartment density at scene time",
+    "confidence": 0.6
+   },
+   "structure": {
+    "source": "PDB",
+    "id": "9YB6",
+    "chain": "*",
+    "assembly": 1,
+    "oligomer": 2,
+    "resolution_A": 1.5,
+    "coverage": 1,
+    "url": "https://files.rcsb.org/download/9YB6-assembly1.cif.gz",
+    "state_source": "UniProt",
+    "confidence": 0.9,
+    "needs_attention": false,
+    "monomer_alternative": "AF-P00505-F1"
+   },
+   "membrane": {
+    "type": "peripheral"
+   },
    "glycans": {
     "sites": [],
     "source": "UniProt CARBOHYD features",
@@ -14985,12 +15258,12 @@
    "length": 87,
    "mass_da": 10044,
    "localization": {
-    "compartment": "er_lumen",
-    "region_compartment": "er_lumen",
+    "compartment": "cytosol",
+    "region_compartment": "cytosol",
     "fraction": 0.5,
     "distribution": {
-     "er_lumen": 0.5,
-     "golgi": 0.5
+     "golgi": 0.5,
+     "cytosol": 0.5
     },
     "source": "UniProt",
     "confidence": 0.7,
@@ -15178,7 +15451,8 @@
     "source": "UniProt + HPA (Supported)",
     "confidence": 0.8,
     "membrane_mode": null,
-    "n_tm": 0
+    "n_tm": 0,
+    "way_in": "signal peptide"
    },
    "abundance": {
     "ppm": 777.0,
@@ -17311,83 +17585,7 @@
    ]
   },
   {
-   "accession": "P09382@cytosol",
-   "uniprot": "P09382",
-   "entry_name": "LEG1_HUMAN",
-   "gene": "LGALS1",
-   "locus": "",
-   "name": "Galectin-1",
-   "kind": "protein",
-   "length": 135,
-   "mass_da": 14716,
-   "localization": {
-    "compartment": "cytosol",
-    "region_compartment": "cytosol",
-    "fraction": 0.5,
-    "distribution": {
-     "extracellular": 0.5,
-     "cytosol": 0.5
-    },
-    "source": "UniProt + HPA (Supported)",
-    "confidence": 0.8,
-    "membrane_mode": null,
-    "n_tm": 0
-   },
-   "abundance": {
-    "ppm": 205.0,
-    "ppm_in_compartment": 102.5,
-    "copies_per_cell": null,
-    "source": "PaxDb 9606-PLATELET-integrated.txt",
-    "method": "relative abundance in compartment; counts from compartment density at scene time",
-    "confidence": 0.6
-   },
-   "structure": {
-    "source": "AlphaFold DB (complex)",
-    "id": "AF-0000000065978593",
-    "chain": "*",
-    "version": "v1",
-    "tool": "ColabFold v1.6.0 / AlphaFold-Multimer",
-    "provider": "NVIDIA",
-    "oligomer": 2,
-    "oligomeric_state": "dimer",
-    "iptm": 0.88,
-    "pdockq": 0.35,
-    "mean_plddt": 96.22,
-    "url": "https://alphafold.ebi.ac.uk/files/AF-0000000065978593-model_v1.cif",
-    "coverage": 1.0,
-    "monomer_alternative": "AF-P09382-F1",
-    "confidence": 0.921,
-    "needs_attention": false
-   },
-   "membrane": null,
-   "glycans": {
-    "sites": [],
-    "source": "UniProt CARBOHYD features",
-    "mode": "generic_per_site"
-   },
-   "features": {
-    "transmembrane": [],
-    "topological_domains": [],
-    "signal": [],
-    "lipidation": [],
-    "transit": []
-   },
-   "keywords": [
-    "3D-structure",
-    "Acetylation",
-    "Apoptosis",
-    "Cytoplasm",
-    "Direct protein sequencing",
-    "Extracellular matrix",
-    "Lectin",
-    "Phosphoprotein",
-    "Proteomics identification",
-    "Reference proteome",
-    "Secreted"
-   ]
-  },
-  {
-   "accession": "P09382@extracellular",
+   "accession": "P09382",
    "uniprot": "P09382",
    "entry_name": "LEG1_HUMAN",
    "gene": "LGALS1",
@@ -22457,7 +22655,8 @@
     "source": "UniProt + HPA (Supported)",
     "confidence": 0.8,
     "membrane_mode": null,
-    "n_tm": 0
+    "n_tm": 0,
+    "way_in": "signal peptide"
    },
    "abundance": {
     "ppm": 319.0,
@@ -23517,19 +23716,20 @@
    "localization": {
     "compartment": "er_lumen",
     "region_compartment": "er_lumen",
-    "fraction": 0.5,
+    "fraction": 0.75,
     "distribution": {
-     "er_lumen": 0.5,
-     "elsewhere": 0.5
+     "er_lumen": 0.75,
+     "elsewhere": 0.25
     },
     "source": "UniProt + HPA (Enhanced)",
     "confidence": 0.8,
     "membrane_mode": null,
-    "n_tm": 0
+    "n_tm": 0,
+    "way_in": "signal peptide"
    },
    "abundance": {
     "ppm": 893.0,
-    "ppm_in_compartment": 446.5,
+    "ppm_in_compartment": 669.75,
     "copies_per_cell": null,
     "source": "PaxDb 9606-PLATELET-integrated.txt",
     "method": "relative abundance in compartment; counts from compartment density at scene time",
@@ -24529,7 +24729,7 @@
    ]
   },
   {
-   "accession": "P16615@er_membrane",
+   "accession": "P16615",
    "uniprot": "P16615",
    "entry_name": "AT2A2_HUMAN",
    "gene": "ATP2A2",
@@ -24541,11 +24741,11 @@
    "localization": {
     "compartment": "er_membrane",
     "region_compartment": "er_membrane",
-    "fraction": 0.312,
+    "fraction": 0.625,
     "distribution": {
-     "er_membrane": 0.312,
-     "plasma_membrane": 0.406,
+     "er_membrane": 0.625,
      "nucleus": 0.141,
+     "plasma_membrane": 0.094,
      "elsewhere": 0.141
     },
     "source": "UniProt + HPA (Uncertain)",
@@ -24555,211 +24755,7 @@
    },
    "abundance": {
     "ppm": 391.0,
-    "ppm_in_compartment": 122.188,
-    "copies_per_cell": null,
-    "source": "PaxDb 9606-PLATELET-integrated.txt",
-    "method": "relative abundance in compartment; counts from compartment density at scene time",
-    "confidence": 0.6
-   },
-   "structure": {
-    "candidates": {
-     "pdb": [],
-     "alphafold": "AF-P16615-F1"
-    },
-    "source": "AlphaFold DB",
-    "id": "AF-P16615-F1",
-    "chain": "A",
-    "version": "v6",
-    "model_date": "2025-08-01T00:00:00Z",
-    "tool": "AlphaFold Monomer v2.0 pipeline",
-    "mean_plddt": 85.44,
-    "fraction_plddt_low_or_very_low": 0.085,
-    "coverage": 1.0,
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P16615-F1-model_v6.cif",
-    "retrieved": "2026-12-11T20:07:28Z",
-    "confidence": 0.854,
-    "needs_attention": false
-   },
-   "membrane": {
-    "type": "integral",
-    "orientation": {
-     "source": "computed",
-     "method": "TM-span axes + UniProt topology"
-    }
-   },
-   "glycans": {
-    "sites": [],
-    "source": "UniProt CARBOHYD features",
-    "mode": "generic_per_site"
-   },
-   "features": {
-    "transmembrane": [
-     [
-      49,
-      69,
-      "Helical; Name=1"
-     ],
-     [
-      90,
-      110,
-      "Helical; Name=2"
-     ],
-     [
-      254,
-      273,
-      "Helical; Name=3"
-     ],
-     [
-      296,
-      313,
-      "Helical; Name=4"
-     ],
-     [
-      757,
-      776,
-      "Helical; Name=5"
-     ],
-     [
-      787,
-      807,
-      "Helical; Name=6"
-     ],
-     [
-      828,
-      850,
-      "Helical; Name=7"
-     ],
-     [
-      897,
-      916,
-      "Helical; Name=8"
-     ],
-     [
-      930,
-      948,
-      "Helical; Name=9"
-     ],
-     [
-      964,
-      984,
-      "Helical; Name=10"
-     ]
-    ],
-    "topological_domains": [
-     [
-      1,
-      48,
-      "Cytoplasmic"
-     ],
-     [
-      70,
-      89,
-      "Lumenal"
-     ],
-     [
-      111,
-      253,
-      "Cytoplasmic"
-     ],
-     [
-      274,
-      295,
-      "Lumenal"
-     ],
-     [
-      314,
-      756,
-      "Cytoplasmic"
-     ],
-     [
-      777,
-      786,
-      "Lumenal"
-     ],
-     [
-      808,
-      827,
-      "Cytoplasmic"
-     ],
-     [
-      851,
-      896,
-      "Lumenal"
-     ],
-     [
-      917,
-      929,
-      "Cytoplasmic"
-     ],
-     [
-      949,
-      963,
-      "Lumenal"
-     ],
-     [
-      985,
-      1042,
-      "Cytoplasmic"
-     ]
-    ],
-    "signal": [],
-    "lipidation": [],
-    "transit": []
-   },
-   "keywords": [
-    "3D-structure",
-    "Alternative splicing",
-    "ATP-binding",
-    "Calcium",
-    "Calcium transport",
-    "Disease variant",
-    "Disulfide bond",
-    "Endoplasmic reticulum",
-    "Epilepsy",
-    "Ion transport",
-    "Magnesium",
-    "Membrane",
-    "Metal-binding",
-    "Nitration",
-    "Nucleotide-binding",
-    "Phosphoprotein",
-    "Proteomics identification",
-    "Reference proteome",
-    "Sarcoplasmic reticulum",
-    "Translocase",
-    "Transmembrane",
-    "Transmembrane helix",
-    "Transport"
-   ]
-  },
-  {
-   "accession": "P16615@plasma_membrane",
-   "uniprot": "P16615",
-   "entry_name": "AT2A2_HUMAN",
-   "gene": "ATP2A2",
-   "locus": "",
-   "name": "Sarcoplasmic/endoplasmic reticulum calcium ATPase 2",
-   "kind": "protein",
-   "length": 1042,
-   "mass_da": 114757,
-   "localization": {
-    "compartment": "plasma_membrane",
-    "region_compartment": "plasma_membrane",
-    "fraction": 0.406,
-    "distribution": {
-     "er_membrane": 0.312,
-     "plasma_membrane": 0.406,
-     "nucleus": 0.141,
-     "elsewhere": 0.141
-    },
-    "source": "UniProt + HPA (Uncertain)",
-    "confidence": 0.8,
-    "membrane_mode": "integral",
-    "n_tm": 10
-   },
-   "abundance": {
-    "ppm": 391.0,
-    "ppm_in_compartment": 158.844,
+    "ppm_in_compartment": 244.375,
     "copies_per_cell": null,
     "source": "PaxDb 9606-PLATELET-integrated.txt",
     "method": "relative abundance in compartment; counts from compartment density at scene time",
@@ -25462,8 +25458,7 @@
     "fraction": 0.4,
     "distribution": {
      "er_membrane": 0.4,
-     "er_lumen": 0.4,
-     "cytosol": 0.2
+     "cytosol": 0.6
     },
     "source": "UniProt + HPA (Supported)",
     "confidence": 0.8,
@@ -28018,7 +28013,8 @@
     "source": "UniProt + HPA (Supported)",
     "confidence": 0.8,
     "membrane_mode": null,
-    "n_tm": 0
+    "n_tm": 0,
+    "way_in": "signal peptide"
    },
    "abundance": {
     "ppm": 2161.0,
@@ -29966,23 +29962,24 @@
    "localization": {
     "compartment": "er_lumen",
     "region_compartment": "er_lumen",
-    "fraction": 0.25,
+    "fraction": 0.375,
     "distribution": {
-     "er_lumen": 0.25,
+     "er_lumen": 0.375,
      "cytosol": 0.125,
      "extracellular": 0.125,
      "cortex": 0.125,
-     "elsewhere": 0.25,
+     "elsewhere": 0.125,
      "granule": 0.125
     },
     "source": "UniProt + HPA (Supported)",
     "confidence": 0.8,
     "membrane_mode": null,
-    "n_tm": 0
+    "n_tm": 0,
+    "way_in": "signal peptide"
    },
    "abundance": {
     "ppm": 1788.0,
-    "ppm_in_compartment": 447.0,
+    "ppm_in_compartment": 670.5,
     "copies_per_cell": null,
     "source": "PaxDb 9606-PLATELET-integrated.txt",
     "method": "relative abundance in compartment; counts from compartment density at scene time",
@@ -30290,7 +30287,8 @@
     "source": "UniProt + HPA (Uncertain)",
     "confidence": 0.8,
     "membrane_mode": null,
-    "n_tm": 0
+    "n_tm": 0,
+    "way_in": "signal peptide"
    },
    "abundance": {
     "ppm": 346.0,
@@ -31274,7 +31272,8 @@
     "source": "UniProt + HPA (Enhanced)",
     "confidence": 0.8,
     "membrane_mode": null,
-    "n_tm": 0
+    "n_tm": 0,
+    "way_in": "signal peptide"
    },
    "abundance": {
     "ppm": 1526.0,
@@ -31672,7 +31671,7 @@
    ]
   },
   {
-   "accession": "P30626",
+   "accession": "P30626@cytosol",
    "uniprot": "P30626",
    "entry_name": "SORCN_HUMAN",
    "gene": "SRI",
@@ -31684,9 +31683,10 @@
    "localization": {
     "compartment": "cytosol",
     "region_compartment": "cytosol",
-    "fraction": 0.75,
+    "fraction": 0.5,
     "distribution": {
-     "cytosol": 0.75,
+     "cytosol": 0.5,
+     "er_membrane": 0.25,
      "nucleus": 0.25
     },
     "source": "UniProt + HPA (Approved)",
@@ -31696,7 +31696,7 @@
    },
    "abundance": {
     "ppm": 248.0,
-    "ppm_in_compartment": 186.0,
+    "ppm_in_compartment": 124.0,
     "copies_per_cell": null,
     "source": "PaxDb 9606-PLATELET-integrated.txt",
     "method": "relative abundance in compartment; counts from compartment density at scene time",
@@ -31717,6 +31717,81 @@
     "monomer_alternative": "AF-P30626-F1"
    },
    "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Alternative splicing",
+    "Calcium",
+    "Cytoplasm",
+    "Direct protein sequencing",
+    "Membrane",
+    "Metal-binding",
+    "Proteomics identification",
+    "Reference proteome",
+    "Repeat",
+    "Sarcoplasmic reticulum"
+   ]
+  },
+  {
+   "accession": "P30626@er_membrane",
+   "uniprot": "P30626",
+   "entry_name": "SORCN_HUMAN",
+   "gene": "SRI",
+   "locus": "",
+   "name": "Sorcin",
+   "kind": "protein",
+   "length": 198,
+   "mass_da": 21676,
+   "localization": {
+    "compartment": "er_membrane",
+    "region_compartment": "er_membrane",
+    "fraction": 0.25,
+    "distribution": {
+     "cytosol": 0.5,
+     "er_membrane": 0.25,
+     "nucleus": 0.25
+    },
+    "source": "UniProt + HPA (Approved)",
+    "confidence": 0.8,
+    "membrane_mode": "peripheral",
+    "n_tm": 0
+   },
+   "abundance": {
+    "ppm": 248.0,
+    "ppm_in_compartment": 62.0,
+    "copies_per_cell": null,
+    "source": "PaxDb 9606-PLATELET-integrated.txt",
+    "method": "relative abundance in compartment; counts from compartment density at scene time",
+    "confidence": 0.6
+   },
+   "structure": {
+    "source": "PDB",
+    "id": "4USL",
+    "chain": "*",
+    "assembly": 1,
+    "oligomer": 2,
+    "resolution_A": 1.65,
+    "coverage": 1,
+    "url": "https://files.rcsb.org/download/4USL-assembly1.cif.gz",
+    "state_source": "UniProt",
+    "confidence": 0.9,
+    "needs_attention": false,
+    "monomer_alternative": "AF-P30626-F1"
+   },
+   "membrane": {
+    "type": "peripheral"
+   },
    "glycans": {
     "sites": [],
     "source": "UniProt CARBOHYD features",
@@ -34776,93 +34851,6 @@
     "Reference proteome",
     "Transit peptide",
     "Tricarboxylic acid cycle"
-   ]
-  },
-  {
-   "accession": "P41240",
-   "uniprot": "P41240",
-   "entry_name": "CSK_HUMAN",
-   "gene": "CSK",
-   "locus": "",
-   "name": "Tyrosine-protein kinase CSK",
-   "kind": "protein",
-   "length": 450,
-   "mass_da": 50704,
-   "localization": {
-    "compartment": "cytosol",
-    "region_compartment": "cytosol",
-    "fraction": 0.5,
-    "distribution": {
-     "cytosol": 0.5,
-     "plasma_membrane": 0.25,
-     "elsewhere": 0.25
-    },
-    "source": "UniProt + HPA (Enhanced)",
-    "confidence": 0.8,
-    "membrane_mode": null,
-    "n_tm": 0
-   },
-   "abundance": {
-    "ppm": 203.0,
-    "ppm_in_compartment": 101.5,
-    "copies_per_cell": null,
-    "source": "PaxDb 9606-PLATELET-integrated.txt",
-    "method": "relative abundance in compartment; counts from compartment density at scene time",
-    "confidence": 0.6
-   },
-   "structure": {
-    "candidates": {
-     "pdb": [],
-     "alphafold": "AF-P41240-F1"
-    },
-    "source": "AlphaFold DB",
-    "id": "AF-P41240-F1",
-    "chain": "A",
-    "version": "v6",
-    "model_date": "2025-08-01T00:00:00Z",
-    "tool": "AlphaFold Monomer v2.0 pipeline",
-    "mean_plddt": 91.19,
-    "fraction_plddt_low_or_very_low": 0.049,
-    "coverage": 1.0,
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P41240-F1-model_v6.cif",
-    "retrieved": "2026-12-11T17:59:25Z",
-    "confidence": 0.912,
-    "needs_attention": false
-   },
-   "membrane": null,
-   "glycans": {
-    "sites": [],
-    "source": "UniProt CARBOHYD features",
-    "mode": "generic_per_site"
-   },
-   "features": {
-    "transmembrane": [],
-    "topological_domains": [],
-    "signal": [],
-    "lipidation": [],
-    "transit": []
-   },
-   "keywords": [
-    "3D-structure",
-    "Acetylation",
-    "Adaptive immunity",
-    "ATP-binding",
-    "Cell membrane",
-    "Cytoplasm",
-    "Immunity",
-    "Kinase",
-    "Magnesium",
-    "Manganese",
-    "Membrane",
-    "Metal-binding",
-    "Nucleotide-binding",
-    "Phosphoprotein",
-    "Proteomics identification",
-    "Reference proteome",
-    "SH2 domain",
-    "SH3 domain",
-    "Transferase",
-    "Tyrosine-protein kinase"
    ]
   },
   {
@@ -38084,7 +38072,8 @@
     "source": "UniProt + HPA (Supported)",
     "confidence": 0.8,
     "membrane_mode": null,
-    "n_tm": 0
+    "n_tm": 0,
+    "way_in": "signal peptide"
    },
    "abundance": {
     "ppm": 96.8,
@@ -39378,6 +39367,122 @@
    ]
   },
   {
+   "accession": "P53801",
+   "uniprot": "P53801",
+   "entry_name": "PTTG_HUMAN",
+   "gene": "PTTG1IP",
+   "locus": "",
+   "name": "Pituitary tumor-transforming gene 1 protein-interacting protein",
+   "kind": "protein",
+   "length": 180,
+   "mass_da": 20324,
+   "localization": {
+    "compartment": "plasma_membrane",
+    "region_compartment": "plasma_membrane",
+    "fraction": 0.25,
+    "distribution": {
+     "plasma_membrane": 0.25,
+     "cytosol": 0.25,
+     "nucleus": 0.5
+    },
+    "source": "UniProt + HPA (Supported)",
+    "confidence": 0.8,
+    "membrane_mode": "integral",
+    "n_tm": 1
+   },
+   "abundance": {
+    "ppm": 276.0,
+    "ppm_in_compartment": 69.0,
+    "copies_per_cell": null,
+    "source": "PaxDb 9606-PLATELET-integrated.txt",
+    "method": "relative abundance in compartment; counts from compartment density at scene time",
+    "confidence": 0.6
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-P53801-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-P53801-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 77.25,
+    "fraction_plddt_low_or_very_low": 0.356,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P53801-F1-model_v6.cif",
+    "retrieved": "2026-12-25T21:29:48Z",
+    "confidence": 0.772,
+    "needs_attention": false
+   },
+   "membrane": {
+    "type": "integral",
+    "orientation": {
+     "source": "computed",
+     "method": "TM-span axes + UniProt topology"
+    }
+   },
+   "glycans": {
+    "sites": [
+     {
+      "position": 45,
+      "type": "N-linked (GlcNAc...) asparagine"
+     },
+     {
+      "position": 54,
+      "type": "N-linked (GlcNAc...) asparagine"
+     }
+    ],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [
+     [
+      97,
+      117,
+      "Helical"
+     ]
+    ],
+    "topological_domains": [
+     [
+      33,
+      96,
+      "Extracellular"
+     ],
+     [
+      118,
+      180,
+      "Cytoplasmic"
+     ]
+    ],
+    "signal": [
+     [
+      1,
+      32,
+      ""
+     ]
+    ],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "Coiled coil",
+    "Cytoplasm",
+    "Glycoprotein",
+    "Membrane",
+    "Nucleus",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Reference proteome",
+    "Signal",
+    "Transmembrane",
+    "Transmembrane helix"
+   ]
+  },
+  {
    "accession": "P54577",
    "uniprot": "P54577",
    "entry_name": "SYYC_HUMAN",
@@ -39714,11 +39819,10 @@
    "localization": {
     "compartment": "cytosol",
     "region_compartment": "cytosol",
-    "fraction": 0.375,
+    "fraction": 0.45,
     "distribution": {
-     "cytosol": 0.375,
-     "er_lumen": 0.125,
-     "nucleus": 0.25,
+     "cytosol": 0.45,
+     "nucleus": 0.3,
      "elsewhere": 0.25
     },
     "source": "UniProt + HPA (Supported)",
@@ -39728,7 +39832,7 @@
    },
    "abundance": {
     "ppm": 703.0,
-    "ppm_in_compartment": 263.625,
+    "ppm_in_compartment": 316.35,
     "copies_per_cell": null,
     "source": "PaxDb 9606-PLATELET-integrated.txt",
     "method": "relative abundance in compartment; counts from compartment density at scene time",
@@ -39803,20 +39907,20 @@
    "localization": {
     "compartment": "er_lumen",
     "region_compartment": "er_lumen",
-    "fraction": 0.5,
+    "fraction": 0.75,
     "distribution": {
      "extracellular": 0.25,
-     "er_lumen": 0.5,
-     "elsewhere": 0.25
+     "er_lumen": 0.75
     },
     "source": "UniProt + HPA (Supported)",
     "confidence": 0.8,
     "membrane_mode": null,
-    "n_tm": 0
+    "n_tm": 0,
+    "way_in": "signal peptide"
    },
    "abundance": {
     "ppm": 615.0,
-    "ppm_in_compartment": 307.5,
+    "ppm_in_compartment": 461.25,
     "copies_per_cell": null,
     "source": "PaxDb 9606-PLATELET-integrated.txt",
     "method": "relative abundance in compartment; counts from compartment density at scene time",
@@ -40202,6 +40306,98 @@
     "Proteomics identification",
     "Reference proteome",
     "Ubl conjugation"
+   ]
+  },
+  {
+   "accession": "P56202",
+   "uniprot": "P56202",
+   "entry_name": "CATW_HUMAN",
+   "gene": "CTSW",
+   "locus": "",
+   "name": "Cathepsin W",
+   "kind": "protein",
+   "length": 376,
+   "mass_da": 42120,
+   "localization": {
+    "compartment": "er_lumen",
+    "region_compartment": "er_lumen",
+    "fraction": 1.0,
+    "distribution": {
+     "er_lumen": 1.0
+    },
+    "source": "UniProt",
+    "confidence": 0.7,
+    "membrane_mode": null,
+    "n_tm": 0,
+    "way_in": "signal peptide"
+   },
+   "abundance": {
+    "ppm": 39.8,
+    "ppm_in_compartment": 39.8,
+    "copies_per_cell": null,
+    "source": "PaxDb 9606-PLATELET-integrated.txt",
+    "method": "relative abundance in compartment; counts from compartment density at scene time",
+    "confidence": 0.6
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-P56202-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-P56202-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 83.56,
+    "fraction_plddt_low_or_very_low": 0.212,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P56202-F1-model_v6.cif",
+    "retrieved": "2026-12-11T18:00:29Z",
+    "confidence": 0.836,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [
+     {
+      "position": 50,
+      "type": "N-linked (GlcNAc...) asparagine"
+     },
+     {
+      "position": 205,
+      "type": "N-linked (GlcNAc...) asparagine"
+     }
+    ],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [
+     [
+      1,
+      21,
+      ""
+     ]
+    ],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "Direct protein sequencing",
+    "Disulfide bond",
+    "Endoplasmic reticulum",
+    "Glycoprotein",
+    "Hydrolase",
+    "Protease",
+    "Proteomics identification",
+    "Reference proteome",
+    "Signal",
+    "Thiol protease",
+    "Zymogen"
    ]
   },
   {
@@ -42366,7 +42562,7 @@
    ]
   },
   {
-   "accession": "P62820@cytosol",
+   "accession": "P62820",
    "uniprot": "P62820",
    "entry_name": "RAB1A_HUMAN",
    "gene": "RAB1A",
@@ -42378,12 +42574,11 @@
    "localization": {
     "compartment": "cytosol",
     "region_compartment": "cytosol",
-    "fraction": 0.333,
+    "fraction": 0.6,
     "distribution": {
      "golgi": 0.133,
-     "er_lumen": 0.267,
      "elsewhere": 0.267,
-     "cytosol": 0.333
+     "cytosol": 0.6
     },
     "source": "UniProt + HPA (Supported)",
     "confidence": 0.8,
@@ -42392,129 +42587,7 @@
    },
    "abundance": {
     "ppm": 606.0,
-    "ppm_in_compartment": 202.0,
-    "copies_per_cell": null,
-    "source": "PaxDb 9606-PLATELET-integrated.txt",
-    "method": "relative abundance in compartment; counts from compartment density at scene time",
-    "confidence": 0.6
-   },
-   "structure": {
-    "candidates": {
-     "pdb": [],
-     "alphafold": "AF-P62820-F1"
-    },
-    "source": "AlphaFold DB",
-    "id": "AF-P62820-F1",
-    "chain": "A",
-    "version": "v6",
-    "model_date": "2025-08-01T00:00:00Z",
-    "tool": "AlphaFold Monomer v2.0 pipeline",
-    "mean_plddt": 84.69,
-    "fraction_plddt_low_or_very_low": 0.195,
-    "coverage": 1.0,
-    "url": "https://alphafold.ebi.ac.uk/files/AF-P62820-F1-model_v6.cif",
-    "retrieved": "2026-12-11T18:01:05Z",
-    "confidence": 0.847,
-    "needs_attention": false
-   },
-   "membrane": null,
-   "glycans": {
-    "sites": [
-     {
-      "position": 72,
-      "type": "(Microbial infection) N-beta-linked (GlcNAc) arginine"
-     },
-     {
-      "position": 74,
-      "type": "(Microbial infection) N-beta-linked (GlcNAc) arginine"
-     },
-     {
-      "position": 82,
-      "type": "(Microbial infection) N-beta-linked (GlcNAc) arginine"
-     },
-     {
-      "position": 111,
-      "type": "(Microbial infection) N-beta-linked (GlcNAc) arginine"
-     }
-    ],
-    "source": "UniProt CARBOHYD features",
-    "mode": "generic_per_site"
-   },
-   "features": {
-    "transmembrane": [],
-    "topological_domains": [],
-    "signal": [],
-    "lipidation": [
-     [
-      204,
-      204,
-      "S-geranylgeranyl cysteine"
-     ],
-     [
-      205,
-      205,
-      "S-geranylgeranyl cysteine"
-     ]
-    ],
-    "transit": []
-   },
-   "keywords": [
-    "3D-structure",
-    "Acetylation",
-    "Alternative splicing",
-    "Autophagy",
-    "Cytoplasm",
-    "Direct protein sequencing",
-    "Endoplasmic reticulum",
-    "Endosome",
-    "ER-Golgi transport",
-    "Glycoprotein",
-    "Golgi apparatus",
-    "GTP-binding",
-    "Hydrolase",
-    "Isopeptide bond",
-    "Lipoprotein",
-    "Magnesium",
-    "Membrane",
-    "Metal-binding",
-    "Nucleotide-binding",
-    "Phosphoprotein",
-    "Prenylation",
-    "Protein transport",
-    "Proteomics identification",
-    "Reference proteome",
-    "Transport",
-    "Ubl conjugation"
-   ]
-  },
-  {
-   "accession": "P62820@er_lumen",
-   "uniprot": "P62820",
-   "entry_name": "RAB1A_HUMAN",
-   "gene": "RAB1A",
-   "locus": "",
-   "name": "Ras-related protein Rab-1A",
-   "kind": "protein",
-   "length": 205,
-   "mass_da": 22678,
-   "localization": {
-    "compartment": "er_lumen",
-    "region_compartment": "er_lumen",
-    "fraction": 0.267,
-    "distribution": {
-     "golgi": 0.133,
-     "er_lumen": 0.267,
-     "elsewhere": 0.267,
-     "cytosol": 0.333
-    },
-    "source": "UniProt + HPA (Supported)",
-    "confidence": 0.8,
-    "membrane_mode": null,
-    "n_tm": 0
-   },
-   "abundance": {
-    "ppm": 606.0,
-    "ppm_in_compartment": 161.6,
+    "ppm_in_compartment": 363.6,
     "copies_per_cell": null,
     "source": "PaxDb 9606-PLATELET-integrated.txt",
     "method": "relative abundance in compartment; counts from compartment density at scene time",
@@ -43321,7 +43394,7 @@
    ]
   },
   {
-   "accession": "P62942",
+   "accession": "P62942@cytosol",
    "uniprot": "P62942",
    "entry_name": "FKB1A_HUMAN",
    "gene": "FKBP1A",
@@ -43333,9 +43406,10 @@
    "localization": {
     "compartment": "cytosol",
     "region_compartment": "cytosol",
-    "fraction": 0.556,
+    "fraction": 0.333,
     "distribution": {
-     "cytosol": 0.556,
+     "cytosol": 0.333,
+     "er_membrane": 0.222,
      "golgi": 0.222,
      "elsewhere": 0.222
     },
@@ -43346,7 +43420,7 @@
    },
    "abundance": {
     "ppm": 708.0,
-    "ppm_in_compartment": 393.333,
+    "ppm_in_compartment": 236.0,
     "copies_per_cell": null,
     "source": "PaxDb 9606-PLATELET-integrated.txt",
     "method": "relative abundance in compartment; counts from compartment density at scene time",
@@ -43372,6 +43446,86 @@
     "needs_attention": false
    },
    "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Acetylation",
+    "Cytoplasm",
+    "Direct protein sequencing",
+    "Isomerase",
+    "Membrane",
+    "Proteomics identification",
+    "Reference proteome",
+    "Rotamase",
+    "Sarcoplasmic reticulum"
+   ]
+  },
+  {
+   "accession": "P62942@er_membrane",
+   "uniprot": "P62942",
+   "entry_name": "FKB1A_HUMAN",
+   "gene": "FKBP1A",
+   "locus": "",
+   "name": "Peptidyl-prolyl cis-trans isomerase FKBP1A",
+   "kind": "protein",
+   "length": 108,
+   "mass_da": 11951,
+   "localization": {
+    "compartment": "er_membrane",
+    "region_compartment": "er_membrane",
+    "fraction": 0.222,
+    "distribution": {
+     "cytosol": 0.333,
+     "er_membrane": 0.222,
+     "golgi": 0.222,
+     "elsewhere": 0.222
+    },
+    "source": "UniProt + HPA (Approved)",
+    "confidence": 0.8,
+    "membrane_mode": "peripheral",
+    "n_tm": 0
+   },
+   "abundance": {
+    "ppm": 708.0,
+    "ppm_in_compartment": 157.333,
+    "copies_per_cell": null,
+    "source": "PaxDb 9606-PLATELET-integrated.txt",
+    "method": "relative abundance in compartment; counts from compartment density at scene time",
+    "confidence": 0.6
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-P62942-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-P62942-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 96.25,
+    "fraction_plddt_low_or_very_low": 0,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P62942-F1-model_v6.cif",
+    "retrieved": "2026-12-11T18:01:10Z",
+    "confidence": 0.963,
+    "needs_attention": false
+   },
+   "membrane": {
+    "type": "peripheral"
+   },
    "glycans": {
     "sites": [],
     "source": "UniProt CARBOHYD features",
@@ -44256,12 +44410,11 @@
    "localization": {
     "compartment": "cytosol",
     "region_compartment": "cytosol",
-    "fraction": 0.364,
+    "fraction": 0.409,
     "distribution": {
-     "cytosol": 0.364,
-     "nucleus": 0.364,
-     "plasma_membrane": 0.182,
-     "er_lumen": 0.091
+     "cytosol": 0.409,
+     "nucleus": 0.409,
+     "plasma_membrane": 0.182
     },
     "source": "UniProt + HPA (Supported)",
     "confidence": 0.8,
@@ -44270,7 +44423,7 @@
    },
    "abundance": {
     "ppm": 392.0,
-    "ppm_in_compartment": 142.545,
+    "ppm_in_compartment": 160.364,
     "copies_per_cell": null,
     "source": "PaxDb 9606-PLATELET-integrated.txt",
     "method": "relative abundance in compartment; counts from compartment density at scene time",
@@ -44797,6 +44950,104 @@
     "Reference proteome",
     "Secreted",
     "Signal"
+   ]
+  },
+  {
+   "accession": "P80188",
+   "uniprot": "P80188",
+   "entry_name": "NGAL_HUMAN",
+   "gene": "LCN2",
+   "locus": "",
+   "name": "Neutrophil gelatinase-associated lipocalin",
+   "kind": "protein",
+   "length": 198,
+   "mass_da": 22588,
+   "localization": {
+    "compartment": "er_lumen",
+    "region_compartment": "er_lumen",
+    "fraction": 0.25,
+    "distribution": {
+     "extracellular": 0.25,
+     "granule": 0.25,
+     "elsewhere": 0.25,
+     "er_lumen": 0.25
+    },
+    "source": "UniProt + HPA (Supported)",
+    "confidence": 0.8,
+    "membrane_mode": null,
+    "n_tm": 0,
+    "way_in": "signal peptide"
+   },
+   "abundance": {
+    "ppm": 95.2,
+    "ppm_in_compartment": 23.8,
+    "copies_per_cell": null,
+    "source": "PaxDb 9606-PLATELET-integrated.txt",
+    "method": "relative abundance in compartment; counts from compartment density at scene time",
+    "confidence": 0.6
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-P80188-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-P80188-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 91.25,
+    "fraction_plddt_low_or_very_low": 0.126,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-P80188-F1-model_v6.cif",
+    "retrieved": "2026-12-23T14:54:43Z",
+    "confidence": 0.912,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [
+     {
+      "position": 85,
+      "type": "N-linked (GlcNAc...) asparagine"
+     }
+    ],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [
+     [
+      1,
+      20,
+      ""
+     ]
+    ],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Alternative splicing",
+    "Apoptosis",
+    "Cytoplasmic vesicle",
+    "Direct protein sequencing",
+    "Disulfide bond",
+    "Glycoprotein",
+    "Immunity",
+    "Innate immunity",
+    "Ion transport",
+    "Iron",
+    "Iron transport",
+    "Proteomics identification",
+    "Pyrrolidone carboxylic acid",
+    "Reference proteome",
+    "Secreted",
+    "Signal",
+    "Transport"
    ]
   },
   {
@@ -45937,7 +46188,7 @@
    ]
   },
   {
-   "accession": "Q00765@er_membrane",
+   "accession": "Q00765",
    "uniprot": "Q00765",
    "entry_name": "REEP5_HUMAN",
    "gene": "REEP5",
@@ -45949,10 +46200,9 @@
    "localization": {
     "compartment": "er_membrane",
     "region_compartment": "er_membrane",
-    "fraction": 0.667,
+    "fraction": 1.0,
     "distribution": {
-     "er_membrane": 0.667,
-     "plasma_membrane": 0.333
+     "er_membrane": 1.0
     },
     "source": "UniProt + HPA (Supported)",
     "confidence": 0.8,
@@ -45961,134 +46211,7 @@
    },
    "abundance": {
     "ppm": 230.0,
-    "ppm_in_compartment": 153.333,
-    "copies_per_cell": null,
-    "source": "PaxDb 9606-PLATELET-integrated.txt",
-    "method": "relative abundance in compartment; counts from compartment density at scene time",
-    "confidence": 0.6
-   },
-   "structure": {
-    "candidates": {
-     "pdb": [],
-     "alphafold": "AF-Q00765-F1"
-    },
-    "source": "AlphaFold DB",
-    "id": "AF-Q00765-F1",
-    "chain": "A",
-    "version": "v6",
-    "model_date": "2025-08-01T00:00:00Z",
-    "tool": "AlphaFold Monomer v2.0 pipeline",
-    "mean_plddt": 78.88,
-    "fraction_plddt_low_or_very_low": 0.195,
-    "coverage": 1.0,
-    "url": "https://alphafold.ebi.ac.uk/files/AF-Q00765-F1-model_v6.cif",
-    "retrieved": "2026-12-11T18:01:37Z",
-    "confidence": 0.789,
-    "needs_attention": false
-   },
-   "membrane": {
-    "type": "integral",
-    "orientation": {
-     "source": "computed",
-     "method": "TM-span axes + UniProt topology"
-    }
-   },
-   "glycans": {
-    "sites": [],
-    "source": "UniProt CARBOHYD features",
-    "mode": "generic_per_site"
-   },
-   "features": {
-    "transmembrane": [
-     [
-      35,
-      51,
-      "Helical"
-     ],
-     [
-      54,
-      74,
-      "Helical"
-     ],
-     [
-      85,
-      103,
-      "Helical"
-     ],
-     [
-      106,
-      123,
-      "Helical"
-     ]
-    ],
-    "topological_domains": [
-     [
-      1,
-      34,
-      "Cytoplasmic"
-     ],
-     [
-      52,
-      53,
-      "Lumenal"
-     ],
-     [
-      75,
-      84,
-      "Cytoplasmic"
-     ],
-     [
-      104,
-      105,
-      "Lumenal"
-     ],
-     [
-      124,
-      189,
-      "Cytoplasmic"
-     ]
-    ],
-    "signal": [],
-    "lipidation": [],
-    "transit": []
-   },
-   "keywords": [
-    "Alternative splicing",
-    "Endoplasmic reticulum",
-    "Membrane",
-    "Proteomics identification",
-    "Reference proteome",
-    "Sarcoplasmic reticulum",
-    "Transmembrane",
-    "Transmembrane helix"
-   ]
-  },
-  {
-   "accession": "Q00765@plasma_membrane",
-   "uniprot": "Q00765",
-   "entry_name": "REEP5_HUMAN",
-   "gene": "REEP5",
-   "locus": "",
-   "name": "Receptor expression-enhancing protein 5",
-   "kind": "protein",
-   "length": 189,
-   "mass_da": 21493,
-   "localization": {
-    "compartment": "plasma_membrane",
-    "region_compartment": "plasma_membrane",
-    "fraction": 0.333,
-    "distribution": {
-     "er_membrane": 0.667,
-     "plasma_membrane": 0.333
-    },
-    "source": "UniProt + HPA (Supported)",
-    "confidence": 0.8,
-    "membrane_mode": "integral",
-    "n_tm": 4
-   },
-   "abundance": {
-    "ppm": 230.0,
-    "ppm_in_compartment": 76.667,
+    "ppm_in_compartment": 230.0,
     "copies_per_cell": null,
     "source": "PaxDb 9606-PLATELET-integrated.txt",
     "method": "relative abundance in compartment; counts from compartment density at scene time",
@@ -47570,8 +47693,7 @@
     "fraction": 0.69,
     "distribution": {
      "er_membrane": 0.69,
-     "cytosol": 0.207,
-     "er_lumen": 0.103
+     "cytosol": 0.31
     },
     "source": "UniProt + HPA (Uncertain)",
     "confidence": 0.8,
@@ -50049,7 +50171,8 @@
     "source": "UniProt + HPA (Supported)",
     "confidence": 0.8,
     "membrane_mode": null,
-    "n_tm": 0
+    "n_tm": 0,
+    "way_in": "signal peptide"
    },
    "abundance": {
     "ppm": 347.0,
@@ -50313,7 +50436,8 @@
     "source": "UniProt + HPA (Approved)",
     "confidence": 0.8,
     "membrane_mode": null,
-    "n_tm": 0
+    "n_tm": 0,
+    "way_in": "signal peptide"
    },
    "abundance": {
     "ppm": 68.3,
@@ -50838,9 +50962,8 @@
     "fraction": 0.2,
     "distribution": {
      "plasma_membrane": 0.2,
-     "er_membrane": 0.4,
-     "cytosol": 0.2,
-     "elsewhere": 0.2
+     "er_membrane": 0.6,
+     "cytosol": 0.2
     },
     "source": "UniProt + HPA (Enhanced)",
     "confidence": 0.8,
@@ -50958,12 +51081,11 @@
    "localization": {
     "compartment": "er_membrane",
     "region_compartment": "er_membrane",
-    "fraction": 0.4,
+    "fraction": 0.6,
     "distribution": {
      "plasma_membrane": 0.2,
-     "er_membrane": 0.4,
-     "cytosol": 0.2,
-     "elsewhere": 0.2
+     "er_membrane": 0.6,
+     "cytosol": 0.2
     },
     "source": "UniProt + HPA (Enhanced)",
     "confidence": 0.8,
@@ -50972,7 +51094,7 @@
    },
    "abundance": {
     "ppm": 287.0,
-    "ppm_in_compartment": 114.8,
+    "ppm_in_compartment": 172.2,
     "copies_per_cell": null,
     "source": "PaxDb 9606-PLATELET-integrated.txt",
     "method": "relative abundance in compartment; counts from compartment density at scene time",
@@ -51090,9 +51212,8 @@
     "fraction": 0.2,
     "distribution": {
      "plasma_membrane": 0.2,
-     "er_membrane": 0.4,
-     "cytosol": 0.2,
-     "elsewhere": 0.2
+     "er_membrane": 0.6,
+     "cytosol": 0.2
     },
     "source": "UniProt + HPA (Enhanced)",
     "confidence": 0.8,
@@ -51733,12 +51854,11 @@
    "localization": {
     "compartment": "cortex",
     "region_compartment": "cortex",
-    "fraction": 0.581,
+    "fraction": 0.633,
     "distribution": {
-     "cytosol": 0.129,
-     "cortex": 0.581,
+     "cytosol": 0.141,
+     "cortex": 0.633,
      "plasma_membrane": 0.129,
-     "er_lumen": 0.065,
      "elsewhere": 0.065,
      "golgi": 0.032
     },
@@ -51749,7 +51869,7 @@
    },
    "abundance": {
     "ppm": 832.0,
-    "ppm_in_compartment": 483.097,
+    "ppm_in_compartment": 527.015,
     "copies_per_cell": null,
     "source": "PaxDb 9606-PLATELET-integrated.txt",
     "method": "relative abundance in compartment; counts from compartment density at scene time",
@@ -52086,7 +52206,8 @@
     "source": "UniProt + HPA (Approved)",
     "confidence": 0.8,
     "membrane_mode": null,
-    "n_tm": 0
+    "n_tm": 0,
+    "way_in": "signal peptide"
    },
    "abundance": {
     "ppm": 421.0,
@@ -52680,7 +52801,8 @@
     "source": "UniProt + HPA (Supported)",
     "confidence": 0.8,
     "membrane_mode": null,
-    "n_tm": 0
+    "n_tm": 0,
+    "way_in": "signal peptide"
    },
    "abundance": {
     "ppm": 134.0,
@@ -53304,7 +53426,8 @@
     "source": "UniProt + HPA (Supported)",
     "confidence": 0.8,
     "membrane_mode": null,
-    "n_tm": 0
+    "n_tm": 0,
+    "way_in": "signal peptide"
    },
    "abundance": {
     "ppm": 813.0,
@@ -56075,86 +56198,6 @@
    ]
   },
   {
-   "accession": "Q27J81",
-   "uniprot": "Q27J81",
-   "entry_name": "INF2_HUMAN",
-   "gene": "INF2",
-   "locus": "",
-   "name": "Inverted formin-2",
-   "kind": "protein",
-   "length": 1249,
-   "mass_da": 135624,
-   "localization": {
-    "compartment": "er_lumen",
-    "region_compartment": "er_lumen",
-    "fraction": 0.4,
-    "distribution": {
-     "nucleus": 0.6,
-     "er_lumen": 0.4
-    },
-    "source": "UniProt + HPA (Approved)",
-    "confidence": 0.8,
-    "membrane_mode": null,
-    "n_tm": 0
-   },
-   "abundance": {
-    "ppm": 335.0,
-    "ppm_in_compartment": 134.0,
-    "copies_per_cell": null,
-    "source": "PaxDb 9606-PLATELET-integrated.txt",
-    "method": "relative abundance in compartment; counts from compartment density at scene time",
-    "confidence": 0.6
-   },
-   "structure": {
-    "candidates": {
-     "pdb": [],
-     "alphafold": "AF-Q27J81-F1"
-    },
-    "source": "AlphaFold DB",
-    "id": "AF-Q27J81-F1",
-    "chain": "A",
-    "version": "v6",
-    "model_date": "2025-08-01T00:00:00Z",
-    "tool": "AlphaFold Monomer v2.0 pipeline",
-    "mean_plddt": 66.25,
-    "fraction_plddt_low_or_very_low": 0.463,
-    "coverage": 1.0,
-    "url": "https://alphafold.ebi.ac.uk/files/AF-Q27J81-F1-model_v6.cif",
-    "retrieved": "2026-12-23T00:47:15Z",
-    "confidence": 0.662,
-    "needs_attention": false
-   },
-   "membrane": null,
-   "glycans": {
-    "sites": [],
-    "source": "UniProt CARBOHYD features",
-    "mode": "generic_per_site"
-   },
-   "features": {
-    "transmembrane": [],
-    "topological_domains": [],
-    "signal": [],
-    "lipidation": [],
-    "transit": []
-   },
-   "keywords": [
-    "3D-structure",
-    "Acetylation",
-    "Actin-binding",
-    "Alternative splicing",
-    "Charcot-Marie-Tooth disease",
-    "Coiled coil",
-    "Cytoplasm",
-    "Direct protein sequencing",
-    "Disease variant",
-    "Neurodegeneration",
-    "Neuropathy",
-    "Phosphoprotein",
-    "Proteomics identification",
-    "Reference proteome"
-   ]
-  },
-  {
    "accession": "Q3ZCQ8",
    "uniprot": "Q3ZCQ8",
    "entry_name": "TIM50_HUMAN",
@@ -58276,137 +58319,6 @@
    ]
   },
   {
-   "accession": "Q6P1A2",
-   "uniprot": "Q6P1A2",
-   "entry_name": "MBOA5_HUMAN",
-   "gene": "LPCAT3",
-   "locus": "",
-   "name": "Lysophospholipid acyltransferase 5",
-   "kind": "protein",
-   "length": 487,
-   "mass_da": 56035,
-   "localization": {
-    "compartment": "er_membrane",
-    "region_compartment": "er_membrane",
-    "fraction": 1.0,
-    "distribution": {
-     "er_membrane": 1.0
-    },
-    "source": "UniProt",
-    "confidence": 0.7,
-    "membrane_mode": "integral",
-    "n_tm": 9
-   },
-   "abundance": {
-    "ppm": 49.9,
-    "ppm_in_compartment": 49.9,
-    "copies_per_cell": null,
-    "source": "PaxDb 9606-PLATELET-integrated.txt",
-    "method": "relative abundance in compartment; counts from compartment density at scene time",
-    "confidence": 0.6
-   },
-   "structure": {
-    "candidates": {
-     "pdb": [],
-     "alphafold": "AF-Q6P1A2-F1"
-    },
-    "source": "AlphaFold DB",
-    "id": "AF-Q6P1A2-F1",
-    "chain": "A",
-    "version": "v6",
-    "model_date": "2025-08-01T00:00:00Z",
-    "tool": "AlphaFold Monomer v2.0 pipeline",
-    "mean_plddt": 92.06,
-    "fraction_plddt_low_or_very_low": 0.07,
-    "coverage": 1.0,
-    "url": "https://alphafold.ebi.ac.uk/files/AF-Q6P1A2-F1-model_v6.cif",
-    "retrieved": "2026-12-23T00:47:25Z",
-    "confidence": 0.921,
-    "needs_attention": false
-   },
-   "membrane": {
-    "type": "integral",
-    "orientation": {
-     "source": "computed",
-     "method": "TM-span axes + UniProt topology"
-    }
-   },
-   "glycans": {
-    "sites": [],
-    "source": "UniProt CARBOHYD features",
-    "mode": "generic_per_site"
-   },
-   "features": {
-    "transmembrane": [
-     [
-      44,
-      64,
-      "Helical"
-     ],
-     [
-      84,
-      104,
-      "Helical"
-     ],
-     [
-      111,
-      131,
-      "Helical"
-     ],
-     [
-      180,
-      200,
-      "Helical"
-     ],
-     [
-      227,
-      247,
-      "Helical"
-     ],
-     [
-      285,
-      305,
-      "Helical"
-     ],
-     [
-      364,
-      384,
-      "Helical"
-     ],
-     [
-      422,
-      442,
-      "Helical"
-     ],
-     [
-      453,
-      473,
-      "Helical"
-     ]
-    ],
-    "topological_domains": [],
-    "signal": [],
-    "lipidation": [],
-    "transit": []
-   },
-   "keywords": [
-    "Acetylation",
-    "Acyltransferase",
-    "Alternative splicing",
-    "Endoplasmic reticulum",
-    "Lipid biosynthesis",
-    "Lipid metabolism",
-    "Membrane",
-    "Phospholipid biosynthesis",
-    "Phospholipid metabolism",
-    "Proteomics identification",
-    "Reference proteome",
-    "Transferase",
-    "Transmembrane",
-    "Transmembrane helix"
-   ]
-  },
-  {
    "accession": "Q6UXV4",
    "uniprot": "Q6UXV4",
    "entry_name": "MIC27_HUMAN",
@@ -58591,79 +58503,6 @@
     "Proteomics identification",
     "Reference proteome",
     "Ubl conjugation"
-   ]
-  },
-  {
-   "accession": "Q6ZNJ1",
-   "uniprot": "Q6ZNJ1",
-   "entry_name": "NBEL2_HUMAN",
-   "gene": "NBEAL2",
-   "locus": "",
-   "name": "Neurobeachin-like protein 2",
-   "kind": "protein",
-   "length": 2754,
-   "mass_da": 302517,
-   "localization": {
-    "compartment": "er_lumen",
-    "region_compartment": "er_lumen",
-    "fraction": 1.0,
-    "distribution": {
-     "er_lumen": 1.0
-    },
-    "source": "UniProt",
-    "confidence": 0.7,
-    "membrane_mode": null,
-    "n_tm": 0
-   },
-   "abundance": {
-    "ppm": 92.4,
-    "ppm_in_compartment": 92.4,
-    "copies_per_cell": null,
-    "source": "PaxDb 9606-PLATELET-integrated.txt",
-    "method": "relative abundance in compartment; counts from compartment density at scene time",
-    "confidence": 0.6
-   },
-   "structure": {
-    "candidates": {
-     "pdb": [],
-     "alphafold": "AF-Q6ZNJ1-2-F1"
-    },
-    "source": "AlphaFold DB",
-    "id": "AF-Q6ZNJ1-2-F1",
-    "chain": "A",
-    "version": "v6",
-    "model_date": "2025-08-01T00:00:00Z",
-    "tool": "AlphaFold Monomer v2.0 pipeline",
-    "mean_plddt": 74.5,
-    "fraction_plddt_low_or_very_low": 0.272,
-    "coverage": 0.933,
-    "url": "https://alphafold.ebi.ac.uk/files/AF-Q6ZNJ1-2-F1-model_v6.cif",
-    "retrieved": "2026-12-23T00:47:29Z",
-    "confidence": 0.745,
-    "needs_attention": false
-   },
-   "membrane": null,
-   "glycans": {
-    "sites": [],
-    "source": "UniProt CARBOHYD features",
-    "mode": "generic_per_site"
-   },
-   "features": {
-    "transmembrane": [],
-    "topological_domains": [],
-    "signal": [],
-    "lipidation": [],
-    "transit": []
-   },
-   "keywords": [
-    "Alternative splicing",
-    "Direct protein sequencing",
-    "Endoplasmic reticulum",
-    "Phosphoprotein",
-    "Proteomics identification",
-    "Reference proteome",
-    "Repeat",
-    "WD repeat"
    ]
   },
   {
@@ -60535,13 +60374,12 @@
    "localization": {
     "compartment": "mito_matrix",
     "region_compartment": "mito_matrix",
-    "fraction": 0.5,
+    "fraction": 0.6,
     "distribution": {
      "plasma_membrane": 0.125,
-     "mito_matrix": 0.5,
-     "cytosol": 0.125,
-     "golgi": 0.125,
-     "er_lumen": 0.125
+     "mito_matrix": 0.6,
+     "cytosol": 0.15,
+     "golgi": 0.125
     },
     "source": "UniProt + HPA (Enhanced)",
     "confidence": 0.8,
@@ -60550,7 +60388,7 @@
    },
    "abundance": {
     "ppm": 104.0,
-    "ppm_in_compartment": 52.0,
+    "ppm_in_compartment": 62.4,
     "copies_per_cell": null,
     "source": "PaxDb 9606-PLATELET-integrated.txt",
     "method": "relative abundance in compartment; counts from compartment density at scene time",
@@ -61082,7 +60920,8 @@
     "source": "UniProt + HPA (Approved)",
     "confidence": 0.8,
     "membrane_mode": null,
-    "n_tm": 0
+    "n_tm": 0,
+    "way_in": "signal peptide"
    },
    "abundance": {
     "ppm": 151.0,
@@ -62776,7 +62615,7 @@
    ]
   },
   {
-   "accession": "Q93084@er_membrane",
+   "accession": "Q93084",
    "uniprot": "Q93084",
    "entry_name": "AT2A3_HUMAN",
    "gene": "ATP2A3",
@@ -62788,11 +62627,10 @@
    "localization": {
     "compartment": "er_membrane",
     "region_compartment": "er_membrane",
-    "fraction": 0.333,
+    "fraction": 0.667,
     "distribution": {
      "nucleus": 0.333,
-     "er_membrane": 0.333,
-     "plasma_membrane": 0.333
+     "er_membrane": 0.667
     },
     "source": "UniProt",
     "confidence": 0.7,
@@ -62801,208 +62639,7 @@
    },
    "abundance": {
     "ppm": 784.0,
-    "ppm_in_compartment": 261.333,
-    "copies_per_cell": null,
-    "source": "PaxDb 9606-PLATELET-integrated.txt",
-    "method": "relative abundance in compartment; counts from compartment density at scene time",
-    "confidence": 0.6
-   },
-   "structure": {
-    "candidates": {
-     "pdb": [],
-     "alphafold": "AF-Q93084-F1"
-    },
-    "source": "AlphaFold DB",
-    "id": "AF-Q93084-F1",
-    "chain": "A",
-    "version": "v6",
-    "model_date": "2025-08-01T00:00:00Z",
-    "tool": "AlphaFold Monomer v2.0 pipeline",
-    "mean_plddt": 86.75,
-    "fraction_plddt_low_or_very_low": 0.051,
-    "coverage": 1.0,
-    "url": "https://alphafold.ebi.ac.uk/files/AF-Q93084-F1-model_v6.cif",
-    "retrieved": "2026-12-11T18:03:52Z",
-    "confidence": 0.868,
-    "needs_attention": false
-   },
-   "membrane": {
-    "type": "integral",
-    "orientation": {
-     "source": "computed",
-     "method": "TM-span axes + UniProt topology"
-    }
-   },
-   "glycans": {
-    "sites": [],
-    "source": "UniProt CARBOHYD features",
-    "mode": "generic_per_site"
-   },
-   "features": {
-    "transmembrane": [
-     [
-      49,
-      69,
-      "Helical; Name=1"
-     ],
-     [
-      90,
-      110,
-      "Helical; Name=2"
-     ],
-     [
-      254,
-      273,
-      "Helical; Name=3"
-     ],
-     [
-      296,
-      313,
-      "Helical; Name=4"
-     ],
-     [
-      758,
-      777,
-      "Helical; Name=5"
-     ],
-     [
-      788,
-      808,
-      "Helical; Name=6"
-     ],
-     [
-      829,
-      851,
-      "Helical; Name=7"
-     ],
-     [
-      898,
-      917,
-      "Helical; Name=8"
-     ],
-     [
-      931,
-      949,
-      "Helical; Name=9"
-     ],
-     [
-      965,
-      985,
-      "Helical; Name=10"
-     ]
-    ],
-    "topological_domains": [
-     [
-      1,
-      48,
-      "Cytoplasmic"
-     ],
-     [
-      70,
-      89,
-      "Lumenal"
-     ],
-     [
-      111,
-      253,
-      "Cytoplasmic"
-     ],
-     [
-      274,
-      295,
-      "Lumenal"
-     ],
-     [
-      314,
-      757,
-      "Cytoplasmic"
-     ],
-     [
-      778,
-      787,
-      "Lumenal"
-     ],
-     [
-      809,
-      828,
-      "Cytoplasmic"
-     ],
-     [
-      852,
-      897,
-      "Lumenal"
-     ],
-     [
-      918,
-      930,
-      "Cytoplasmic"
-     ],
-     [
-      950,
-      964,
-      "Lumenal"
-     ],
-     [
-      986,
-      999,
-      "Cytoplasmic"
-     ]
-    ],
-    "signal": [],
-    "lipidation": [],
-    "transit": []
-   },
-   "keywords": [
-    "Acetylation",
-    "Alternative splicing",
-    "ATP-binding",
-    "Calcium",
-    "Calcium transport",
-    "Direct protein sequencing",
-    "Endoplasmic reticulum",
-    "Ion transport",
-    "Magnesium",
-    "Membrane",
-    "Metal-binding",
-    "Nucleotide-binding",
-    "Nucleus",
-    "Phosphoprotein",
-    "Proteomics identification",
-    "Reference proteome",
-    "Sarcoplasmic reticulum",
-    "Translocase",
-    "Transmembrane",
-    "Transmembrane helix",
-    "Transport"
-   ]
-  },
-  {
-   "accession": "Q93084@plasma_membrane",
-   "uniprot": "Q93084",
-   "entry_name": "AT2A3_HUMAN",
-   "gene": "ATP2A3",
-   "locus": "",
-   "name": "Sarcoplasmic/endoplasmic reticulum calcium ATPase 3",
-   "kind": "protein",
-   "length": 999,
-   "mass_da": 109256,
-   "localization": {
-    "compartment": "plasma_membrane",
-    "region_compartment": "plasma_membrane",
-    "fraction": 0.333,
-    "distribution": {
-     "nucleus": 0.333,
-     "er_membrane": 0.333,
-     "plasma_membrane": 0.333
-    },
-    "source": "UniProt",
-    "confidence": 0.7,
-    "membrane_mode": "integral",
-    "n_tm": 10
-   },
-   "abundance": {
-    "ppm": 784.0,
-    "ppm_in_compartment": 261.333,
+    "ppm_in_compartment": 522.667,
     "copies_per_cell": null,
     "source": "PaxDb 9606-PLATELET-integrated.txt",
     "method": "relative abundance in compartment; counts from compartment density at scene time",
@@ -63199,7 +62836,8 @@
     "source": "UniProt",
     "confidence": 0.7,
     "membrane_mode": null,
-    "n_tm": 0
+    "n_tm": 0,
+    "way_in": "signal peptide"
    },
    "abundance": {
     "ppm": 150.0,
@@ -63738,75 +63376,6 @@
    ]
   },
   {
-   "accession": "Q96CN7",
-   "uniprot": "Q96CN7",
-   "entry_name": "ISOC1_HUMAN",
-   "gene": "ISOC1",
-   "locus": "",
-   "name": "Isochorismatase domain-containing protein 1",
-   "kind": "protein",
-   "length": 298,
-   "mass_da": 32237,
-   "localization": {
-    "compartment": "er_lumen",
-    "region_compartment": "er_lumen",
-    "fraction": 0.5,
-    "distribution": {
-     "er_lumen": 0.5,
-     "elsewhere": 0.5
-    },
-    "source": "HPA (Approved)",
-    "confidence": 0.7,
-    "membrane_mode": null,
-    "n_tm": 0
-   },
-   "abundance": {
-    "ppm": 122.0,
-    "ppm_in_compartment": 61.0,
-    "copies_per_cell": null,
-    "source": "PaxDb 9606-PLATELET-integrated.txt",
-    "method": "relative abundance in compartment; counts from compartment density at scene time",
-    "confidence": 0.6
-   },
-   "structure": {
-    "candidates": {
-     "pdb": [],
-     "alphafold": "AF-Q96CN7-F1"
-    },
-    "source": "AlphaFold DB",
-    "id": "AF-Q96CN7-F1",
-    "chain": "A",
-    "version": "v6",
-    "model_date": "2025-08-01T00:00:00Z",
-    "tool": "AlphaFold Monomer v2.0 pipeline",
-    "mean_plddt": 89.38,
-    "fraction_plddt_low_or_very_low": 0.108,
-    "coverage": 1.0,
-    "url": "https://alphafold.ebi.ac.uk/files/AF-Q96CN7-F1-model_v6.cif",
-    "retrieved": "2026-12-11T18:36:07Z",
-    "confidence": 0.894,
-    "needs_attention": false
-   },
-   "membrane": null,
-   "glycans": {
-    "sites": [],
-    "source": "UniProt CARBOHYD features",
-    "mode": "generic_per_site"
-   },
-   "features": {
-    "transmembrane": [],
-    "topological_domains": [],
-    "signal": [],
-    "lipidation": [],
-    "transit": []
-   },
-   "keywords": [
-    "Phosphoprotein",
-    "Proteomics identification",
-    "Reference proteome"
-   ]
-  },
-  {
    "accession": "Q96DA6",
    "uniprot": "Q96DA6",
    "entry_name": "TIM14_HUMAN",
@@ -64244,137 +63813,6 @@
     "Phosphoprotein",
     "Proteomics identification",
     "Reference proteome"
-   ]
-  },
-  {
-   "accession": "Q96G23",
-   "uniprot": "Q96G23",
-   "entry_name": "CERS2_HUMAN",
-   "gene": "CERS2",
-   "locus": "",
-   "name": "Ceramide synthase 2",
-   "kind": "protein",
-   "length": 380,
-   "mass_da": 44876,
-   "localization": {
-    "compartment": "er_membrane",
-    "region_compartment": "er_membrane",
-    "fraction": 0.667,
-    "distribution": {
-     "er_membrane": 0.667,
-     "nucleus": 0.333
-    },
-    "source": "UniProt + HPA (Supported)",
-    "confidence": 0.8,
-    "membrane_mode": "integral",
-    "n_tm": 6
-   },
-   "abundance": {
-    "ppm": 71.6,
-    "ppm_in_compartment": 47.733,
-    "copies_per_cell": null,
-    "source": "PaxDb 9606-PLATELET-integrated.txt",
-    "method": "relative abundance in compartment; counts from compartment density at scene time",
-    "confidence": 0.6
-   },
-   "structure": {
-    "candidates": {
-     "pdb": [],
-     "alphafold": "AF-Q96G23-F1"
-    },
-    "source": "AlphaFold DB",
-    "id": "AF-Q96G23-F1",
-    "chain": "A",
-    "version": "v6",
-    "model_date": "2025-08-01T00:00:00Z",
-    "tool": "AlphaFold Monomer v2.0 pipeline",
-    "mean_plddt": 86.56,
-    "fraction_plddt_low_or_very_low": 0.123,
-    "coverage": 1.0,
-    "url": "https://alphafold.ebi.ac.uk/files/AF-Q96G23-F1-model_v6.cif",
-    "retrieved": "2026-12-23T00:48:05Z",
-    "confidence": 0.866,
-    "needs_attention": false
-   },
-   "membrane": {
-    "type": "integral",
-    "orientation": {
-     "source": "computed",
-     "method": "TM-span axes + UniProt topology"
-    }
-   },
-   "glycans": {
-    "sites": [
-     {
-      "position": 19,
-      "type": "N-linked (GlcNAc...) asparagine"
-     }
-    ],
-    "source": "UniProt CARBOHYD features",
-    "mode": "generic_per_site"
-   },
-   "features": {
-    "transmembrane": [
-     [
-      41,
-      61,
-      "Helical"
-     ],
-     [
-      140,
-      160,
-      "Helical"
-     ],
-     [
-      181,
-      201,
-      "Helical"
-     ],
-     [
-      209,
-      229,
-      "Helical"
-     ],
-     [
-      264,
-      284,
-      "Helical"
-     ],
-     [
-      304,
-      324,
-      "Helical"
-     ]
-    ],
-    "topological_domains": [
-     [
-      1,
-      40,
-      "Lumenal"
-     ],
-     [
-      325,
-      380,
-      "Cytoplasmic"
-     ]
-    ],
-    "signal": [],
-    "lipidation": [],
-    "transit": []
-   },
-   "keywords": [
-    "Acetylation",
-    "Endoplasmic reticulum",
-    "Glycoprotein",
-    "Lipid biosynthesis",
-    "Lipid metabolism",
-    "Membrane",
-    "Phosphoprotein",
-    "Proteomics identification",
-    "Reference proteome",
-    "Transferase",
-    "Transmembrane",
-    "Transmembrane helix"
    ]
   },
   {
@@ -64890,6 +64328,87 @@
    ]
   },
   {
+   "accession": "Q96SL4",
+   "uniprot": "Q96SL4",
+   "entry_name": "GPX7_HUMAN",
+   "gene": "GPX7",
+   "locus": "",
+   "name": "Protein peroxidase GPX7",
+   "kind": "protein",
+   "length": 187,
+   "mass_da": 20996,
+   "localization": {
+    "compartment": "er_lumen",
+    "region_compartment": "er_lumen",
+    "fraction": 1.0,
+    "distribution": {
+     "er_lumen": 1.0
+    },
+    "source": "UniProt",
+    "confidence": 0.7,
+    "membrane_mode": null,
+    "n_tm": 0,
+    "way_in": "signal peptide"
+   },
+   "abundance": {
+    "ppm": 30.3,
+    "ppm_in_compartment": 30.3,
+    "copies_per_cell": null,
+    "source": "PaxDb 9606-PLATELET-integrated.txt",
+    "method": "relative abundance in compartment; counts from compartment density at scene time",
+    "confidence": 0.6
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-Q96SL4-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-Q96SL4-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 92.69,
+    "fraction_plddt_low_or_very_low": 0.112,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-Q96SL4-F1-model_v6.cif",
+    "retrieved": "2026-12-11T20:12:10Z",
+    "confidence": 0.927,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [
+     [
+      1,
+      19,
+      ""
+     ]
+    ],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "3D-structure",
+    "Endoplasmic reticulum",
+    "Isomerase",
+    "Oxidation",
+    "Oxidoreductase",
+    "Peroxidase",
+    "Proteomics identification",
+    "Reference proteome",
+    "Signal"
+   ]
+  },
+  {
    "accession": "Q99426",
    "uniprot": "Q99426",
    "entry_name": "TBCB_HUMAN",
@@ -65059,13 +64578,12 @@
    "localization": {
     "compartment": "cytosol",
     "region_compartment": "cytosol",
-    "fraction": 0.333,
+    "fraction": 0.389,
     "distribution": {
      "plasma_membrane": 0.111,
-     "cytosol": 0.333,
-     "nucleus": 0.222,
-     "mito_matrix": 0.111,
-     "er_lumen": 0.111,
+     "cytosol": 0.389,
+     "nucleus": 0.259,
+     "mito_matrix": 0.13,
      "elsewhere": 0.111
     },
     "source": "UniProt + HPA (Supported)",
@@ -65075,7 +64593,7 @@
    },
    "abundance": {
     "ppm": 1409.0,
-    "ppm_in_compartment": 469.667,
+    "ppm_in_compartment": 547.944,
     "copies_per_cell": null,
     "source": "PaxDb 9606-PLATELET-integrated.txt",
     "method": "relative abundance in compartment; counts from compartment density at scene time",
@@ -66583,7 +66101,8 @@
     "source": "UniProt",
     "confidence": 0.7,
     "membrane_mode": null,
-    "n_tm": 0
+    "n_tm": 0,
+    "way_in": "signal peptide"
    },
    "abundance": {
     "ppm": 248.0,
@@ -66732,7 +66251,7 @@
    ]
   },
   {
-   "accession": "Q9BSJ8",
+   "accession": "Q9BSJ8@er_membrane",
    "uniprot": "Q9BSJ8",
    "entry_name": "ESYT1_HUMAN",
    "gene": "ESYT1",
@@ -66846,6 +66365,214 @@
     "Transmembrane",
     "Transmembrane helix",
     "Transport"
+   ]
+  },
+  {
+   "accession": "Q9BSJ8@plasma_membrane",
+   "uniprot": "Q9BSJ8",
+   "entry_name": "ESYT1_HUMAN",
+   "gene": "ESYT1",
+   "locus": "",
+   "name": "Extended synaptotagmin-1",
+   "kind": "protein",
+   "length": 1104,
+   "mass_da": 122856,
+   "localization": {
+    "compartment": "plasma_membrane",
+    "region_compartment": "plasma_membrane",
+    "fraction": 0.333,
+    "distribution": {
+     "er_membrane": 0.667,
+     "plasma_membrane": 0.333
+    },
+    "source": "UniProt + HPA (Supported)",
+    "confidence": 0.8,
+    "membrane_mode": "integral",
+    "n_tm": 2
+   },
+   "abundance": {
+    "ppm": 205.0,
+    "ppm_in_compartment": 68.333,
+    "copies_per_cell": null,
+    "source": "PaxDb 9606-PLATELET-integrated.txt",
+    "method": "relative abundance in compartment; counts from compartment density at scene time",
+    "confidence": 0.6
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-Q9BSJ8-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-Q9BSJ8-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 77.5,
+    "fraction_plddt_low_or_very_low": 0.218,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-Q9BSJ8-F1-model_v6.cif",
+    "retrieved": "2026-12-11T18:04:31Z",
+    "confidence": 0.775,
+    "needs_attention": false
+   },
+   "membrane": {
+    "type": "integral",
+    "orientation": {
+     "source": "computed",
+     "method": "TM-span axes + UniProt topology"
+    }
+   },
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [
+     [
+      39,
+      59,
+      "Helical"
+     ],
+     [
+      63,
+      83,
+      "Helical"
+     ]
+    ],
+    "topological_domains": [
+     [
+      1,
+      38,
+      "Cytoplasmic"
+     ],
+     [
+      60,
+      62,
+      "Lumenal"
+     ],
+     [
+      84,
+      1104,
+      "Cytoplasmic"
+     ]
+    ],
+    "signal": [],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "Acetylation",
+    "Alternative splicing",
+    "Calcium",
+    "Cell membrane",
+    "Coiled coil",
+    "Direct protein sequencing",
+    "Endoplasmic reticulum",
+    "Lipid transport",
+    "Lipid-binding",
+    "Membrane",
+    "Metal-binding",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Reference proteome",
+    "Repeat",
+    "Transmembrane",
+    "Transmembrane helix",
+    "Transport"
+   ]
+  },
+  {
+   "accession": "Q9BT09",
+   "uniprot": "Q9BT09",
+   "entry_name": "CNPY3_HUMAN",
+   "gene": "CNPY3",
+   "locus": "",
+   "name": "Protein canopy homolog 3",
+   "kind": "protein",
+   "length": 278,
+   "mass_da": 30748,
+   "localization": {
+    "compartment": "er_lumen",
+    "region_compartment": "er_lumen",
+    "fraction": 0.667,
+    "distribution": {
+     "er_lumen": 0.667,
+     "plasma_membrane": 0.333
+    },
+    "source": "UniProt + HPA (Approved)",
+    "confidence": 0.8,
+    "membrane_mode": null,
+    "n_tm": 0,
+    "way_in": "signal peptide"
+   },
+   "abundance": {
+    "ppm": 39.2,
+    "ppm_in_compartment": 26.133,
+    "copies_per_cell": null,
+    "source": "PaxDb 9606-PLATELET-integrated.txt",
+    "method": "relative abundance in compartment; counts from compartment density at scene time",
+    "confidence": 0.6
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-Q9BT09-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-Q9BT09-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 72.56,
+    "fraction_plddt_low_or_very_low": 0.392,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-Q9BT09-F1-model_v6.cif",
+    "retrieved": "2026-12-22T06:16:36Z",
+    "confidence": 0.726,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [
+     {
+      "position": 153,
+      "type": "N-linked (GlcNAc...) asparagine"
+     }
+    ],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [
+     [
+      1,
+      30,
+      ""
+     ]
+    ],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "Alternative splicing",
+    "Chaperone",
+    "Coiled coil",
+    "Disease variant",
+    "Disulfide bond",
+    "Endoplasmic reticulum",
+    "Epilepsy",
+    "Glycoprotein",
+    "Immunity",
+    "Innate immunity",
+    "Proteomics identification",
+    "Reference proteome",
+    "Signal"
    ]
   },
   {
@@ -67119,6 +66846,137 @@
     "Transmembrane",
     "Transmembrane helix",
     "Transport"
+   ]
+  },
+  {
+   "accession": "Q9BVC6",
+   "uniprot": "Q9BVC6",
+   "entry_name": "TM109_HUMAN",
+   "gene": "TMEM109",
+   "locus": "",
+   "name": "Voltage-gated monoatomic cation channel TMEM109",
+   "kind": "protein",
+   "length": 243,
+   "mass_da": 26210,
+   "localization": {
+    "compartment": "er_membrane",
+    "region_compartment": "er_membrane",
+    "fraction": 0.5,
+    "distribution": {
+     "nucleus": 0.333,
+     "er_membrane": 0.5,
+     "plasma_membrane": 0.083,
+     "elsewhere": 0.083
+    },
+    "source": "UniProt + HPA (Approved)",
+    "confidence": 0.8,
+    "membrane_mode": "integral",
+    "n_tm": 3
+   },
+   "abundance": {
+    "ppm": 104.0,
+    "ppm_in_compartment": 52.0,
+    "copies_per_cell": null,
+    "source": "PaxDb 9606-PLATELET-integrated.txt",
+    "method": "relative abundance in compartment; counts from compartment density at scene time",
+    "confidence": 0.6
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-Q9BVC6-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-Q9BVC6-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 67.44,
+    "fraction_plddt_low_or_very_low": 0.506,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-Q9BVC6-F1-model_v6.cif",
+    "retrieved": "2026-12-11T18:04:36Z",
+    "confidence": 0.674,
+    "needs_attention": false
+   },
+   "membrane": {
+    "type": "integral",
+    "orientation": {
+     "source": "computed",
+     "method": "TM-span axes + UniProt topology"
+    }
+   },
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [
+     [
+      84,
+      104,
+      "Helical"
+     ],
+     [
+      136,
+      156,
+      "Helical"
+     ],
+     [
+      186,
+      205,
+      "Helical"
+     ]
+    ],
+    "topological_domains": [
+     [
+      34,
+      83,
+      "Lumenal"
+     ],
+     [
+      105,
+      135,
+      "Cytoplasmic"
+     ],
+     [
+      157,
+      185,
+      "Lumenal"
+     ],
+     [
+      206,
+      243,
+      "Cytoplasmic"
+     ]
+    ],
+    "signal": [
+     [
+      1,
+      33,
+      ""
+     ]
+    ],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "Direct protein sequencing",
+    "Endoplasmic reticulum",
+    "Ion channel",
+    "Ion transport",
+    "Membrane",
+    "Nucleus",
+    "Proteomics identification",
+    "Reference proteome",
+    "Sarcoplasmic reticulum",
+    "Signal",
+    "Transmembrane",
+    "Transmembrane helix",
+    "Transport",
+    "Voltage-gated channel"
    ]
   },
   {
@@ -68386,11 +68244,10 @@
    "localization": {
     "compartment": "cytosol",
     "region_compartment": "cytosol",
-    "fraction": 0.5,
+    "fraction": 0.625,
     "distribution": {
-     "cytosol": 0.5,
-     "nucleus": 0.167,
-     "er_lumen": 0.167,
+     "cytosol": 0.625,
+     "nucleus": 0.208,
      "golgi": 0.167
     },
     "source": "UniProt + HPA (Approved)",
@@ -68400,7 +68257,7 @@
    },
    "abundance": {
     "ppm": 835.0,
-    "ppm_in_compartment": 417.5,
+    "ppm_in_compartment": 521.875,
     "copies_per_cell": null,
     "source": "PaxDb 9606-PLATELET-integrated.txt",
     "method": "relative abundance in compartment; counts from compartment density at scene time",
@@ -69486,6 +69343,92 @@
    ]
   },
   {
+   "accession": "Q9H8H3",
+   "uniprot": "Q9H8H3",
+   "entry_name": "TMT1A_HUMAN",
+   "gene": "TMT1A",
+   "locus": "",
+   "name": "Thiol S-methyltransferase TMT1A",
+   "kind": "protein",
+   "length": 244,
+   "mass_da": 28319,
+   "localization": {
+    "compartment": "er_lumen",
+    "region_compartment": "er_lumen",
+    "fraction": 0.2,
+    "distribution": {
+     "elsewhere": 0.4,
+     "er_lumen": 0.2,
+     "cytosol": 0.4
+    },
+    "source": "UniProt",
+    "confidence": 0.7,
+    "membrane_mode": null,
+    "n_tm": 0,
+    "way_in": "signal peptide"
+   },
+   "abundance": {
+    "ppm": 119.0,
+    "ppm_in_compartment": 23.8,
+    "copies_per_cell": null,
+    "source": "PaxDb 9606-PLATELET-integrated.txt",
+    "method": "relative abundance in compartment; counts from compartment density at scene time",
+    "confidence": 0.6
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-Q9H8H3-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-Q9H8H3-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 96.12,
+    "fraction_plddt_low_or_very_low": 0,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-Q9H8H3-F1-model_v6.cif",
+    "retrieved": "2026-12-25T02:04:09Z",
+    "confidence": 0.961,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [
+     [
+      1,
+      29,
+      ""
+     ]
+    ],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "Cytoplasm",
+    "Endoplasmic reticulum",
+    "Host-virus interaction",
+    "Lipid droplet",
+    "Membrane",
+    "Methylation",
+    "Methyltransferase",
+    "Microsome",
+    "Proteomics identification",
+    "Reference proteome",
+    "Signal",
+    "Transferase"
+   ]
+  },
+  {
    "accession": "Q9H939@cytosol",
    "uniprot": "Q9H939",
    "entry_name": "PPIP2_HUMAN",
@@ -70547,6 +70490,84 @@
    ]
   },
   {
+   "accession": "Q9HCN8",
+   "uniprot": "Q9HCN8",
+   "entry_name": "SDF2L_HUMAN",
+   "gene": "SDF2L1",
+   "locus": "",
+   "name": "Stromal cell-derived factor 2-like protein 1",
+   "kind": "protein",
+   "length": 221,
+   "mass_da": 23598,
+   "localization": {
+    "compartment": "er_lumen",
+    "region_compartment": "er_lumen",
+    "fraction": 1.0,
+    "distribution": {
+     "er_lumen": 1.0
+    },
+    "source": "UniProt",
+    "confidence": 0.7,
+    "membrane_mode": null,
+    "n_tm": 0,
+    "way_in": "signal peptide"
+   },
+   "abundance": {
+    "ppm": 56.8,
+    "ppm_in_compartment": 56.8,
+    "copies_per_cell": null,
+    "source": "PaxDb 9606-PLATELET-integrated.txt",
+    "method": "relative abundance in compartment; counts from compartment density at scene time",
+    "confidence": 0.6
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-Q9HCN8-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-Q9HCN8-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 88.38,
+    "fraction_plddt_low_or_very_low": 0.195,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-Q9HCN8-F1-model_v6.cif",
+    "retrieved": "2026-12-11T18:05:00Z",
+    "confidence": 0.884,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [
+     [
+      1,
+      28,
+      ""
+     ]
+    ],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "Endoplasmic reticulum",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Reference proteome",
+    "Repeat",
+    "Signal"
+   ]
+  },
+  {
    "accession": "Q9HDC9",
    "uniprot": "Q9HDC9",
    "entry_name": "APMAP_HUMAN",
@@ -70654,7 +70675,7 @@
    ]
   },
   {
-   "accession": "Q9NQ75@cortex",
+   "accession": "Q9NQ75",
    "uniprot": "Q9NQ75",
    "entry_name": "CASS4_HUMAN",
    "gene": "CASS4",
@@ -70666,82 +70687,6 @@
    "localization": {
     "compartment": "cortex",
     "region_compartment": "cortex",
-    "fraction": 0.5,
-    "distribution": {
-     "cytosol": 0.5,
-     "cortex": 0.5
-    },
-    "source": "UniProt",
-    "confidence": 0.7,
-    "membrane_mode": null,
-    "n_tm": 0
-   },
-   "abundance": {
-    "ppm": 205.0,
-    "ppm_in_compartment": 102.5,
-    "copies_per_cell": null,
-    "source": "PaxDb 9606-PLATELET-integrated.txt",
-    "method": "relative abundance in compartment; counts from compartment density at scene time",
-    "confidence": 0.6
-   },
-   "structure": {
-    "candidates": {
-     "pdb": [],
-     "alphafold": "AF-Q9NQ75-F1"
-    },
-    "source": "AlphaFold DB",
-    "id": "AF-Q9NQ75-F1",
-    "chain": "A",
-    "version": "v6",
-    "model_date": "2025-08-01T00:00:00Z",
-    "tool": "AlphaFold Monomer v2.0 pipeline",
-    "mean_plddt": 58.53,
-    "fraction_plddt_low_or_very_low": 0.602,
-    "coverage": 1.0,
-    "url": "https://alphafold.ebi.ac.uk/files/AF-Q9NQ75-F1-model_v6.cif",
-    "retrieved": "2026-12-23T00:48:29Z",
-    "confidence": 0.585,
-    "needs_attention": true
-   },
-   "membrane": null,
-   "glycans": {
-    "sites": [],
-    "source": "UniProt CARBOHYD features",
-    "mode": "generic_per_site"
-   },
-   "features": {
-    "transmembrane": [],
-    "topological_domains": [],
-    "signal": [],
-    "lipidation": [],
-    "transit": []
-   },
-   "keywords": [
-    "3D-structure",
-    "Alternative splicing",
-    "Cell adhesion",
-    "Cell junction",
-    "Cytoplasm",
-    "Cytoskeleton",
-    "Phosphoprotein",
-    "Proteomics identification",
-    "Reference proteome",
-    "SH3 domain"
-   ]
-  },
-  {
-   "accession": "Q9NQ75@cytosol",
-   "uniprot": "Q9NQ75",
-   "entry_name": "CASS4_HUMAN",
-   "gene": "CASS4",
-   "locus": "",
-   "name": "Cas scaffolding protein family member 4",
-   "kind": "protein",
-   "length": 786,
-   "mass_da": 87144,
-   "localization": {
-    "compartment": "cytosol",
-    "region_compartment": "cytosol",
     "fraction": 0.5,
     "distribution": {
      "cytosol": 0.5,
@@ -71289,13 +71234,12 @@
    "localization": {
     "compartment": "cytosol",
     "region_compartment": "cytosol",
-    "fraction": 0.2,
+    "fraction": 0.4,
     "distribution": {
      "er_membrane": 0.2,
      "golgi": 0.2,
-     "cytosol": 0.2,
-     "elsewhere": 0.2,
-     "er_lumen": 0.2
+     "cytosol": 0.4,
+     "elsewhere": 0.2
     },
     "source": "UniProt + HPA (Supported)",
     "confidence": 0.8,
@@ -71304,87 +71248,7 @@
    },
    "abundance": {
     "ppm": 696.0,
-    "ppm_in_compartment": 139.2,
-    "copies_per_cell": null,
-    "source": "PaxDb 9606-PLATELET-integrated.txt",
-    "method": "relative abundance in compartment; counts from compartment density at scene time",
-    "confidence": 0.6
-   },
-   "structure": {
-    "source": "PDB",
-    "id": "2GAO",
-    "chain": "*",
-    "assembly": 1,
-    "oligomer": 2,
-    "resolution_A": 2.0,
-    "coverage": 0.955,
-    "url": "https://files.rcsb.org/download/2GAO-assembly1.cif.gz",
-    "state_source": "UniProt",
-    "confidence": 0.9,
-    "needs_attention": false,
-    "monomer_alternative": "AF-Q9NR31-F1"
-   },
-   "membrane": null,
-   "glycans": {
-    "sites": [],
-    "source": "UniProt CARBOHYD features",
-    "mode": "generic_per_site"
-   },
-   "features": {
-    "transmembrane": [],
-    "topological_domains": [],
-    "signal": [],
-    "lipidation": [],
-    "transit": []
-   },
-   "keywords": [
-    "3D-structure",
-    "Alternative splicing",
-    "Cytoplasm",
-    "Endoplasmic reticulum",
-    "ER-Golgi transport",
-    "Golgi apparatus",
-    "GTP-binding",
-    "Hydrolase",
-    "Lysosome",
-    "Membrane",
-    "Nucleotide-binding",
-    "Phosphoprotein",
-    "Protein transport",
-    "Proteomics identification",
-    "Reference proteome",
-    "Transport"
-   ]
-  },
-  {
-   "accession": "Q9NR31@er_lumen",
-   "uniprot": "Q9NR31",
-   "entry_name": "SAR1A_HUMAN",
-   "gene": "SAR1A",
-   "locus": "",
-   "name": "Small COPII coat GTPase SAR1A",
-   "kind": "protein",
-   "length": 198,
-   "mass_da": 22367,
-   "localization": {
-    "compartment": "er_lumen",
-    "region_compartment": "er_lumen",
-    "fraction": 0.2,
-    "distribution": {
-     "er_membrane": 0.2,
-     "golgi": 0.2,
-     "cytosol": 0.2,
-     "elsewhere": 0.2,
-     "er_lumen": 0.2
-    },
-    "source": "UniProt + HPA (Supported)",
-    "confidence": 0.8,
-    "membrane_mode": null,
-    "n_tm": 0
-   },
-   "abundance": {
-    "ppm": 696.0,
-    "ppm_in_compartment": 139.2,
+    "ppm_in_compartment": 278.4,
     "copies_per_cell": null,
     "source": "PaxDb 9606-PLATELET-integrated.txt",
     "method": "relative abundance in compartment; counts from compartment density at scene time",
@@ -71453,9 +71317,8 @@
     "distribution": {
      "er_membrane": 0.2,
      "golgi": 0.2,
-     "cytosol": 0.2,
-     "elsewhere": 0.2,
-     "er_lumen": 0.2
+     "cytosol": 0.4,
+     "elsewhere": 0.2
     },
     "source": "UniProt + HPA (Supported)",
     "confidence": 0.8,
@@ -71512,103 +71375,6 @@
     "Membrane",
     "Nucleotide-binding",
     "Phosphoprotein",
-    "Protein transport",
-    "Proteomics identification",
-    "Reference proteome",
-    "Transport"
-   ]
-  },
-  {
-   "accession": "Q9NRW1",
-   "uniprot": "Q9NRW1",
-   "entry_name": "RAB6B_HUMAN",
-   "gene": "RAB6B",
-   "locus": "",
-   "name": "Ras-related protein Rab-6B",
-   "kind": "protein",
-   "length": 208,
-   "mass_da": 23462,
-   "localization": {
-    "compartment": "er_lumen",
-    "region_compartment": "er_lumen",
-    "fraction": 0.222,
-    "distribution": {
-     "golgi": 0.444,
-     "er_lumen": 0.222,
-     "elsewhere": 0.333
-    },
-    "source": "UniProt + HPA (Supported)",
-    "confidence": 0.8,
-    "membrane_mode": null,
-    "n_tm": 0
-   },
-   "abundance": {
-    "ppm": 379.0,
-    "ppm_in_compartment": 84.222,
-    "copies_per_cell": null,
-    "source": "PaxDb 9606-PLATELET-integrated.txt",
-    "method": "relative abundance in compartment; counts from compartment density at scene time",
-    "confidence": 0.6
-   },
-   "structure": {
-    "candidates": {
-     "pdb": [],
-     "alphafold": "AF-Q9NRW1-F1"
-    },
-    "source": "AlphaFold DB",
-    "id": "AF-Q9NRW1-F1",
-    "chain": "A",
-    "version": "v6",
-    "model_date": "2025-08-01T00:00:00Z",
-    "tool": "AlphaFold Monomer v2.0 pipeline",
-    "mean_plddt": 85.0,
-    "fraction_plddt_low_or_very_low": 0.197,
-    "coverage": 1.0,
-    "url": "https://alphafold.ebi.ac.uk/files/AF-Q9NRW1-F1-model_v6.cif",
-    "retrieved": "2026-12-23T01:58:37Z",
-    "confidence": 0.85,
-    "needs_attention": false
-   },
-   "membrane": null,
-   "glycans": {
-    "sites": [],
-    "source": "UniProt CARBOHYD features",
-    "mode": "generic_per_site"
-   },
-   "features": {
-    "transmembrane": [],
-    "topological_domains": [],
-    "signal": [],
-    "lipidation": [
-     [
-      206,
-      206,
-      "S-geranylgeranyl cysteine"
-     ],
-     [
-      208,
-      208,
-      "S-geranylgeranyl cysteine"
-     ]
-    ],
-    "transit": []
-   },
-   "keywords": [
-    "3D-structure",
-    "Alternative splicing",
-    "Cytoplasmic vesicle",
-    "ER-Golgi transport",
-    "Golgi apparatus",
-    "GTP-binding",
-    "Hydrolase",
-    "Lipoprotein",
-    "Magnesium",
-    "Membrane",
-    "Metal-binding",
-    "Methylation",
-    "Nucleotide-binding",
-    "Phosphoprotein",
-    "Prenylation",
     "Protein transport",
     "Proteomics identification",
     "Reference proteome",
@@ -72548,7 +72314,8 @@
     "source": "UniProt + HPA (Uncertain)",
     "confidence": 0.8,
     "membrane_mode": null,
-    "n_tm": 0
+    "n_tm": 0,
+    "way_in": "signal peptide"
    },
    "abundance": {
     "ppm": 123.0,
@@ -73446,7 +73213,8 @@
     "source": "UniProt + HPA (Supported)",
     "confidence": 0.8,
     "membrane_mode": null,
-    "n_tm": 0
+    "n_tm": 0,
+    "way_in": "signal peptide"
    },
    "abundance": {
     "ppm": 85.9,
@@ -75782,6 +75550,86 @@
    ]
   },
   {
+   "accession": "Q9Y2B0",
+   "uniprot": "Q9Y2B0",
+   "entry_name": "CNPY2_HUMAN",
+   "gene": "CNPY2",
+   "locus": "",
+   "name": "Protein canopy homolog 2",
+   "kind": "protein",
+   "length": 182,
+   "mass_da": 20652,
+   "localization": {
+    "compartment": "er_lumen",
+    "region_compartment": "er_lumen",
+    "fraction": 0.5,
+    "distribution": {
+     "er_lumen": 0.5,
+     "cytosol": 0.5
+    },
+    "source": "UniProt + HPA (Supported)",
+    "confidence": 0.8,
+    "membrane_mode": null,
+    "n_tm": 0,
+    "way_in": "signal peptide"
+   },
+   "abundance": {
+    "ppm": 46.5,
+    "ppm_in_compartment": 23.25,
+    "copies_per_cell": null,
+    "source": "PaxDb 9606-PLATELET-integrated.txt",
+    "method": "relative abundance in compartment; counts from compartment density at scene time",
+    "confidence": 0.6
+   },
+   "structure": {
+    "candidates": {
+     "pdb": [],
+     "alphafold": "AF-Q9Y2B0-F1"
+    },
+    "source": "AlphaFold DB",
+    "id": "AF-Q9Y2B0-F1",
+    "chain": "A",
+    "version": "v6",
+    "model_date": "2025-08-01T00:00:00Z",
+    "tool": "AlphaFold Monomer v2.0 pipeline",
+    "mean_plddt": 84.88,
+    "fraction_plddt_low_or_very_low": 0.153,
+    "coverage": 1.0,
+    "url": "https://alphafold.ebi.ac.uk/files/AF-Q9Y2B0-F1-model_v6.cif",
+    "retrieved": "2026-12-23T14:59:26Z",
+    "confidence": 0.849,
+    "needs_attention": false
+   },
+   "membrane": null,
+   "glycans": {
+    "sites": [],
+    "source": "UniProt CARBOHYD features",
+    "mode": "generic_per_site"
+   },
+   "features": {
+    "transmembrane": [],
+    "topological_domains": [],
+    "signal": [
+     [
+      1,
+      20,
+      ""
+     ]
+    ],
+    "lipidation": [],
+    "transit": []
+   },
+   "keywords": [
+    "Alternative splicing",
+    "Disulfide bond",
+    "Endoplasmic reticulum",
+    "Phosphoprotein",
+    "Proteomics identification",
+    "Reference proteome",
+    "Signal"
+   ]
+  },
+  {
    "accession": "Q9Y2R0",
    "uniprot": "Q9Y2R0",
    "entry_name": "COA3_HUMAN",
@@ -76057,112 +75905,6 @@
     "Proteomics identification",
     "Reference proteome",
     "Signal"
-   ]
-  },
-  {
-   "accession": "Q9Y3A6",
-   "uniprot": "Q9Y3A6",
-   "entry_name": "TMED5_HUMAN",
-   "gene": "TMED5",
-   "locus": "",
-   "name": "Transmembrane emp24 domain-containing protein 5",
-   "kind": "protein",
-   "length": 229,
-   "mass_da": 26005,
-   "localization": {
-    "compartment": "er_membrane",
-    "region_compartment": "er_membrane",
-    "fraction": 0.667,
-    "distribution": {
-     "er_membrane": 0.667,
-     "golgi": 0.333
-    },
-    "source": "UniProt",
-    "confidence": 0.7,
-    "membrane_mode": "integral",
-    "n_tm": 1
-   },
-   "abundance": {
-    "ppm": 75.5,
-    "ppm_in_compartment": 50.333,
-    "copies_per_cell": null,
-    "source": "PaxDb 9606-PLATELET-integrated.txt",
-    "method": "relative abundance in compartment; counts from compartment density at scene time",
-    "confidence": 0.6
-   },
-   "structure": {
-    "candidates": {
-     "pdb": [],
-     "alphafold": "AF-Q9Y3A6-F1"
-    },
-    "source": "AlphaFold DB",
-    "id": "AF-Q9Y3A6-F1",
-    "chain": "A",
-    "version": "v6",
-    "model_date": "2025-08-01T00:00:00Z",
-    "tool": "AlphaFold Monomer v2.0 pipeline",
-    "mean_plddt": 82.5,
-    "fraction_plddt_low_or_very_low": 0.258,
-    "coverage": 1.0,
-    "url": "https://alphafold.ebi.ac.uk/files/AF-Q9Y3A6-F1-model_v6.cif",
-    "retrieved": "2026-12-11T18:05:50Z",
-    "confidence": 0.825,
-    "needs_attention": false
-   },
-   "membrane": {
-    "type": "integral",
-    "orientation": {
-     "source": "computed",
-     "method": "TM-span axes + UniProt topology"
-    }
-   },
-   "glycans": {
-    "sites": [],
-    "source": "UniProt CARBOHYD features",
-    "mode": "generic_per_site"
-   },
-   "features": {
-    "transmembrane": [
-     [
-      197,
-      217,
-      "Helical"
-     ]
-    ],
-    "topological_domains": [
-     [
-      28,
-      196,
-      "Lumenal"
-     ],
-     [
-      218,
-      229,
-      "Cytoplasmic"
-     ]
-    ],
-    "signal": [
-     [
-      1,
-      27,
-      ""
-     ]
-    ],
-    "lipidation": [],
-    "transit": []
-   },
-   "keywords": [
-    "Alternative splicing",
-    "Endoplasmic reticulum",
-    "Golgi apparatus",
-    "Membrane",
-    "Protein transport",
-    "Proteomics identification",
-    "Reference proteome",
-    "Signal",
-    "Transmembrane",
-    "Transmembrane helix",
-    "Transport"
    ]
   },
   {
@@ -76617,7 +76359,8 @@
     "source": "UniProt",
     "confidence": 0.7,
     "membrane_mode": null,
-    "n_tm": 0
+    "n_tm": 0,
+    "way_in": "signal peptide"
    },
    "abundance": {
     "ppm": 167.0,
@@ -78396,14 +78139,14 @@
    ],
    "components": [
     {
-     "accession": "P08514",
-     "n": 1,
-     "gene": "ITGA2B"
-    },
-    {
      "accession": "P05106",
      "n": 1,
      "gene": "ITGB3"
+    },
+    {
+     "accession": "P08514",
+     "n": 1,
+     "gene": "ITGA2B"
     }
    ],
    "membrane_chains": [
@@ -78728,34 +78471,9 @@
    ],
    "components": [
     {
-     "accession": "P28072",
+     "accession": "O00231",
      "n": 2,
-     "gene": "PSMB6"
-    },
-    {
-     "accession": "P17980",
-     "n": 2,
-     "gene": "PSMC3"
-    },
-    {
-     "accession": "P28070",
-     "n": 2,
-     "gene": "PSMB4"
-    },
-    {
-     "accession": "P25789",
-     "n": 2,
-     "gene": "PSMA4"
-    },
-    {
-     "accession": "O00487",
-     "n": 2,
-     "gene": "PSMD14"
-    },
-    {
-     "accession": "P35998",
-     "n": 2,
-     "gene": "PSMC2"
+     "gene": "PSMD11"
     },
     {
      "accession": "O00232",
@@ -78763,104 +78481,9 @@
      "gene": "PSMD12"
     },
     {
-     "accession": "O00231",
+     "accession": "O00487",
      "n": 2,
-     "gene": "PSMD11"
-    },
-    {
-     "accession": "O43242",
-     "n": 2,
-     "gene": "PSMD3"
-    },
-    {
-     "accession": "P49720",
-     "n": 2,
-     "gene": "PSMB3"
-    },
-    {
-     "accession": "P55036",
-     "n": 2,
-     "gene": "PSMD4"
-    },
-    {
-     "accession": "P62195",
-     "n": 2,
-     "gene": "PSMC5"
-    },
-    {
-     "accession": "P20618",
-     "n": 2,
-     "gene": "PSMB1"
-    },
-    {
-     "accession": "P48556",
-     "n": 2,
-     "gene": "PSMD8"
-    },
-    {
-     "accession": "P51665",
-     "n": 2,
-     "gene": "PSMD7"
-    },
-    {
-     "accession": "P49721",
-     "n": 2,
-     "gene": "PSMB2"
-    },
-    {
-     "accession": "P60900",
-     "n": 2,
-     "gene": "PSMA6"
-    },
-    {
-     "accession": "Q9UNM6",
-     "n": 2,
-     "gene": "PSMD13"
-    },
-    {
-     "accession": "P25786",
-     "n": 2,
-     "gene": "PSMA1"
-    },
-    {
-     "accession": "P43686",
-     "n": 2,
-     "gene": "PSMC4"
-    },
-    {
-     "accession": "Q99460",
-     "n": 2,
-     "gene": "PSMD1"
-    },
-    {
-     "accession": "P25788",
-     "n": 2,
-     "gene": "PSMA3"
-    },
-    {
-     "accession": "P60896",
-     "n": 2,
-     "gene": "SEM1"
-    },
-    {
-     "accession": "P62333",
-     "n": 2,
-     "gene": "PSMC6"
-    },
-    {
-     "accession": "Q15008",
-     "n": 2,
-     "gene": "PSMD6"
-    },
-    {
-     "accession": "Q13200",
-     "n": 2,
-     "gene": "PSMD2"
-    },
-    {
-     "accession": "Q99436",
-     "n": 2,
-     "gene": "PSMB7"
+     "gene": "PSMD14"
     },
     {
      "accession": "O14818",
@@ -78868,14 +78491,54 @@
      "gene": "PSMA7"
     },
     {
+     "accession": "O43242",
+     "n": 2,
+     "gene": "PSMD3"
+    },
+    {
+     "accession": "P17980",
+     "n": 2,
+     "gene": "PSMC3"
+    },
+    {
+     "accession": "P20618",
+     "n": 2,
+     "gene": "PSMB1"
+    },
+    {
+     "accession": "P25786",
+     "n": 2,
+     "gene": "PSMA1"
+    },
+    {
+     "accession": "P25787",
+     "n": 2,
+     "gene": "PSMA2"
+    },
+    {
+     "accession": "P25788",
+     "n": 2,
+     "gene": "PSMA3"
+    },
+    {
+     "accession": "P25789",
+     "n": 2,
+     "gene": "PSMA4"
+    },
+    {
      "accession": "P28066",
      "n": 2,
      "gene": "PSMA5"
     },
     {
-     "accession": "P62191",
+     "accession": "P28070",
      "n": 2,
-     "gene": "PSMC1"
+     "gene": "PSMB4"
+    },
+    {
+     "accession": "P28072",
+     "n": 2,
+     "gene": "PSMB6"
     },
     {
      "accession": "P28074",
@@ -78883,9 +78546,89 @@
      "gene": "PSMB5"
     },
     {
-     "accession": "P25787",
+     "accession": "P35998",
      "n": 2,
-     "gene": "PSMA2"
+     "gene": "PSMC2"
+    },
+    {
+     "accession": "P43686",
+     "n": 2,
+     "gene": "PSMC4"
+    },
+    {
+     "accession": "P48556",
+     "n": 2,
+     "gene": "PSMD8"
+    },
+    {
+     "accession": "P49720",
+     "n": 2,
+     "gene": "PSMB3"
+    },
+    {
+     "accession": "P49721",
+     "n": 2,
+     "gene": "PSMB2"
+    },
+    {
+     "accession": "P51665",
+     "n": 2,
+     "gene": "PSMD7"
+    },
+    {
+     "accession": "P55036",
+     "n": 2,
+     "gene": "PSMD4"
+    },
+    {
+     "accession": "P60896",
+     "n": 2,
+     "gene": "SEM1"
+    },
+    {
+     "accession": "P60900",
+     "n": 2,
+     "gene": "PSMA6"
+    },
+    {
+     "accession": "P62191",
+     "n": 2,
+     "gene": "PSMC1"
+    },
+    {
+     "accession": "P62195",
+     "n": 2,
+     "gene": "PSMC5"
+    },
+    {
+     "accession": "P62333",
+     "n": 2,
+     "gene": "PSMC6"
+    },
+    {
+     "accession": "Q13200",
+     "n": 2,
+     "gene": "PSMD2"
+    },
+    {
+     "accession": "Q15008",
+     "n": 2,
+     "gene": "PSMD6"
+    },
+    {
+     "accession": "Q99436",
+     "n": 2,
+     "gene": "PSMB7"
+    },
+    {
+     "accession": "Q99460",
+     "n": 2,
+     "gene": "PSMD1"
+    },
+    {
+     "accession": "Q9UNM6",
+     "n": 2,
+     "gene": "PSMD13"
     }
    ],
    "membrane_chains": [],
@@ -78951,34 +78694,14 @@
      "gene": "ATP5MC1"
     },
     {
-     "accession": "P25705",
-     "n": 3,
-     "gene": "ATP5F1A"
-    },
-    {
      "accession": "P06576",
      "n": 3,
      "gene": "ATP5F1B"
     },
     {
-     "accession": "P30049",
-     "n": 1,
-     "gene": "ATP5F1D"
-    },
-    {
-     "accession": "P56378",
-     "n": 1,
-     "gene": "ATP5MJ"
-    },
-    {
-     "accession": "P03928",
-     "n": 1,
-     "gene": "MT-ATP8"
-    },
-    {
-     "accession": "O75964",
-     "n": 1,
-     "gene": "ATP5MG"
+     "accession": "P25705",
+     "n": 3,
+     "gene": "ATP5F1A"
     },
     {
      "accession": "O75947",
@@ -78986,24 +78709,9 @@
      "gene": "ATP5PD"
     },
     {
-     "accession": "P56385",
+     "accession": "O75964",
      "n": 1,
-     "gene": "ATP5ME"
-    },
-    {
-     "accession": "P48047",
-     "n": 1,
-     "gene": "ATP5PO"
-    },
-    {
-     "accession": "P36542",
-     "n": 1,
-     "gene": "ATP5F1C"
-    },
-    {
-     "accession": "P24539",
-     "n": 1,
-     "gene": "ATP5PB"
+     "gene": "ATP5MG"
     },
     {
      "accession": "P00846",
@@ -79011,9 +78719,9 @@
      "gene": "MT-ATP6"
     },
     {
-     "accession": "P56134",
+     "accession": "P03928",
      "n": 1,
-     "gene": "ATP5MF"
+     "gene": "MT-ATP8"
     },
     {
      "accession": "P18859",
@@ -79021,14 +78729,49 @@
      "gene": "ATP5PF"
     },
     {
-     "accession": "Q9UII2",
+     "accession": "P24539",
      "n": 1,
-     "gene": "ATP5IF1"
+     "gene": "ATP5PB"
+    },
+    {
+     "accession": "P30049",
+     "n": 1,
+     "gene": "ATP5F1D"
+    },
+    {
+     "accession": "P36542",
+     "n": 1,
+     "gene": "ATP5F1C"
+    },
+    {
+     "accession": "P48047",
+     "n": 1,
+     "gene": "ATP5PO"
+    },
+    {
+     "accession": "P56134",
+     "n": 1,
+     "gene": "ATP5MF"
+    },
+    {
+     "accession": "P56378",
+     "n": 1,
+     "gene": "ATP5MJ"
     },
     {
      "accession": "P56381",
      "n": 1,
      "gene": "ATP5F1E"
+    },
+    {
+     "accession": "P56385",
+     "n": 1,
+     "gene": "ATP5ME"
+    },
+    {
+     "accession": "Q9UII2",
+     "n": 1,
+     "gene": "ATP5IF1"
     }
    ],
    "membrane_chains": [
@@ -79098,16 +78841,6 @@
      "gene": "ATP6V0C"
     },
     {
-     "accession": "P38606",
-     "n": 3,
-     "gene": "ATP6V1A"
-    },
-    {
-     "accession": "P36543",
-     "n": 3,
-     "gene": "ATP6V1E1"
-    },
-    {
      "accession": "O75348",
      "n": 3,
      "gene": "ATP6V1G1"
@@ -79118,14 +78851,14 @@
      "gene": "ATP6V1B2"
     },
     {
-     "accession": "Q99437",
-     "n": 1,
-     "gene": "ATP6V0B"
+     "accession": "P36543",
+     "n": 3,
+     "gene": "ATP6V1E1"
     },
     {
-     "accession": "P61421",
-     "n": 1,
-     "gene": "ATP6V0D1"
+     "accession": "P38606",
+     "n": 3,
+     "gene": "ATP6V1A"
     },
     {
      "accession": "O15342",
@@ -79133,19 +78866,19 @@
      "gene": "ATP6V0E1"
     },
     {
-     "accession": "Q6P5S7",
-     "n": 1,
-     "gene": "RNASEK"
-    },
-    {
      "accession": "O75787",
      "n": 1,
      "gene": "ATP6AP2"
     },
     {
-     "accession": "Q9Y5K8",
+     "accession": "P61421",
      "n": 1,
-     "gene": "ATP6V1D"
+     "gene": "ATP6V0D1"
+    },
+    {
+     "accession": "Q15904",
+     "n": 1,
+     "gene": "ATP6AP1"
     },
     {
      "accession": "Q16864",
@@ -79153,14 +78886,24 @@
      "gene": "ATP6V1F"
     },
     {
+     "accession": "Q6P5S7",
+     "n": 1,
+     "gene": "RNASEK"
+    },
+    {
      "accession": "Q93050",
      "n": 1,
      "gene": "ATP6V0A1"
     },
     {
-     "accession": "Q15904",
+     "accession": "Q99437",
      "n": 1,
-     "gene": "ATP6AP1"
+     "gene": "ATP6V0B"
+    },
+    {
+     "accession": "Q9Y5K8",
+     "n": 1,
+     "gene": "ATP6V1D"
     }
    ],
    "membrane_chains": [
@@ -79224,6 +78967,32 @@
     "Q99832"
    ],
    "lattice": [],
+   "slots": {
+    "TCP1": [
+     "P17987"
+    ],
+    "CCT2": [
+     "P78371"
+    ],
+    "CCT3": [
+     "P49368"
+    ],
+    "CCT4": [
+     "P50991"
+    ],
+    "CCT5": [
+     "P48643"
+    ],
+    "CCT6A": [
+     "P40227"
+    ],
+    "CCT7": [
+     "Q99832"
+    ],
+    "CCT8": [
+     "P50990"
+    ]
+   },
    "components": [
     {
      "accession": "P78371",
@@ -79319,6 +79088,31 @@
     "Q9BPX5"
    ],
    "lattice": [],
+   "slots": {
+    "ACTR2": [
+     "P61160"
+    ],
+    "ACTR3": [
+     "P61158"
+    ],
+    "0": [
+     "Q92747",
+     "O15143"
+    ],
+    "ARPC2": [
+     "O15144"
+    ],
+    "ARPC3": [
+     "O15145"
+    ],
+    "ARPC4": [
+     "P59998"
+    ],
+    "1": [
+     "O15511",
+     "Q9BPX5"
+    ]
+   },
    "components": [
     {
      "accession": "P61160",
@@ -79403,6 +79197,15 @@
     "P52907"
    ],
    "lattice": [],
+   "slots": {
+    "0": [
+     "P52907",
+     "P47755"
+    ],
+    "CAPZB": [
+     "P47756"
+    ]
+   },
    "components": [
     {
      "accession": "P52907",
@@ -79481,6 +79284,27 @@
     "P68363",
     "P07437"
    ],
+   "slots": {
+    "1": [
+     "A6NNZ2",
+     "P04350",
+     "P07437",
+     "P68371",
+     "Q13509",
+     "Q13885",
+     "Q3ZCM7",
+     "Q9BUF5",
+     "Q9BVA1",
+     "Q9H4B7"
+    ],
+    "0": [
+     "P68363",
+     "P68366",
+     "Q71U36",
+     "Q9BQE3",
+     "Q9H853"
+    ]
+   },
    "components": [
     {
      "accession": "P68363",
@@ -79543,6 +79367,14 @@
     "Q9UL46"
    ],
    "lattice": [],
+   "slots": {
+    "PSME1": [
+     "Q06323"
+    ],
+    "PSME2": [
+     "Q9UL46"
+    ]
+   },
    "components": [
     {
      "accession": "Q9UL46",
@@ -79681,6 +79513,44 @@
     "Q9Y262"
    ],
    "lattice": [],
+   "slots": {
+    "EIF3A": [
+     "Q14152"
+    ],
+    "EIF3B": [
+     "P55884"
+    ],
+    "EIF3C": [
+     "Q99613"
+    ],
+    "EIF3D": [
+     "O15371"
+    ],
+    "EIF3E": [
+     "P60228"
+    ],
+    "EIF3F": [
+     "O00303"
+    ],
+    "EIF3G": [
+     "O75821"
+    ],
+    "EIF3H": [
+     "O15372"
+    ],
+    "EIF3I": [
+     "Q13347"
+    ],
+    "EIF3K": [
+     "Q9UBQ5"
+    ],
+    "EIF3L": [
+     "Q9Y262"
+    ],
+    "EIF3M": [
+     "Q7L2H7"
+    ]
+   },
    "components": [
     {
      "accession": "Q14152",
@@ -79798,6 +79668,17 @@
     "P41091"
    ],
    "lattice": [],
+   "slots": {
+    "EIF2S1": [
+     "P05198"
+    ],
+    "EIF2S2": [
+     "P20042"
+    ],
+    "EIF2S3": [
+     "P41091"
+    ]
+   },
    "components": [
     {
      "accession": "P05198",
@@ -79866,6 +79747,14 @@
     "Q9Y285"
    ],
    "lattice": [],
+   "slots": {
+    "FARSA": [
+     "Q9Y285"
+    ],
+    "FARSB": [
+     "Q9NSD9"
+    ]
+   },
    "components": [
     {
      "accession": "Q9Y285",
@@ -79924,6 +79813,14 @@
     "Q08209"
    ],
    "lattice": [],
+   "slots": {
+    "PPP3CA": [
+     "Q08209"
+    ],
+    "PPP3R1": [
+     "P63098"
+    ]
+   },
    "components": [
     {
      "accession": "Q08209",
@@ -79988,6 +79885,32 @@
     "Q9UNS2"
    ],
    "lattice": [],
+   "slots": {
+    "GPS1": [
+     "Q13098"
+    ],
+    "COPS2": [
+     "P61201"
+    ],
+    "COPS3": [
+     "Q9UNS2"
+    ],
+    "COPS4": [
+     "Q9BT78"
+    ],
+    "COPS5": [
+     "Q92905"
+    ],
+    "COPS6": [
+     "Q7L5N1"
+    ],
+    "COPS7A": [
+     "Q9UBW8"
+    ],
+    "COPS8": [
+     "Q99627"
+    ]
+   },
    "components": [
     {
      "accession": "P61201",
@@ -80082,6 +80005,32 @@
     "Q9Y5K8"
    ],
    "lattice": [],
+   "slots": {
+    "ATP6V1A": [
+     "P38606"
+    ],
+    "ATP6V1B2": [
+     "P21281"
+    ],
+    "ATP6V1C1": [
+     "P21283"
+    ],
+    "ATP6V1D": [
+     "Q9Y5K8"
+    ],
+    "ATP6V1E1": [
+     "P36543"
+    ],
+    "ATP6V1F": [
+     "Q16864"
+    ],
+    "ATP6V1G1": [
+     "O75348"
+    ],
+    "ATP6V1H": [
+     "Q9UI12"
+    ]
+   },
    "components": [
     {
      "accession": "Q5ZWW6",
@@ -80166,6 +80115,17 @@
     "Q16181"
    ],
    "lattice": [],
+   "slots": {
+    "SEPTIN2": [
+     "Q15019"
+    ],
+    "SEPTIN6": [
+     "Q14141"
+    ],
+    "SEPTIN7": [
+     "Q16181"
+    ]
+   },
    "components": [
     {
      "accession": "Q15019",
@@ -80232,6 +80192,12 @@
     "P60660"
    ],
    "lattice": [],
+   "slots": {
+    "0": [
+     "P35579",
+     "P35580"
+    ]
+   },
    "components": [
     {
      "accession": "P35580",
@@ -80295,6 +80261,14 @@
     "P06702"
    ],
    "lattice": [],
+   "slots": {
+    "S100A8": [
+     "P05109"
+    ],
+    "S100A9": [
+     "P06702"
+    ]
+   },
    "components": [
     {
      "accession": "P05109",
@@ -80353,6 +80327,14 @@
     "P13010"
    ],
    "lattice": [],
+   "slots": {
+    "XRCC5": [
+     "P13010"
+    ],
+    "XRCC6": [
+     "P12956"
+    ]
+   },
    "components": [
     {
      "accession": "P13010",
@@ -80414,6 +80396,23 @@
     "P62318"
    ],
    "lattice": [],
+   "slots": {
+    "SNRPB": [
+     "P14678"
+    ],
+    "SNRPD1": [
+     "P62314"
+    ],
+    "SNRPD2": [
+     "P62316"
+    ],
+    "SNRPD3": [
+     "P62318"
+    ],
+    "SNRPE": [
+     "P62304"
+    ]
+   },
    "components": [
     {
      "accession": "P08621",
@@ -80507,6 +80506,14 @@
     "Q15233"
    ],
    "lattice": [],
+   "slots": {
+    "SFPQ": [
+     "P23246"
+    ],
+    "NONO": [
+     "Q15233"
+    ]
+   },
    "components": [
     {
      "accession": "Q15233",
@@ -80566,6 +80573,17 @@
     "P61619"
    ],
    "lattice": [],
+   "slots": {
+    "SEC61A1": [
+     "P61619"
+    ],
+    "SEC61B": [
+     "P60468"
+    ],
+    "SEC61G": [
+     "P60059"
+    ]
+   },
    "components": [
     {
      "accession": "P61619",
@@ -80639,6 +80657,29 @@
     "Q9NRP0"
    ],
    "lattice": [],
+   "slots": {
+    "STT3A": [
+     "P46977"
+    ],
+    "RPN1": [
+     "P04843"
+    ],
+    "RPN2": [
+     "P04844"
+    ],
+    "DDOST": [
+     "P39656"
+    ],
+    "DAD1": [
+     "P61803"
+    ],
+    "OSTC": [
+     "Q9NRP0"
+    ],
+    "TMEM258": [
+     "P61165"
+    ]
+   },
    "components": [
     {
      "accession": "P0C6T2",
@@ -80733,6 +80774,17 @@
     "Q9Y6A9"
    ],
    "lattice": [],
+   "slots": {
+    "SPCS1": [
+     "Q9Y6A9"
+    ],
+    "SPCS2": [
+     "Q15005"
+    ],
+    "SPCS3": [
+     "P61009"
+    ]
+   },
    "components": [
     {
      "accession": "P67812",
@@ -80811,6 +80863,29 @@
     "Q9P0I2"
    ],
    "lattice": [],
+   "slots": {
+    "EMC1": [
+     "Q8N766"
+    ],
+    "EMC2": [
+     "Q15006"
+    ],
+    "EMC3": [
+     "Q9P0I2"
+    ],
+    "EMC4": [
+     "Q5J8M3"
+    ],
+    "EMC6": [
+     "Q9BV81"
+    ],
+    "EMC7": [
+     "Q9NPA0"
+    ],
+    "EMC8": [
+     "O43402"
+    ]
+   },
    "components": [
     {
      "accession": "Q5UCC4",
@@ -80904,6 +80979,14 @@
     "Q03519"
    ],
    "lattice": [],
+   "slots": {
+    "TAP1": [
+     "Q03518"
+    ],
+    "TAP2": [
+     "Q03519"
+    ]
+   },
    "components": [
     {
      "accession": "A0A140GKJ0",
@@ -80972,6 +81055,14 @@
     "Q14697"
    ],
    "lattice": [],
+   "slots": {
+    "GANAB": [
+     "Q14697"
+    ],
+    "PRKCSH": [
+     "P14314"
+    ]
+   },
    "components": [
     {
      "accession": "Q14697",
@@ -81070,6 +81161,41 @@
     "Q9Y6M9"
    ],
    "lattice": [],
+   "slots": {
+    "NDUFS8": [
+     "O00217"
+    ],
+    "NDUFS4": [
+     "O43181"
+    ],
+    "NDUFS5": [
+     "O43920"
+    ],
+    "NDUFS7": [
+     "O75251"
+    ],
+    "NDUFS2": [
+     "O75306"
+    ],
+    "NDUFS6": [
+     "O75380"
+    ],
+    "NDUFS3": [
+     "O75489"
+    ],
+    "NDUFV2": [
+     "P19404"
+    ],
+    "NDUFS1": [
+     "P28331"
+    ],
+    "NDUFV1": [
+     "P49821"
+    ],
+    "NDUFV3": [
+     "P56181"
+    ]
+   },
    "components": [
     {
      "accession": "P47985",
@@ -81467,6 +81593,17 @@
     "Q9UDW1"
    ],
    "lattice": [],
+   "slots": {
+    "CYC1": [
+     "P08574"
+    ],
+    "UQCRC2": [
+     "P22695"
+    ],
+    "UQCRC1": [
+     "P31930"
+    ]
+   },
    "components": [
     {
      "accession": "P47985",
@@ -81583,6 +81720,20 @@
     "P24311"
    ],
    "lattice": [],
+   "slots": {
+    "MT-CO2": [
+     "P00403"
+    ],
+    "COX4I1": [
+     "P13073"
+    ],
+    "COX5A": [
+     "P20674"
+    ],
+    "COX5B": [
+     "P10606"
+    ]
+   },
    "components": [
     {
      "accession": "P13073",
@@ -81708,6 +81859,20 @@
     "Q99643"
    ],
    "lattice": [],
+   "slots": {
+    "SDHA": [
+     "P31040"
+    ],
+    "SDHB": [
+     "P21912"
+    ],
+    "SDHC": [
+     "Q99643"
+    ],
+    "SDHD": [
+     "O14521"
+    ]
+   },
    "components": [
     {
      "accession": "P31040",
@@ -81784,6 +81949,23 @@
     "Q9P0U1"
    ],
    "lattice": [],
+   "slots": {
+    "TOMM40": [
+     "O96008"
+    ],
+    "TOMM22": [
+     "Q9NS69"
+    ],
+    "TOMM5": [
+     "Q8N4H5"
+    ],
+    "TOMM6": [
+     "Q96B49"
+    ],
+    "TOMM7": [
+     "Q9P0U1"
+    ]
+   },
    "components": [
     {
      "accession": "Q9NS69",
@@ -81862,6 +82044,11 @@
     "P61604"
    ],
    "lattice": [],
+   "slots": {
+    "HSPD1": [
+     "P10809"
+    ]
+   },
    "components": [
     {
      "accession": "P10809",
@@ -81941,6 +82128,14 @@
     "Q9Y3D9"
    ],
    "lattice": [],
+   "slots": {
+    "MRPL11": [
+     "Q9Y3B7"
+    ],
+    "MRPS7": [
+     "Q9Y2R9"
+    ]
+   },
    "components": [
     {
      "accession": "P52815",
@@ -82408,6 +82603,11 @@
     "P10515"
    ],
    "lattice": [],
+   "slots": {
+    "DLAT": [
+     "P10515"
+    ]
+   },
    "components": [
     {
      "accession": "P10515",
@@ -82461,6 +82661,14 @@
     "P11177"
    ],
    "lattice": [],
+   "slots": {
+    "PDHA1": [
+     "P08559"
+    ],
+    "PDHB": [
+     "P11177"
+    ]
+   },
    "components": [
     {
      "accession": "P08559",
@@ -82518,6 +82726,11 @@
     "P36957"
    ],
    "lattice": [],
+   "slots": {
+    "DLST": [
+     "P36957"
+    ]
+   },
    "components": [
     {
      "accession": "P36957",
@@ -82571,6 +82784,11 @@
     "Q96I99"
    ],
    "lattice": [],
+   "slots": {
+    "SUCLG2": [
+     "Q96I99"
+    ]
+   },
    "components": [
     {
      "accession": "P53597",
@@ -82629,6 +82847,11 @@
     "Q9P2R7"
    ],
    "lattice": [],
+   "slots": {
+    "SUCLA2": [
+     "Q9P2R7"
+    ]
+   },
    "components": [
     {
      "accession": "Q9P2R7",
@@ -82688,6 +82911,11 @@
     "P51553"
    ],
    "lattice": [],
+   "slots": {
+    "IDH3A": [
+     "P50213"
+    ]
+   },
    "components": [
     {
      "accession": "P50213",
@@ -82751,6 +82979,14 @@
     "P38117"
    ],
    "lattice": [],
+   "slots": {
+    "ETFA": [
+     "P13804"
+    ],
+    "ETFB": [
+     "P38117"
+    ]
+   },
    "components": [
     {
      "accession": "P13804",
@@ -82809,6 +83045,14 @@
     "P55084"
    ],
    "lattice": [],
+   "slots": {
+    "HADHA": [
+     "P40939"
+    ],
+    "HADHB": [
+     "P55084"
+    ]
+   },
    "components": [
     {
      "accession": "P40939",
@@ -82867,6 +83111,11 @@
     "P54709"
    ],
    "lattice": [],
+   "slots": {
+    "ATP1A1": [
+     "P05023"
+    ]
+   },
    "components": [
     {
      "accession": "P05026",
@@ -82934,6 +83183,11 @@
     "P08195"
    ],
    "lattice": [],
+   "slots": {
+    "SLC3A2": [
+     "P08195"
+    ]
+   },
    "components": [
     {
      "accession": "Q01650",

@@ -14,7 +14,7 @@ from holocyte.scene_region import context_spec
 FINE = {'Wall microfibrils','Cellulose','Exposed cellulose','Cellulose crystal','Hemicellulose','Pectin','Callose',
         'Chain in the tunnel','Flexible linker','Linker sugars','Released sugars','Glucose',
         'Doorway membrane','Neighbor membrane','Desmotubule','Cortical ER',
-        'Neighbor cytoplasm','Surface cytoplasm'}
+        'Neighbor cytoplasm','Surface cytoplasm','Neurofilaments','Transport vesicle lining','Motor proteins'}
 
 
 def attach_context(scene, config):

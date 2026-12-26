@@ -1,0 +1,25 @@
+slug = "red-blood-cell"
+name = "Red blood cell"
+title = "Red blood cell in 3D: hemoglobin and ABO blood types"
+desc = "A 3D red blood cell packed with hemoglobin over its springy skeleton. Switch between blood types A, B, AB and O to see the sugars. Free in your browser."
+data_title = "The measured shape of a red blood cell, laid over a 3D model"
+same = "https://en.wikipedia.org/wiki/Red_blood_cell"
+about = [
+  "A <b>red blood cell</b> carries oxygen from the lungs to the rest of the body. Its shape here follows the average of real cells measured in 1972. It has no nucleus and no mitochondria, which leaves room for <b>hemoglobin</b>: this patch at the edge alone holds about {n:Hemoglobin A (alpha2 beta2)} copies.",
+  "Under the membrane lies the spectrin skeleton, a net that springs back when the cell is squashed. On the outside are the sugars that decide your <b>blood type</b>. Switch between O, A, B and AB to see what really differs.",
+]
+
+[[ask]]
+q = "What makes blood types A, B, AB and O different?"
+a = "One sugar at the end of a chain on the cell. Type A adds one kind, type B another, type AB has both and type O adds nothing. The A and B sugars differ by a handful of atoms."
+
+[[ask]]
+q = "How big is a red blood cell?"
+a = "On average 7.82 micrometers across, 2.57 thick near the rim and 0.81 in the middle. The thin middle lets it squeeze through vessels narrower than it is."
+
+[[ask]]
+q = "Why does a red blood cell have no nucleus?"
+a = "It gives its nucleus up while it matures, which makes more room for hemoglobin. Each hemoglobin can carry four oxygen molecules, and its iron is what makes blood red."
+
+[card]
+closer = 1.6

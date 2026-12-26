@@ -69,6 +69,36 @@ def phones(browser):
     return bad
 
 
+def addresses(browser):
+    """S5: on the public site a chosen cell brings its address, title and text along. The pages are stood in for here."""
+    page, bad = browser.new_page(), []
+    cat = json.loads((ROOT / "viewer/scenes.json").read_text())
+    for s in cat["scenes"]:
+        s["slug"] = "page-of-" + s["id"].replace("_", "-")
+    stand_in = lambda r: r.fulfill(content_type="text/html", body=(                                  # noqa: E731
+        f"<title>Title of {r.request.url.rsplit('/', 1)[1]}</title><details id='aboutCell'><summary>About this cell</summary>"
+        f"<div id='aboutCellText'><h1>{r.request.url.rsplit('/', 1)[1]}</h1></div></details>"))
+    page.route("**/scenes.json*", lambda r: r.fulfill(json=cat))
+    page.route("**/cell/*", stand_in)
+    # the gate serves every page with this, so files still load from an address like /cell/platelet
+    page.add_init_script("new MutationObserver((m,o)=>{if(document.head&&!document.querySelector('base')){const b=document.createElement('base');b.href='/';document.head.prepend(b);o.disconnect()}}).observe(document,{childList:true,subtree:true})")
+    page.goto(f"{VIEWER_URL}/?notour=1&q=low#rbc")
+    page.wait_for_function("!!window.cellviewer?.sceneObj", timeout=120000)
+    for cell in ("ecoli", "mpneumoniae"):
+        page.evaluate("id=>{sceneSel.value=id;sceneSel.dispatchEvent(new Event('change'))}", cell)
+        page.wait_for_timeout(1500)
+        page.wait_for_function("!!window.cellviewer?.sceneObj", timeout=120000)
+        page.wait_for_timeout(1500)
+        want = f"page-of-{cell}"
+        got = page.evaluate("()=>({at:location.pathname,title:document.title,h1:[...document.querySelectorAll('h1')].map(x=>x.textContent),shown:!aboutCell.hidden,broken:!errlog.hidden&&!errlog.dataset.notice})")
+        if got != dict(at=f"/cell/{want}", title=f"Title of {want}", h1=[want], shown=True, broken=False):
+            bad.append(("S5", f"after choosing {cell} the page is {got}"))
+    page.close()
+    for b in bad:
+        print("  FAIL", *b, flush=True)
+    return bad
+
+
 # With the panel open, each of its controls is brought into view and must be reachable.
 PANEL = """()=>{
   const out=[], pane=document.getElementById('panel');
@@ -336,13 +366,16 @@ def picture(v):
           const n=d.length/4, o={clear:clear/n,solid:solid/n,white:white/n,type:c.PIC.blob.type,info:picInfo.textContent}; picClose.click(); return o; }""") or v.bad("F17", f"no {name} picture")
     p.evaluate("c.preset('whole')")
     v.draw()
-    p.evaluate("c.cam.dist=c._dbg.zoomMax()*.5")       # far enough that tissue does not fill the frame
+    p.evaluate("c.cam.anim=null;c.cam.dist=c._dbg.zoomMax()*.5")       # far enough that tissue does not fill the frame
     v.draw()
+    if p.evaluate("Math.abs(c.cam.dist/(c._dbg.zoomMax()*.5)-1)>.02"):      # a late camera move: tissue would fill the picture
+        p.evaluate("c.cam.anim=null;c.cam.dist=c._dbg.zoomMax()*.5")
+        v.draw()
     p.click("#qPhoto")
     p.evaluate("()=>{shotLabels.checked=shotScale.checked=false}")
     got = take("see-through", bg="clear")
     if got and (got["type"] != "image/png" or got["clear"] < .03 or got["solid"] < .003):
-        v.bad("F17", f"the see-through picture is {got}")
+        v.bad("F17", f"the see-through picture is {got}, camera at {p.evaluate('c.cam.dist/c._dbg.zoomMax()'):.2f} of the way out")
     got = take("white", bg="white", type="jpeg")
     if got and (got["type"] != "image/jpeg" or got["solid"] < 1 or got["white"] < .03):
         v.bad("F17", f"the white picture is {got}")
@@ -588,6 +621,7 @@ if __name__ == "__main__":
         cdp = os.environ.get("HOLOCYTE_CDP")
         browser = pw.chromium.connect_over_cdp(cdp) if cdp else pw.chromium.launch(args=["--enable-unsafe-swiftshader"])
         found += phones(browser)
+        found += addresses(browser)
         for e in cells:
             print(e["id"], flush=True)
             for part in (desktop, touch):

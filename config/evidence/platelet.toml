@@ -52,6 +52,16 @@ model = "model-canal.jpg"
 model_alt = "Model canal opening at the cell surface"
 model_text = "A canal cut lengthwise where it opens on the surface."
 
+[[section]]
+heading = "The large structures"
+text = ["These are the parts too big for a list of molecules: tracks, ropes, sacs and joints. Some follow measurements. Others are drawn so the cell is not missing something every real one has."]
+head = ["Structure", "What was measured", "What is drawn"]
+rows = [
+  ["The ring of microtubules", "Its diameter, in isolated human platelet skeletons", "Nine turns, and where they lie"],
+  ["Intermediate filaments", "How much vimentin the cell holds, which sets their total length", "Their paths"],
+  ["Folds inside mitochondria", "That there are folds", "Their number, shape and spacing"],
+]
+
 [[source]]
 text = "The three real pictures are cut from figure 1, enlarged, and one is recolored:"
 name = "Guay et al. 2021, Scientific Reports"

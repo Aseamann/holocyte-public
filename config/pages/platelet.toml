@@ -1,0 +1,25 @@
+slug = "platelet"
+name = "Platelet"
+title = "Platelet in 3D: granules, canals and microtubules"
+desc = "A 3D model of a resting human platelet, cut open to show its granules, canals and microtubule coil: about {molecules} molecules. Free in your browser."
+data_title = "Human platelets in electron microscopy, beside a 3D model"
+same = "https://en.wikipedia.org/wiki/Platelet"
+about = [
+  "A <b>platelet</b> is a small disc without a nucleus that drifts through the blood until a vessel leaks. Then it sticks, empties its granules and helps to plug the gap. This one is at rest, with about {molecules} molecules of {kinds} kinds.",
+  "The number and size of its parts were measured in 30 real platelets, sliced and photographed layer by layer. Where each part sits is drawn.",
+]
+
+[[ask]]
+q = "What is inside a platelet?"
+a = "Alpha granules hold proteins for clotting and repair. Dense granules hold a packed core of ADP, ATP, calcium, serotonin and polyphosphate, which wakes up other platelets. Canals lead in from the surface."
+
+[[ask]]
+q = "Does a platelet have a nucleus?"
+a = "No. It is a small piece broken off a giant cell in the bone marrow, and it lasts a week or so."
+
+[[ask]]
+q = "What keeps a platelet flat?"
+a = "One long microtubule wound around the rim, like the hoop in a pop-up tent."
+
+[card]
+closer = 1.75

@@ -7,7 +7,7 @@ cover = ["scan.jpg", "model.jpg"]
 not_measured = [
   ["The outline.", "A capsule with typical proportions."],
   ["The paths of the DNA.", "The chromosome and the plasmid are drawn."],
-  ["Flagella.", "Only the filament's core comes from a measured structure. The motors and the curves are drawn."],
+  ["Where the flagella are.", "All five motors sit on one end of the cell. Real ones sit all around it. The bend of each hook and how the filaments gather into a bundle are drawn."],
   ["The outer surface.", "The spacing of its pores is drawn, and its sugar chains are left out."],
   ["Where each protein sits.", "The dissolved proteins are a sample packed by a computer, repeated around the cell."],
 ]
@@ -45,6 +45,29 @@ model_text = "Outer membrane, cell wall in tan, inner membrane, and the proteins
 [[section]]
 heading = "The proteins"
 text = ["The mix of proteins inside follows measurements of E. coli K-12, at an assumed 200 grams of protein per liter."]
+
+[[section]]
+heading = "The large structures"
+text = ["These are the parts too big for a list of molecules: tracks, ropes, sacs and joints. Some follow measurements. Others are drawn so the cell is not missing something every real one has."]
+head = ["Structure", "What was measured", "What is drawn"]
+rows = [
+  ["MreB threads", 'Seven per cell, each 500 nm long and square to the long axis (<a href="https://doi.org/10.1016/j.bpj.2016.07.017">Ouzounov et al. 2016</a>)', "Where each one lies. The two rows are built from relatives' proteins"],
+  ["Division ring", "16 nm under the inner membrane, with filaments in pairs 6.8 nm apart (<a href=\"https://doi.org/10.7554/eLife.04601\">Szwedziak et al. 2014</a>). The band is about 110 nm wide and holds about half of the cell's 4,100 FtsZ (<a href=\"https://doi.org/10.1371/journal.pone.0012680\">Fu et al. 2010</a>)", "The ring here has five filaments and is narrower than that band. Where filaments start and stop is drawn"],
+]
+
+[[section]]
+heading = "The flagella, and how they turn"
+text = [
+  "E. coli swims by turning corkscrew filaments. The model has a motor that runs. Its parts come from measured structures, and its speed and direction from cells filmed while they swam.",
+]
+head = ["What moves", "What was measured", "What is drawn"]
+rows = [
+  ["Speed and direction", 'The motor turns 163 ± 43 times a second in a swimming cell, counterclockwise seen from behind the cell (<a href="https://doi.org/10.1128/JB.01501-06">Darnton et al. 2007</a>)', "The model shows this 1,000 times slower. The cell body also turns the other way, 24 times a second, which is left out"],
+  ["Shape of the filament", 'Left-handed, 2.2 µm from turn to turn, 0.39 µm wide and 7.1 µm long (<a href="https://doi.org/10.1128/JB.01501-06">Darnton et al. 2007</a>)', "Its first micrometer, where the corkscrew opens, and the space between filaments in the bundle"],
+  ["What the filament is made of", 'The core of E. coli flagellin, in the corkscrew form it swims with, by cryo-electron microscopy (<a href="https://doi.org/10.1016/j.cell.2022.08.009">Kreutzberger et al. 2022</a>)', "The outer part of the protein, which comes from its AlphaFold model"],
+  ["Ring, rod, bearing and hook", 'One whole motor from Salmonella, a close relative, in the state that drives swimming (<a href="https://doi.org/10.1038/s41422-024-01017-z">Tan et al. 2024</a>). The hook is about 55 nm long there (<a href="https://doi.org/10.1038/s41598-020-57782-5">Kinoshita et al. 2020</a>)', "The bend of the hook. The motor sits 2 nm deeper than measured, because the model's two membranes are 2 nm further apart than the motor's"],
+  ["Drive units", 'Their shape while they grip the ring, from another bacterium, Clostridium sporogenes (<a href="https://doi.org/10.1038/s41564-024-01630-z">Johnson et al. 2024</a>). About 11 around a motor, counted in E. coli (<a href="https://doi.org/10.1038/nature05135">Leake et al. 2006</a>)', "They stand upright here. In the fitted structure they lean. That each one turns by one fifth for every tooth of the ring is a model of how they mesh, not a measurement"],
+]
 
 [[source]]
 text = "The scan, dataset 10189, from Swulius and Jensen 2012, Journal of Bacteriology:"

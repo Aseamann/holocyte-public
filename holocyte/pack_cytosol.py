@@ -32,10 +32,13 @@ SOURCE = {
 }
 # Soluble pool only. Exclude structural filaments, glial/myelin markers,
 # membrane anchors and serum contaminants. Ribosomes have their own layer.
-EXCLUDE = set('MBP NEFM NEFH NEFL MAPT MAP6 GFAP VIM CNP ACTB ACTG1 SNAP25 PCAP1 TPPP'.split())
+EXCLUDE = set('MBP NEFM NEFH NEFL MAPT MAP6 GFAP VIM DES CNP ACTB ACTG1 SNAP25 PCAP1 TPPP'.split())
 PDB = {'P04406': ('1U8F',4), 'P0A9B2': ('1GAD',4), 'P0A6F5': ('1OEL',14),
        'P0A6F9': ('1AON',7), 'O80852': ('6EZY',2), 'P25858': ('4Z0H',4),
        'P12277': ('3DRB',2), 'P0A7A9': ('1IGP',6)}
+# Share of a protein that stands in the drawn filaments of the scene (build_illustrations.bacterial_skeleton). All MreB, and
+# about half of FtsZ, which is what the ring of a dividing cell holds (Fu 2010, doi 10.1371/journal.pone.0012680).
+SKELETON = {'ecoli': {'P0A9X4': 1., 'P0A9A6': .47}}
 # model: (shade, fewest chains, chain names or None for the second chain)
 MARKED = {'1AON': (31,21,'OPQRSTU'), 'AF-0000000211014854': (30,2,None), '6EZY': (30,2,None)}
 # Filaments and cortex proteins with their own layers in the neuron illustration.
@@ -182,6 +185,8 @@ def composition(data):
         copies=round(factor*m['ppm'])
         if copies:
             yield m['structure'],m,copies
+    for a,share in SKELETON.get(data.get('key'),{}).items():   # what stands in filaments is not also loose
+        budget[a]*=1-share
     pair=data['pair']
     if pair:
         parts=pair['composition']
@@ -262,6 +267,7 @@ def pack_periodic(entries):
 def locked_profile(key):
     data=json.loads((LOCK/f'{key}.json').read_text())
     config=tomllib.loads((ROOT/f'config/{key}.toml').read_text())
+    data['key']=key
     data['density']=config['abundance']['density_g_per_l']['cytosol']
     return data
 

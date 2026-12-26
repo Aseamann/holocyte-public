@@ -60,6 +60,15 @@ note = ["The islands were counted as bright spots under a light microscope. The 
 heading = "The proteins"
 text = ["How much of each protein there is comes from a study of Thermotoga maritima growing at 80 °C, which found 1,057 kinds. The 795 it did not find are drawn at two copies each. What sits in the coat comes from a study that peeled the coat off and measured it."]
 
+[[section]]
+heading = "The large structures"
+text = ["These are the parts too big for a list of molecules: tracks, ropes, sacs and joints. Some follow measurements. Others are drawn so the cell is not missing something every real one has."]
+head = ["Structure", "What was measured", "What is drawn"]
+rows = [
+  ["MreB threads", 'The number of copies, which sets their total length. That they lie across the long axis, inside small lipid tubes (<a href="https://doi.org/10.7554/eLife.32471">Hussain et al. 2018</a>)', 'The length of each, taken from E. coli (<a href="https://doi.org/10.1016/j.bpj.2016.07.017">Ouzounov et al. 2016</a>), and their places'],
+  ["Two rows that point opposite ways", "Seen in crystals of a relative's protein (<a href=\"https://doi.org/10.7554/eLife.02634\">van den Ent et al. 2014</a>)", "That it holds for this species"],
+]
+
 [[source]]
 text = "The photograph of strain RQ7, Figure 2:"
 name = "Xu et al. 2017, Standards in Genomic Sciences"

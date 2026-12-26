@@ -10,6 +10,7 @@ import numpy as np
 
 from . import beta_cell as BC
 from . import dense_store as DS
+from . import macro as MA
 from . import templates as TP
 from . import region as RG
 from . import shapes as SH
@@ -49,7 +50,9 @@ COMP_HUE = {"plasma_membrane": "membrane", "gpi_anchored": "lipoprotein", "pm_in
             "er_membrane": "membrane", "er_lumen": "nucleoid", "mito_outer_membrane": "membrane",
             "mito_inner_membrane": "membrane", "mito_matrix": "attachment_organelle_membrane", "mito_ims": "nucleoid",
             "nucleus": "nucleoplasm", "chromatin": "nucleoid", "granule": "ribosome", "golgi": "golgi", "dense": "membrane",
-            "myofibril": "cytoplasm", "z_disk": "z_disk", "m_band": "m_band", "granule_membrane": "membrane", "granule_core": "ribosome"}
+            "myofibril": "cytoplasm", "z_disk": "z_disk", "m_band": "m_band", "granule_membrane": "membrane", "granule_core": "ribosome",
+            "lysosome": "lysosome", "endosome": "endosome", "peroxisome": "peroxisome",
+            "coated_vesicle": "coated_vesicle", "caveola": "caveola", "joint": "joint", "dyad": "dyad"}
 COMPARTMENTS = [
     ("extracellular", "Glycocalyx and extracellular space", [0.70, 0.86, 0.72]),
     ("plasma_membrane", "Plasma membrane", [0.55, 0.80, 0.45]),
@@ -71,6 +74,15 @@ COMPARTMENTS = [
     ("m_band", "M-band", [0.70, 0.50, 0.72]),
     ("granule_membrane", "Granule membrane", [0.88, 0.58, 0.68]),
     ("granule_core", "Granule core", [0.98, 0.78, 0.32]),
+    ("cytoskeleton", "Cytoskeleton", [1.0, 0.84, 0.42]),
+    ("lysosome", "Lysosome", [0.93, 0.47, 0.40]),
+    ("endosome", "Endosome", [0.36, 0.80, 0.80]),
+    ("peroxisome", "Peroxisome", [0.62, 0.86, 0.40]),
+    ("lamina", "Nuclear lamina", [0.60, 0.66, 0.98]),
+    ("coated_vesicle", "Clathrin-coated vesicle", [0.80, 0.62, 0.96]),
+    ("caveola", "Caveola", [0.96, 0.60, 0.78]),
+    ("joint", "Cell joint", [0.94, 0.46, 0.42]),
+    ("dyad", "Calcium release site", [0.66, 0.90, 0.50]),
 ]
 
 
@@ -99,6 +111,8 @@ def membrane_area(reg: RG.Region, comp: str) -> float:
     w = np.sqrt((u[:, 0] * b * c) ** 2 + (u[:, 1] * a * c) ** 2 + (u[:, 2] * a * b) ** 2)
     pts = reg.mito_c + u * R
     inside = reg.in_box(pts)
+    if comp == "mito_inner_membrane":
+        area += sum(2 * math.pi * rr * rr for _, _, _, rr in reg.cristae)      # both faces of each fold
     return float(area * (w * inside).sum() / w.sum())
 
 
@@ -184,6 +198,26 @@ def intermediate_filament_segment(L: float = 20.0) -> np.ndarray:
                 r = 3.2 + dr * 0.5
                 out.append([r * math.cos(th + dth), r * math.sin(th + dth), z, 1.25, 0])
     return np.array(out, np.float32)
+
+
+def measured_by_state(e: dict) -> dict:
+    a = e["abundance"]
+    return {"copies": a["measured_copies_per_cell"], "state": a["state"], "by_state": a["copies_by_state"], "source": a["source"]}
+
+
+def filaments_by_state(types: list, entries: list) -> None:
+    """A drawn filament carries what was measured for its protein, like the loose copies do."""
+    of = {e["gene"]: e for e in entries if e.get("gene") and (e.get("abundance") or {}).get("copies_by_state")}
+    for t in types:
+        if t.get("kind") == "filament" and not t.get("measured") and t.get("gene") in of:
+            t["measured"] = measured_by_state(of[t["gene"]])
+
+
+def lamin_segment(L: float = 20.0) -> np.ndarray:
+    """20 nm of a lamin filament (3.5 nm wide): two strands along z and a pair of globular tail domains."""
+    out = [[.75 * math.cos(z * .5 + k * math.pi), .75 * math.sin(z * .5 + k * math.pi), z, 1.0, 0]
+           for k in (0, 1) for z in np.arange(-L / 2 + .5, L / 2, 1.0)]
+    return np.array(out + [[2.6, 0, -3.0, 1.7, 0], [-2.6, 0, 3.0, 1.7, 0]], np.float32)
 
 
 def hyaluronan_segment(n: int = 10, step: float = 1.0, rb: float = 0.5) -> np.ndarray:
@@ -431,6 +465,9 @@ def context_spec(cfg: dict, reg: "RG.Region", lo, hi) -> dict | None:
         spec["er_sheets"] = 0
         spec["platelet"] = {k: L[k] for k in ("dense", "canals", "tubules", "coil", "drawn")}
         spec["shape"]["source"] = c["shape_source"]
+    m = MA.macro_spec(cfg, reg)
+    if m:
+        spec["macro"] = m
     return spec
 
 
@@ -560,6 +597,18 @@ def build_region_scene(m: dict, cfg: dict, root: Path, out_dir: Path, workers: i
     gcfg = (cfg.get("templates") or {}).get("granule")
     for e in by_comp.get("granule", []):
         copies[e.get("accession") or e["id"]] = 1.0 if gcfg else 0.0
+    small = MA.bodies(cfg)       # lysosomes, endosomes, peroxisomes: types only, the viewer fills them
+    for b in small:
+        for e in by_comp.get(b, []):
+            copies[e.get("accession") or e["id"]] = 1.0
+    for c in ("coated_vesicle", "caveola", "joint", "dyad"):
+        for e in by_comp.get(c, []):
+            copies[e.get("accession") or e["id"]] = 1.0
+    lamina = (cfg.get("macro") or {}).get("lamina")
+    if lamina:                   # lamins stand in the mesh under the envelope, so none float in the nucleus
+        for e in by_comp.get("nucleus", []):
+            if e.get("gene") in ("LMNA", "LMNB1", "LMNB2"):
+                copies[e.get("accession") or e["id"]] = 0.0
     golcfg = (cfg.get("templates") or {}).get("golgi")
     for e in by_comp.get("golgi", []):
         copies[e.get("accession") or e["id"]] = 1.0 if golcfg else 0.0
@@ -602,7 +651,7 @@ def build_region_scene(m: dict, cfg: dict, root: Path, out_dir: Path, workers: i
         comp = e["localization"]["compartment"]
         gly = np.zeros((0, 5), np.float32)
         if sites and "resi" in lv and comp in ("plasma_membrane", "gpi_anchored", "extracellular", "er_lumen",
-                                               "er_membrane", "dense", "granule_membrane"):
+                                               "er_membrane", "dense", "granule_membrane", "lysosome"):
             gly = glycan_spheres(res, lv["resi"], sites, grng, bias=[0, 0, 1.0] if sh["frame"] in ("membrane", "anchor") else None)
         if comp == "chromatin":  # nucleotides here are DNA: flag 4 (DNA tint) instead of 3 (RNA)
             co, res, atom = (np.where(np.isclose(a[:, 4:5], 3), np.concatenate([a[:, :4], np.full((len(a), 1), 4.0)], 1), a).astype(np.float32)
@@ -642,10 +691,7 @@ def build_region_scene(m: dict, cfg: dict, root: Path, out_dir: Path, workers: i
         # A cell measured in more than one state (the colon cell: healthy and cancer) carries what
         # every state measured, so the viewer can name the change without loading the other scene.
         if e["abundance"].get("copies_by_state"):
-            t["measured"] = {"copies": e["abundance"]["measured_copies_per_cell"],
-                             "state": e["abundance"]["state"],
-                             "by_state": e["abundance"]["copies_by_state"],
-                             "source": e["abundance"]["source"]}
+            t["measured"] = measured_by_state(e)
         if e.get("id") == "ribosome80S":
             t["color"] = [0.88, 0.45, 0.62]
         if e.get("kind") == "complex":
@@ -740,12 +786,17 @@ def build_region_scene(m: dict, cfg: dict, root: Path, out_dir: Path, workers: i
     ifil = None
     gene_if = cfg["region"].get("intermediate_filament_gene")
     if gene_if:
-        src = next((t for t in types if t.get("gene") == gene_if and t["compartment"] in ("cytosol", "cortex")), None)
-        if src and src["copies"] > 10:
+        genes = [gene_if] if isinstance(gene_if, str) else gene_if       # keratins pair up: several genes, one filament
+        pool = [t for t in types if t.get("gene") in genes and t["compartment"] in ("cytosol", "cortex")]
+        gene_if = " and ".join(sorted({t["gene"] for t in pool}, key=genes.index)) if pool else ""
+        # A keratin filament is half type I and half type II. A cell where only one kind was measured says so here.
+        n_mono = sum(t["copies"] * (t["structure"].get("oligomer") or 1) for t in pool) * cfg["region"].get("intermediate_filament_partner", 1)
+        src = pool[0] if pool else None
+        if src and n_mono > 10:
             per_nm = 0.75  # monomers per nm of mature filament (32 per ~43 nm unit-length filament)
-            total_nm = src["copies"] / per_nm
+            total_nm = n_mono / per_nm
             fs = intermediate_filament_segment()
-            if_t = {"id": len(types), "name": f"Intermediate filament ({gene_if}, 20 nm segment)", "gene": gene_if,
+            if_t = {"id": len(types), "name": f"Intermediate filament ({gene_if}, 20 nm segment)", "gene": src["gene"],
                     "uniprot": src.get("uniprot", ""), "kind": "filament", "compartment": "cytosol", "category": "cytoskeleton",
                     "color": [0.62, 0.80, 0.55], "radius": 10.5, "sphere_offset": int(sum(len(x) for x in shapes)),
                     "sphere_count": int(len(fs)),
@@ -753,25 +804,47 @@ def build_region_scene(m: dict, cfg: dict, root: Path, out_dir: Path, workers: i
                             "atom": [int(sum(len(x) for x in LOD["atom"])), int(len(fs))]},
                     "copies": 0, "placed": 0, "confidence": 0.5, "frame": "segment", "orientation": None,
                     "structure": {"source": "procedural", "id": "4 protofibrils, ~10 nm filament"},
-                    "localization_method": "cytoskeleton (from the cell's vimentin abundance)",
-                    "provenance": {"copies": f"{src['copies']:.0f} {gene_if} monomers / {per_nm} per nm = {total_nm / 1000:.1f} um of filament",
+                    "localization_method": "cytoskeleton (length from the cell's own abundance, paths drawn)",
+                    "provenance": {"copies": f"{n_mono:.0f} {gene_if} monomers / {per_nm} per nm = {total_nm / 1000:.1f} um of filament",
                                    "localization": "cytosol", "structure": "procedural"},
                     "centroid": [0, 0, 0], "r_eff": 5.0}
             types.append(if_t)
             shapes.append(fs); LOD["residue"].append(fs); LOD["atom"].append(fs)
-            src["copies"] = 0.0  # its monomers are now in filaments
-            ifil = {"type": if_t["id"], "total_nm": total_nm}
+            for t in pool:
+                t["copies"] = 0.0  # its monomers are now in filaments
+            made = MA.cytosol_yarn(total_nm, mc_volume(reg, "cytosol"), lambda q: reg.compartment_ok("cytosol", q, 5.5), reg.lo, reg.hi)
+            ifil = {"type": if_t["id"], "total_nm": total_nm, "all": made, "rows": MA.in_box(made, reg.lo, reg.hi)}
             log(f"intermediate filaments: {total_nm / 1000:.1f} um of {gene_if}")
 
     # microtubule from alpha/beta tubulin models (13 protofilaments, B lattice)
-    tub = {g: next((t for t in types if t.get("gene") == g), None) for g in ("TUBA1B", "TUBB")}
+    walls = [t for t in types if t_entry.get(t["id"], {}).get("wall_part")] or [t for t in types if t.get("gene") in ("TUBA1B", "TUBB")]
+    tub = {k: next((t for t in walls if t["gene"].startswith(k)), None) for k in ("TUBA", "TUBB")}
     mt = None
     if all(tub.values()):
-        mt = {"alpha": tub["TUBA1B"], "beta": tub["TUBB"], "shapes": shapes}
+        mt = {"alpha": tub["TUBA"], "beta": tub["TUBB"], "shapes": shapes}
         for t in tub.values():
             if t_entry.get(t["id"], {}).get("wall_part"):
                 t["copies"] = 0.0  # free tubulin is packed as the dimer
-        log("microtubule: TUBA1B / TUBB")
+        log("microtubule: " + " / ".join(t["gene"] for t in tub.values()))
+
+    # nuclear lamina: a mesh of 3.5 nm filaments under the envelope, laid out by the viewer
+    lamin_t = None
+    if lamina:
+        e = next((e for e in by_comp.get("nucleus", []) if e.get("gene") in ("LMNA", "LMNB1", "LMNB2")), {})
+        ls = lamin_segment()
+        lamin_t = {"id": len(types), "name": "Lamin filament (20 nm segment)", "gene": e.get("gene", "LMNB1"), "uniprot": e.get("uniprot", "P20700"),
+                   "kind": "filament", "compartment": "lamina", "category": "cytoskeleton", "color": [0.60, 0.66, 0.98], "radius": 10.2,
+                   "sphere_offset": int(sum(len(x) for x in shapes)), "sphere_count": int(len(ls)),
+                   "lod": {k: [int(sum(len(x) for x in LOD[k])), int(len(ls))] for k in ("residue", "atom")},
+                   "copies": 0, "placed": 0, "confidence": 0.5, "frame": "segment", "orientation": None, "template": "lamina",
+                   "structure": {"source": "procedural", "id": "3.5 nm filament with pairs of globular domains every 20 nm"},
+                   "localization_method": "nuclear lamina (config macro.lamina)",
+                   "note": "Thickness of the filament and of the layer are measured in mouse fibroblasts. The paths are drawn.",
+                   "provenance": {"copies": "mesh density drawn", "localization": "inner nuclear membrane",
+                                  "structure": "procedural, after Turgay et al. 2017, doi 10.1038/nature21382"},
+                   "centroid": [0, 0, 0], "r_eff": 1.8}
+        types.append(lamin_t)
+        shapes.append(ls); LOD["residue"].append(ls); LOD["atom"].append(ls)
 
     # linker DNA between nucleosomes (procedural B-DNA, 5 nm, local +Z along the helix)
     linker_t = None
@@ -803,17 +876,17 @@ def build_region_scene(m: dict, cfg: dict, root: Path, out_dir: Path, workers: i
         def part(t):
             return t["id"], max(1.0, t["r_eff"] * .92), t["centroid"]
         n_mer = lambda t: t_entry[t["id"]]["structure"].get("oligomer") or 1  # noqa: E731
-        small = [(*part(t), share(t_entry[t["id"]]) / n_mer(t), mass(t_entry[t["id"]]) * n_mer(t)) for t in types
+        loose = [(*part(t), share(t_entry[t["id"]]) / n_mer(t), mass(t_entry[t["id"]]) * n_mer(t)) for t in types
                  if t["compartment"] == "cytosol" and t["id"] in t_entry and t["r_eff"] < scfg.get("soluble_max_radius", 4.2)]
         extra = {c: [(*part(t), share(t_entry[t["id"]]) / n_mer(t) / heavy_ppm) for t in types if t["compartment"] == c]
                  for c in ("z_disk", "m_band")}
-        fibril = SA.build_tile(scfg, seg, ids, [x for x in small if x[3] > 0], extra, np.random.default_rng(cfg["packing"]["seed"] + 23), log=log)
+        fibril = SA.build_tile(scfg, seg, ids, [x for x in loose if x[3] > 0], extra, np.random.default_rng(cfg["packing"]["seed"] + 23), log=log)
         measured = lattice[-1]["member_ppm"].get("ACTN2", 0) / heavy_ppm * fibril["heavy"] / 2
         log(f"  alpha-actinin: {fibril['actinin']} dimers drawn, {measured:.0f} expected from its abundance against myosin")
         budget_log["sarcomere"] = {k: fibril[k] for k in ("heavy", "actinin", "thick", "thin")} | {"actinin_expected": round(measured), "free_share": round(fibril["free"], 3)}
 
     log(f"{len(types)} types; packing region ...")
-    proc_ids = {t["id"] for t in types if t.get("frame") == "segment" or t["compartment"] in ("nucleus", "chromatin", "golgi", "dense", "myofibril", "z_disk", "m_band", "granule_core")
+    proc_ids = {t["id"] for t in types if t.get("frame") == "segment" or t["compartment"] in ("nucleus", "chromatin", "golgi", "dense", "myofibril", "z_disk", "m_band", "granule_core", "lamina", *MA.PLACED)
                 or (t["compartment"] == "granule" and not reg.granule)}
     inst, stats = RG.pack_region([t for t in types if t is not actin_t and t is not glyco_t and t["id"] not in proc_ids], reg, rng, log=log,
                                  ecm=ecm, ifil=ifil,
@@ -836,6 +909,16 @@ def build_region_scene(m: dict, cfg: dict, root: Path, out_dir: Path, workers: i
         inst += dock_lectin(hero_entry, hero_cfg, lib, sdir, client, types, shapes, LOD, off, inst, rng, log)
     for i in inst:
         types[int(i[7])]["placed"] += 1
+    if mt:                       # everything built from these two is wall: their free form is the dimer
+        for t, warm in zip(tub.values(), ([1.0, 0.84, 0.42], [0.96, 0.70, 0.30])):
+            if not t["copies"]:
+                t["compartment"] = "cytoskeleton"
+                t["wall"] = "alpha" if t is tub["TUBA"] else "beta"
+                if t["gene"] not in (cfg.get("colors") or {}):
+                    t["color"] = warm    # a track has to stand out of the blue cytosol around it
+    if ifil:
+        types[ifil["type"]]["compartment"] = "cytoskeleton"
+    filaments_by_state(types, m["entries"])
     actin_t["copies"] = actin_t["placed"]
     glyco_t["copies"] = glyco_t["placed"]
     for t in types:
@@ -905,6 +988,30 @@ def build_region_scene(m: dict, cfg: dict, root: Path, out_dir: Path, workers: i
         templates["golgi"] = {"library": True, "types": [t["id"] for t in gol],
                               "membrane_per_nm2": golcfg.get("membrane_per_nm2", 0.004), "lumen_g_per_l": golcfg.get("lumen_g_per_l", 120.0),
                               "provenance": "Golgi-resident proteins (UniProt/HPA location) by PaxDb share; densities from config templates.golgi"}
+    # Lysosomes, endosomes, peroxisomes: libraries as well, one per kind. Shares are the cell's own.
+    if small:
+        lib_b = {}
+        for b, d in small.items():
+            own = [t for t in types if t["compartment"] == b and t["id"] in t_entry]
+            tot = sum(share(t_entry[t["id"]]) for t in own) or 1.0
+            rows = []
+            for t in own:
+                f = t_entry[t["id"]].get("features") or {}
+                role = ("membrane" if f.get("transmembrane") else "lumen") if b != "endosome" else ("membrane" if f.get("transmembrane") else "face")
+                if b == "peroxisome" and t["gene"] in ("PEX14", "PEX16"):
+                    role = "membrane"
+                t.update(template=b, placed=0, copies=0, body_role=role)
+                rows.append({"type": t["id"], "role": role, "share": round(share(t_entry[t["id"]]) / tot, 5), "mass": round(mass(t_entry[t["id"]]) * (t_entry[t["id"]]["structure"].get("oligomer") or 1))})
+            lib_b[b] = {"name": d["name"], "color": d["color"], "types": rows, "membrane_per_nm2": 0.004, "lumen_g_per_l": d["lumen_g_per_l"]}
+        templates["bodies"] = {"library": True, "kinds": lib_b,
+                               "provenance": "Residents of each body (config/bodies.toml) at this cell's own shares. Densities are drawn."}
+    for t in types:
+        if t["compartment"] in ("coated_vesicle", "caveola", "joint", "dyad"):
+            t.update(template=t["compartment"], placed=0, copies=0)
+            if t["compartment"] == "joint":
+                f = t_entry[t["id"]].get("features") or {}
+                t["body_role"] = "membrane" if f.get("transmembrane") or t["kind"] == "complex" else "face"
+                t["joints"] = MA.joint_genes(cfg).get(t.get("gene")) or ["gap_junction"]
     # Dense granules: a library too. The viewer packs the core with clumps of the stored small molecules and
     # docks these proteins on the membrane. `shared` names proteins the region already holds.
     if dencfg:
@@ -950,7 +1057,7 @@ def build_region_scene(m: dict, cfg: dict, root: Path, out_dir: Path, workers: i
         nuc_t = next((t for t in types if t["compartment"] == "chromatin" and t["kind"] == "complex"), None)
         if nuc_t is not None:
             prot = [(t["id"], share(t_entry[t["id"]]) / (t_entry[t["id"]]["structure"].get("oligomer") or 1), mass(t_entry[t["id"]]) * (t_entry[t["id"]]["structure"].get("oligomer") or 1))
-                    for t in types if t["compartment"] == "nucleus" and t["id"] in t_entry]
+                    for t in types if t["compartment"] == "nucleus" and t["id"] in t_entry and not (lamina and t.get("gene") in ("LMNA", "LMNB1", "LMNB2"))]
             tile = TP.nucleus_tile(np.random.default_rng(cfg["packing"]["seed"] + 7), types, nuc_t["id"], linker_t["id"], prot, ncfg, log=log)
             TI = np.array(tile["instances"], float).reshape(-1, 8)
             TI.astype("<f4").tofile(out_dir / "template_nucleus.bin")
@@ -1013,6 +1120,16 @@ def build_region_scene(m: dict, cfg: dict, root: Path, out_dir: Path, workers: i
         mm["axis"] = yup(mm["axis"])
     corners = np.array([[x, y, z] for x in (lo[0], hi[0]) for y in (lo[1], hi[1]) for z in (lo[2], hi[2])]) @ YUP.T
     lo, hi = corners.min(0), corners.max(0)
+    ctx = context_spec(cfg, reg, lo, hi)
+    if ctx and ctx.get("macro") is not None:
+        if ifil:
+            ctx["macro"]["yarn"] = {"type": ifil["type"], "period": MA.PERIOD, "pieces": MA.yarn_viewer(ifil["all"], MA.PERIOD)}
+        if lamin_t:
+            ctx["macro"]["lamina"] = {**lamina, "type": lamin_t["id"]}
+        coat = next((t for t in types if t["compartment"] == "coated_vesicle"), None)
+        if coat:
+            spots = MA.cage(client, SH.load_levels(sdir, t_entry[coat["id"]]["id"])["residue"][:, :3])
+            ctx["macro"]["cage"] = {"type": coat["id"], "spots": [[round(float(v), 4) for v in (*t, *_mat_to_quat(R))] for R, t in spots]}
     scene = {
         "format": "holocyte-scene", "version": 2, "scene_version": "2.6",
         "organism": {"name": m["organism"]["name"], "taxid": 9606}, "units": "nm",
@@ -1021,7 +1138,7 @@ def build_region_scene(m: dict, cfg: dict, root: Path, out_dir: Path, workers: i
         "region": {"box": [lo.tolist(), hi.tolist()]},
         "bounds": [lo.tolist(), hi.tolist()],
         "membranes": mems, "compartments": comps, "labels": labels, "up_axis": "y",
-        "context": context_spec(cfg, reg, lo, hi), "templates": templates,
+        "context": ctx, "templates": templates,
         "files": {"shapes": "shapes.bin", "instances": "instances.bin"}, "lods": lods,
         "counts": {"types": len(types), "instances": len(inst), "shape_spheres": int(sum(len(x) for x in shapes))},
         "packing": stats, "budgets": budget_log, "built": m["built"],

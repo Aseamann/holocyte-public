@@ -1,43 +1,47 @@
 # Coverage report: Homo sapiens dermal fibroblast in extracellular matrix (cell-edge region)
 
-Built 2026-12-22T08:12:36Z. 1110 protein entries (907 distinct proteins) and 44 complexes.
+Built 2026-12-26T00:56:14Z. 1157 protein entries (959 distinct proteins) and 46 complexes.
 
 | Compartment | Proteins kept | Candidates | Share of compartment abundance | AlphaFold mean confidence |
 | --- | ---: | ---: | ---: | ---: |
-| cytosol | 320 | 2473 | 72% | 0.85 |
-| plasma_membrane | 160 | 812 | 82% | 0.85 |
-| mito_matrix | 120 | 491 | 62% | 0.88 |
-| nucleus | 90 | 1451 | 46% | 0.79 |
-| er_membrane | 80 | 347 | 68% | 0.85 |
-| mito_inner_membrane | 80 | 259 | 52% | 0.81 |
-| cortex | 80 | 241 | 88% | 0.78 |
-| er_lumen | 40 | 221 | 48% | 0.85 |
-| golgi | 40 | 285 | 64% | 0.85 |
-| extracellular | 32 | 256 | 92% | 0.74 |
-| granule | 29 | 67 | 92% | 0.87 |
-| mito_outer_membrane | 25 | 61 | 88% | 0.87 |
-| mito_ims | 14 | 16 | 84% | 0.83 |
+| cytosol | 320 | 2658 | 70% | 0.85 |
+| plasma_membrane | 160 | 845 | 82% | 0.85 |
+| mito_matrix | 120 | 493 | 61% | 0.88 |
+| nucleus | 90 | 1437 | 48% | 0.78 |
+| er_membrane | 80 | 373 | 69% | 0.85 |
+| mito_inner_membrane | 80 | 193 | 49% | 0.80 |
+| cortex | 80 | 265 | 89% | 0.78 |
+| golgi | 40 | 283 | 59% | 0.85 |
+| er_lumen | 40 | 96 | 90% | 0.85 |
+| extracellular | 37 | 285 | 92% | 0.73 |
+| mito_outer_membrane | 25 | 69 | 84% | 0.84 |
+| granule | 20 | 53 | 92% | 0.84 |
+| endosome | 19 | 26 | 94% | 0.83 |
+| mito_ims | 18 | 20 | 88% | 0.82 |
+| lysosome | 18 | 30 | 93% | 0.89 |
+| peroxisome | 10 | 17 | 92% | 0.89 |
 
 ## Where localization came from
 
-- UniProt + HPA (Supported): 428
-- UniProt + HPA (Approved): 234
-- UniProt: 174
-- UniProt + HPA (Enhanced): 152
-- HPA (Approved): 48
-- UniProt + HPA (Uncertain): 34
+- UniProt + HPA (Supported): 431
+- UniProt + HPA (Approved): 244
+- UniProt: 171
+- UniProt + HPA (Enhanced): 155
+- config/bodies.toml: 47
+- HPA (Approved): 42
+- UniProt + HPA (Uncertain): 35
 - predicted from sequence: 16
-- HPA (Enhanced): 14
-- HPA (Supported): 10
+- HPA (Enhanced): 11
+- HPA (Supported): 5
 
 ## Plasma membrane attachment
 
-- integral: 223
-- peripheral: 100
+- integral: 212
+- peripheral: 158
 - inner_lipid: 17
 - gpi: 5
 
-Glycosylation sites on kept proteins: 663 (UniProt CARBOHYD).
+Glycosylation sites on kept proteins: 821 (UniProt CARBOHYD).
 
 ## Complexes
 
@@ -85,3 +89,5 @@ Glycosylation sites on kept proteins: 663 (UniProt CARBOHYD).
 - Mitochondrial trifunctional protein: PDB 5ZQZ (Structure of human mitochondrial trifunctional protein, tetramer); 2 member proteins; membrane chains n/a
 - Sodium-potassium pump: PDB 7E1Z (Cryo EM structure of a Na+-bound Na+,K+-ATPase in the E1 state); 3 member proteins; membrane chains n/a
 - CD98hc/LAT1 amino acid transporter: PDB 6IRT (human LAT1-4F2hc complex bound with BCH); 2 member proteins; membrane chains n/a
+- Clathrin triskelion: PDB 1XI4 (Clathrin D6 Coat); 3 member proteins; membrane chains n/a
+- Caveolin disk (11 chains): PDB 7SC0 (CryoEM structure of the Caveolin-1 8S complex); 2 member proteins; membrane chains n/a

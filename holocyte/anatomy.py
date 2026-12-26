@@ -12,10 +12,11 @@ from .pack_compartments import MODELS, filename
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT/'data/cache/anatomy'
 INPUTS = {
-    'neuron': ['3KG2.cif.gz', '1TUB.cif.gz', '3SOA.cif.gz', '7eu7.opm.pdb', '7miy.opm.pdb', '6wm2.opm.pdb',
+    'neuron': ['3KG2.cif.gz', '3SOA.cif.gz', '7eu7.opm.pdb', '7miy.opm.pdb', '6wm2.opm.pdb',
                'AF-P63027.cif', 'AF-P21579.cif', 'AF-P08247.cif', 'AF-Q9P2U7.cif', 'AF-Q7L0J3.cif', 'AF-P78352.cif'],
     'plant': ['1RCX.cif.gz', '1TUB.cif.gz', '6wlb.opm.pdb', '2mwk.ref.pdb', '3qr3.ref.pdb', '4c4c.ref.pdb', '3zyz.ref.pdb'],
-    'ecoli': ['8CXM.cif.gz', '4YBB.cif.gz', '1EMA.cif.gz', '2omf.opm.pdb', '2o97.ref.pdb'],
+    'ecoli': ['8CXM.cif.gz', '4YBB.cif.gz', '1EMA.cif.gz', '2omf.opm.pdb', '2o97.ref.pdb',
+              '4CZJ.cif', '1JCG.cif', '8IBN.cif'],
     'lung': ['6xr8.cif', '7a94.cif', '6m17.cif'],
 }
 
@@ -36,10 +37,14 @@ def manifest(config, assets=ASSETS):
         paths.extend(cd8/f for f in ('shapes.bin','shapes_residue.bin'))
     if key == 'lung':
         paths.extend(cd8/f for f in ('instances.bin','template_nucleus.bin'))
+        gut = Path('data/build/human_colon_normal/scene')      # models of the large structures, holocyte/lung_macro.py
+        paths.extend(gut/f for f in ('scene.json','shapes.bin','shapes_residue.bin','instances.bin'))
     else:
         paths.append(Path('config/cytosol',key+'.json'))
     if key in ('neuron','lung'):
         paths.append(Path('config/shapes',key+'.json'))
+    if key == 'neuron':
+        paths.append(cd8/'instances.bin')     # the microtubule wall is read off the T cell's
     missing = [assets/name for name in names if not (assets/name).is_file()]
     if missing:
         raise FileNotFoundError('Missing anatomy coordinates: '+', '.join(map(str, missing)))

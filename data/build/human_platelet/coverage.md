@@ -1,32 +1,32 @@
 # Coverage report: Homo sapiens platelet (cell-edge region)
 
-Built 2026-12-23T05:31:01Z. 818 protein entries (688 distinct proteins) and 47 complexes.
+Built 2026-12-26T01:03:41Z. 818 protein entries (691 distinct proteins) and 47 complexes.
 
 | Compartment | Proteins kept | Candidates | Share of compartment abundance | AlphaFold mean confidence |
 | --- | ---: | ---: | ---: | ---: |
-| cytosol | 261 | 2391 | 82% | 0.87 |
-| plasma_membrane | 143 | 916 | 62% | 0.84 |
-| mito_matrix | 100 | 421 | 59% | 0.88 |
+| cytosol | 261 | 2423 | 81% | 0.87 |
+| plasma_membrane | 143 | 910 | 62% | 0.84 |
+| mito_matrix | 100 | 422 | 59% | 0.88 |
 | mito_inner_membrane | 70 | 188 | 34% | 0.82 |
-| er_membrane | 62 | 338 | 70% | 0.83 |
-| cortex | 50 | 255 | 92% | 0.79 |
+| er_membrane | 62 | 342 | 70% | 0.83 |
+| cortex | 50 | 256 | 92% | 0.79 |
 | granule | 40 | 94 | 99% | 0.79 |
-| er_lumen | 30 | 203 | 42% | 0.85 |
+| er_lumen | 30 | 75 | 46% | 0.83 |
 | mito_outer_membrane | 25 | 74 | 88% | 0.85 |
 | mito_ims | 18 | 20 | 90% | 0.81 |
 | extracellular | 14 | 145 | 38% | 0.78 |
 | dense | 5 | 5 | 100% | 0.82 |
-| nucleus | 0 | 810 | 0% | 0.00 |
+| nucleus | 0 | 822 | 0% | 0.00 |
 | golgi | 0 | 284 | 0% | 0.00 |
 
 ## Where localization came from
 
-- UniProt + HPA (Supported): 303
-- UniProt + HPA (Approved): 175
+- UniProt + HPA (Supported): 302
+- UniProt + HPA (Approved): 178
 - UniProt: 140
 - UniProt + HPA (Enhanced): 89
-- UniProt + HPA (Uncertain): 33
-- HPA (Approved): 28
+- UniProt + HPA (Uncertain): 32
+- HPA (Approved): 27
 - config templates.granule.genes: 27
 - predicted from sequence: 12
 - config templates.dense.genes: 5
@@ -35,12 +35,12 @@ Built 2026-12-23T05:31:01Z. 818 protein entries (688 distinct proteins) and 47 c
 
 ## Plasma membrane attachment
 
-- integral: 188
-- peripheral: 96
+- integral: 185
+- peripheral: 99
 - inner_lipid: 19
 - gpi: 2
 
-Glycosylation sites on kept proteins: 562 (UniProt CARBOHYD).
+Glycosylation sites on kept proteins: 564 (UniProt CARBOHYD).
 
 ## Complexes
 

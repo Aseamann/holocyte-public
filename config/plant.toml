@@ -33,7 +33,7 @@ near_nm = 2200
 far_nm = 4200
 # Visual sampling ceilings. Thin wall fibers and grana use the original geometry.
 blob_budget = 450000
-judgment = "A rounded wall surrounds a large sap-filled vacuole. Eighteen chloroplasts, the mitochondria and the nucleus share the thin layer of cytoplasm between them. Their number, sizes and positions are illustrative."
+judgment = "A rounded wall surrounds a large sap-filled vacuole. Eighteen chloroplasts, eleven peroxisomes, the mitochondria and the nucleus share the thin layer of cytoplasm between them. The size and share of the peroxisomes were measured in leaves. The other numbers and sizes, and every position, are illustrative."
 coverage_note = "Plant has the lowest measured abundance coverage of the four newer scenes. Human models stand in for several organelles."
 
 [[context.volumes]]

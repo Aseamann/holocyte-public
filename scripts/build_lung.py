@@ -3,6 +3,7 @@ import json
 import math
 import struct
 import sys
+from datetime import date
 from pathlib import Path
 
 import numpy as np
@@ -479,6 +480,9 @@ for t in types:
         t['golgi_role']='membrane' if t['localRole']=='golgi' else 'lumen'
         t['frame']='membrane' if t['localRole']=='golgi' else 'centroid'
 
+from holocyte import lung_macro
+large = lung_macro.append(types,shapes,detail,templates)
+
 bounds = [[-180,-140,-110],[290,150,110]]
 for t in types:
     t.setdefault('compartment', 'Infection illustration')
@@ -499,8 +503,10 @@ context = dict(version=1, seed=91,
     nucleus=dict(center=[-774,-seen['nucleus']['depth'],0], radii=extent, surface=seen['nucleus']['surface'], color=[.55,.47,.78], pores_per_um2=5),
     cytoplasm_color=[.42,.5,.72], mitochondria=dict(count=190, apical=.62, radius=185, length=[800,2100], color=[.9,.47,.38]),
     golgi=dict(on=True,color=[.94,.71,.35],position=[-54.8, 7220.8, 0]), granules=dict(count=0, color=[.52,.7,.75],name='Vesicles'),
-    region=dict(box=bounds,pm_y=0))
-scene = dict(templates=templates,fusion_center=fusing_center.tolist(),assembly_center=assembly,illustration='lung', format='holocyte-scene', version=2, scene_version='1.11', context=context, built='2026-12-13',
+    # Tracks and bodies go around the assembly site and its transport vesicles.
+    keep_clear=[[*assembly,330]],
+    macro=large, region=dict(box=bounds,pm_y=0))
+scene = dict(templates=templates,fusion_center=fusing_center.tolist(),assembly_center=assembly,illustration='lung', format='holocyte-scene', version=2, scene_version='1.11', context=context, built=date.today().isoformat(),
              caption='Illustrative epithelial cell. Choose Infection site to explore the molecular cutaway. Placement and timing are schematic.',
              organism={'name':'Human lung epithelium · SARS-CoV-2 illustration'}, bounds=bounds,
              region={'box':bounds}, lods=[dict(name='residue',file='shapes_residue.bin',count=len(detail))], files={'instances':'instances.bin','shapes':'shapes.bin'},
@@ -544,6 +550,7 @@ for t in types:
         t['glycanChild'] = t['name'] == 'Illustrative spike glycans'
 from holocyte.refine_scenes import refine
 refine('lung', scene, shapes)
+lung_macro.shares(scene)
 from holocyte.pack_refined import rebuild
 instances=rebuild('lung', scene, out, np.asarray(instances,dtype='<f4'), shapes)
 from build_mobile_detail import pack_mobile

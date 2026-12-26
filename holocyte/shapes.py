@@ -33,7 +33,7 @@ RES_VOL_NM3 = 0.135
 NUC_VOL_NM3 = 0.30
 MEMBRANE_COMPARTMENTS = ("membrane", "attachment_organelle_membrane", "plasma_membrane", "er_membrane",
                          "mito_inner_membrane", "mito_outer_membrane", "golgi_membrane")
-MEMBRANE_COMPARTMENTS = MEMBRANE_COMPARTMENTS + ("golgi", "dense", "granule_membrane")  # Golgi enzymes: oriented by TM spans and topology
+MEMBRANE_COMPARTMENTS = MEMBRANE_COMPARTMENTS + ("golgi", "dense", "granule_membrane", "lysosome", "endosome", "peroxisome", "caveola", "joint", "dyad")  # Golgi enzymes: oriented by TM spans and topology
 
 
 def _atoms_for(client: CachedClient, st: dict) -> tuple[list[dict], str]:
@@ -182,6 +182,29 @@ def tm_helices(atoms: list[dict], chains: list[str]) -> list[tuple]:
     return out
 
 
+def ring_axis(atoms: list[dict], chains: list[str]):
+    """Axis of a ring of three or more equal chains: the normal of the plane their centers lie in.
+    None when the chains do not stand in a flat, even ring."""
+    of = {}
+    for a in atoms:
+        if a["atom"] == "CA" and a["chain"] in chains:
+            of.setdefault(a["chain"], {})[a["resi"]] = (a["x"], a["y"], a["z"])
+    best = None
+    names = list(of)
+    for first in names:
+        ring = [c for c in names if len(of[c].keys() & of[first].keys()) > .9 * max(len(of[c]), len(of[first]))]
+        if len(ring) < 3 or (best and len(ring) <= best[0]):
+            continue
+        shared = sorted(set.intersection(*(set(of[c]) for c in ring)))
+        mid = np.array([np.mean([of[c][r] for r in shared], 0) for c in ring])
+        d = mid - mid.mean(0)
+        r = np.linalg.norm(d, axis=1)
+        n = np.linalg.svd(d)[2][2]
+        if r.std() < .05 * r.mean() and abs(d @ n).max() < 3:
+            best = (len(ring), n, mid.mean(0), ring)
+    return best
+
+
 def orient_complex(atoms: list[dict], membrane_chains: list[str], bulk_outer: bool = False) -> dict | None:
     """Membrane complex: normal = long axis, midplane at the membrane chains' centroid, soluble
     bulk on the -Z (inner) side."""
@@ -202,6 +225,16 @@ def orient_complex(atoms: list[dict], membrane_chains: list[str], bulk_outer: bo
             n /= np.linalg.norm(n)
             return {"R": S.rotation_to_z(tuple(float(x) for x in n)), "center": tuple(float(x) for x in mc),
                     "method": f"axis of {len(spans)} transmembrane helices"}
+    # A ring stands with its own axis across the membrane. The long axis of a wide, flat channel such as the
+    # ryanodine receptor lies in the plane of the ring and would lay it on its side.
+    ring, spans = ring_axis(atoms, membrane_chains), tm_helices(atoms, membrane_chains)
+    if ring and len(spans) >= 3:
+        n, on = ring[1], ring[2]
+        mc = on + n * np.mean([np.dot((a + b) / 2 - on, n) for a, b in spans])
+        if (np.dot(c - mc, n) > 0) != bulk_outer:
+            n = -n
+        return {"R": S.rotation_to_z(tuple(float(x) for x in n)), "center": tuple(float(x) for x in mc),
+                "method": f"axis of a ring of {ring[0]} equal chains, midplane from {len(spans)} transmembrane helices"}
     _, v = np.linalg.eigh(np.cov((P - c).T))
     n = v[:, -1]
     mc = M.mean(0)
@@ -260,6 +293,8 @@ def build_one(args) -> dict:
             fit = assemblies.opm_transform(atoms, S.parse_pdb_atoms(txt), text=txt) if txt else None
             if fit:
                 R, t, rmsd, _ = fit
+                if st.get("flip"):       # +z is always the side away from the cytosol
+                    R, t = np.diag([1., -1., -1.]) @ R, np.array([1., -1., -1.]) * t
                 frame_fn = lambda p, R=R, t=t / 10.0: p @ R.T + t  # noqa: E731
                 o = {"method": "OPM", "rmsd_A": round(rmsd, 3)}
         elif use_opm:
@@ -370,6 +405,8 @@ def build_library(manifest: dict, cfg: dict, root: Path, workers: int = 12, log=
                 comp = (e.get("localization") or {}).get("compartment") or e.get("compartment", "")
                 if st.get("assembly") and comp in MEMBRANE_COMPARTMENTS:
                     opm.oriented_pdb(client, st["id"])
+                if e.get("id") == "CLATHRIN":        # the whole cage, for macro.cage()
+                    client.get_bytes(assemblies.URL.format(st["id"]), timeout=300)
                 if st.get("graft"):
                     client.get_bytes(assemblies.URL.format(st["graft"]["pdb"]))
             except Exception as ex:

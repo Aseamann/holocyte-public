@@ -1,0 +1,22 @@
+slug = "plant-cell"
+name = "Plant cell"
+title = "Plant cell in 3D: chloroplasts, vacuole and cell wall"
+desc = "Explore a leaf cell in 3D: chloroplasts with their stacked membranes, the big vacuole, Rubisco, and a cell wall woven from cellulose. Free in your browser."
+data_title = "Spinach chloroplasts in cryo-ET, beside a 3D plant cell"
+same = "https://en.wikipedia.org/wiki/Plant_cell"
+about = [
+  "This is one <b>plant cell</b> from inside a leaf. A large water tank, the vacuole, presses everything else into a thin layer around the edge, including the green <b>chloroplasts</b> and the nucleus.",
+  "Zoom into a chloroplast to see the stacks of membranes that catch sunlight, spaced as they were measured in spinach. Zoom to the edge to see the machines that spin <b>cellulose</b> into the cell wall, and the enzymes from a fungus that can take it apart.",
+]
+
+[[ask]]
+q = "What does a chloroplast do?"
+a = "It catches sunlight on stacks of flat sacs called thylakoids, and uses the energy to make sugar from carbon dioxide and water. The enzyme that grabs carbon dioxide from the air is Rubisco."
+
+[[ask]]
+q = "What is the big space in the middle of a plant cell?"
+a = "The vacuole, a tank of water. It pushes outward against the wall."
+
+[[ask]]
+q = "What is a plant cell wall made of?"
+a = "Cellulose fibers, laid down in crossing layers, tied together by branching sugar chains with a soft gel between them. Wood, cotton and paper are mostly cellulose."

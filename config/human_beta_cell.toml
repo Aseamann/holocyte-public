@@ -392,3 +392,16 @@ er_extend = 700.0
 shape_noise = 0.0
 microvilli = 0
 cytoplasm_color = [0.40, 0.52, 0.80]
+
+[macro]
+# Large structures (holocyte/macro.py, docs/MACROSTRUCTURE_PLAN.md). What is measured and what is drawn is on the evidence page.
+# Mueller et al. 2021 (J Cell Biol 220:e202010039) traced every microtubule of mouse beta cells: 2,479 to 3,452 um in
+# all at high glucose, 2.7 to 3.3 um each, about 1% of them starting at the centrosome.
+scan = "jrc_hela-2"      # lysosomes, endosomes and the gap between the centrioles, from a human cancer cell line
+microtubules = { layout = "free", total_um = 2900.0, length_um = 3.0, persistence_um = 25.0, from_centrosome = 0.01, basis = "Their length and number follow whole mouse beta cells, where they run every way and few start at the centrosome. Each path is drawn." }
+centrosome = { basis = "Where it lies in this cell is drawn." }
+bodies = [{ kind = "lysosome" }, { kind = "endosome" }, { kind = "peroxisome", per_um3 = 0.4, radius_nm = [60, 90, 150] }]
+pits = { coated = { per_um2 = 0.4, radius_nm = 17.0, within_um = 6.0 } }     # number drawn
+cristae = { half_thickness_nm = 12.0, spacing_nm = 72.0 }     # drawn
+lamina = { depth_nm = 14.0, thickness_nm = 3.5, segments_per_um2 = 2600 }   # depth and thickness measured in mouse fibroblasts, density drawn
+left_out = { filaments = "Real beta cells have some keratin. All keratins are excluded above, because skin from handling the samples hides their amount in the protein data." }

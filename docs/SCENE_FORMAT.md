@@ -346,6 +346,39 @@ then the manifest and scene for lung, neuron, plant and E. coli, then `build_pro
 - Lung, dermis, lymph node and bacterial neighbors reuse the specimen's own outline, so a rebuilt cell shape
   updates its neighbors too.
 
+## Large structures (viewer 5.3)
+
+`context.macro` (packed cells and the lung) holds what a cell has, and the viewer lays it out. Lengths are nm unless the
+name says otherwise. A key that is absent means the cell has none.
+
+| Key | Meaning |
+|---|---|
+| `microtubules` | `layout` (`radial`, `free`, `down`, `long`), `total_um` or `um_per_um3`, `length_um`, `persistence_um`, `from_centrosome` (share), `basis` (shown to visitors) |
+| `centrosome` | `position` from the cell's center, `length_nm`, `gap_nm`, `basis` |
+| `bodies` | list of `kind`, `per_um3` or `count`, `radius_nm` (10th, 50th and 90th percentile) |
+| `joints` | list of `kind` with `belt_nm` (distance from the top) or `count` and `radius_nm` |
+| `dyads` | calcium stores: `gap_nm`, `area_nm2`, `half_thickness_nm`, `every_nm`, `channels`, `spacing_nm` |
+| `pits` | `coated` and `caveola`, each with `per_um2` and sizes |
+| `bundles`, `microvillus_core` | actin bundles: `filaments`, `spacing_nm` |
+| `lamina`, `yarn`, `cage` | the type drawn along them, and for `yarn` one repeating block of filament |
+| `cristae`, `region_cristae`, `region_mt` | folds of a mitochondrion; what the packed region holds |
+| `wall` | lung only: tubulins of one turn of a microtubule, baked because the lung packs none itself |
+
+`context.keep_clear` is a list of `[x, y, z, radius]` that no large structure enters. Types with `template` set to
+`lamina` or `cytoskeleton`, or in the compartments `lysosome`, `endosome`, `peroxisome`, `joint`, `caveola`,
+`coated_vesicle` and `dyad`, are placed by the viewer and have `placed: 0`.
+
+Hand-built scenes keep theirs beside `views`:
+
+- `strands`: filaments as `piece`, `type`, `step`, `turn`, `reach` and a `path`. The viewer sets one piece per step along the
+  path when it comes close. With `out: true` the piece's +z points away from the cell's axis.
+- `neurites` and `cargo`: wall paths with a radius per point, and `[x, y, z, radius]` of each sac carried along an axon.
+- `coated`: the one synaptic vesicle still in its clathrin cage. It is also the last entry of `vesicles`.
+- a view's `hide`: layers or compartments left out while that view is open.
+
+Bacteria have `skeleton`: `core` (Mycoplasma: copies per locus, front, back, length) or `mreb` (Thermotoga: number of
+filaments, total length, copies, step).
+
 ## backbone.json and backbone.bin (optional, next to scene.json)
 Written by `scripts/build_backbones.py` for the Cartoon, Tube and Surface shapes. `backbone.json` is
 `{version, stride, bytes, types}`; each entry of `types` maps a type id to

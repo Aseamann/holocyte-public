@@ -33,6 +33,34 @@
    "Your turn": [
     "Your turn",
     "Now look around on your own. Double-tap or double-click anything to fly closer to it, drag to turn the cell, and pinch or scroll to zoom."
+   ],
+   "Tracks through the cell": [
+    "The cell's railway",
+    "Only the nucleus and the tracks are shown here. The tracks are hollow protein tubes called microtubules, and tiny motors walk along them carrying cargo. This cell has {count} of them in the model."
+   ],
+   "The centrosome": [
+    "Where tracks begin",
+    "These two short barrels sit at the cell's track-laying center, the centrosome. Each barrel is a ring of nine sets of tubes."
+   ],
+   "A lysosome": [
+    "The recycling center",
+    "Worn-out parts of the cell end up in this sac, the lysosome. Enzymes inside break them down so the pieces can be used again."
+   ],
+   "The calcium store": [
+    "What sets off each beat",
+    "This flat sac is full of calcium. When a signal arrives, small gates in the narrow gap open, calcium pours out, and the muscle pulls."
+   ],
+   "Where two heart cells meet": [
+    "Passing on the beat",
+    "Heart cells are joined end to end. These tiny channels let the signal to beat run straight into the next cell, so the whole heart squeezes together. Only this cell's half is shown."
+   ],
+   "The seal around the top": [
+    "A seal between neighbors",
+    "A belt of protein runs around the top of the cell and presses against the belt of the next one. It stops things from leaking through the gap between them. Only this cell's half is shown."
+   ],
+   "Cables that pull": [
+    "Cables that pull",
+    "These bundles of thin fibers are called stress fibers. The cell uses them to hold on and to pull on the material around it."
    ]
   },
   "mpneumoniae": {
@@ -51,6 +79,10 @@
    "Back out": [
     "The whole cell again",
     "Unlike your cells, this one has no nucleus. Its DNA sits right among the machines that read it. Now it is your turn to look around."
+   ],
+   "The rod in the tip": [
+    "The rod that holds on",
+    "This bacterium grips and glides with one end. Inside that end stands a stiff rod built from protein, with a button at the front and a bowl at the back."
    ]
   },
   "tcell": {
@@ -330,7 +362,7 @@
    ],
    "Where rotation starts": [
     "A real rotary motor",
-    "These gold rings are a motor, set into the cell's skin. It can turn hundreds of times a second and it can run in reverse."
+    "The gold and brown parts are a motor, set into the cell's skin. It turns more than a hundred times a second, and it can run in reverse. After the tour, open Animate and choose Watch the motor turn."
    ],
    "Two envelopes, one cell": [
     "Inside the bacterium",
@@ -363,6 +395,14 @@
    "A folding chamber": [
     "A quiet room for folding",
     "A new protein is a floppy chain that must fold up to work. This barrel gives it a private space to fold, away from the crowd. The gold cap is the lid."
+   ],
+   "The frame under the skin": [
+    "What keeps it a rod",
+    "The fluid is hidden here. Orange threads under the skin guide the building of the wall and keep the cell rod-shaped. The yellow ring marks where it will split in two."
+   ],
+   "The ring that splits the cell": [
+    "Ready to divide",
+    "Protein chains line up in a ring around the middle of the cell. The ring gathers the tools that pinch one bacterium into two."
    ]
   },
   "neuron": {
@@ -413,6 +453,10 @@
    "A pair of 14-3-3 proteins": [
     "A helper in two halves",
     "Many proteins work in pairs. This one clamps onto other proteins to switch them on, turn them off or hold them in place. It is very common in the brain."
+   ],
+   "Along the axon": [
+    "Inside the wire",
+    "The gold tubes are tracks that run the whole length of the axon. Tiny motors walk along them and pull sacs of supplies toward the synapse. The thin green ropes make the axon wide."
    ]
   },
   "plant": {
@@ -463,6 +507,10 @@
    "The chain cutter up close": [
     "Eating a fiber, one bite at a time",
     "This protein slides along the fiber on a small foot. It pulls a single sugar chain up into a tunnel and snips off two sugar units at each step, without letting go."
+   ],
+   "A peroxisome": [
+    "A helper next door",
+    "The yellow ball is a peroxisome. It sits next to a green chloroplast and helps save carbon that would be lost when the leaf's main enzyme grabs oxygen by mistake."
    ]
   },
   "colon": {
@@ -575,6 +623,14 @@
    "Your turn": [
     "Your turn",
     "Now look around on your own. Double-tap or double-click anything to fly to it, drag to turn the cell, and pinch or scroll to zoom."
+   ],
+   "The frame under the skin": [
+    "What keeps it a rod",
+    "The crowd is hidden here. Threads of protein run around the cell under its inner skin. They guide the building of the wall, which keeps the cell rod-shaped."
+   ],
+   "Two rows of MreB": [
+    "Two rows, opposite ways",
+    "Each thread is two rows of the same protein, pointing opposite ways. One edge dips into the cell's skin and holds the thread in place."
    ]
   }
  },

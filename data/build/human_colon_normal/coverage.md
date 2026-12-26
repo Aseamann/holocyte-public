@@ -1,44 +1,51 @@
 # Coverage report: Homo sapiens colon epithelial cell (cell-edge region)
 
-Built 2026-12-23T19:57:04Z. 1174 protein entries (976 distinct proteins) and 44 complexes.
+Built 2026-12-26T01:03:43Z. 1219 protein entries (1022 distinct proteins) and 46 complexes.
 
 | Compartment | Proteins kept | Candidates | Share of compartment abundance | AlphaFold mean confidence |
 | --- | ---: | ---: | ---: | ---: |
-| cytosol | 327 | 3107 | 63% | 0.86 |
-| plasma_membrane | 165 | 1110 | 78% | 0.83 |
-| mito_matrix | 121 | 676 | 58% | 0.88 |
-| nucleus | 97 | 1786 | 44% | 0.76 |
-| cortex | 81 | 305 | 79% | 0.76 |
+| cytosol | 327 | 3120 | 61% | 0.86 |
+| plasma_membrane | 165 | 1088 | 79% | 0.83 |
+| mito_matrix | 121 | 671 | 59% | 0.88 |
+| nucleus | 97 | 1801 | 42% | 0.76 |
+| cortex | 81 | 299 | 79% | 0.77 |
 | mito_inner_membrane | 81 | 234 | 39% | 0.82 |
-| er_membrane | 80 | 414 | 63% | 0.84 |
+| er_membrane | 80 | 416 | 64% | 0.84 |
 | extracellular | 57 | 255 | 92% | 0.74 |
-| er_lumen | 40 | 250 | 62% | 0.85 |
-| golgi | 40 | 338 | 59% | 0.79 |
-| granule | 40 | 98 | 92% | 0.89 |
+| golgi | 40 | 335 | 60% | 0.79 |
+| er_lumen | 40 | 96 | 90% | 0.85 |
+| granule | 25 | 71 | 92% | 0.89 |
 | mito_outer_membrane | 25 | 81 | 84% | 0.87 |
 | mito_ims | 20 | 28 | 89% | 0.82 |
+| lysosome | 19 | 33 | 93% | 0.91 |
+| endosome | 17 | 27 | 92% | 0.85 |
+| peroxisome | 13 | 23 | 94% | 0.90 |
+| joint | 11 | 11 | 100% | 0.71 |
 
 ## Where localization came from
 
-- UniProt + HPA (Supported): 459
-- UniProt + HPA (Approved): 238
-- UniProt: 201
-- UniProt + HPA (Enhanced): 183
-- HPA (Approved): 38
+- UniProt + HPA (Supported): 440
+- UniProt + HPA (Approved): 237
+- UniProt: 203
+- UniProt + HPA (Enhanced): 181
+- config/bodies.toml: 49
+- HPA (Approved): 41
 - UniProt + HPA (Uncertain): 32
+- config macro.joints: 11
+- HPA (Enhanced): 9
 - predicted from sequence: 8
-- HPA (Enhanced): 7
-- HPA (Supported): 6
+- HPA (Supported): 5
 - HPA (Uncertain): 2
+- config selection.places: 1
 
 ## Plasma membrane attachment
 
-- integral: 209
-- peripheral: 125
-- inner_lipid: 14
+- integral: 216
+- peripheral: 179
+- inner_lipid: 13
 - gpi: 3
 
-Glycosylation sites on kept proteins: 1248 (UniProt CARBOHYD).
+Glycosylation sites on kept proteins: 1307 (UniProt CARBOHYD).
 
 ## Complexes
 
@@ -49,6 +56,7 @@ Glycosylation sites on kept proteins: 1248 (UniProt CARBOHYD).
 - TRiC/CCT chaperonin: PDB 7X0A (Cryo-EM structure of human TRiC-NPP state); 8 member proteins; membrane chains n/a
 - Arp2/3 complex: PDB 6YW6 (Cryo-EM structure of the ARP2/3 1B5CL isoform complex.); 9 member proteins; membrane chains n/a
 - Actin capping protein (CapZ): PDB 8F8Q (Cryo-EM structure of the CapZ-capped barbed end of F-actin); 3 member proteins; membrane chains n/a
+- Tubulin alpha/beta dimer: PDB 6I2I (Refined 13pf Hela Cell Tubulin microtubule (EML4-NTD decorated)); 9 member proteins; membrane chains n/a
 - Proteasome with PA28 activator: PDB 7NAO (Human PA28-20S proteasome complex); 2 member proteins; membrane chains n/a
 - Translation initiation factor eIF3: PDB 6ZON (SARS-CoV-2 Nsp1 bound to a human 43S preinitiation ribosome complex - state 1); 12 member proteins; membrane chains n/a
 - Translation initiation factor eIF2: PDB 6YBV (Structure of a human 48S translational initiation complex - eIF2-TC); 3 member proteins; membrane chains n/a
@@ -86,3 +94,4 @@ Glycosylation sites on kept proteins: 1248 (UniProt CARBOHYD).
 - Mitochondrial trifunctional protein: PDB 5ZQZ (Structure of human mitochondrial trifunctional protein, tetramer); 2 member proteins; membrane chains n/a
 - Sodium-potassium pump: PDB 7E1Z (Cryo EM structure of a Na+-bound Na+,K+-ATPase in the E1 state); 4 member proteins; membrane chains n/a
 - CD98hc/LAT1 amino acid transporter: PDB 6IRT (human LAT1-4F2hc complex bound with BCH); 2 member proteins; membrane chains n/a
+- Clathrin triskelion: PDB 1XI4 (Clathrin D6 Coat); 3 member proteins; membrane chains n/a

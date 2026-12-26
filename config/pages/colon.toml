@@ -1,0 +1,28 @@
+slug = "colon-cancer-cell"
+name = "Colon cancer cell"
+title = "Colon cancer cell in 3D, beside a healthy colon cell"
+desc = "Switch a human colon cell between healthy and cancerous in 3D, with protein amounts measured in both tissues of the same eight patients. Free in your browser."
+data_title = "Colon cancer in electron microscopy, beside a 3D model"
+same = "https://en.wikipedia.org/wiki/Colorectal_cancer"
+about = [
+  "One <b>colon cell</b> in two states: healthy lining, and <b>cancer</b>. The protein amounts were measured in both tissues, cut out of the same eight patients, so switching between them shows what was different. Color the cell by change to see which proteins went up and which went down.",
+  "Around the healthy cell stands the lining of the gut. Around the cancer cell stands a solid tumor, with its cells placed on nuclei from a 3D scan of a patient's tumor grown in gel. Each state holds more than 130,000 molecules of {kinds} kinds. The blood vessel and immune cells are drawn.",
+]
+
+[[ask]]
+q = "How is a colon cancer cell different from a healthy one?"
+a = "In these patients the cancer had about 15 times as much GLUT1, the door that lets sugar in, and about a fifth as much of Complex I, one of the machines that burn food with oxygen. Most proteins, 62%, changed by less than twofold."
+
+[[ask]]
+q = "Are the nuclei of cancer cells bigger?"
+a = "In biopsies from seven patients they were. The widest slice through a nucleus grew from 33 square micrometers in healthy lining to 59 in cancer."
+
+[[ask]]
+q = "What does KRAS do in colon cancer?"
+a = "KRAS is a switch that says grow, and it normally turns itself off. In about four in ten bowel tumors one letter of its gene is misspelled and the switch stays on."
+
+[card]
+scene = "scene_colon_tumor"
+closer = 0.8
+wait = 16
+js = "const s = document.getElementById('surroundings'); s.value = s.options[1].value; s.dispatchEvent(new Event('change')); setTimeout(() => { cellviewer.S.clip = true }, 3000)"

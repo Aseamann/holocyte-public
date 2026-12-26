@@ -1,33 +1,37 @@
 # Coverage report: Homo sapiens pancreatic beta cell (cell-edge region)
 
-Built 2026-12-25T02:58:54Z. 1113 protein entries (1021 distinct proteins) and 47 complexes.
+Built 2026-12-26T01:03:45Z. 1136 protein entries (1045 distinct proteins) and 48 complexes.
 
 | Compartment | Proteins kept | Candidates | Share of compartment abundance | AlphaFold mean confidence |
 | --- | ---: | ---: | ---: | ---: |
-| cytosol | 327 | 2668 | 58% | 0.86 |
-| plasma_membrane | 144 | 802 | 56% | 0.82 |
-| mito_matrix | 130 | 529 | 66% | 0.88 |
-| nucleus | 92 | 1509 | 42% | 0.73 |
-| er_membrane | 91 | 350 | 69% | 0.82 |
+| cytosol | 327 | 2684 | 56% | 0.86 |
+| plasma_membrane | 144 | 797 | 56% | 0.82 |
+| mito_matrix | 130 | 525 | 66% | 0.88 |
+| nucleus | 92 | 1522 | 42% | 0.73 |
+| er_membrane | 91 | 349 | 69% | 0.82 |
 | cortex | 80 | 267 | 69% | 0.75 |
 | mito_inner_membrane | 80 | 194 | 53% | 0.82 |
-| er_lumen | 50 | 204 | 72% | 0.82 |
-| golgi | 40 | 299 | 51% | 0.83 |
+| golgi | 40 | 296 | 51% | 0.83 |
+| er_lumen | 26 | 70 | 92% | 0.85 |
 | mito_outer_membrane | 25 | 73 | 83% | 0.83 |
+| endosome | 18 | 25 | 93% | 0.82 |
+| lysosome | 17 | 27 | 93% | 0.90 |
 | extracellular | 14 | 58 | 8% | 0.86 |
 | mito_ims | 14 | 16 | 90% | 0.86 |
 | granule_membrane | 13 | 13 | 100% | 0.78 |
+| peroxisome | 12 | 16 | 93% | 0.90 |
 | granule | 12 | 12 | 100% | 0.69 |
 
 ## Where localization came from
 
-- UniProt + HPA (Supported): 353
-- UniProt: 205
-- UniProt + HPA (Approved): 184
-- UniProt + HPA (Enhanced): 132
+- UniProt + HPA (Supported): 340
+- UniProt: 203
+- UniProt + HPA (Approved): 182
+- UniProt + HPA (Enhanced): 131
 - config selection.places: 122
-- HPA (Approved): 41
-- UniProt + HPA (Uncertain): 28
+- config/bodies.toml: 47
+- HPA (Approved): 39
+- UniProt + HPA (Uncertain): 24
 - HPA (Enhanced): 14
 - config templates.insulin.membrane: 13
 - config templates.insulin.lumen: 12
@@ -38,12 +42,12 @@ Built 2026-12-25T02:58:54Z. 1113 protein entries (1021 distinct proteins) and 47
 
 ## Plasma membrane attachment
 
-- integral: 259
-- peripheral: 78
-- inner_lipid: 15
+- integral: 267
+- peripheral: 118
+- inner_lipid: 14
 - gpi: 2
 
-Glycosylation sites on kept proteins: 631 (UniProt CARBOHYD).
+Glycosylation sites on kept proteins: 717 (UniProt CARBOHYD).
 
 ## Complexes
 
@@ -94,3 +98,4 @@ Glycosylation sites on kept proteins: 631 (UniProt CARBOHYD).
 - Mitochondrial trifunctional protein: PDB 5ZQZ (Structure of human mitochondrial trifunctional protein, tetramer); 2 member proteins; membrane chains n/a
 - Sodium-potassium pump: PDB 7E1Z (Cryo EM structure of a Na+-bound Na+,K+-ATPase in the E1 state); 4 member proteins; membrane chains n/a
 - CD98hc/LAT1 amino acid transporter: PDB 6IRT (human LAT1-4F2hc complex bound with BCH); 2 member proteins; membrane chains n/a
+- Clathrin triskelion: PDB 1XI4 (Clathrin D6 Coat); 3 member proteins; membrane chains n/a

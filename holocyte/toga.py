@@ -32,6 +32,7 @@ COMPARTMENTS = [  # id, name, color
     ("cytoplasm", "Cytoplasm", [0.50, 0.60, 0.86]),
     ("nucleoid", "DNA and the proteins on it", [0.93, 0.80, 0.38]),
     ("flagellum", "Flagellum", [0.66, 0.50, 0.85]),
+    ("cytoskeleton", "Cell skeleton", [1.0, 0.60, 0.24]),
 ]
 
 
@@ -676,7 +677,7 @@ class Envelope:
                 b = rows[np.argmin(np.linalg.norm(rows[:, :3] - np.array(g["target"]), axis=1))]
                 g["target"] = [round(float(v), 1) for v in b[:3] + np.array(g.pop("shift", [0, 0, 0]))]
                 if g.get("cut"):
-                    g["plane"] = round(float(b[2]) + g.get("ahead", 1.0), 1)
+                    g["plane"] = round(float(b["xyz".index(g.get("axis", "z"))]) + g.get("ahead", 1.0), 1)
             g.pop("ahead", None)
             return g
         for key in ("guide", "destinations"):

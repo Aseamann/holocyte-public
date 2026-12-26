@@ -12,7 +12,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from holocyte import assemblies
-from holocyte.pack_cytosol import LOCK, ROOT, SOURCE, alphafold
+from holocyte.pack_cytosol import LOCK, ROOT, SKELETON, SOURCE, alphafold
 
 
 def check_models():
@@ -82,7 +82,9 @@ def check_tile(key):
     machines = {m['id']:m for m in profile.get('assemblies',[])}
     subunits = {p['accession'] for m in machines.values() for p in m['components']}
     assert not subunits & set(proteins)
-    assert set(proteins)=={p['accession'] for t in types.values() if not t.get('machine') for p in t['components']}
+    # What stands in the drawn filaments of a bacterium is taken out of its fluid.
+    standing = SKELETON.get(key,{})
+    assert {a for a in proteins if standing.get(a,0)<1}=={p['accession'] for t in types.values() if not t.get('machine') for p in t['components']}
     assert {t['machine'] for t in types.values() if t.get('machine')} <= set(machines)
     assert all('residue' in t.get('lod',{}) for t in types.values())
     units = Counter()
@@ -117,7 +119,7 @@ def check_tile(key):
         mass += counts[i]*t['massDa']
     for acc,p in proteins.items():
         # Round only the residual single-species population to whole assemblies.
-        assert abs(units[acc]-scale*p['ppm']) <= p['structure'].get('oligomer',1)*.5+.00001, acc
+        assert abs(units[acc]-scale*p['ppm']*(1-standing.get(acc,0))) <= p['structure'].get('oligomer',1)*.5+.00001, acc
     assert abs(mass/stock-1)<.01
     assert round(mass/(side**3*.602214076),2)==meta['packedDensity']
     inst = np.fromfile(base/'instances.bin','<f4').reshape(-1,8)
@@ -209,7 +211,8 @@ def check_tile(key):
             assert door['radius']*2==39 and door['tube']*2==19 and len(door['pores'])==7
             assert cKDTree(door['pores']).query(door['pores'],2)[0][:,1].min()>2*(door['radius']+door['flare'])
         else:
-            assert len(scene['vesicles'])==94
+            # 94 synaptic vesicles were counted. One more, still in its clathrin coat, is drawn on its way back.
+            assert len(scene['vesicles'])==95 and np.allclose(scene['vesicles'][-1],scene['coated'],atol=.1)
             nuclei=[np.array(b['center']) for b in bodies if 'neuron nucleus' in b['name']]
             assert len(nuclei)==2
             for nucleus in nuclei:
